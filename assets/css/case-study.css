@@ -1109,3 +1109,7 @@ p.ipad-item-label {
 @media (max-width: 560px) {
     .case-glance-item { grid-template-columns: 1fr; gap: 0.15em; }
 }
+
+/* Lead figure with two phone screenshots side by side */
+.case-lead--phones { display: flex; justify-content: center; gap: 1em; }
+.case-lead--phones img { width: calc(50% - 0.5em); max-width: 220px; border-radius: 18px; }
