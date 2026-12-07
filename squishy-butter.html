@@ -23,8 +23,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-07" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-07d" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-08a" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-08a" />
     <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="assets/css/fontawesome-all.min.css" /></noscript>
     <style>
@@ -225,7 +225,7 @@
         </div>
 
         <div class="case-links">
-            <a href="https://squishybutter.app/" class="button" target="_blank" rel="noopener noreferrer">Try It ↗</a>
+            <a href="https://squishybutter.app/" class="button" target="_blank" rel="noopener noreferrer">Try it ↗</a>
             <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
                 <a href="https://play.google.com/store/apps/details?id=com.squishybutter.app" target="_blank" rel="noopener noreferrer"><img class="u-block" src="assets/images/site/google-play-badge.svg" alt="Get it on Google Play" width="122" height="36"></a>
                 <a href="https://apps.apple.com/us/app/squishy-butter/id6801368552" target="_blank" rel="noopener noreferrer"><img class="u-block" src="assets/images/site/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" width="108" height="36"></a>
@@ -309,14 +309,14 @@
         </nav>
 
         <div class="case-section" id="idea">
-            <h3>The Idea</h3>
+            <h3>The idea</h3>
             <p class="sb-hook">It started with a gift. Someone handed me a squishy butter toy and I immediately understood why people were obsessed with them.</p>
             <p>Physical squishies were selling out at fairs and people were queueing for restocks. If people were this excited about a foam rectangle that does nothing, a digital version with real physics, a collection mechanic and something to show for it could work.</p>
             <p>But almost every squishy thing on the web is a scale animation: the object shrinks toward its middle and springs back, and it feels like rubber. I wanted the feeling of a fingertip actually sinking into something soft. That's a materials problem, not an animation problem, so it needed a real deformation model running on the graphics card. The squish counter was deliberate too. Knowing you've squeezed something 12,000 times makes it yours.</p>
         </div>
 
         <div class="case-section" id="see-it-play">
-            <h3>See It Play</h3>
+            <h3>See it play</h3>
             <p>The App Store preview in 30 seconds: squish, switch skins, open a Dairy Delivery, reveal a numbered Legendary, then find it in the collection.</p>
             <div class="sb-preview">
                 <div class="phone-mockup sb-phone">
@@ -353,7 +353,7 @@
         </div>
 
         <div class="case-section" id="engine">
-            <h3>One Squish Engine, 531 Collectibles</h3>
+            <h3>One squish engine, 531 collectibles</h3>
             <p>Four decisions do most of the work, and you notice each one in the first three seconds without being able to name it.</p>
             <ul>
                 <li><strong>Jab it and it resists. Lean on it and it gives.</strong> Resistance rises with the square of how fast you're pressing, which is what separates memory foam from rubber.</li>
@@ -377,7 +377,7 @@ return Math.max(6, Math.min(cap, affordable));</div>
         </div>
 
         <div class="case-section" id="mechanics">
-            <h3>Clickers, Objects and the Model Pipeline</h3>
+            <h3>Clickers, objects and the model pipeline</h3>
             <p>Players asked for more than butter, so the engine learned shapes. A soft snack still runs through the squish shader. A clicker is the opposite problem: it has to feel mechanical and must not squish at all. So each model carries named parts, and the catalogue entry says what each part does:</p>
             <ul>
                 <li><strong>Press.</strong> A key, a big arcade button or each of a calculator's 16 keys springs down and back on its own. The spring is sub-stepped, because at 30 fps a single step let a keycap fly off.</li>
@@ -397,7 +397,7 @@ return Math.max(6, Math.min(cap, affordable));</div>
         </div>
 
         <div class="case-section" id="pulls">
-            <h3>The Pull System and Its Economy</h3>
+            <h3>The pull system and its economy</h3>
             <div style="margin-top:0.75em;">
                 <img src="assets/images/squishy-butter/coa-trading-card.webp" alt="Tie-Dye Butter trading card and certificate of authenticity" loading="lazy" style="float:left;width:260px;max-width:45%;border-radius:var(--radius-lg);box-shadow:0 6px 28px rgba(0,0,0,0.14);margin:0 1.75em 1em 0;" width="1468" height="1382">
                 <p>Blind bags and mystery boxes were already dominating toy retail (Stanley cups, Sonny Angels, Pop Mart figures), and the same mechanic was proven in mobile games. Nobody had applied it to a browser-based tactile toy, and a butter you <em>discover</em> through a pull feels different from one you pick off a shelf.</p>
@@ -431,9 +431,9 @@ return Math.max(6, Math.min(cap, affordable));</div>
             <p>Before a release I audited the economy end to end and found real holes. A server-only function that credits purchases had never had its default public access revoked, so in principle anyone with the public API key could grant themselves coins. And because players could edit their own profile row, they could reset the last daily claim and collect the same reward again. One migration locked every coin-granting function to the server and turned the profile guard from a block-list into an allow-list. Purchases are now capped by what the store actually reports, so a fabricated transaction ID can't mint coins.</p>
             <div role="img" aria-label="Purchase flow: the app sends a purchase to a server function, which verifies it with the store, then a locked database function credits coins exactly once." style="display:flex;flex-wrap:wrap;gap:0.75em;margin:1.25em 0 1.5em;">
                 <div class="cs-stat-card"><span class="cs-eyebrow">Client</span><strong style="font-size:0.95em;">iOS · Android · Mac · Web</strong><span class="cs-note">Sign in before checkout. Doesn't decide coins or pulls.</span></div>
-                <div aria-hidden="true" style="align-self:center;color:var(--color-text-muted);font-size:1.2em;">&rarr;</div>
+                <div aria-hidden="true" style="align-self:center;color:var(--color-text-muted);font-size:1.2em;"></div>
                 <div class="cs-stat-card"><span class="cs-eyebrow">Edge functions</span><strong style="font-size:0.95em;">Verify the purchase</strong><span class="cs-note">RevenueCat purchase count, Apple-signed StoreKit transactions, Stripe signatures. Fails closed.</span></div>
-                <div aria-hidden="true" style="align-self:center;color:var(--color-text-muted);font-size:1.2em;">&rarr;</div>
+                <div aria-hidden="true" style="align-self:center;color:var(--color-text-muted);font-size:1.2em;"></div>
                 <div class="cs-stat-card"><span class="cs-eyebrow">Postgres</span><strong style="font-size:0.95em;">Credit exactly once</strong><span class="cs-note">Server-only functions, per-user lock, idempotent transaction IDs. Profile changes allow-listed.</span></div>
             </div>
             <p>The same pattern now covers more ways to pay. Every purchase, whether a Stripe checkout, a StoreKit transaction or a RevenueCat receipt, is verified on the server and credited inside one database transaction keyed by the store's transaction ID, so a retried webhook or a replayed receipt credits nothing twice. Limited holiday bundles grant their butters and coins in that same transaction and skip butters you already own. Refund take-backs are written and tested for the next payments release. Coin packs cost about half the US price in Indonesia, Brazil and the Philippines on both stores, where a large share of players live.</p>
@@ -441,7 +441,7 @@ return Math.max(6, Math.min(cap, affordable));</div>
         </div>
 
         <div class="case-section" id="retention">
-            <h3>Bringing Players Back</h3>
+            <h3>Bringing players back</h3>
             <p>Downloads grew, but most players squished for one day and left. I added a cohort query (signups by day, then whether each player came back on day 1 and day 7, split by platform) and measured a baseline before changing anything: <strong>3.8% day-1 return and 2.2% day-7</strong> for the 186 signed-in players who joined between October 6 and November 2 (recounted November 22 with the same query). Those numbers are low, and they're useful: every feature below is now judged against them instead of against downloads.</p>
             <ul>
                 <li><strong>Squisher Levels.</strong> An account level from 1 to 50 with coin rewards and a free case every five levels. XP is derived on the server from what players already do (squishes capped per day, days played, collection, spins, finished sets), so there is no stored XP to drift or tamper with. Levels show as badges on the leaderboard.</li>
@@ -458,7 +458,7 @@ return Math.max(6, Math.min(cap, affordable));</div>
         </div>
 
         <div class="case-section" id="design-system">
-            <h3>A Design System Under a Live Game</h3>
+            <h3>A design system under a live game</h3>
             <p>Squishy grew one screen at a time, so the same gold was typed dozens of different ways and some labels failed contrast. I pulled it into one system with two grounds: <strong>Paper</strong> for browsing butters, square and stamped like a shop label, and <strong>Dark</strong> for quick panels, the account and money. Then I made the code actually use it. About 800 hard-coded colors and 600 font sizes became named tokens, every text color now reaches 4.5:1 (Paper legendary went from 3.5:1 to 4.6:1), and every size sits on a nine-step scale. Butter skins and drawings stay as art.</p>
             <figure style="margin:1.5em 0 0;">
                 <img class="u-img-fluid" src="assets/images/squishy-butter/design-system-tokens.webp" alt="Squishy Butter design tokens. Left, the Paper theme: cream, ink, muted brown and accent gold swatches with contrast ratios, the five rarity labels, and the nine-step type scale from 36 to 10 pixels. Right, the Dark theme: surface, text, gold and butter swatches and a sample menu with a gold Pull button." width="1600" height="649" loading="lazy" decoding="async" style="border-radius:var(--radius-lg);border:1px solid var(--color-border);">
@@ -467,13 +467,13 @@ return Math.max(6, Math.min(cap, affordable));</div>
         </div>
 
         <div class="case-section" id="hard" style="margin-top:3em;">
-            <h3>What Was Hard</h3>
+            <h3>What was hard</h3>
             <p>Getting the feel right was mostly deleting things that were subtly wrong: a spring on release, a dent that never deepened, a drag that slid one divot around instead of leaving a trail. Each was defensible on its own, and each made the butter feel like a different material.</p>
             <p>The worst bug looked correct in the code. The spacing check measured the gap between the cursor and the active dent, but that dent eases toward the cursor every frame, so the distance never grew large enough to trigger. Below a certain speed, dragging left no trail at all. Simulating the loop outside the browser found it in one pass.</p>
         </div>
 
         <div class="case-section" id="results">
-            <h3>Where It Stands</h3>
+            <h3>Where it stands</h3>
             <div class="sb-stats" role="list" aria-label="Google Play results">
                 <div class="sb-stat" role="listitem"><span class="sb-stat-num">24.5K</span><span class="sb-stat-label">YouTube Shorts views in the 28 days to Nov 22, all cut from real gameplay</span></div>
                 <div class="sb-stat" role="listitem"><span class="sb-stat-num">1,500</span><span class="sb-stat-label">device acquisitions in the 28 days to Nov 22, up 39%, no paid promotion</span></div>
@@ -491,7 +491,7 @@ return Math.max(6, Math.min(cap, affordable));</div>
         </div>
 
         <div class="case-section" id="also-built">
-            <h3>Also Built</h3>
+            <h3>Also built</h3>
             <ul>
                 <li><strong>Auth.</strong> Sign in with Apple, Google or an eight-digit email code, chosen over a magic link so you stay in the same app whichever email client opens. Profiles track coins, squishes and time squished, with 38 colours, 59 expressions and unlockable titles.</li>
                 <li><strong>Five languages.</strong> About 69% of players don't use English, so in October I translated everything into Indonesian, Spanish and Portuguese, including about 5,000 lines of skin lore per language, then added Vietnamese. A screen smoke test checks every screen in each language at phone and desktop size.</li>
@@ -754,7 +754,7 @@ return Math.max(6, Math.min(cap, affordable));</div>
         </div>
 
         <div class="case-section sb-hire" id="work-with-me">
-            <h3>Need Something Like This?</h3>
+            <h3>Need something like this?</h3>
             <p>I took this from an idea to a live product on its own: the 3D engine, the database and payments, the iOS, Android and Mac releases, the store listings and the analytics. If your team or product needs that range, from shader work to server-verified purchases to getting through App Review, let's talk.</p>
             <p class="sb-hire-links"><a href="contact.html" class="cta-btn">Get in touch</a> <a href="resume.html" class="cta-btn-secondary">Resume</a></p>
         </div>
@@ -766,7 +766,7 @@ return Math.max(6, Math.min(cap, affordable));</div>
             </a>
             <a href="coastcast.html" class="spec-nav-btn next">
                 <span class="spec-nav-label">Next case study</span>
-                CoastCast →
+                CoastCast
             </a>
         </nav>
     </div>
