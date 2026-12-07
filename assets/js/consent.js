@@ -1,8 +1,11 @@
 // Loads Google Analytics and Microsoft Clarity only after the visitor accepts.
 (function () {
   var KEY = 'gc_analytics_consent' // 'granted' | 'denied'
-  var GA_ID = 'G-GTLNJGZN8P'
-  var CLARITY_ID = 'yaar5e101p'
+  // Stamped pages report to their own property, so they stay out of the portfolio's numbers.
+  // The exception is /stamped.html, the portfolio's own case study about the app.
+  var STAMPED = /^\/stamped/.test(location.pathname) && !/^\/stamped(\.html)?\/?$/.test(location.pathname)
+  var GA_ID = STAMPED ? 'G-4ZBE8RVM4P' : 'G-GTLNJGZN8P'
+  var CLARITY_ID = STAMPED ? null : 'yaar5e101p'
 
   window.dataLayer = window.dataLayer || []
   window.gtag = window.gtag || function () { window.dataLayer.push(arguments) }
@@ -24,6 +27,7 @@
     window.gtag('js', new Date())
     window.gtag('config', GA_ID)
 
+    if (!CLARITY_ID) return
     ;(function (c, l, a, r, i, t, y) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) }
       t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i
@@ -62,9 +66,10 @@
       '#gc-consent button{font:inherit;font-weight:600;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid #d1d5db;' +
       'background:transparent;color:#111827 !important;height:auto;line-height:1.4;text-transform:none;letter-spacing:normal;box-shadow:none}' +
       '#gc-consent button.gc-accept{background:#1d4ed8 !important;border-color:#1d4ed8 !important;color:#fff !important}' +
+      '@media (max-width:480px){#gc-consent{left:8px;right:8px;bottom:8px;width:auto;padding:10px 12px;font-size:12px}#gc-consent p{margin-bottom:8px}}' +
       '</style>' +
-      '<p>This site uses Google Analytics and Microsoft Clarity to understand how it\'s used. ' +
-      'They only run if you accept. <a href="/privacy.html">Privacy policy</a></p>' +
+      '<p>This site uses ' + (STAMPED ? 'Google Analytics' : 'Google Analytics and Microsoft Clarity') + ' to understand how it\'s used. ' +
+      (STAMPED ? 'It only runs' : 'They only run') + ' if you accept. <a href="/privacy.html">Privacy policy</a></p>' +
       '<div class="gc-row"><button type="button" class="gc-decline">Decline</button>' +
       '<button type="button" class="gc-accept">Accept</button></div>'
     wrap.querySelector('.gc-accept').addEventListener('click', function () { choose('granted') })
