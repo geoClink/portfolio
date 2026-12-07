@@ -33,6 +33,7 @@
 /* ─── Design Tokens ─────────────────────────────────────────── */
 :root {
 	--font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, sans-serif;
+	--font-display: 'Archivo', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, sans-serif;
 
 	/* 8px spacing scale (rem-based so values are absolute, not font-relative) */
 	--space-1: 0.5rem;   /* 8px */
@@ -3972,3 +3973,15 @@ a.cs-chip:link, a.cs-chip:visited { text-decoration: none; color: inherit; }
 .cs-callout.cs-callout { background: var(--color-surface); border-radius: var(--radius-md); padding: var(--space-5); margin-top: var(--space-5); text-align: center; }
 .cs-grid-2.cs-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5em; margin-top: 1.25em; }
 .cs-divider.cs-divider { border-top: 1px solid var(--color-border); padding-top: var(--space-5); margin-top: var(--space-2); }
+
+/* Display type: wide Archivo for page and section titles, Inter for everything else.
+   Pages that don't load Archivo fall back to Inter. */
+h1, h2, .font-display {
+    font-family: var(--font-display);
+    font-stretch: 120%;
+}
+/* Keep the printed resume (and its PDF) in Inter. */
+@media print {
+    :root { --font-display: var(--font-sans); }
+    h1, h2, .font-display { font-stretch: normal; }
+}
