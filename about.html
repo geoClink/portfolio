@@ -361,8 +361,8 @@
             display: block;
         }
     
-        /* Timeline: show the latest six, the rest behind a button (added by script, so no-JS shows all) */
-        .timeline-list--collapsed > .timeline-card:nth-child(n+7) { display: none; }
+        /* Timeline: show the latest eight, the rest behind a button (added by script, so no-JS shows all) */
+        .timeline-list--collapsed > .timeline-card:nth-child(n+9) { display: none; }
         .timeline-more {
             display: flex;
             align-items: center;
@@ -531,6 +531,34 @@
             <ul class="timeline-list">
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
+                    <span class="timeline-icon">🧑‍🏫</span>
+                    <div>
+                        <div class="timeline-title">Dec 2026: Tech Workshop Volunteer — D-Hack 2026</div>
+                        <div class="timeline-sub">Helped Detroit high school students with hands-on coding and AI activities in the tech workshop at the 10th annual D-Hack.</div>
+                        <div class="timeline-details">
+                            <strong>Organizer:</strong> <a href="https://www.accelerate4kids.org" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Accelerate4KIDS Foundation ↗</a><br>
+                            <strong>Where:</strong> Western International High School, Detroit<br>
+                            <strong>Focus:</strong> AI, programming, digital marketing and entrepreneurship for Detroit high school students.
+                        </div>
+                    </div>
+                    <span class="timeline-arrow">›</span>
+                </li>
+
+                <li class="timeline-card" tabindex="0" aria-expanded="false">
+                    <span class="timeline-icon">🛠️</span>
+                    <div>
+                        <div class="timeline-title">Nov 2026: Build Guide — Devs313 Build Night</div>
+                        <div class="timeline-sub">Guided participants through building working prototypes with Claude Code in the terminal, and through Git and GitHub basics for saving and sharing their work.</div>
+                        <div class="timeline-details">
+                            <strong>Host:</strong> Devs313<br>
+                            <strong>Where:</strong> TechTown, Detroit<br>
+                            <strong>Role:</strong> Build Guide, helping attendees one-on-one as they built.
+                        </div>
+                    </div>
+                    <span class="timeline-arrow">›</span>
+                </li>
+
+                <li class="timeline-card" tabindex="0" aria-expanded="false">
                     <span class="timeline-icon">🏭</span>
                     <div>
                         <div class="timeline-title">Nov 2026: Earned Smart Manufacturing for American Business</div>
@@ -601,6 +629,21 @@
                                     <span><a href="https://www.credly.com/badges/0335bc21-1e06-47c0-88c2-6cd334fc1e97/public_url" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Expert</a></span>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                    <span class="timeline-arrow">›</span>
+                </li>
+
+                <li class="timeline-card" tabindex="0" aria-expanded="false">
+                    <span class="timeline-icon">🏙️</span>
+                    <div>
+                        <div class="timeline-title">Sep 2026: Build Support — Venture 313 Buildathon</div>
+                        <div class="timeline-sub">Supported teams building AI-assisted products for Detroit municipal challenges at a five-day buildathon with $50K in prizes.</div>
+                        <div class="timeline-details">
+                            <strong>Organizers:</strong> <a href="https://techtowndetroit.org/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">TechTown Detroit ↗</a> with Invest Detroit Ventures, the Detroit Development Fund, the Gilbert Family Foundation and the City of Detroit<br>
+                            <strong>Where:</strong> Jefferson Hub, Detroit<br>
+                            <strong>Tools teams used:</strong> Claude Code, GitHub and Vercel<br>
+                            <strong>Role:</strong> Build Support for teams during the build.
                         </div>
                     </div>
                     <span class="timeline-arrow">›</span>
@@ -1143,7 +1186,7 @@ document.querySelectorAll('.timeline-card').forEach(function (card) {
         var list = document.querySelector('.timeline-list');
         if (!list) return;
         var cards = list.querySelectorAll(':scope > .timeline-card');
-        var SHOWN = 6;
+        var SHOWN = 8;
         if (cards.length <= SHOWN) return;
         function expand(focusFirst) {
             list.classList.remove('timeline-list--collapsed');

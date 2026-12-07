@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-07" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-07b" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-07c" />
     <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="assets/css/fontawesome-all.min.css" /></noscript>
     <style>
@@ -33,7 +33,8 @@
         .hs-shots img { width: 100%; height: auto; display: block; border: 1px solid var(--color-border); border-radius: 8px; }
         .hs-live { display: flex; gap: 2em; align-items: center; flex-wrap: wrap; }
         .hs-live figure { flex: 0 0 260px; }
-        .hs-live img { width: 100%; height: auto; display: block; border-radius: 22px; border: 6px solid #1d2433; }
+        .hs-live .iphone-bezel { cursor: default; margin-bottom: 0; }
+        .hs-live .iphone-bezel img { aspect-ratio: auto; }
         .hs-live .hs-live-text { flex: 1; min-width: 240px; }
         .hs-demo-btn { display: inline-block; padding: 0.6em 1.2em; border-radius: 8px; background: var(--case-accent); color: #fff !important; font-weight: 600; text-decoration: none; }
         .hs-demo-btn:hover { filter: brightness(0.92); }
@@ -194,7 +195,7 @@
             <h3>Live Entry at the Gym</h3>
             <div class="hs-live">
                 <figure>
-                    <img loading="lazy" src="assets/images/hoops-stats/live-entry.webp" alt="Live entry on a phone: marking who's here, then tapping made shots and rebounds" width="320" height="624" />
+                    <div class="iphone-bezel"><img loading="lazy" src="assets/images/hoops-stats/live-entry.webp" alt="Live entry on a phone: marking who's here, then tapping made shots and rebounds" width="320" height="624" /></div>
                     <figcaption>Tap who's here, pick a player, tap what happened.</figcaption>
                 </figure>
                 <div class="hs-live-text">
