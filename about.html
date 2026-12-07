@@ -6,7 +6,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://georgeclinkscalesdev.com/about.html" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="George Clinkscales Jr. is a Detroit software engineer — five App Store apps shipped, live client platforms, and active contracts." />
+    <meta name="description" content="George Clinkscales Jr. is a Detroit software engineer: five App Store apps shipped, live client platforms, and active contracts." />
     <meta property="og:title" content="About | George Clinkscales Jr." />
     <meta property="og:description" content="iOS, visionOS &amp; full-stack engineer based in Detroit. Five App Store apps, plus production web platforms for real clients." />
     <meta property="og:type" content="website" />
@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-07" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-08a" />
     <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="assets/css/fontawesome-all.min.css" /></noscript>
     <style>
@@ -46,9 +46,9 @@
 
         .about-section h3 {
             font-size: var(--text-sm);
-            font-weight: 700;
-            letter-spacing: 0.13em;
-            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0;
+            text-transform: none;
             color: var(--color-text);
             margin: 0 0 1.25em;
             padding-bottom: 0.75em;
@@ -220,22 +220,24 @@
             box-shadow: 0 4px 12px var(--color-shadow);
         }
 
-        .timeline-icon {
-            font-size: var(--text-2xl);
-            flex-shrink: 0;
-            line-height: 1;
-            margin-top: 0.1em;
+        .timeline-date {
+            flex: 0 0 6.5em;
+            font-size: 0.8em;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            font-variant-numeric: tabular-nums;
+            line-height: 1.5;
+            padding-top: 0.15em;
+        }
+        @media (max-width: 560px) {
+            .timeline-card { flex-direction: column; gap: 0.15em; }
+            .timeline-date { flex: none; padding-top: 0; }
         }
 
-        .timeline-icon img {
-            display: block;
-            width: 1em;
-            height: 1em;
-            border-radius: 0.22em;
-        }
+        .timeline-logo { display: inline-block; width: 1.25em; height: 1.25em; border-radius: 0.25em; vertical-align: -0.25em; margin-right: 0.45em; }
 
         .timeline-title {
-            font-weight: 700;
+            font-weight: 600;
             color: var(--color-heading);
             font-size: 0.95em;
             margin-bottom: 0.2em;
@@ -390,7 +392,7 @@
         .timeline-more:hover { color: var(--color-heading); background: var(--color-surface); border-color: rgba(0, 0, 0, 0.35); }
         .timeline-more:focus-visible { outline: 2px solid #2F6BFF; outline-offset: 2px; }
         @media screen {
-            .about-section h3 { font-size: var(--text-md); letter-spacing: 0.08em; }
+            .about-section h3 { font-family: var(--font-display); font-stretch: 112%; font-size: 1.15em; font-weight: 700; letter-spacing: -0.01em; color: var(--color-heading); }
         }
     </style>
     <script type="application/ld+json">
@@ -459,11 +461,11 @@
     <div id="main" role="main">
 
         <h1 class="about-title">About Me</h1>
-        <p class="about-tagline">5 apps shipped to the App Store. Production platforms for real clients. Selected for the Apple Developer Academy's advanced Year 2 cohort — currently building a visionOS healthcare app on Apple Vision Pro for a surgeon at Henry Ford Health.</p>
+        <p class="about-tagline">5 apps shipped to the App Store. Production platforms for real clients. Selected for the Apple Developer Academy's advanced Year 2 cohort, currently building a visionOS healthcare app on Apple Vision Pro for a surgeon at Henry Ford Health.</p>
         <img src="assets/images/site/myself.webp" alt="George Clinkscales Jr." class="about-avatar" width="800" height="1199" />
 
         <section class="about-section">
-            <h3>My Story</h3>
+            <h3>My story</h3>
             <div class="story-text">
                     <p>I was born in Houston, went to college in Colorado, and worked in a wheat breeding lab at Colorado State extracting DNA to help farmers get the genetics they needed. After graduating I came to Michigan, and one weekend I went down to stay at Hostel Detroit. I stayed three weeks. The people I met there, from Germany, Afghanistan, Montreal, and Windsor, were so passionate about this city's history and architecture that it rubbed off on me. I moved here with no plan, working in restaurants and looking for a way forward.</p>
                     <p>That way turned out to be the <a href="https://developeracademy.msu.edu/" target="_blank" rel="noopener noreferrer">MSU Apple Developer Academy</a>. I'd tried a free Python course back in 2023 and didn't stick with it, but the interest never left, and in September 2025 I went all in. A year later I've shipped five apps to the App Store, built booking platforms for real businesses, and was selected for the Year 2 cohort to build a Vision Pro healthcare app. On the web side, I build production platforms with multi-tenant architecture, webhook-driven Stripe payments, admin dashboards, and AI integrations, taking products from idea to production and keeping them running.</p>
@@ -520,20 +522,20 @@
                         </figure>
                     </div>
                     <p class="photo-strip-hint" aria-hidden="true">Scroll for more →</p>
-                    <a href="assets/docs/Resume_George_Clinkscales.pdf?v=2026-12-07" class="button about-btn" target="_blank" rel="noopener noreferrer">Download Resume ↗</a>
-                    <a href="case-studies.html" class="button about-btn">View My Work →</a>
+                    <a href="assets/docs/Resume_George_Clinkscales.pdf?v=2026-12-07" class="button about-btn" target="_blank" rel="noopener noreferrer">Download resume ↗</a>
+                    <a href="case-studies.html" class="button about-btn">View my work</a>
             </div>
         </section>
 
 
         <section class="about-section">
-            <h3>My Tech Journey</h3>
+            <h3>My tech journey</h3>
             <ul class="timeline-list">
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">🧑‍🏫</span>
+                    <span class="timeline-date">Dec 2026</span>
                     <div>
-                        <div class="timeline-title">Dec 2026: Tech Workshop Volunteer — D-Hack 2026</div>
+                        <div class="timeline-title">Tech Workshop Volunteer, D-Hack 2026</div>
                         <div class="timeline-sub">Helped Detroit high school students with hands-on coding and AI activities in the tech workshop at the 10th annual D-Hack.</div>
                         <div class="timeline-details">
                             <strong>Organizer:</strong> <a href="https://www.accelerate4kids.org" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Accelerate4KIDS Foundation ↗</a><br>
@@ -545,9 +547,9 @@
                 </li>
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">🛠️</span>
+                    <span class="timeline-date">Nov 2026</span>
                     <div>
-                        <div class="timeline-title">Nov 2026: Build Guide — Devs313 Build Night</div>
+                        <div class="timeline-title">Build Guide, Devs313 Build Night</div>
                         <div class="timeline-sub">Guided participants through building working prototypes with Claude Code in the terminal, and through Git and GitHub basics for saving and sharing their work.</div>
                         <div class="timeline-details">
                             <strong>Host:</strong> Devs313<br>
@@ -559,9 +561,9 @@
                 </li>
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">🏭</span>
+                    <span class="timeline-date">Nov 2026</span>
                     <div>
-                        <div class="timeline-title">Nov 2026: Earned Smart Manufacturing for American Business</div>
+                        <div class="timeline-title">Earned Smart Manufacturing for American Business</div>
                         <div class="timeline-sub">Completed the Michigan State University and Apple smart manufacturing training through the Apple Manufacturing Academy.</div>
                         <div class="timeline-details">
                             <strong>Program:</strong> <a href="https://manufacturingacademy.msu.edu/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Apple Manufacturing Academy</a>, Michigan State University<br>
@@ -580,9 +582,9 @@
                 </li>
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">📜</span>
+                    <span class="timeline-date">Oct 2026</span>
                     <div>
-                        <div class="timeline-title">Oct 2026: Earned Claris AI Fundamentals I &amp; II</div>
+                        <div class="timeline-title">Earned Claris AI Fundamentals I &amp; II</div>
                         <div class="timeline-sub">Completed both AI Fundamentals courses at Claris Academy - semantic search and LLMs in Claris FileMaker.</div>
                         <div class="timeline-details">
                             <strong>Certificates:</strong> <a href="assets/docs/Claris_AI_Fundamentals_I_Certificate.pdf" target="_blank" rel="noopener noreferrer">AI Fundamentals I: Semantic Search (PDF)</a> · <a href="assets/docs/Claris_AI_Fundamentals_II_Certificate.pdf" target="_blank" rel="noopener noreferrer">AI Fundamentals II: Using LLMs (PDF)</a><br>
@@ -605,9 +607,9 @@
                 </li>
 
                 <li id="claris-certifications" class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">📜</span>
+                    <span class="timeline-date">Sep – Oct 2026</span>
                     <div>
-                        <div class="timeline-title">Sep – Oct 2026: Earned Claris FileMaker Pro Associate, Specialist &amp; Expert Certifications</div>
+                        <div class="timeline-title">Earned Claris FileMaker Pro Associate, Specialist &amp; Expert Certifications</div>
                         <div class="timeline-sub">Completed all three App Developer for Claris FileMaker Pro courses at Claris Academy.</div>
                         <div class="timeline-details">
                             <strong>Certificates:</strong> <a href="assets/docs/Claris_FileMaker_Pro_Associate_Certificate.pdf" target="_blank" rel="noopener noreferrer">Associate (PDF)</a> · <a href="assets/docs/Claris_FileMaker_Pro_Specialist_Certificate.pdf" target="_blank" rel="noopener noreferrer">Specialist (PDF)</a> · <a href="assets/docs/Claris_FileMaker_Pro_Expert_Certificate.pdf" target="_blank" rel="noopener noreferrer">Expert (PDF)</a><br>
@@ -635,9 +637,9 @@
                 </li>
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">🏙️</span>
+                    <span class="timeline-date">Sep 2026</span>
                     <div>
-                        <div class="timeline-title">Sep 2026: Build Support — Venture 313 Buildathon</div>
+                        <div class="timeline-title">Build Support, Venture 313 Buildathon</div>
                         <div class="timeline-sub">Supported teams building AI-assisted products for Detroit municipal challenges at a five-day buildathon with $50K in prizes.</div>
                         <div class="timeline-details">
                             <strong>Organizers:</strong> <a href="https://techtowndetroit.org/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">TechTown Detroit ↗</a> with Invest Detroit Ventures, the Detroit Development Fund, the Gilbert Family Foundation and the City of Detroit<br>
@@ -650,16 +652,16 @@
                 </li>
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon"><img src="assets/images/henry-ford/innovision-logo-256.webp" alt="InnoVision team logo" width="256" height="256" loading="lazy" decoding="async" /></span>
+                    <span class="timeline-date">Sep 2026</span>
                     <div>
-                        <div class="timeline-title">Sep 2026: Year 2 — Apple Developer Academy · Vision Pro Healthcare Project</div>
-                        <div class="timeline-sub">Selected to build a Vision Pro healthcare application for a surgeon at Henry Ford Health — one of 25 students chosen for the Year 2 advanced cohort from a first-year class of 240.</div>
+                        <div class="timeline-title"><img class="timeline-logo" src="assets/images/henry-ford/innovision-logo-256.webp" alt="InnoVision team logo" width="256" height="256" loading="lazy" decoding="async" />Year 2, Apple Developer Academy, Vision Pro healthcare project</div>
+                        <div class="timeline-sub">Selected to build a Vision Pro healthcare application for a surgeon at Henry Ford Health, one of 25 students chosen for the Year 2 advanced cohort from a first-year class of 240.</div>
                         <div class="timeline-details">
                             <strong>Program:</strong> <a href="https://developeracademy.msu.edu/" target="_blank" rel="noopener noreferrer">Apple Developer Academy</a>, Year 2<br>
                             <strong>Project:</strong> Vision Pro healthcare application for a surgeon at Henry Ford Health. Further details are confidential.<br>
                             <strong>Tech:</strong> visionOS · RealityKit · Reality Composer Pro · Swift<br>
                             <strong>Research:</strong> Completed the Detroit Fire Department's Hands-Only CPR course (Nov 2026) to learn the skill first-hand.<br>
-                            <strong>Status:</strong> In progress — Sept 2026 – May 2027.
+                            <strong>Status:</strong> In progress, Sept 2026 – May 2027.
                             <figure class="hf-video" onclick="event.stopPropagation()">
                                 <video src="assets/videos/henry-ford/cpr-training.mp4" poster="assets/videos/henry-ford/cpr-training-poster.jpg" controls playsinline preload="none" width="540" height="960" aria-label="Hands-on infant CPR practice on a training manikin"></video>
                                 <figcaption>Practicing Hands-Only CPR with the Detroit Fire Department.</figcaption>
@@ -676,15 +678,15 @@
                 </li>
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">🧈</span>
+                    <span class="timeline-date">Sep 2026</span>
                     <div>
-                        <div class="timeline-title">Sep 2026: Published Squishy Butter to the App Store and Google Play</div>
+                        <div class="timeline-title">Published Squishy Butter to the App Store and Google Play</div>
                         <div class="timeline-sub">A real-time soft-body physics toy: custom GLSL vertex shader, 480+ collectible butters, snacks and mechanical clickers, a WebXR VR room, an Apple Watch app and an iMessage extension.</div>
                         <div class="timeline-details">
-                            <strong>Links:</strong> <a href="https://apps.apple.com/us/app/squishy-butter/id6801368552?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer">App Store ↗</a> · <a href="https://play.google.com/store/apps/details?id=com.squishybutter.app" target="_blank" rel="noopener noreferrer">Google Play ↗</a> · <a href="https://squishybutter.app" target="_blank" rel="noopener noreferrer">squishybutter.app ↗</a> · <a href="squishy-butter.html">Case Study →</a><br>
+                            <strong>Links:</strong> <a href="https://apps.apple.com/us/app/squishy-butter/id6801368552?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer">App Store ↗</a> · <a href="https://play.google.com/store/apps/details?id=com.squishybutter.app" target="_blank" rel="noopener noreferrer">Google Play ↗</a> · <a href="https://squishybutter.app" target="_blank" rel="noopener noreferrer">squishybutter.app ↗</a> · <a href="squishy-butter.html">Case study</a><br>
                             <strong>Platforms:</strong> iOS · iPadOS · macOS · watchOS · iMessage · Android · Web<br>
                             <strong>Milestone:</strong> My first app published on Google Play.<br>
-                            <strong>Role:</strong> Sole developer — Three.js, GLSL, WebGL2, StoreKit, RevenueCat, Supabase.<br>
+                            <strong>Role:</strong> Sole developer: Three.js, GLSL, WebGL2, StoreKit, RevenueCat, Supabase.<br>
                             <strong>Notable:</strong> Skins started out fully procedural, painted by code at runtime; about 50 still are. Real soft-body deformation model running on the GPU, not a scale animation.
                             <figure class="tl-clip" onclick="event.stopPropagation()">
                                 <video src="assets/videos/timeline/squishy-butter.mp4" poster="assets/videos/timeline/squishy-butter-poster.jpg" muted loop playsinline preload="none" aria-label="Squishy Butter: squishing a stick of butter"></video>
@@ -702,15 +704,15 @@
                 </li>
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">💼</span>
+                    <span class="timeline-date">Aug 2026</span>
                     <div>
-                        <div class="timeline-title">Aug 2026: Software Intern — Sort-Tek Inspection Systems</div>
+                        <div class="timeline-title">Software Intern, Sort-Tek Inspection Systems</div>
                         <div class="timeline-sub">Recommended by a colleague who met Sort-Tek's owner through the Apple Manufacturing Academy. Built their website first, then joined as a software intern.</div>
                         <div class="timeline-details">
                             <strong>Company:</strong> <a href="sort-tek.html">Sort-Tek Inspection Systems</a> · Troy, MI<br>
                             <strong>How:</strong> Rob Oda, Sort-Tek's owner, met a colleague of mine through the <a href="https://manufacturingacademy.msu.edu/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Apple Manufacturing Academy</a>. When that colleague couldn't commit the time, he recommended me. I delivered their website in under a week, which led to the internship.<br>
-                            <strong>Project:</strong> Confidential — details not disclosed.<br>
-                            <strong>Capstone:</strong> Now an MSU CSE senior capstone — I helped write the curriculum and advise the five-student team.<br>
+                            <strong>Project:</strong> Confidential, details not disclosed.<br>
+                            <strong>Capstone:</strong> Now an MSU CSE senior capstone. I helped write the curriculum and advise the five-student team.<br>
                             <strong>Full circle:</strong> In Nov 2026 I completed the Apple Manufacturing Academy's Smart Manufacturing for American Business training myself.
                             <div class="badge-grid u-justify-start">
                                 <div class="badge-item u-zoom-in" onclick="openLightbox(this)" title="Click to expand">
@@ -724,9 +726,9 @@
                 </li>
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">🏕️</span>
+                    <span class="timeline-date">Aug 2026</span>
                     <div>
-                        <div class="timeline-title">Aug 2026: Crystal Lake Resort client website</div>
+                        <div class="timeline-title">Crystal Lake Resort client website</div>
                         <div class="timeline-sub">Crystal Lake Resort - Michigan lakefront resort live on the Small Business Suite direct booking platform.</div>
                         <div class="timeline-details">
                             <strong>Client:</strong> <a href="https://crystallakeresortmi.com/" target="_blank" rel="noopener noreferrer">Crystal Lake Resort ↗</a><br>
@@ -745,12 +747,12 @@
                 </li>
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">🌐</span>
+                    <span class="timeline-date">Jul 2026</span>
                     <div>
-                        <div class="timeline-title">Jul 2026: Sort-Tek client website</div>
+                        <div class="timeline-title">Sort-Tek client website</div>
                         <div class="timeline-sub">Sort-Tek Inspection Systems - hired directly to build their first website from scratch.</div>
                         <div class="timeline-details">
-                            <strong>Client:</strong> <a href="sort-tek.html">Sort-Tek - Case Study →</a><br>
+                            <strong>Client:</strong> <a href="sort-tek.html">Sort-Tek case study</a><br>
                             <strong>Location:</strong> Troy, Michigan<br>
                             <strong>Stack:</strong> Plain HTML, CSS, JavaScript - no framework, no template<br>
                             <strong>Significance:</strong> First time hired as a freelance web developer. Came through a referral. Delivered in five days and launched with 100/100 Lighthouse scores on mobile and desktop.
@@ -766,12 +768,12 @@
                 </li>
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">⏱️</span>
+                    <span class="timeline-date">Jul 2026</span>
                     <div>
-                        <div class="timeline-title">Jul 2026: Published Tally to the App Store</div>
+                        <div class="timeline-title">Published Tally to the App Store</div>
                         <div class="timeline-sub">Fourth app live - a cross-platform time tracker for iPhone, iPad, Apple Watch, Mac, Vision Pro, web, and Android.</div>
                         <div class="timeline-details">
-                            <strong>Links:</strong> <a href="https://apps.apple.com/us/app/tally-time-tracker/id6775275483?pt=128288066&amp;ct=portfolio_about&amp;mt=8" target="_blank" rel="noopener noreferrer">App Store ↗</a> · <a href="tally/android-beta.html" target="_blank" rel="noopener noreferrer">Google Play (Beta) ↗</a> · <a href="https://www.tallytimetracker.com/?utm_source=portfolio&amp;utm_campaign=portfolio_about" target="_blank" rel="noopener noreferrer">tallytimetracker.com ↗</a> · <a href="tally.html">Case Study →</a><br>
+                            <strong>Links:</strong> <a href="https://apps.apple.com/us/app/tally-time-tracker/id6775275483?pt=128288066&amp;ct=portfolio_about&amp;mt=8" target="_blank" rel="noopener noreferrer">App Store ↗</a> · <a href="tally/android-beta.html" target="_blank" rel="noopener noreferrer">Google Play (Beta) ↗</a> · <a href="https://www.tallytimetracker.com/?utm_source=portfolio&amp;utm_campaign=portfolio_about" target="_blank" rel="noopener noreferrer">tallytimetracker.com ↗</a> · <a href="tally.html">Case study</a><br>
                             <strong>Platform:</strong> iOS · Apple Watch · native macOS · React web dashboard · Android (beta)<br>
                             <strong>Role:</strong> Sole developer - SwiftUI (iOS and native macOS), StoreKit, React/Vite dashboard, Supabase backend.<br>
                             <strong>Key features:</strong>
@@ -796,12 +798,12 @@
                 </li>
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">🤝</span>
+                    <span class="timeline-date">Jul 2026</span>
                     <div>
-                        <div class="timeline-title">Jul 2026: White Bear Harmonics client website</div>
+                        <div class="timeline-title">White Bear Harmonics client website</div>
                         <div class="timeline-sub">White Bear Harmonics - a Michigan wellness studio live on my platform with booking, Stripe, and an owner dashboard.</div>
                         <div class="timeline-details">
-                            <strong>Client:</strong> <a href="wellness-co.html">White Bear Harmonics - Case Study →</a><br>
+                            <strong>Client:</strong> <a href="wellness-co.html">White Bear Harmonics case study</a><br>
                             <strong>Location:</strong> Upper Peninsula, Michigan<br>
                             <strong>Platform:</strong> Small Business Suite - custom booking, Stripe payments, and owner admin dashboard<br>
                             <strong>Significance:</strong> First paying client on the platform - went from zero online presence to a fully live booking business.
@@ -817,9 +819,9 @@
                 </li>
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">🎨</span>
+                    <span class="timeline-date">Jun – Jul 2026</span>
                     <div>
-                        <div class="timeline-title">Jun – Jul 2026: Completed Dexian UX/UI Design Course</div>
+                        <div class="timeline-title">Completed Dexian UX/UI Design Course</div>
                         <div class="timeline-sub">A month-long online UX/UI design course covering Figma, user research, wireframing and prototyping.</div>
                         <div class="timeline-details">
                             <strong>Certificate:</strong> <a href="assets/docs/Dexian_UX_UI_Design_Certificate.pdf" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Dexian Certificate of Completion (PDF)</a>, awarded July 10, 2026<br>
@@ -838,9 +840,9 @@
                 </li>
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">🎓</span>
+                    <span class="timeline-date">May 2026</span>
                     <div>
-                        <div class="timeline-title">May 2026: Completed Year 1 - Apple Developer Academy</div>
+                        <div class="timeline-title">Completed Year 1, Apple Developer Academy</div>
                         <div class="timeline-sub">Finished the first year and was selected for the advanced Year 2 cohort - 25 students chosen from a first-year class of 240.</div>
                         <div class="timeline-details">
                             <strong>Program:</strong> <a href="https://developeracademy.msu.edu/" target="_blank" rel="noopener noreferrer">Apple Developer Academy</a>, Year 1<br>
@@ -877,12 +879,12 @@
                 </li>
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">🏖️</span>
+                    <span class="timeline-date">May 2026</span>
                     <div>
-                        <div class="timeline-title">May 2026: Published CoastCast to the App Store</div>
+                        <div class="timeline-title">Published CoastCast to the App Store</div>
                         <div class="timeline-sub">Third app live - a beach intelligence app for Michigan's Great Lakes beaches.</div>
                         <div class="timeline-details">
-                            <strong>Links:</strong> <a href="https://apps.apple.com/us/app/coastcast/id6760917476?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer">App Store ↗</a> · <a href="coastcast.html">Case Study →</a><br>
+                            <strong>Links:</strong> <a href="https://apps.apple.com/us/app/coastcast/id6760917476?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer">App Store ↗</a> · <a href="coastcast.html">Case study</a><br>
                             <strong>Platform:</strong> iOS (SwiftUI · CoreML · WeatherKit · WidgetKit)<br>
                             <strong>Role:</strong> Co-developer - SwiftUI, CoreML crowd prediction, Live Activities, WidgetKit, and App Intents.<br>
                             <strong>Team:</strong> Design by <a href="https://www.linkedin.com/in/tamia-brezzell-2873251a2/" target="_blank" rel="noopener noreferrer">Tamia Brezzell</a> &amp; <a href="https://www.linkedin.com/in/alexis-cardwell-510375b6/" target="_blank" rel="noopener noreferrer">Alexis Cardwell</a> · Project management by <a href="https://www.linkedin.com/in/ada-mbonu-notary-public-chs-cta%E2%9C%A8-09b057165/" target="_blank" rel="noopener noreferrer">Ada Mbonu</a> · Co-developed with <a href="https://www.linkedin.com/in/jaiden-henley/" target="_blank" rel="noopener noreferrer">Jaiden Henley</a><br>
@@ -904,9 +906,9 @@
                 </li>
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">✈️</span>
+                    <span class="timeline-date">Apr 2026</span>
                     <div>
-                        <div class="timeline-title">Apr 2026: Turned pro</div>
+                        <div class="timeline-title">Turned pro</div>
                         <div class="timeline-sub">First paid software contract - now Head of Android, Web &amp; Backend at Tripsetta, a live travel platform.</div>
                         <div class="timeline-details">
                             <strong>Company:</strong> <a href="https://www.tripsetta.com/" target="_blank" rel="noopener noreferrer">Tripsetta</a><br>
@@ -926,9 +928,9 @@
                 </li>
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">🏢</span>
+                    <span class="timeline-date">Apr 2026</span>
                     <div>
-                        <div class="timeline-title">Apr 2026: Co-founded CH Studios Detroit</div>
+                        <div class="timeline-title">Co-founded CH Studios Detroit</div>
                         <div class="timeline-sub">Software Studio · Est. 2026</div>
                         <div class="timeline-details">
                             <strong>Studio:</strong> <a href="https://chstudiosdetroit.com/" target="_blank" rel="noopener noreferrer">CH Studios Detroit</a><br>
@@ -942,9 +944,9 @@
                 </li>
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">🐦</span>
+                    <span class="timeline-date">Apr 2026</span>
                     <div>
-                        <div class="timeline-title">Apr 2026: Published TakeFlight to the App Store</div>
+                        <div class="timeline-title">Published TakeFlight to the App Store</div>
                         <div class="timeline-sub">Second app live - a SpriteKit survival game for iPhone, iPad, and macOS.</div>
                         <div class="timeline-details">
                             <strong>Links:</strong> <a href="https://apps.apple.com/us/app/takeflight-a-bird-life/id6758803964?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer">App Store ↗</a><br>
@@ -973,9 +975,9 @@
                 </li>
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">📜</span>
+                    <span class="timeline-date">Mar 2026</span>
                     <div>
-                        <div class="timeline-title">Mar 2026: Earned Apple Ads Certification</div>
+                        <div class="timeline-title">Earned Apple Ads Certification</div>
                         <div class="timeline-sub">Certified by Apple in setting up, optimizing and measuring App Store ad campaigns.</div>
                         <div class="timeline-details">
                             <strong>Certificate:</strong> <a href="assets/docs/Apple_Ads_Certificate.pdf" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Apple Ads Certification (PDF)</a> · <a href="https://certification-ads.apple.com/certificate/OneDvfXQCs" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Verify on Apple</a><br>
@@ -992,12 +994,12 @@
                 </li>
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">📱</span>
+                    <span class="timeline-date">Mar 2026</span>
                     <div>
-                        <div class="timeline-title">Mar 2026: Published first app to App Store</div>
+                        <div class="timeline-title">Published first app to App Store</div>
                         <div class="timeline-sub">Launched Stamped! A City Passport for real users.</div>
                         <div class="timeline-details">
-                            <strong>Links:</strong> <a href="https://apps.apple.com/us/app/stamped-a-city-passport/id6759680336?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer">App Store ↗</a> · <a href="stamped-app.html">Stamped! website →</a> · <a href="stamped.html">Case Study →</a><br>
+                            <strong>Links:</strong> <a href="https://apps.apple.com/us/app/stamped-a-city-passport/id6759680336?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer">App Store ↗</a> · <a href="stamped-app.html">Stamped! website</a> · <a href="stamped.html">Case study</a><br>
                             <strong>Platform:</strong> iOS (SwiftUI)<br>
                             <strong>Role:</strong> Solo product designer and iOS developer.<br>
                             <strong>Key features:</strong>
@@ -1023,9 +1025,9 @@
                 </li>
 
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">💼</span>
+                    <span class="timeline-date">Feb 2026</span>
                     <div>
-                        <div class="timeline-title">Feb 2026: Contributed to CommonSight iOS app</div>
+                        <div class="timeline-title">Contributed to CommonSight iOS app</div>
                         <div class="timeline-sub">First professional iOS contribution; program discontinued due to funding.</div>
                         <div class="timeline-details">
                             <strong>Role:</strong> iOS Contributor<br>
@@ -1038,9 +1040,9 @@
                 </li>
 
                 <li id="apple-academy-timeline" class="timeline-card" tabindex="0" aria-expanded="false">
-                    <span class="timeline-icon">🍏</span>
+                    <span class="timeline-date">Sep 2025</span>
                     <div>
-                        <div class="timeline-title">Sep 2025: Started at Apple Developer Academy</div>
+                        <div class="timeline-title">Started at Apple Developer Academy</div>
                         <div class="timeline-sub">Began formal tech education in Detroit.</div>
                         <div class="timeline-details">
                             <strong>Program:</strong> 9-month, in-person in downtown Detroit<br>
@@ -1056,11 +1058,11 @@
         </section>
 
         <section class="about-section">
-            <h3>How I Work</h3>
+            <h3>How I work</h3>
             <p>I start by figuring out what "done" actually means before writing any code. Most problems that show up at launch were visible at kickoff - a missed edge case, an unclear requirement, a feature nobody asked for. I'd rather surface those in a conversation than debug them in production.</p>
             <p>On client work I over-communicate. A short update before a client thinks to ask is always better than a long explanation after something breaks. Most "technical" problems are alignment problems in disguise.</p>
             <p>I build with the user in front of me, not as an abstraction. Accessibility isn't a checklist - it's in the first prototype. Design should reduce friction, not add it. And the best implementation is the one the next developer doesn't have to untangle.</p>
-            <p style="margin-top:1.25em;"><a href="case-studies.html" style="color:var(--color-heading);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--color-heading);font-size:0.95em;transition:opacity 0.2s ease;" onmouseover="this.style.opacity='0.65'" onmouseout="this.style.opacity='1'">See it in practice →</a></p>
+            <p style="margin-top:1.25em;"><a href="case-studies.html" style="color:var(--color-heading);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--color-heading);font-size:0.95em;transition:opacity 0.2s ease;" onmouseover="this.style.opacity='0.65'" onmouseout="this.style.opacity='1'">See it in practice</a></p>
         </section>
 
     </div>

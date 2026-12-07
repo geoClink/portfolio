@@ -20,8 +20,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-07" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-07d" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-08a" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-08a" />
     <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="assets/css/fontawesome-all.min.css" /></noscript>
     <style>
@@ -156,12 +156,12 @@
         </nav>
 
         <div class="case-section" id="problem">
-            <h3>The Problem</h3>
+            <h3>The problem</h3>
             <p>Michigan has 54 public beaches on four of the Great Lakes - and no single tool to answer the question every resident asks before heading out: <em>Is it worth going today?</em> Existing weather apps don't show water temperature, wave height, or crowd density. CoastCast solves this with one platform that pulls all of it together.</p>
         </div>
 
         <div class="case-section" id="screenshots-app-experience">
-            <h3>Screenshots &amp; App Experience</h3>
+            <h3>Screenshots &amp; app experience</h3>
             <div class="screenshot-scroll-track">
                 <div class="screenshot-scroll-item">
                     <div class="phone-mockup">
@@ -230,7 +230,7 @@
         </div>
 
         <div class="case-section" id="the-approach">
-            <h3>The Approach</h3>
+            <h3>The approach</h3>
             <p>Built as part of the MSU Apple Developer Academy program with a team of five - two developers, two designers, and a project manager - over March–April 2026. UI/UX design was led by <a href="https://www.linkedin.com/in/tamia-brezzell-2873251a2/" target="_blank" rel="noopener noreferrer">Tamia Brezzell</a> alongside designer <a href="https://www.linkedin.com/in/alexis-cardwell-510375b6/" target="_blank" rel="noopener noreferrer">Alexis Cardwell</a>, I co-developed the app with <a href="https://www.linkedin.com/in/jaiden-henley/" target="_blank" rel="noopener noreferrer">Jaiden Henley</a>, and <a href="https://www.linkedin.com/in/ada-mbonu-notary-public-chs-cta%E2%9C%A8-09b057165/" target="_blank" rel="noopener noreferrer">Ada Mbonu</a> was our project manager. The SwiftUI app covers the map, beach scoring engine, CoreML crowd prediction, App Intents, WidgetKit, Live Activities, and notifications. The Python FastAPI backend, deployed on Render, aggregates six data sources concurrently: NOAA buoy data, water quality, NWS weather alerts, TomTom traffic, holiday detection, and a holiday crowd signal.</p>
 
             <p>The crowd prediction model is an XGBoost classifier trained on 40 years of attendance data, converted to CoreML and running fully on-device. It uses cyclical month encoding so the model understands seasonal proximity, and falls back to historical Lake Michigan water temperature averages when live buoy data isn't available. The beach detail screen fires the FastAPI backend and WeatherKit simultaneously using <code>async let</code>, cutting load time roughly in half.</p>
@@ -239,17 +239,17 @@
         </div>
 
         <div class="case-section" id="what-was-hard">
-            <h3>What Was Hard</h3>
+            <h3>What was hard</h3>
             <p>CoastCast was one of my first times building a product on a real team. My earlier work was in restaurants and a research lab, so sharing one product with two designers, another developer and a project manager was new to me. I adapted by owning my role as a developer and trusting everyone else to own theirs, and I took feedback on my work without taking it personally. That's a big part of why we shipped a successful app.</p>
         </div>
 
         <div class="case-section" id="the-outcome">
-            <h3>The Outcome</h3>
+            <h3>The outcome</h3>
             <p>CoastCast surfaces live beach intelligence across the app, home screen, Dynamic Island, and Siri - without opening anything. On-device CoreML means crowd predictions work offline, and the three-tier notification system covers daily alerts, score thresholds, and severe weather. Live on the App Store.</p>
         </div>
 
         <div class="case-section" id="what-s-next">
-            <h3>What's Next</h3>
+            <h3>What's next</h3>
             <p>CoastCast currently covers Great Lakes beaches only - which makes it a summer app by nature. The roadmap tackles that from two directions: expanding to new states so the app stays useful across more seasons of the year, and adding inland lakes so people can check conditions on the water closest to them, not just the Great Lakes shoreline.</p>
         </div>
 
@@ -269,7 +269,7 @@
         </div>
 
         <div class="case-section" style="border-top:1px solid var(--color-border);padding-top:var(--space-5);margin-top:var(--space-2);" id="designer-feedback">
-            <h3>Designer Feedback</h3>
+            <h3>Designer feedback</h3>
             <blockquote style="margin:0;padding:1.25em 1.5em;background:var(--color-surface);border-left:3px solid var(--color-heading);border-radius:4px;font-style:italic;color:var(--color-text);">
                 <p style="margin:0 0 0.75em;">"As I further develop my discipline as a UI/UX designer, the shared vision between the developers and the designers is imperative to create an amazing final product. After working with George, I can testify that he understands the importance of proper communication, research, and hard work. He would easily take any feedback I gave him and either implement it or offer me a new perspective on it. Working with him was a smooth process and I would definitely work with him again."</p>
                 <footer style="font-style:normal;font-size:0.9em;color:var(--color-text-muted);">- <a href="https://www.linkedin.com/in/tamia-brezzell-2873251a2/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Tamia Brezzell</a>, UI/UX Designer, CoastCast</footer>
@@ -283,7 +283,7 @@
             </a>
             <a href="takeflight.html" class="spec-nav-btn next">
                 <span class="spec-nav-label">Next case study</span>
-                TakeFlight →
+                TakeFlight
             </a>
         </nav>
     </div>

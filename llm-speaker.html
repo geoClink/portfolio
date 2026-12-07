@@ -21,8 +21,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-07" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-07d" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-08a" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-08a" />
     <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="assets/css/fontawesome-all.min.css" /></noscript>
     <style>
@@ -157,17 +157,17 @@
 
 
         <div class="case-section">
-            <h3>The Problem</h3>
+            <h3>The problem</h3>
             <p>Every mainstream smart speaker - Alexa, Google Home, Siri - sends your voice to a remote server to process it. Your home conversations, your daily schedule, your shopping list: all of it leaves the house. The only way to get a capable AI assistant without that tradeoff is to build one that never makes the call.</p>
         </div>
 
         <div class="case-section">
-            <h3>The Hardware</h3>
+            <h3>The hardware</h3>
             <p>The speaker runs on a Raspberry Pi 5 (8GB) with an NVMe SSD for fast model loading and persistent storage. Audio capture and wake word detection are handled by a custom ESP32-S3 PCB - a microcontroller board I designed specifically for this build, responsible for listening at the edge and only waking the Pi when a trigger is detected. The result is a device that idles at near-zero power and wakes in under a second.</p>
         </div>
 
         <div class="case-section">
-            <h3>The Pipeline</h3>
+            <h3>The pipeline</h3>
             <p>Every request runs through a four-stage local pipeline - nothing touches the internet except for data fetches like weather or sports scores.</p>
 
             <div class="pipeline-steps">
@@ -214,12 +214,12 @@
         </div>
 
         <div class="case-section">
-            <h3>The Dashboard</h3>
+            <h3>The dashboard</h3>
             <p>A vanilla JS web dashboard served at <code>http://speaker.local:3000</code> gives full control over the device from any browser on the home network. Features include a voice selector, wake word settings, LLM model switcher, per-tool toggles, full conversation history, live system stats (CPU, RAM, uptime), music controls, shopping list management, and active timers. WebSockets push real-time updates from the pipeline to the dashboard without polling.</p>
         </div>
 
         <div class="case-section">
-            <h3>The Outcome</h3>
+            <h3>The outcome</h3>
             <p>A capable AI assistant that handles weather, music, sports, cooking, and calendar - entirely on a $90 single-board computer, with zero monthly cost and zero data leaving the house. The only outbound calls are weather and sports data fetches and Meater cook temperatures. Everything else - transcription, inference, speech synthesis - runs on-device. The custom PCB means the device listens at the edge and only draws full power when it needs to respond.</p>
         </div>
 
@@ -230,7 +230,7 @@
             </a>
             <a href="javascript-calculator.html" class="spec-nav-btn next">
                 <span class="spec-nav-label">Next case study</span>
-                JavaScript Calculator →
+                JavaScript Calculator
             </a>
         </nav>
     </div>

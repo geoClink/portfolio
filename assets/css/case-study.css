@@ -27,8 +27,8 @@
     align-items: center;
     min-height: 44px;
     font-size: var(--text-sm);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--color-text-muted);
     margin-bottom: var(--space-5);
     text-decoration: none;
@@ -88,10 +88,10 @@
 
 .case-links-label {
     width: 100%;
-    font-size: var(--text-xs);
+    font-size: var(--text-sm);
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--color-text-muted);
     margin-bottom: -0.25em;
 }
@@ -104,9 +104,9 @@
 }
 
 .case-meta {
-    font-size: var(--text-xs);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: var(--text-sm);
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--color-text-muted);
     margin-bottom: var(--space-6);
     border-top: 1px solid var(--color-border);
@@ -125,10 +125,10 @@
 }
 
 .case-outcome-label {
-    font-size: var(--text-2xs);
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--color-heading);
     white-space: nowrap;
     padding-top: 0.2em;
@@ -156,10 +156,10 @@
     margin-top: 0;
 }
 .case-section h3 {
-    font-size: var(--text-xs);
-    font-weight: 700;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--color-text-muted);
     margin: 0 0 var(--space-2);
     border-left: 3px solid var(--case-accent, var(--color-heading));
@@ -180,7 +180,7 @@
     color: var(--color-text-muted);
     margin: var(--space-1) 0 0;
     line-height: 1.5;
-    font-style: italic;
+    font-style: normal;
     padding-left: var(--space-1);
     border-left: 2px solid var(--color-border);
 }
@@ -558,10 +558,10 @@ p.ipad-item-label {
     align-items: center;
 }
 .case-section .phone-item-label {
-    font-size: var(--text-2xs);
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--color-text-muted);
     margin: var(--space-1) 0 0;
     text-align: center;
@@ -673,10 +673,10 @@ p.ipad-item-label {
 
 /* Small device-type label shown above browser or phone embeds */
 .case-section .device-view-label {
-    font-size: var(--text-2xs);
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--color-text-muted);
     margin: var(--space-5) 0 var(--space-2);
 }
@@ -774,7 +774,7 @@ p.ipad-item-label {
     color: var(--color-text-muted);
     text-align: center;
     margin: -0.5em 0 1.5em;
-    font-style: italic;
+    font-style: normal;
 }
 
 @media (max-width: 600px) {
@@ -822,10 +822,10 @@ p.ipad-item-label {
     justify-content: space-between;
     padding: 0.9em 1.15em;
     cursor: pointer;
-    font-size: var(--text-xs);
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--color-text-muted);
     list-style: none;
     user-select: none;
@@ -949,10 +949,10 @@ p.ipad-item-label {
     flex-shrink: 0;
 }
 .case-glance-label {
-    font-size: var(--text-xs);
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
     color: var(--color-text-muted);
     flex-shrink: 0;
 }
@@ -1044,13 +1044,16 @@ p.ipad-item-label {
 
 /* ── Readable labels (Dec 2026) ───────────────────────────
    The small uppercase labels were ~11px, light grey and widely tracked. */
-.back-link { letter-spacing: 0.06em; color: var(--color-text); }
+.back-link { letter-spacing: 0; color: var(--color-text); }
 .case-section h3 {
-    font-size: var(--text-md);
-    letter-spacing: 0.06em;
+    font-family: var(--font-display);
+    font-stretch: 112%;
+    font-size: 1.15em;
+    font-weight: 700;
+    letter-spacing: -0.01em;
     color: var(--color-heading);
 }
-.case-links-label { font-size: var(--text-sm); letter-spacing: 0.05em; }
+.case-links-label { font-size: var(--text-sm); letter-spacing: 0; }
 .case-meta {
     font-size: var(--text-md);
     letter-spacing: 0.01em;
@@ -1098,8 +1101,8 @@ p.ipad-item-label {
 }
 .case-glance-item::before { content: none; }
 .case-glance-label {
-    font-size: var(--text-sm);
-    letter-spacing: 0.05em;
+    font-size: var(--text-md);
+    letter-spacing: 0;
 }
 .case-glance-value {
     font-size: var(--text-body);

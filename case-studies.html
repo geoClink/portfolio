@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-07" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-08a" />
     <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="assets/css/fontawesome-all.min.css" /></noscript>
     <style>
@@ -111,10 +111,10 @@
             right: calc(1.25rem + 8px);
             z-index: 1;
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
-            font-size: var(--text-2xs);
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
+            font-size: var(--text-xs);
+            font-weight: 600;
+            letter-spacing: 0;
+            text-transform: none;
             color: var(--color-heading);
             background: var(--color-surface);
             border: 1px solid var(--color-border);
@@ -133,7 +133,7 @@
             width: 50%;
             background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.55), transparent);
             transform: skewX(-20deg);
-            animation: chip-sheen 4s ease-in-out infinite;
+            
         }
 
         @keyframes chip-sheen {
@@ -147,7 +147,6 @@
         }
 
         .cs-card:hover {
-            transform: translateY(-2px);
             box-shadow: var(--shadow-md);
         }
 
@@ -321,10 +320,10 @@
             .knot-deploy-group { padding-left: 0; }
         }
         .knot-deploy-label {
-            font-size: var(--text-xs);
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
+            font-size: var(--text-sm);
+            font-weight: 600;
+            letter-spacing: 0;
+            text-transform: none;
             color: var(--color-text-muted);
             margin-bottom: 0.75em;
         }
@@ -395,10 +394,10 @@
             flex-shrink: 0;
         }
         .knot-chip-tag {
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 0.07em;
-            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0;
+            text-transform: none;
             color: var(--color-text-muted);
         }
         .knot-chip-tag.real-client {
@@ -415,7 +414,7 @@
         }
         .cs-head .cs-title {
             color: var(--color-on-dark);
-            font-weight: 800;
+            font-weight: 700;
             letter-spacing: -0.035em;
             line-height: 1.05;
         }
@@ -658,7 +657,7 @@
                 <li><a href="#client-work">Client Work <span>4</span></a></li>
                 <li><a href="#academy">Apple Developer Academy <span>3</span></a></li>
                 <li><a href="#business-os">Business OS <span>1</span></a></li>
-                <li><a href="#brand">Brand &amp; Marketing <span>1</span></a></li>
+                <li><a href="#brand">Brand &amp; marketing <span>1</span></a></li>
                 </ul>
             </nav>
         </div>
@@ -675,8 +674,8 @@
                         <div class="cs-card-name">Tally - Time Tracker</div>
                         <p class="cs-card-desc">Time tracker for freelancers and small teams, built solo: native iPhone, iPad, Apple Watch, Mac and Vision Pro apps, a React web app and an Android beta on one Supabase backend, with 14 integrations including Jira, Linear and GitHub.</p>
                         <div class="cs-card-btns">
-                            <a href="tally.html" class="cs-cta">Case Study →</a>
-                            <a href="https://www.tallytimetracker.com/login?utm_source=portfolio&amp;utm_campaign=portfolio_case_studies" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">Web App ↗</a>
+                            <a href="tally.html" class="cs-cta">Case study</a>
+                            <a href="https://www.tallytimetracker.com/login?utm_source=portfolio&amp;utm_campaign=portfolio_case_studies" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">Web app ↗</a>
                             <div class="cs-card-badges">
                                 <a class="cs-store" href="https://apps.apple.com/us/app/tally-time-tracker/id6775275483?pt=128288066&amp;ct=portfolio_case_studies&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><i class="fab fa-app-store-ios" aria-hidden="true"></i>App Store</a>
                                 <a class="cs-store" href="https://apps.apple.com/us/app/tally-time-tracker/id6775275483?platform=mac&amp;pt=128288066&amp;ct=portfolio_case_studies&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the Mac App Store"><i class="fab fa-apple" aria-hidden="true"></i>Mac App Store</a>
@@ -692,8 +691,8 @@
                         <div class="cs-card-name">Squishy Butter</div>
                         <p class="cs-card-desc">Soft-body butter in a custom GLSL vertex shader, with 531 collectibles, each with its own physics and sound, on iOS, Android, web, Mac, Windows, Apple Watch and VR. 2,900+ downloads.</p>
                         <div class="cs-card-btns">
-                            <a href="squishy-butter.html" class="cs-cta">Case Study →</a>
-                            <a href="https://squishybutter.app/" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">Try It ↗</a>
+                            <a href="squishy-butter.html" class="cs-cta">Case study</a>
+                            <a href="https://squishybutter.app/" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">Try it ↗</a>
                             <div class="cs-card-badges">
                                 <a class="cs-store" href="https://apps.apple.com/us/app/squishy-butter/id6801368552?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><i class="fab fa-app-store-ios" aria-hidden="true"></i>App Store</a>
                                 <a class="cs-store" href="https://apps.apple.com/us/app/squishy-butter/id6801368552?platform=mac&amp;pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the Mac App Store"><i class="fab fa-apple" aria-hidden="true"></i>Mac App Store</a>
@@ -710,7 +709,7 @@
                         <div class="cs-card-name">Stamped! — A City Passport</div>
                         <p class="cs-card-desc">Passport stamps at 2,400+ landmarks in 166 cities and 122 campuses, on iPhone, iPad, Mac and Vision Pro. Fly through photoreal 3D cities, plan trips day by day and sync through iCloud.</p>
                         <div class="cs-card-btns">
-                            <a href="stamped.html" class="cs-cta">Case Study →</a>
+                            <a href="stamped.html" class="cs-cta">Case study</a>
                             <a class="cs-store" href="https://apps.apple.com/us/app/stamped-a-city-passport/id6759680336?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><i class="fab fa-app-store-ios" aria-hidden="true"></i>App Store</a>
                         </div>
                     </div>
@@ -722,8 +721,8 @@
                         <div class="cs-card-name">Hoops Stats</div>
                         <p class="cs-card-desc">Stats for a youth basketball team. Reads the paper stat sheet from a photo with AI, keeps working offline at the gym, and gives every player a progress page and families a year-end report. Full-stack web app with tests and a public demo.</p>
                         <div class="cs-card-btns">
-                            <a href="hoops-stats.html" class="cs-cta">Case Study →</a>
-                            <a href="https://hoops-stats-hazel.vercel.app/?demo" target="_blank" rel="noopener noreferrer">Try the demo →</a>
+                            <a href="hoops-stats.html" class="cs-cta">Case study</a>
+                            <a href="https://hoops-stats-hazel.vercel.app/?demo" target="_blank" rel="noopener noreferrer">Try the demo</a>
                         </div>
                     </div>
                     <img src="assets/images/hoops-stats/card-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />
@@ -741,7 +740,7 @@
                         <div class="cs-card-name">Tripsetta <span class="cs-card-badge live">Active</span></div>
                         <p class="cs-card-desc">Contracted to maintain and ship features across Tripsetta's iOS, Android, and web platforms at the same time, keeping a live product running for real users.</p>
                         <div class="cs-card-btns">
-                            <a href="tripsetta.html" class="cs-cta">Product Overview →</a>
+                            <a href="tripsetta.html" class="cs-cta">Product overview</a>
                             <a href="https://www.tripsetta.com" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">Visit Tripsetta ↗</a>
                         </div>
                     </div>
@@ -753,8 +752,8 @@
                         <div class="cs-card-name">Sort-Tek Inspection Systems <span class="cs-card-badge live">Live</span></div>
                         <p class="cs-card-desc">6-page marketing site for a Troy, MI fastener inspection company. Launched with 100/100 Lighthouse across all four categories, no framework, delivered in five days.</p>
                         <div class="cs-card-btns">
-                            <a href="sort-tek.html" class="cs-cta">Case Study →</a>
-                            <a href="https://www.sort-tek.com" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">View Site ↗</a>
+                            <a href="sort-tek.html" class="cs-cta">Case study</a>
+                            <a href="https://www.sort-tek.com" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">View site ↗</a>
                         </div>
                     </div>
                     <img src="assets/images/sort-tek/card-hero-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />
@@ -765,8 +764,8 @@
                         <div class="cs-card-name">White Bear Harmonics <span class="cs-card-badge live">Live</span></div>
                         <p class="cs-card-desc">Booking site for a Michigan energy healing and acupuncture practice, with Stripe checkout, gift cards, tiered refunds and a no-code owner dashboard.</p>
                         <div class="cs-card-btns">
-                            <a href="wellness-co.html" class="cs-cta">Case Study →</a>
-                            <a href="https://whitebearharmonics.com" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">View Site ↗</a>
+                            <a href="wellness-co.html" class="cs-cta">Case study</a>
+                            <a href="https://whitebearharmonics.com" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">View site ↗</a>
                         </div>
                     </div>
                     <img src="assets/images/thewellnessco/card-hero-640w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="640" height="400" />
@@ -777,8 +776,8 @@
                         <div class="cs-card-name">Crystal Lake Resort <span class="cs-card-badge live">Live</span></div>
                         <p class="cs-card-desc">Direct booking site for a Michigan lakefront resort with motel rooms and weekly cottages: Stripe deposits, automated emails and a no-code admin dashboard, so they skip OTA commissions.</p>
                         <div class="cs-card-btns">
-                            <a href="inn-co.html" class="cs-cta">Case Study →</a>
-                            <a href="https://crystallakeresortmi.com" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">View Site ↗</a>
+                            <a href="inn-co.html" class="cs-cta">Case study</a>
+                            <a href="https://crystallakeresortmi.com" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">View site ↗</a>
                         </div>
                     </div>
                     <img src="assets/images/crystal-lake/card-hero-640w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="640" height="400" />
@@ -805,7 +804,7 @@
                         <div class="cs-card-name">CoastCast</div>
                         <p class="cs-card-desc">Built with a team of five. SwiftUI app with a Python FastAPI backend: real-time conditions for 54 Michigan beaches, on-device CoreML crowd prediction, Dynamic Island, and 120+ parameterized tests.</p>
                         <div class="cs-card-btns">
-                            <a href="coastcast.html" class="cs-cta">Case Study →</a>
+                            <a href="coastcast.html" class="cs-cta">Case study</a>
                             <a class="cs-store" href="https://apps.apple.com/us/app/coastcast/id6760917476?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><i class="fab fa-app-store-ios" aria-hidden="true"></i>App Store</a>
                         </div>
                     </div>
@@ -817,7 +816,7 @@
                         <div class="cs-card-name">TakeFlight</div>
                         <p class="cs-card-desc">SpriteKit survival game set on Detroit's Belle Isle, built in 6 weeks at the Apple Developer Academy and selected by Apple to demo at a downtown Detroit event.</p>
                         <div class="cs-card-btns">
-                            <a href="takeflight.html" class="cs-cta">Case Study →</a>
+                            <a href="takeflight.html" class="cs-cta">Case study</a>
                             <a class="cs-store" href="https://apps.apple.com/us/app/takeflight-a-bird-life/id6758803964?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><i class="fab fa-app-store-ios" aria-hidden="true"></i>App Store</a>
                         </div>
                     </div>
@@ -836,7 +835,7 @@
                         <div class="cs-card-name">Small Business Suite</div>
                         <p class="cs-card-desc">One Node/Express API and one Supabase database powering websites, booking and payments for small businesses. It runs both White Bear Harmonics and Crystal Lake Resort, plus spec demos for a landscaper, bakery, salon and sports bar.</p>
                         <div class="cs-card-btns">
-                            <a href="knot.html" class="cs-cta">Platform Overview →</a>
+                            <a href="knot.html" class="cs-cta">Platform overview</a>
                         </div>
                     </div>
                 </div>
@@ -845,7 +844,7 @@
 
         <!-- Brand & Marketing -->
         <div class="cs-group" id="brand">
-            <h2 class="cs-group-label">Brand &amp; Marketing <span class="cs-group-count">1</span></h2>
+            <h2 class="cs-group-label">Brand &amp; marketing <span class="cs-group-count">1</span></h2>
             <div class="cs-cards">
                 <div class="cs-card">
                     <img src="assets/images/beverageco/favicon-128.webp" alt="Botanical Archive" class="cs-card-icon" style="border-radius:6px;object-fit:contain;background:var(--color-surface);" width="128" height="128" />
@@ -853,8 +852,8 @@
                         <div class="cs-card-name">Botanical Archive <span class="cs-card-badge review">Pitch</span></div>
                         <p class="cs-card-desc">Brand landing page pitched to a craft hemp beverage company and built in 5 days, with a Three.js 3D product viewer, brutalist zine design, and dual-audience forms. The project didn't move forward.</p>
                         <div class="cs-card-btns">
-                            <a href="beverage-co.html" class="cs-cta">Case Study →</a>
-                            <a href="https://beverage-webpage.vercel.app" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">View Site ↗</a>
+                            <a href="beverage-co.html" class="cs-cta">Case study</a>
+                            <a href="https://beverage-webpage.vercel.app" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">View site ↗</a>
                         </div>
                     </div>
                     <img src="assets/images/beverageco/card-panel-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />

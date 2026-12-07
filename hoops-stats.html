@@ -20,8 +20,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-07" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-07d" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-08a" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-08a" />
     <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="assets/css/fontawesome-all.min.css" /></noscript>
     <style>
@@ -29,7 +29,7 @@
         .hs-browser img { width: 100%; height: auto; display: block; }
         .hs-shots { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25em; margin-top: 1.25em; }
         .hs-shots figure, .hs-live figure { margin: 0; }
-        .hs-shots figcaption, .hs-live figcaption { font-size: 0.8em; color: var(--color-text-muted); margin-top: 0.6em; text-align: center; font-style: italic; line-height: 1.4; }
+        .hs-shots figcaption, .hs-live figcaption { font-size: 0.8em; color: var(--color-text-muted); margin-top: 0.6em; text-align: center; font-style: normal; line-height: 1.4; }
         .hs-shots img { width: 100%; height: auto; display: block; border: 1px solid var(--color-border); border-radius: 8px; }
         .hs-live { display: flex; gap: 2em; align-items: center; flex-wrap: wrap; }
         .hs-live figure { flex: 0 0 260px; }
@@ -109,7 +109,7 @@
         </div>
 
         <div class="case-links">
-            <a href="https://hoops-stats-hazel.vercel.app/?demo" class="hs-demo-btn" target="_blank" rel="noopener noreferrer">Try the live demo →</a>
+            <a href="https://hoops-stats-hazel.vercel.app/?demo" class="hs-demo-btn" target="_blank" rel="noopener noreferrer">Try the live demo</a>
             <a href="https://github.com/geoClink/hoops-stats" target="_blank" rel="noopener noreferrer"><i class="icon brands fa-github" aria-hidden="true"></i> Code on GitHub</a>
         </div>
         </div>
@@ -163,7 +163,7 @@
         </nav>
 
         <div class="case-section" id="problem">
-            <h3>The Problem</h3>
+            <h3>The problem</h3>
             <p>Youth basketball stats live on a paper sheet. A volunteer tallies shots and rebounds at the scorer's table, and when the game ends the sheet goes in a bag and nobody sees it again. The coach can't tell who's improving, and families never see their kid's progress. Any fix had to be free to run, quick for a volunteer to use mid-game, work in a gym with bad signal, and keep each family's view limited to their own child.</p>
         </div>
 
@@ -193,7 +193,7 @@
         </div>
 
         <div class="case-section" id="live-entry">
-            <h3>Live Entry at the Gym</h3>
+            <h3>Live entry at the gym</h3>
             <div class="hs-live">
                 <figure>
                     <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/hoops-stats/live-entry.webp" alt="Live entry on a phone: marking who's here, then tapping made shots and rebounds" width="320" height="624" /></div></div>
@@ -208,7 +208,7 @@
         </div>
 
         <div class="case-section" id="the-approach">
-            <h3>The Approach</h3>
+            <h3>The approach</h3>
             <p><strong>Reading the paper sheet.</strong> Some games will always be scored on paper, so the coach can take a photo of the filled-in sheet. The photo is shrunk on the phone, then sent to the Claude vision API with the team's roster and a strict JSON schema. The model returns each player's numbers plus a list of the boxes it wasn't sure about. Those boxes are highlighted for the coach to check, and the app warns if the players' points don't add up to the final score.</p>
 
             <p><strong>Privacy enforced in the database.</strong> There are three kinds of login: coaches who can edit, helpers who can only view, and parents. A parent's limit is applied inside every SQL query, not hidden by the page, so their browser never even receives another child's stats. When the roster is copied into a new season, parents stay linked to their child automatically.</p>
@@ -221,17 +221,17 @@
         </div>
 
         <div class="case-section" id="what-was-hard">
-            <h3>What Was Hard</h3>
+            <h3>What was hard</h3>
             <p>Designing for the people actually in the gym. A volunteer parent is scoring a fast elementary-school game, holding a phone with one bar of signal. That meant big tap targets, a running score they can check against the scoreboard, Undo instead of confirmation pop-ups, and saving to the phone first so nothing depends on the network. Scanning the paper sheet had a similar lesson: the AI is useful because it's honest about the boxes it can't read, and the coach stays in charge of the final numbers.</p>
         </div>
 
         <div class="case-section" id="the-outcome">
-            <h3>The Outcome</h3>
+            <h3>The outcome</h3>
             <p>One app now covers the whole season: entering stats live or from a photo, schedule and practice attendance, a progress page for every player, family logins limited to their own child, and a year-end report with a page per player. It's live on Vercel, and anyone can try the full app on a made-up team through the public demo.</p>
         </div>
 
         <div class="case-section" id="what-s-next">
-            <h3>What's Next</h3>
+            <h3>What's next</h3>
             <p>A "forgot password" route so families don't need the coach to reset their login, a dark mode built on the existing color palette, and support for more than one team per account so a whole league could use it.</p>
         </div>
 
@@ -242,7 +242,7 @@
             </a>
             <a href="squishy-butter.html" class="spec-nav-btn next">
                 <span class="spec-nav-label">Next case study</span>
-                Squishy Butter →
+                Squishy Butter
             </a>
         </nav>
     </div>
