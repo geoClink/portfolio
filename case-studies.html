@@ -18,9 +18,9 @@
     <meta name="twitter:image" content="https://georgeclinkscalesdev.com/assets/images/site/og-preview-2026-11.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-11-23b" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-07" />
     <link rel="stylesheet" href="assets/css/fontawesome-all.min.css" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="assets/css/fontawesome-all.min.css" /></noscript>
     <style>
@@ -404,6 +404,199 @@
         .knot-chip-tag.real-client {
             color: #15803d;
         }
+
+        /* ── Header band: same dark as the home hero, with jump links ── */
+        .cs-head {
+            margin-top: calc(-1 * var(--space-3));
+            padding: 3.25em 0 2.5em;
+            background: var(--color-nav-mobile-bg);
+            box-shadow: 0 0 0 100vmax var(--color-nav-mobile-bg);
+            clip-path: inset(0 -100vmax);
+        }
+        .cs-head .cs-title {
+            color: var(--color-on-dark);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.05;
+        }
+        .cs-head .cs-tagline {
+            color: rgba(255, 255, 255, 0.72);
+            max-width: 62ch;
+            margin: 0 0 1.75em;
+        }
+        .cs-jump {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5em;
+        }
+        .cs-jump li { margin: 0; padding: 0; }
+        .cs-jump a {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 0.5em;
+            font-size: var(--text-md);
+            font-weight: 600;
+            color: var(--color-on-dark);
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: var(--radius-pill);
+            padding: 0.45em 0.95em;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+        .cs-jump a span { color: rgba(255, 255, 255, 0.55); font-weight: 500; font-variant-numeric: tabular-nums; }
+        .cs-jump a:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.4); }
+        .cs-jump a:focus-visible, .cs-store:focus-visible { outline: 2px solid #7aa7ff; outline-offset: 2px; }
+        .cs-group { scroll-margin-top: 5em; }
+
+        /* ── Group labels ── */
+        .cs-group-label {
+            display: flex;
+            align-items: baseline;
+            gap: 0.6em;
+            font-size: 1.3em;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+        .cs-group-count {
+            font-family: var(--font-sans);
+            font-stretch: normal;
+            font-size: 0.62em;
+            font-weight: 500;
+            letter-spacing: 0;
+            color: var(--color-text-light);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ── Lead group: the dark band continues behind the label and the top of the flagship card ── */
+        .cs-group--lead { position: relative; }
+        .cs-lead-bg {
+            position: absolute;
+            top: -2px; left: 0; right: 0;
+            height: 9.5em;
+            background: var(--color-nav-mobile-bg);
+            box-shadow: 0 0 0 100vmax var(--color-nav-mobile-bg);
+            clip-path: inset(0 -100vmax);
+        }
+        .cs-group--lead .cs-group-label,
+        .cs-group--lead .cs-cards { position: relative; }
+        .cs-group--lead .cs-group-label {
+            color: var(--color-on-dark);
+            border-bottom-color: rgba(255, 255, 255, 0.14);
+        }
+        .cs-group--lead .cs-group-count { color: rgba(255, 255, 255, 0.55); }
+
+        /* ── Flagship card ── */
+        .cs-card--flagship {
+            padding: 1.75em;
+            gap: 1.5em;
+            align-items: center;
+            border-color: rgba(47, 107, 255, 0.2);
+            background: linear-gradient(160deg, #F4F8FF 0%, #ECF2FF 60%, #F6F3FF 100%);
+            box-shadow: 0 24px 48px -28px rgba(23, 55, 140, 0.35);
+        }
+        .cs-card--flagship .cs-card-icon { width: 72px; height: 72px; align-self: flex-start; }
+        .cs-card--flagship .cs-card-name {
+            font-family: var(--font-display);
+            font-stretch: 120%;
+            font-size: 1.45em;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            color: #0B1B3F;
+        }
+        .cs-card--flagship .cs-card-desc { color: #2A3550; font-size: var(--text-body); }
+        .cs-card--flagship .cs-card-shot { width: 320px; border-color: rgba(47, 107, 255, 0.18); }
+
+        /* ── Cards: slightly larger names and screenshots ── */
+        .cs-card { padding: 1.4em; }
+        .cs-card-name { font-size: 1.08em; }
+        .cs-card-shot { width: 220px; }
+
+        /* ── Actions: one filled button, one outline, then quiet store links ── */
+        .cs-card-btns { gap: 0.5em 0.6em; }
+        #main .cs-cta {
+            font-size: var(--text-sm);
+            letter-spacing: 0;
+            padding: 0.55em 1em;
+            border-radius: var(--radius-sm);
+            background: var(--color-heading);
+            color: var(--color-on-dark);
+            box-shadow: none;
+        }
+        #main .cs-cta:hover { background: #333; color: var(--color-on-dark); }
+        #main .cs-cta-secondary {
+            background: transparent;
+            color: var(--color-heading);
+            box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.18);
+        }
+        #main .cs-cta-secondary:hover { background: rgba(0, 0, 0, 0.05); color: var(--color-heading); }
+        .cs-card-badges { flex-wrap: wrap; gap: 0.25em 1.1em; padding-top: 0; margin-left: 0.4em; }
+        .cs-card-btns > .cs-store { margin-left: 0.4em; }
+        .cs-store {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4em;
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--color-text-muted);
+            text-decoration: none;
+            border-bottom: 0;
+            padding: 0.35em 0;
+            white-space: nowrap;
+        }
+        .cs-store i { font-size: 1.1em; color: var(--color-heading); }
+        .cs-store:hover { color: var(--color-heading); text-decoration: underline; text-underline-offset: 3px; }
+        .cs-store-beta {
+            font-size: 0.82em;
+            font-weight: 700;
+            color: #2F4FD8;
+            background: rgba(67, 97, 238, 0.12);
+            border-radius: var(--radius-xs);
+            padding: 0.05em 0.4em;
+        }
+
+        @media (max-width: 900px) {
+            .cs-card--flagship .cs-card-shot { width: 240px; }
+        }
+        @media (max-width: 640px) {
+            .cs-head { padding: 2.25em 0 1.5em; }
+            /* Jump links: one plain row that scrolls sideways, no pills */
+            .cs-jump {
+                flex-wrap: nowrap;
+                gap: 1.4em;
+                overflow-x: auto;
+                margin: 0 -1rem;
+                padding: 0 1rem 0.5em;
+                scrollbar-width: none;
+                -webkit-overflow-scrolling: touch;
+            }
+            .cs-jump::-webkit-scrollbar { display: none; }
+            .cs-jump li { flex: none; }
+            .cs-jump a {
+                border: 0;
+                border-radius: 0;
+                padding: 0.5em 0;
+                font-size: var(--text-base);
+                text-decoration: underline;
+                text-decoration-color: rgba(255, 255, 255, 0.35);
+                text-underline-offset: 5px;
+            }
+            .cs-jump a:hover { background: none; }
+            .cs-lead-bg { height: 8em; }
+            .cs-card--flagship { padding: 1.25em; }
+            .cs-card--flagship .cs-card-shot, .cs-card-shot { width: 100%; }
+            .cs-card-badges, .cs-card-btns > .cs-store { margin-left: 0; }
+            .cs-card-badges { flex-basis: 100%; }
+            /* The screenshot already identifies the project; drop the icon under it on phones */
+            .cs-card:has(.cs-card-shot) > .cs-card-icon { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .cs-jump a, .cs-card { transition: none; }
+        }
     </style>
     <script type="application/ld+json">
     {
@@ -456,14 +649,26 @@
 
     <div id="main" role="main">
 
-        <h1 class="cs-title">Case Studies</h1>
-        <p class="cs-tagline">Every project here needed something I hadn't done before: a new stack, a new domain, or a real client. Here's the research, the approach, and what shipped.</p>
+        <div class="cs-head">
+            <h1 class="cs-title">Case Studies</h1>
+            <p class="cs-tagline">Every project here needed something I hadn't done before: a new stack, a new domain, or a real client. Here's the research, the approach, and what shipped.</p>
+            <nav aria-label="Jump to a group">
+                <ul class="cs-jump">
+                <li><a href="#apps">Apps <span>4</span></a></li>
+                <li><a href="#client-work">Client Work <span>4</span></a></li>
+                <li><a href="#academy">Apple Developer Academy <span>3</span></a></li>
+                <li><a href="#business-os">Business OS <span>1</span></a></li>
+                <li><a href="#brand">Brand &amp; Marketing <span>1</span></a></li>
+                </ul>
+            </nav>
+        </div>
 
         <!-- Apps -->
-        <div class="cs-group">
-            <h3 class="cs-group-label">Apps</h3>
+        <div class="cs-group cs-group--lead" id="apps">
+            <div class="cs-lead-bg" aria-hidden="true"></div>
+            <h2 class="cs-group-label">Apps <span class="cs-group-count">4</span></h2>
             <div class="cs-cards">
-                <div class="cs-card">
+                <div class="cs-card cs-card--flagship">
                     <span class="cs-card-featured-chip">Flagship</span>
                     <img src="assets/images/tallyios/appicon.webp" alt="Tally app icon" class="cs-card-icon" width="1024" height="1024" />
                     <div class="cs-card-body">
@@ -473,9 +678,9 @@
                             <a href="tally.html" class="cs-cta">Case Study →</a>
                             <a href="https://www.tallytimetracker.com/login?utm_source=portfolio&amp;utm_campaign=portfolio_case_studies" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">Web App ↗</a>
                             <div class="cs-card-badges">
-                                <a href="https://apps.apple.com/us/app/tally-time-tracker/id6775275483?pt=128288066&amp;ct=portfolio_case_studies&amp;mt=8" target="_blank" rel="noopener noreferrer"><img src="assets/images/site/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" width="96" height="32" style="display:block;"></a>
-                                <a href="https://apps.apple.com/us/app/tally-time-tracker/id6775275483?platform=mac&amp;pt=128288066&amp;ct=portfolio_case_studies&amp;mt=8" target="_blank" rel="noopener noreferrer"><img src="assets/images/site/Download_on_the_Mac_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the Mac App Store" width="125" height="32" style="display:block;"></a>
-                                <a href="tally/android-beta.html" target="_blank" rel="noopener noreferrer" style="position:relative;display:inline-block;"><span style="position:absolute;top:-8px;right:-6px;background:#4361EE;color:#fff;font-size:0.6em;font-weight:700;letter-spacing:0.06em;padding:2px 6px;border-radius:4px;line-height:1.4;z-index:1;">Beta</span><img src="assets/images/site/google-play-badge.svg" alt="Now in beta on Google Play" width="108" height="32" style="display:block;"></a>
+                                <a class="cs-store" href="https://apps.apple.com/us/app/tally-time-tracker/id6775275483?pt=128288066&amp;ct=portfolio_case_studies&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><i class="fab fa-app-store-ios" aria-hidden="true"></i>App Store</a>
+                                <a class="cs-store" href="https://apps.apple.com/us/app/tally-time-tracker/id6775275483?platform=mac&amp;pt=128288066&amp;ct=portfolio_case_studies&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the Mac App Store"><i class="fab fa-apple" aria-hidden="true"></i>Mac App Store</a>
+                                <a class="cs-store" href="tally/android-beta.html" target="_blank" rel="noopener noreferrer" aria-label="Now in beta on Google Play"><i class="fab fa-google-play" aria-hidden="true"></i>Google Play <span class="cs-store-beta">beta</span></a>
                             </div>
                         </div>
                     </div>
@@ -490,10 +695,10 @@
                             <a href="squishy-butter.html" class="cs-cta">Case Study →</a>
                             <a href="https://squishybutter.app/" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">Try It ↗</a>
                             <div class="cs-card-badges">
-                                <a href="https://apps.apple.com/us/app/squishy-butter/id6801368552?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer"><img src="assets/images/site/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" width="96" height="32" style="display:block;"></a>
-                                <a href="https://apps.apple.com/us/app/squishy-butter/id6801368552?platform=mac&amp;pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer"><img src="assets/images/site/Download_on_the_Mac_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the Mac App Store" width="125" height="32" style="display:block;"></a>
-                                <a href="https://play.google.com/store/apps/details?id=com.squishybutter.app" target="_blank" rel="noopener noreferrer"><img src="assets/images/site/google-play-badge.svg" alt="Get it on Google Play" width="108" height="32" style="display:block;"></a>
-                                <a href="https://apps.microsoft.com/detail/9PKHJKVG15R0?mode=direct" target="_blank" rel="noopener noreferrer"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" height="32" style="display:block;width:auto;height:32px;"></a>
+                                <a class="cs-store" href="https://apps.apple.com/us/app/squishy-butter/id6801368552?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><i class="fab fa-app-store-ios" aria-hidden="true"></i>App Store</a>
+                                <a class="cs-store" href="https://apps.apple.com/us/app/squishy-butter/id6801368552?platform=mac&amp;pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the Mac App Store"><i class="fab fa-apple" aria-hidden="true"></i>Mac App Store</a>
+                                <a class="cs-store" href="https://play.google.com/store/apps/details?id=com.squishybutter.app" target="_blank" rel="noopener noreferrer" aria-label="Get it on Google Play"><i class="fab fa-google-play" aria-hidden="true"></i>Google Play</a>
+                                <a class="cs-store" href="https://apps.microsoft.com/detail/9PKHJKVG15R0?mode=direct" target="_blank" rel="noopener noreferrer" aria-label="Get it from Microsoft"><i class="fab fa-microsoft" aria-hidden="true"></i>Microsoft Store</a>
                             </div>
                         </div>
                     </div>
@@ -506,7 +711,7 @@
                         <p class="cs-card-desc">Passport stamps at 2,400+ landmarks in 166 cities and 122 campuses, on iPhone, iPad, Mac and Vision Pro. Fly through photoreal 3D cities, plan trips day by day and sync through iCloud.</p>
                         <div class="cs-card-btns">
                             <a href="stamped.html" class="cs-cta">Case Study →</a>
-                            <a href="https://apps.apple.com/us/app/stamped-a-city-passport/id6759680336?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer"><img src="assets/images/site/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" width="96" height="32" style="display:block;"></a>
+                            <a class="cs-store" href="https://apps.apple.com/us/app/stamped-a-city-passport/id6759680336?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><i class="fab fa-app-store-ios" aria-hidden="true"></i>App Store</a>
                         </div>
                     </div>
                     <img src="assets/images/stamped/card-screens-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />
@@ -527,8 +732,8 @@
         </div>
 
         <!-- Client Work -->
-        <div class="cs-group">
-            <h3 class="cs-group-label">Client Work</h3>
+        <div class="cs-group" id="client-work">
+            <h2 class="cs-group-label">Client Work <span class="cs-group-count">4</span></h2>
             <div class="cs-cards">
                 <div class="cs-card">
                     <img src="assets/images/tripsetta/appicon.webp" alt="Tripsetta app icon" class="cs-card-icon" width="200" height="196" />
@@ -582,8 +787,8 @@
         </div>
 
         <!-- Apple Developer Academy -->
-        <div class="cs-group">
-            <h3 class="cs-group-label">Apple Developer Academy</h3>
+        <div class="cs-group" id="academy">
+            <h2 class="cs-group-label">Apple Developer Academy <span class="cs-group-count">3</span></h2>
             <p class="cs-group-intro">Projects from the MSU Apple Developer Academy, 2026.</p>
             <div class="cs-cards">
                 <div class="cs-card">
@@ -601,7 +806,7 @@
                         <p class="cs-card-desc">Built with a team of five. SwiftUI app with a Python FastAPI backend: real-time conditions for 54 Michigan beaches, on-device CoreML crowd prediction, Dynamic Island, and 120+ parameterized tests.</p>
                         <div class="cs-card-btns">
                             <a href="coastcast.html" class="cs-cta">Case Study →</a>
-                            <a href="https://apps.apple.com/us/app/coastcast/id6760917476?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer"><img src="assets/images/site/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" width="96" height="32" style="display:block;"></a>
+                            <a class="cs-store" href="https://apps.apple.com/us/app/coastcast/id6760917476?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><i class="fab fa-app-store-ios" aria-hidden="true"></i>App Store</a>
                         </div>
                     </div>
                     <img src="assets/images/coastcast/card-screens-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />
@@ -613,7 +818,7 @@
                         <p class="cs-card-desc">SpriteKit survival game set on Detroit's Belle Isle, built in 6 weeks at the Apple Developer Academy and selected by Apple to demo at a downtown Detroit event.</p>
                         <div class="cs-card-btns">
                             <a href="takeflight.html" class="cs-cta">Case Study →</a>
-                            <a href="https://apps.apple.com/us/app/takeflight-a-bird-life/id6758803964?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer"><img src="assets/images/site/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" width="96" height="32" style="display:block;"></a>
+                            <a class="cs-store" href="https://apps.apple.com/us/app/takeflight-a-bird-life/id6758803964?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><i class="fab fa-app-store-ios" aria-hidden="true"></i>App Store</a>
                         </div>
                     </div>
                     <img src="assets/images/takeflight/card-screens-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />
@@ -622,8 +827,8 @@
         </div>
 
         <!-- Small Business Suite -->
-        <div class="cs-group">
-            <h3 class="cs-group-label">Business OS</h3>
+        <div class="cs-group" id="business-os">
+            <h2 class="cs-group-label">Business OS <span class="cs-group-count">1</span></h2>
             <div class="cs-cards">
                 <div class="cs-card">
                     <img src="assets/images/knot/favicon.svg" alt="Small Business Suite" class="cs-card-icon" />
@@ -639,8 +844,8 @@
         </div>
 
         <!-- Brand & Marketing -->
-        <div class="cs-group">
-            <h3 class="cs-group-label">Brand &amp; Marketing</h3>
+        <div class="cs-group" id="brand">
+            <h2 class="cs-group-label">Brand &amp; Marketing <span class="cs-group-count">1</span></h2>
             <div class="cs-cards">
                 <div class="cs-card">
                     <img src="assets/images/beverageco/favicon-128.webp" alt="Botanical Archive" class="cs-card-icon" style="border-radius:6px;object-fit:contain;background:var(--color-surface);" width="128" height="128" />
@@ -658,8 +863,8 @@
         </div>
 
         <!-- AI & Python - intentionally commented out; Detroit Sports Chatbot removed from public portfolio for now
-        <div class="cs-group">
-            <h3 class="cs-group-label">AI &amp; Python</h3>
+        <div class="cs-group" id="ai-python">
+            <h2 class="cs-group-label">AI &amp; Python <span class="cs-group-count">1</span></h2>
             <div class="cs-cards">
                 <div class="cs-card">
                     <div class="cs-card-icon-placeholder" style="background:var(--color-heading);">AI</div>
