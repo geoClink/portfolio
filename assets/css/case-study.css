@@ -81,7 +81,7 @@
     transition: color 0.2s ease, border-bottom-color 0.2s ease !important;
 }
 
-.case-links a.button .fab {
+.case-links a.button .icon-svg {
     font-size: var(--text-xl);
     margin-right: 0.45em;
 }
@@ -837,7 +837,7 @@ p.ipad-item-label {
 .tech-details summary::after {
     content: '+';
     font-size: var(--text-2xl);
-    font-weight: 300;
+    font-weight: 400;
     flex-shrink: 0;
     line-height: 1;
 }

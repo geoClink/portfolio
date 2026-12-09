@@ -57,9 +57,6 @@
 
     <link rel="preload" href="assets/images/stamped/app/city-3d.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 768px)" />
 
-    <!-- Icons load without blocking the first paint; the page reads fine before they arrive -->
-    <link rel="preload" href="assets/css/fontawesome-all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="assets/css/fontawesome-all.min.css" /></noscript>
     <!-- inline: assets/css/stamped-app.css, refreshed by tools/stamped/build_translations.py -->
     <style>
 /* Stamped! landing page (stamped-app.html and its es/de/ja copies). One shared, cached file
@@ -258,7 +255,7 @@ a { color: inherit; }
     transition: border-color 0.2s;
 }
 .hero-paths a:hover { border-color: var(--color-accent); }
-.hero-paths i { color: var(--color-accent-ink); font-size: 14px; }
+.hero-paths .icon-svg { color: var(--color-accent-ink); font-size: 14px; }
 @media (max-width: 400px) {
     .hero-paths a { gap: 6px; padding: 8px 11px; font-size: 14px; }
 }
@@ -1039,7 +1036,7 @@ a { color: inherit; }
     border-color: var(--color-wrong);
     background: color-mix(in srgb, var(--color-wrong) 10%, var(--color-paper));
 }
-.quiz-options button i { font-size: 14px; }
+.quiz-options button .icon-svg { font-size: 14px; }
 .quiz-foot {
     display: flex;
     justify-content: space-between;
@@ -1130,7 +1127,9 @@ a { color: inherit; }
     transition: transform 0.2s, border-color 0.2s;
 }
 .tool-grid li:hover { transform: translateY(-2px); border-color: var(--color-accent); }
-.tool-grid i {
+.tool-grid .icon-svg {
+    padding: 11px;
+    box-sizing: border-box;
     display: grid;
     place-items: center;
     width: 38px;
@@ -1216,7 +1215,9 @@ a { color: inherit; }
     gap: 14px;
     align-items: flex-start;
 }
-.more-grid i {
+.more-grid .icon-svg {
+    padding: 11px;
+    box-sizing: border-box;
     flex: none;
     display: grid;
     place-items: center;
@@ -1404,6 +1405,9 @@ a { color: inherit; }
     border-color: transparent transparent transparent #fff;
 }
 .device-shot--short figcaption { text-align: center; }
+
+/* Inline SVG icons (assets/images/site/icons.svg). Width comes from each icon's width attribute. */
+.icon-svg { display: inline-block; height: 1em; fill: currentColor; vertical-align: -0.125em; overflow: visible; }
     </style>
     <!-- /inline -->
     <!-- Styles for the "Try it" demo further down: loaded without holding up the first paint -->
@@ -1441,7 +1445,7 @@ a { color: inherit; }
                 <a href="#campuses">Campuses</a>
                 <a class="nav-wide" href="#vision">Vision Pro</a>
                 <details class="lang-switch">
-                    <summary aria-label="EN · English"><i class="fas fa-globe" aria-hidden="true"></i>EN</summary>
+                    <summary aria-label="EN · English"><svg class="icon-svg" width="0.9688em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#globe"></use></svg>EN</summary>
                     <ul>
                         <li><a href="stamped-app.html" hreflang="en" lang="en" aria-current="page">English</a></li>
                         <li><a href="stamped-app-es.html" hreflang="es" lang="es">Español</a></li>
@@ -1481,8 +1485,8 @@ a { color: inherit; }
                         </div>
                     </div>
                     <ul class="hero-paths">
-                        <li><a href="#trips"><i class="fas fa-suitcase-rolling" aria-hidden="true"></i>Planning a city trip?</a></li>
-                        <li><a href="stamped-colleges.html"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Visiting colleges?</a></li>
+                        <li><a href="#trips"><svg class="icon-svg" width="0.75em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#suitcase-rolling"></use></svg>Planning a city trip?</a></li>
+                        <li><a href="stamped-colleges.html"><svg class="icon-svg" width="1.25em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#graduation-cap"></use></svg>Visiting colleges?</a></li>
                     </ul>
                     <div class="passport-strip">
                         <div class="passport-strip-head" aria-hidden="true"><span>Passport · Stamped!</span><span>Type P</span></div>
@@ -1505,7 +1509,7 @@ a { color: inherit; }
                                    muted loop playsinline preload="none"
                                    aria-label="Stamped! flying low over a photoreal 3D Manhattan past the Empire State Building, then dropping to a street-level view of Fifth Avenue"></video>
                         </div>
-                        <button class="video-toggle" type="button" aria-label="Pause video"><i class="fas fa-pause" aria-hidden="true"></i></button>
+                        <button class="video-toggle" type="button" aria-label="Pause video"><svg class="icon-svg" width="0.875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#pause"></use></svg></button>
                     </div>
                     <svg class="stamp stamp--navy" viewBox="0 0 120 120" aria-hidden="true"><use href="#stamp-frame" /><text class="stamp-arc"><textPath href="#stamp-arc-path" startOffset="50%">NEW YORK · USA</textPath></text><text class="stamp-big" x="60" y="64">NYC</text><text class="stamp-small" x="60" y="77">2026</text></svg>
                     <svg class="stamp stamp--red" viewBox="0 0 120 120" aria-hidden="true"><use href="#stamp-frame" /><text class="stamp-arc"><textPath href="#stamp-arc-path" startOffset="50%">PARIS · FRANCE</textPath></text><text class="stamp-big" x="60" y="64">PARIS</text><text class="stamp-small" x="60" y="77">2026</text></svg>
@@ -1563,17 +1567,17 @@ a { color: inherit; }
                 </div>
                 <ol class="steps reveal">
                     <li>
-                        <span class="step-icon"><i class="fas fa-globe-americas" aria-hidden="true"></i></span>
+                        <span class="step-icon"><svg class="icon-svg" width="0.9688em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#globe-americas"></use></svg></span>
                         <h3>Explore from your couch</h3>
                         <p>Fly through 166 cities in photoreal 3D and read the story behind every building.</p>
                     </li>
                     <li>
-                        <span class="step-icon"><i class="fas fa-route" aria-hidden="true"></i></span>
+                        <span class="step-icon"><svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#route"></use></svg></span>
                         <h3>Plan the trip</h3>
                         <p>Line up landmarks day by day, add hotels and places to eat, and preview the route in 3D.</p>
                     </li>
                     <li>
-                        <span class="step-icon"><i class="fas fa-stamp" aria-hidden="true"></i></span>
+                        <span class="step-icon"><svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#stamp"></use></svg></span>
                         <h3>Fill your passport</h3>
                         <p>Earn a stamp at every landmark you visit and master a city by stamping all of it.</p>
                     </li>
@@ -1761,7 +1765,7 @@ a { color: inherit; }
                         </a>
                     </li>
                 </ul>
-                <p class="band-link"><a href="stamped-cities/index.html">Browse all 166 city guides <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+                <p class="band-link"><a href="stamped-cities/index.html">Browse all 166 city guides <svg class="icon-svg" width="0.875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#arrow-right"></use></svg></a></p>
             </div>
         </section>
 
@@ -1978,42 +1982,42 @@ a { color: inherit; }
                 </div>
                 <ul class="tool-grid reveal">
                     <li>
-                        <i class="fas fa-bed" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.25em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#bed"></use></svg>
                         <h3>Hotels</h3>
                         <p>Hotels near each landmark, with street photos, and a hotel search for your trip dates.</p>
                     </li>
                     <li>
-                        <i class="fas fa-utensils" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="0.8125em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#utensils"></use></svg>
                         <h3>Places to eat</h3>
                         <p>Restaurants near each landmark with walking times, food tours, and coffee on the map.</p>
                     </li>
                     <li>
-                        <i class="fas fa-ticket-alt" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.125em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#ticket-alt"></use></svg>
                         <h3>Events</h3>
                         <p>Concerts, shows and games up to six months ahead, plus library and museum calendars in some cities.</p>
                     </li>
                     <li>
-                        <i class="fas fa-cloud-sun" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.25em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#cloud-sun"></use></svg>
                         <h3>Weather</h3>
                         <p>The forecast for the city you're exploring.</p>
                     </li>
                     <li>
-                        <i class="fas fa-exchange-alt" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#exchange-alt"></use></svg>
                         <h3>Currency</h3>
                         <p>A quick converter for the local currency.</p>
                     </li>
                     <li>
-                        <i class="fas fa-plane" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.125em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#plane"></use></svg>
                         <h3>Airport</h3>
                         <p>The main airport, its code, and what makes it worth a look.</p>
                     </li>
                     <li>
-                        <i class="fas fa-comment-dots" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#comment-dots"></use></svg>
                         <h3>Say hello</h3>
                         <p>How to greet people in the local language.</p>
                     </li>
                     <li>
-                        <i class="fas fa-heart" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#heart"></use></svg>
                         <h3>Want to Visit</h3>
                         <p>Heart any landmark or Apple Maps place to save it for later.</p>
                     </li>
@@ -2114,7 +2118,7 @@ a { color: inherit; }
                         <li>Ivy League</li>
                         <li>+ around the world</li>
                     </ul>
-                    <p class="band-link campus-link"><a href="stamped-colleges.html">See every school and how the road trip works <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+                    <p class="band-link campus-link"><a href="stamped-colleges.html">See every school and how the road trip works <svg class="icon-svg" width="0.875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#arrow-right"></use></svg></a></p>
                 </div>
                 <div class="phone-row reveal">
                     <figure>
@@ -2192,39 +2196,39 @@ a { color: inherit; }
                 </div>
                 <ul class="more-grid reveal">
                     <li>
-                        <i class="fas fa-cloud" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.25em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#cloud"></use></svg>
                         <div><h3>iCloud sync</h3><p>Stamps, trips and lists follow you between devices.</p></div>
                     </li>
                     <li>
-                        <i class="fas fa-language" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.25em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#language"></use></svg>
                         <div><h3>9 languages</h3><p>English, German, Spanish, French, Italian, Japanese, Korean, Portuguese and Chinese.</p></div>
                     </li>
                     <li>
-                        <i class="fas fa-universal-access" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#universal-access"></use></svg>
                         <div><h3>Made for everyone</h3><p>VoiceOver, Dynamic Type and Reduce Motion, plus high contrast and a dark mode.</p></div>
                     </li>
                     <li>
-                        <i class="fas fa-cloud-download-alt" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.25em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#cloud-download-alt"></use></svg>
                         <div><h3>Save for Offline</h3><p>Keep a city's photos and stories on your device for flights and trips abroad.</p></div>
                     </li>
                     <li>
-                        <i class="fas fa-headphones" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#headphones"></use></svg>
                         <div><h3>Listen</h3><p>Any landmark's story, told by a warm, natural narrator while you stand in front of it.</p></div>
                     </li>
                     <li>
-                        <i class="fas fa-share-square" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.125em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#share-square"></use></svg>
                         <div><h3>Share a stamp</h3><p>Send a city or campus stamp to friends as a picture card.</p></div>
                     </li>
                     <li>
-                        <i class="fas fa-microphone" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="0.6875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#microphone"></use></svg>
                         <div><h3>Siri and Shortcuts</h3><p>Say "Open Paris in Stamped!" or add Stamped! to a shortcut.</p></div>
                     </li>
                     <li>
-                        <i class="fas fa-ticket-alt" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.125em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#ticket-alt"></use></svg>
                         <div><h3>Tours and tickets</h3><p>Find tours and tickets for any city landmark with GetYourGuide.</p></div>
                     </li>
                     <li>
-                        <i class="fas fa-camera-retro" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#camera-retro"></use></svg>
                         <div><h3>Historic photos</h3><p>Old photos and drawings of US landmarks from the Library of Congress.</p></div>
                     </li>
                 </ul>
@@ -2330,7 +2334,7 @@ a { color: inherit; }
                 ]
             };
     </script>
-    <script src="assets/js/stamped-app.js?v=1a54010c" defer></script>
+    <script src="assets/js/stamped-app.js?v=4db82aab" defer></script>
     <script src="stamped-cities/map-token.js" defer></script>
     <script src="assets/js/stamped-try.js?v=2" defer></script>
     <!-- GoatCounter: cookie-free page counts, no banner needed -->

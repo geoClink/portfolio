@@ -43,9 +43,6 @@
 
     <link rel="preload" href="assets/images/stamped/app/07-road-trip.webp" as="image" type="image/webp" fetchpriority="high" />
 
-    <!-- Icons load without blocking the first paint; the page reads fine before they arrive -->
-    <link rel="preload" href="assets/css/fontawesome-all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="assets/css/fontawesome-all.min.css" /></noscript>
     <style>
         /* ===== Tokens (colors and fonts from the app's style guide) ===== */
         :root {
@@ -241,7 +238,7 @@
             transition: border-color 0.2s;
         }
         .hero-paths a:hover { border-color: var(--color-accent); }
-        .hero-paths i { color: var(--color-accent-ink); font-size: 14px; }
+        .hero-paths .icon-svg { color: var(--color-accent-ink); font-size: 14px; }
         @media (max-width: 400px) {
             .hero-paths a { gap: 6px; padding: 8px 11px; font-size: 14px; }
         }
@@ -1008,7 +1005,7 @@
             border-color: var(--color-wrong);
             background: color-mix(in srgb, var(--color-wrong) 10%, var(--color-paper));
         }
-        .quiz-options button i { font-size: 14px; }
+        .quiz-options button .icon-svg { font-size: 14px; }
         .quiz-foot {
             display: flex;
             justify-content: space-between;
@@ -1060,7 +1057,9 @@
             transition: transform 0.2s, border-color 0.2s;
         }
         .tool-grid li:hover { transform: translateY(-2px); border-color: var(--color-accent); }
-        .tool-grid i {
+        .tool-grid .icon-svg {
+            padding: 11px;
+            box-sizing: border-box;
             display: grid;
             place-items: center;
             width: 38px;
@@ -1146,7 +1145,9 @@
             gap: 14px;
             align-items: flex-start;
         }
-        .more-grid i {
+        .more-grid .icon-svg {
+            padding: 11px;
+            box-sizing: border-box;
             flex: none;
             display: grid;
             place-items: center;
@@ -1261,6 +1262,9 @@
         @media (prefers-reduced-motion: no-preference) {
             .app-store-badge { transition: transform 0.15s; }
         }
+    
+/* Inline SVG icons (assets/images/site/icons.svg). Width comes from each icon's width attribute. */
+        .icon-svg { display: inline-block; height: 1em; fill: currentColor; vertical-align: -0.125em; overflow: visible; }
     </style>
     <link rel="stylesheet" href="assets/css/stamped-try.css?v=3" />
     <link rel="stylesheet" href="stamped-cities/search.css?v=8486feb1" />
@@ -1398,17 +1402,17 @@
                 </div>
                 <ol class="steps reveal">
                     <li>
-                        <span class="step-icon"><i class="fas fa-heart" aria-hidden="true"></i></span>
+                        <span class="step-icon"><svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#heart"></use></svg></span>
                         <h3>Save the schools</h3>
                         <p>Tap the heart on any campus to add it to My College List. Find schools by nickname, like "UGA" or "Ole Miss".</p>
                     </li>
                     <li>
-                        <span class="step-icon"><i class="fas fa-route" aria-hidden="true"></i></span>
+                        <span class="step-icon"><svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#route"></use></svg></span>
                         <h3>Plan the road trip</h3>
                         <p>One tap lines them up: a day at each school, in a short driving order, with the miles between them.</p>
                     </li>
                     <li>
-                        <span class="step-icon"><i class="fas fa-stamp" aria-hidden="true"></i></span>
+                        <span class="step-icon"><svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#stamp"></use></svg></span>
                         <h3>Visit and stamp</h3>
                         <p>Walk each campus's landmarks, do its traditions, and collect a stamp in school colors.</p>
                     </li>

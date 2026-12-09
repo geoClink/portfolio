@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Style guide | George Clinkscales Jr.</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Design tokens and components for georgeclinkscalesdev.com." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-09e" />
+    <link rel="stylesheet" href="assets/css/home.css?v=2026-12-09e" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-09e" />
+    <style>
+        body { background: var(--color-bg); }
+        .sg { max-width: 960px; margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-8); font-family: var(--font-sans); color: var(--color-text); }
+        .sg h1 { font-family: var(--font-display); font-stretch: 120%; font-size: var(--text-5xl); margin: 0 0 var(--space-1); color: var(--color-heading); }
+        .sg h2 { font-family: var(--font-display); font-stretch: 120%; font-size: var(--text-2xl); margin: var(--space-8) 0 var(--space-1); color: var(--color-heading); }
+        .sg-lead { color: var(--color-text-muted); max-width: 60ch; margin: 0 0 var(--space-2); }
+        .sg-note { color: var(--color-text-muted); font-size: var(--text-md); max-width: 64ch; margin: 0 0 var(--space-3); }
+        .sg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-2); }
+        .sg-swatch { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; font-size: var(--text-sm); }
+        .sg-swatch-chip { height: 64px; }
+        .sg-swatch p { margin: 0; padding: 0.6em 0.75em; line-height: 1.4; }
+        .sg-swatch code, .sg code { font-size: 0.95em; color: var(--color-text-muted); }
+        .sg-row { display: flex; align-items: baseline; gap: var(--space-3); padding: 0.7em 0; border-top: 1px solid var(--color-border-subtle); }
+        .sg-row > code { flex: 0 0 9.5em; font-size: var(--text-sm); }
+        .sg-dark { background: var(--color-nav-mobile-bg); color: var(--color-on-dark); border-radius: var(--radius-lg); padding: var(--space-4); }
+        .sg-space { display: flex; align-items: center; gap: var(--space-2); padding: 0.35em 0; font-size: var(--text-sm); }
+        .sg-space span:first-child { flex: 0 0 7em; }
+        .sg-space i { display: block; height: 12px; background: var(--color-butter); border-radius: 2px; }
+        .sg-radius { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+        .sg-radius div { width: 88px; height: 64px; border: 2px solid var(--color-heading); display: grid; place-items: center; font-size: var(--text-xs); }
+        .sg-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--space-1); font-size: var(--text-sm); }
+        .sg-icons div { display: flex; align-items: center; gap: 0.6em; padding: 0.5em 0.6em; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); }
+        .sg-icons .icon-svg { font-size: 1.2em; }
+        .sg-dl { display: grid; grid-template-columns: 9em 1fr; gap: 0.5em var(--space-3); font-size: var(--text-md); }
+        .sg-dl dt { font-weight: 600; }
+        .sg-dl dd { margin: 0; color: var(--color-text-muted); }
+    </style>
+</head>
+<body>
+<main class="sg">
+    <h1>Style guide</h1>
+    <p class="sg-lead">The tokens and components behind <a href="index.html">georgeclinkscalesdev.com</a>. Everything here reads from <code>assets/css/main.css</code>, so it stays true as the site changes. The Stamped! pages have their own app-matched system in <code>assets/css/stamped-app.css</code>.</p>
+
+    <h2>Principles</h2>
+    <dl class="sg-dl">
+        <dt>Black and white first</dt><dd>Content carries the page. Colour is the exception, not the decoration.</dd>
+        <dt>One accent</dt><dd>Butter yellow, from Squishy Butter, used sparingly: link underlines, the focus ring, text selection and one highlight per screen.</dd>
+        <dt>Calm motion</dt><dd>Short fades and lifts only, and none at all with Reduce Motion on.</dd>
+        <dt>Real numbers</dt><dd>Figures come from <code>scripts/figures.json</code>, refreshed with <code>node scripts/figures.mjs --fetch</code>.</dd>
+    </dl>
+
+    <h2>Colour</h2>
+    <p class="sg-note">Never set body text in butter on white; it fails contrast. Use <code>--color-butter-ink</code> when yellow-family text is needed.</p>
+    <div class="sg-grid">
+        <div class="sg-swatch"><div class="sg-swatch-chip" style="background:var(--color-butter)"></div><p>Butter<br><code>--color-butter</code></p></div>
+        <div class="sg-swatch"><div class="sg-swatch-chip" style="background:var(--color-butter-ink)"></div><p>Butter ink<br><code>--color-butter-ink</code></p></div>
+        <div class="sg-swatch"><div class="sg-swatch-chip" style="background:var(--color-heading)"></div><p>Heading<br><code>--color-heading</code></p></div>
+        <div class="sg-swatch"><div class="sg-swatch-chip" style="background:var(--color-text)"></div><p>Text<br><code>--color-text</code></p></div>
+        <div class="sg-swatch"><div class="sg-swatch-chip" style="background:var(--color-text-muted)"></div><p>Muted text<br><code>--color-text-muted</code></p></div>
+        <div class="sg-swatch"><div class="sg-swatch-chip" style="background:var(--color-surface)"></div><p>Surface<br><code>--color-surface</code></p></div>
+        <div class="sg-swatch"><div class="sg-swatch-chip" style="background:var(--color-bg)"></div><p>Background<br><code>--color-bg</code></p></div>
+        <div class="sg-swatch"><div class="sg-swatch-chip" style="background:var(--color-border)"></div><p>Border<br><code>--color-border</code></p></div>
+        <div class="sg-swatch"><div class="sg-swatch-chip" style="background:var(--color-nav-mobile-bg)"></div><p>Dark panel<br><code>--color-nav-mobile-bg</code></p></div>
+    </div>
+
+    <h2>Type</h2>
+    <p class="sg-note">Two families with separate jobs. <strong>Archivo</strong> (expanded, 600 to 800) for headings and big numbers only. <strong>Inter</strong> (400, 500, 600, 700) for everything else. No other weights are loaded.</p>
+    <div class="sg-row"><code>display / 5xl</code><span style="font-family:var(--font-display);font-stretch:120%;font-weight:800;font-size:var(--text-5xl);line-height:1.1">George Clinkscales Jr.</span></div>
+    <div class="sg-row"><code>display / 3xl</code><span style="font-family:var(--font-display);font-stretch:120%;font-weight:700;font-size:var(--text-3xl)">Case studies</span></div>
+    <div class="sg-row"><code>sans 600 / xl</code><span style="font-weight:600;font-size:var(--text-xl)">Soft-body butter in a custom shader</span></div>
+    <div class="sg-row"><code>sans 400 / body</code><span>I build and ship apps for Apple platforms, plus the backends and websites around them. <a href="#">A link</a> has a butter underline.</span></div>
+    <div class="sg-row"><code>sans 500 / md</code><span style="font-weight:500;font-size:var(--text-md);color:var(--color-text-muted)">Supporting text, captions and meta</span></div>
+    <div class="sg-row"><code>sans 600 / xs</code><span style="font-weight:600;font-size:var(--text-xs);color:var(--color-text-muted)">Small label</span></div>
+    <p class="sg-note" style="margin-top:var(--space-2)">Sizes are em-based: <code>--text-2xs</code> 0.65 · <code>xs</code> 0.7 · <code>sm</code> 0.75 · <code>md</code> 0.85 · <code>base</code> 0.88 · <code>body</code> 1 · <code>lg</code> 1.1 · <code>xl</code> 1.25 · <code>2xl</code> 1.5 · <code>3xl</code> 1.8 · <code>4xl</code> 2.1 · <code>5xl</code> 2.4. Headings and labels use sentence case.</p>
+
+    <h2>Buttons and links</h2>
+    <p class="sg-note">One primary action per view. Secondary actions are outlined; tertiary ones are plain links.</p>
+    <div class="sg-dark">
+        <div class="hero-ctas">
+            <a href="#" class="hero-btn-primary">View my work</a>
+            <a href="#" class="hero-btn-secondary">Download resume ↗</a>
+            <a href="#" class="hero-btn-link">Get in touch</a>
+        </div>
+        <p style="margin:1.4em 0 0;font-size:var(--text-sm);color:var(--color-on-dark-subtle)">On dark: <code style="color:inherit">.hero-btn-primary</code>, <code style="color:inherit">.hero-btn-secondary</code>, <code style="color:inherit">.hero-btn-link</code></p>
+    </div>
+    <p style="margin-top:var(--space-3)"><a href="#" class="cta-btn">Get in touch</a> <a href="#" class="cta-btn-secondary">Resume</a></p>
+    <p class="sg-note">On light: <code>.cta-btn</code>, <code>.cta-btn-secondary</code>. Tab through this page to see the focus ring: butter outline with a dark inner edge.</p>
+
+    <h2>Cards</h2>
+    <p class="sg-note">The at-a-glance card on every case study (<code>.case-glance</code>).</p>
+    <div class="case-glance">
+        <div class="case-glance-item"><div class="case-glance-label">Role</div><div class="case-glance-value">Solo designer and developer</div></div>
+        <div class="case-glance-item"><div class="case-glance-label">Platforms</div><div class="case-glance-value">iOS, Android, web, Mac, Watch, VR</div></div>
+        <div class="case-glance-item"><div class="case-glance-label">Results</div><div class="case-glance-value">4,700+ downloads · zero ad spend</div></div>
+    </div>
+
+    <h2>Spacing</h2>
+    <p class="sg-note">An 8px scale. Use these instead of one-off values.</p>
+    <div class="sg-space"><span><code>--space-1</code> 8</span><i style="width:var(--space-1)"></i></div>
+    <div class="sg-space"><span><code>--space-2</code> 16</span><i style="width:var(--space-2)"></i></div>
+    <div class="sg-space"><span><code>--space-3</code> 24</span><i style="width:var(--space-3)"></i></div>
+    <div class="sg-space"><span><code>--space-4</code> 32</span><i style="width:var(--space-4)"></i></div>
+    <div class="sg-space"><span><code>--space-5</code> 40</span><i style="width:var(--space-5)"></i></div>
+    <div class="sg-space"><span><code>--space-6</code> 48</span><i style="width:var(--space-6)"></i></div>
+    <div class="sg-space"><span><code>--space-8</code> 64</span><i style="width:var(--space-8)"></i></div>
+
+    <h2>Radius and shadow</h2>
+    <div class="sg-radius">
+        <div style="border-radius:var(--radius-xs)">xs 4</div>
+        <div style="border-radius:var(--radius-sm)">sm 6</div>
+        <div style="border-radius:var(--radius-md)">md 8</div>
+        <div style="border-radius:var(--radius-lg)">lg 12</div>
+        <div style="border-radius:var(--radius-xl)">xl 16</div>
+        <div style="border-radius:var(--radius-pill)">pill</div>
+    </div>
+    <div class="sg-radius" style="margin-top:var(--space-3)">
+        <div style="border:0;box-shadow:var(--shadow-sm);border-radius:var(--radius-md)">shadow-sm</div>
+        <div style="border:0;box-shadow:var(--shadow-md);border-radius:var(--radius-md)">shadow-md</div>
+        <div style="border:0;box-shadow:var(--shadow-lg);border-radius:var(--radius-md)">shadow-lg</div>
+    </div>
+
+    <h2>Icons</h2>
+    <p class="sg-note">Inline SVG from one sprite, <code>assets/images/site/icons.svg</code> (Font Awesome Free 5, only the icons in use). Usage: <code>&lt;svg class="icon-svg" width="1em" height="1em" aria-hidden="true"&gt;&lt;use href="/assets/images/site/icons.svg#globe"&gt;&lt;/use&gt;&lt;/svg&gt;</code>. Icons inherit the text colour.</p>
+    <div class="sg-icons" id="sg-icons"></div>
+</main>
+<script>
+    // List every icon in the sprite, so new ones show up here automatically.
+    fetch('/assets/images/site/icons.svg').then(r => r.text()).then(svg => {
+        const ids = [...svg.matchAll(/<symbol id="([^"]+)" viewBox="0 -448 (\d+) 512"/g)];
+        document.getElementById('sg-icons').innerHTML = ids.map(([, id, w]) =>
+            `<div><svg class="icon-svg" width="${(w / 512).toFixed(3)}em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#${id}"></use></svg>${id}</div>`).join('');
+    });
+</script>
+</body>
+</html>

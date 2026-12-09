@@ -1831,3 +1831,16 @@ body::before {
 /* Location line: let the "open to" note drop to its own line instead of squeezing "Detroit, MI" */
 .hero-location { flex-wrap: wrap; row-gap: 0.3em; white-space: nowrap; }
 .hero-location .hero-open { white-space: normal; }
+
+/* The one butter highlight in the hero: a status dot on "Open to full-time roles". */
+.hero-open::before {
+    content: "";
+    display: inline-block;
+    width: 0.5em;
+    height: 0.5em;
+    margin-right: 0.45em;
+    border-radius: 50%;
+    background: var(--color-butter);
+    vertical-align: 0.05em;
+}
+

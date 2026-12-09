@@ -64,16 +64,16 @@
         if (document.readyState === 'complete') watchHeroVideo();
         else window.addEventListener('load', watchHeroVideo);
         toggle.addEventListener('click', () => {
-            const icon = toggle.querySelector('i');
+            const icon = toggle.querySelector('use');
             if (video.paused) {
                 pausedByVisitor = false;
                 video.play();
-                icon.className = 'fas fa-pause';
+                icon.setAttribute('href', '/assets/images/site/icons.svg#pause');
                 toggle.setAttribute('aria-label', copy.pause);
             } else {
                 pausedByVisitor = true;
                 video.pause();
-                icon.className = 'fas fa-play';
+                icon.setAttribute('href', '/assets/images/site/icons.svg#play');
                 toggle.setAttribute('aria-label', copy.play);
             }
         });
@@ -142,10 +142,10 @@
             button.disabled = true;
             if (buttonIndex === item.answer) {
                 button.classList.add('is-right');
-                button.insertAdjacentHTML('beforeend', '<i class="fas fa-check" aria-hidden="true"></i>');
+                button.insertAdjacentHTML('beforeend', '<svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#check"></use></svg>');
             } else if (buttonIndex === choice) {
                 button.classList.add('is-wrong');
-                button.insertAdjacentHTML('beforeend', '<i class="fas fa-times" aria-hidden="true"></i>');
+                button.insertAdjacentHTML('beforeend', '<svg class="icon-svg" width="0.6875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#times"></use></svg>');
             }
         });
         dots[index].classList.add(right ? 'is-right' : 'is-wrong');
