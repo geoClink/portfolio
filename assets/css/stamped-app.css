@@ -194,7 +194,7 @@ a { color: inherit; }
     transition: border-color 0.2s;
 }
 .hero-paths a:hover { border-color: var(--color-accent); }
-.hero-paths i { color: var(--color-accent-ink); font-size: 14px; }
+.hero-paths .icon-svg { color: var(--color-accent-ink); font-size: 14px; }
 @media (max-width: 400px) {
     .hero-paths a { gap: 6px; padding: 8px 11px; font-size: 14px; }
 }
@@ -975,7 +975,7 @@ a { color: inherit; }
     border-color: var(--color-wrong);
     background: color-mix(in srgb, var(--color-wrong) 10%, var(--color-paper));
 }
-.quiz-options button i { font-size: 14px; }
+.quiz-options button .icon-svg { font-size: 14px; }
 .quiz-foot {
     display: flex;
     justify-content: space-between;
@@ -1066,7 +1066,9 @@ a { color: inherit; }
     transition: transform 0.2s, border-color 0.2s;
 }
 .tool-grid li:hover { transform: translateY(-2px); border-color: var(--color-accent); }
-.tool-grid i {
+.tool-grid .icon-svg {
+    padding: 11px;
+    box-sizing: border-box;
     display: grid;
     place-items: center;
     width: 38px;
@@ -1152,7 +1154,9 @@ a { color: inherit; }
     gap: 14px;
     align-items: flex-start;
 }
-.more-grid i {
+.more-grid .icon-svg {
+    padding: 11px;
+    box-sizing: border-box;
     flex: none;
     display: grid;
     place-items: center;
@@ -1340,3 +1344,6 @@ a { color: inherit; }
     border-color: transparent transparent transparent #fff;
 }
 .device-shot--short figcaption { text-align: center; }
+
+/* Inline SVG icons (assets/images/site/icons.svg). Width comes from each icon's width attribute. */
+.icon-svg { display: inline-block; height: 1em; fill: currentColor; vertical-align: -0.125em; overflow: visible; }

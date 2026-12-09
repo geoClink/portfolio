@@ -88,6 +88,12 @@
 	--color-accent:       #111111;
 	--color-link:         #1a1a1a;
 
+	/* Signature accent: butter yellow, from Squishy Butter. Use sparingly: link underlines, focus ring,
+	   text selection and one or two highlights. Never as text colour on white (too little contrast);
+	   use --color-butter-ink for that. */
+	--color-butter:       #f2c14e;
+	--color-butter-ink:   #8a6400;
+
 	--color-nav-mobile-bg:       #111111;
 	--color-overlay-bg:          #0a0a0a;
 	--color-on-dark:             #ffffff;
@@ -2586,8 +2592,6 @@ input, select, textarea {
 				text-rendering: auto;
 				line-height: 1;
 				text-transform: none !important;
-				font-family: 'Font Awesome 5 Free';
-				font-weight: 900;
 			}
 
 			input[type="checkbox"] + label:before,
@@ -2611,7 +2615,7 @@ input, select, textarea {
 			background: var(--color-text);
 			border-color: var(--color-text);
 			color: #ffffff;
-			content: '\f00c';
+			content: '\2713';
 		}
 
 		input[type="checkbox"]:focus + label:before,
@@ -2646,6 +2650,9 @@ input, select, textarea {
 
 /* Icon */
 
+/* Inline SVG icons (assets/images/site/icons.svg). Width comes from each icon's width attribute. */
+.icon-svg { display: inline-block; height: 1em; fill: currentColor; vertical-align: -0.125em; overflow: visible; }
+
 	.icon {
 		text-decoration: none;
 		border-bottom: none;
@@ -2661,8 +2668,6 @@ input, select, textarea {
 			text-rendering: auto;
 			line-height: 1;
 			text-transform: none !important;
-			font-family: 'Font Awesome 5 Free';
-			font-weight: 400;
 		}
 
 		.icon > .label {
@@ -2671,14 +2676,6 @@ input, select, textarea {
 
 		.icon:before {
 			line-height: inherit;
-		}
-
-		.icon.solid:before {
-			font-weight: 900;
-		}
-
-		.icon.brands:before {
-			font-family: 'Font Awesome 5 Brands';
 		}
 
 		.icon.suffix:before {
@@ -3983,3 +3980,18 @@ h1, h2, .font-display {
     :root { --font-display: var(--font-sans); }
     h1, h2, .font-display { font-stretch: normal; }
 }
+
+/* ─── Accent: butter yellow (see --color-butter) ─────────────── */
+a:link, a:visited {
+	text-decoration-color: var(--color-butter);
+	text-decoration-thickness: 2px;
+	text-underline-offset: 3px;
+}
+a:hover { text-decoration-color: currentColor; }
+:focus-visible {
+	outline: 3px solid var(--color-butter);
+	outline-offset: 2px;
+	box-shadow: 0 0 0 2px var(--color-text);
+}
+::selection { background: var(--color-butter); color: #111; }
+

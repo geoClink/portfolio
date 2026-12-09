@@ -57,9 +57,6 @@
 
     <link rel="preload" href="assets/images/stamped/app/city-3d.webp" as="image" type="image/webp" fetchpriority="high" media="(min-width: 768px)" />
 
-    <!-- Icons load without blocking the first paint; the page reads fine before they arrive -->
-    <link rel="preload" href="assets/css/fontawesome-all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="assets/css/fontawesome-all.min.css" /></noscript>
     <!-- inline: assets/css/stamped-app.css, refreshed by tools/stamped/build_translations.py -->
     <style>
 /* Stamped! landing page (stamped-app.html and its es/de/ja copies). One shared, cached file
@@ -258,7 +255,7 @@ a { color: inherit; }
     transition: border-color 0.2s;
 }
 .hero-paths a:hover { border-color: var(--color-accent); }
-.hero-paths i { color: var(--color-accent-ink); font-size: 14px; }
+.hero-paths .icon-svg { color: var(--color-accent-ink); font-size: 14px; }
 @media (max-width: 400px) {
     .hero-paths a { gap: 6px; padding: 8px 11px; font-size: 14px; }
 }
@@ -1039,7 +1036,7 @@ a { color: inherit; }
     border-color: var(--color-wrong);
     background: color-mix(in srgb, var(--color-wrong) 10%, var(--color-paper));
 }
-.quiz-options button i { font-size: 14px; }
+.quiz-options button .icon-svg { font-size: 14px; }
 .quiz-foot {
     display: flex;
     justify-content: space-between;
@@ -1130,7 +1127,9 @@ a { color: inherit; }
     transition: transform 0.2s, border-color 0.2s;
 }
 .tool-grid li:hover { transform: translateY(-2px); border-color: var(--color-accent); }
-.tool-grid i {
+.tool-grid .icon-svg {
+    padding: 11px;
+    box-sizing: border-box;
     display: grid;
     place-items: center;
     width: 38px;
@@ -1216,7 +1215,9 @@ a { color: inherit; }
     gap: 14px;
     align-items: flex-start;
 }
-.more-grid i {
+.more-grid .icon-svg {
+    padding: 11px;
+    box-sizing: border-box;
     flex: none;
     display: grid;
     place-items: center;
@@ -1404,6 +1405,9 @@ a { color: inherit; }
     border-color: transparent transparent transparent #fff;
 }
 .device-shot--short figcaption { text-align: center; }
+
+/* Inline SVG icons (assets/images/site/icons.svg). Width comes from each icon's width attribute. */
+.icon-svg { display: inline-block; height: 1em; fill: currentColor; vertical-align: -0.125em; overflow: visible; }
     </style>
     <!-- /inline -->
     <!-- Styles for the "Try it" demo further down: loaded without holding up the first paint -->
@@ -1441,7 +1445,7 @@ a { color: inherit; }
                 <a href="#campuses">캠퍼스</a>
                 <a class="nav-wide" href="#vision">Vision Pro</a>
                 <details class="lang-switch">
-                    <summary aria-label="KO · 한국어"><i class="fas fa-globe" aria-hidden="true"></i>KO</summary>
+                    <summary aria-label="KO · 한국어"><svg class="icon-svg" width="0.9688em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#globe"></use></svg>KO</summary>
                     <ul>
                         <li><a href="stamped-app.html" hreflang="en" lang="en">English</a></li>
                         <li><a href="stamped-app-es.html" hreflang="es" lang="es">Español</a></li>
@@ -1481,8 +1485,8 @@ a { color: inherit; }
                         </div>
                     </div>
                     <ul class="hero-paths">
-                        <li><a href="#trips"><i class="fas fa-suitcase-rolling" aria-hidden="true"></i>도시 여행을 계획 중인가요?</a></li>
-                        <li><a href="stamped-colleges.html"><i class="fas fa-graduation-cap" aria-hidden="true"></i>대학 탐방을 가시나요?</a></li>
+                        <li><a href="#trips"><svg class="icon-svg" width="0.75em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#suitcase-rolling"></use></svg>도시 여행을 계획 중인가요?</a></li>
+                        <li><a href="stamped-colleges.html"><svg class="icon-svg" width="1.25em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#graduation-cap"></use></svg>대학 탐방을 가시나요?</a></li>
                     </ul>
                     <div class="passport-strip">
                         <div class="passport-strip-head" aria-hidden="true"><span>여권 · Stamped!</span><span>유형 P</span></div>
@@ -1505,7 +1509,7 @@ a { color: inherit; }
                                    muted loop playsinline preload="none"
                                    aria-label="Stamped!로 실사 3D 맨해튼의 엠파이어 스테이트 빌딩 옆을 낮게 날다가 5번가의 거리 시점으로 내려오는 모습"></video>
                         </div>
-                        <button class="video-toggle" type="button" aria-label="동영상 일시정지"><i class="fas fa-pause" aria-hidden="true"></i></button>
+                        <button class="video-toggle" type="button" aria-label="동영상 일시정지"><svg class="icon-svg" width="0.875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#pause"></use></svg></button>
                     </div>
                     <svg class="stamp stamp--navy" viewBox="0 0 120 120" aria-hidden="true"><use href="#stamp-frame" /><text class="stamp-arc"><textPath href="#stamp-arc-path" startOffset="50%">NEW YORK · USA</textPath></text><text class="stamp-big" x="60" y="64">NYC</text><text class="stamp-small" x="60" y="77">2026</text></svg>
                     <svg class="stamp stamp--red" viewBox="0 0 120 120" aria-hidden="true"><use href="#stamp-frame" /><text class="stamp-arc"><textPath href="#stamp-arc-path" startOffset="50%">PARIS · FRANCE</textPath></text><text class="stamp-big" x="60" y="64">PARIS</text><text class="stamp-small" x="60" y="77">2026</text></svg>
@@ -1563,17 +1567,17 @@ a { color: inherit; }
                 </div>
                 <ol class="steps reveal">
                     <li>
-                        <span class="step-icon"><i class="fas fa-globe-americas" aria-hidden="true"></i></span>
+                        <span class="step-icon"><svg class="icon-svg" width="0.9688em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#globe-americas"></use></svg></span>
                         <h3>소파에서 탐험하기</h3>
                         <p>166개 도시를 실사 3D로 날아다니며 모든 건물에 담긴 이야기를 읽어 보세요.</p>
                     </li>
                     <li>
-                        <span class="step-icon"><i class="fas fa-route" aria-hidden="true"></i></span>
+                        <span class="step-icon"><svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#route"></use></svg></span>
                         <h3>여행 계획하기</h3>
                         <p>랜드마크를 날짜별로 배치하고, 호텔과 식당을 추가하고, 경로를 3D로 미리 둘러보세요.</p>
                     </li>
                     <li>
-                        <span class="step-icon"><i class="fas fa-stamp" aria-hidden="true"></i></span>
+                        <span class="step-icon"><svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#stamp"></use></svg></span>
                         <h3>여권 채우기</h3>
                         <p>방문한 랜드마크마다 스탬프를 받고, 한 도시의 스탬프를 모두 모아 그 도시를 마스터해 보세요.</p>
                     </li>
@@ -1761,7 +1765,7 @@ a { color: inherit; }
                         </a>
                     </li>
                 </ul>
-                <p class="band-link"><a href="stamped-cities/index.html">166개 도시 가이드 모두 보기 (영어) <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+                <p class="band-link"><a href="stamped-cities/index.html">166개 도시 가이드 모두 보기 (영어) <svg class="icon-svg" width="0.875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#arrow-right"></use></svg></a></p>
             </div>
         </section>
 
@@ -1978,42 +1982,42 @@ a { color: inherit; }
                 </div>
                 <ul class="tool-grid reveal">
                     <li>
-                        <i class="fas fa-bed" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.25em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#bed"></use></svg>
                         <h3>호텔</h3>
                         <p>각 랜드마크 근처의 호텔을 거리 사진과 함께 보여 주고, 여행 날짜에 맞춰 호텔도 검색해요.</p>
                     </li>
                     <li>
-                        <i class="fas fa-utensils" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="0.8125em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#utensils"></use></svg>
                         <h3>맛집</h3>
                         <p>각 랜드마크 근처의 식당을 도보 시간과 함께 보여 주고, 푸드 투어와 지도 속 커피집도 알려 드려요.</p>
                     </li>
                     <li>
-                        <i class="fas fa-ticket-alt" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.125em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#ticket-alt"></use></svg>
                         <h3>이벤트</h3>
                         <p>최대 6개월 앞까지의 콘서트, 공연, 경기와 일부 도시의 도서관·박물관 일정.</p>
                     </li>
                     <li>
-                        <i class="fas fa-cloud-sun" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.25em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#cloud-sun"></use></svg>
                         <h3>날씨</h3>
                         <p>탐험 중인 도시의 일기 예보.</p>
                     </li>
                     <li>
-                        <i class="fas fa-exchange-alt" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#exchange-alt"></use></svg>
                         <h3>환율</h3>
                         <p>현지 통화를 빠르게 환산해요.</p>
                     </li>
                     <li>
-                        <i class="fas fa-plane" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.125em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#plane"></use></svg>
                         <h3>공항</h3>
                         <p>주요 공항, 공항 코드, 눈여겨볼 만한 점.</p>
                     </li>
                     <li>
-                        <i class="fas fa-comment-dots" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#comment-dots"></use></svg>
                         <h3>인사하기</h3>
                         <p>현지 언어로 인사하는 방법.</p>
                     </li>
                     <li>
-                        <i class="fas fa-heart" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#heart"></use></svg>
                         <h3>가보고 싶은 곳</h3>
                         <p>랜드마크나 Apple 지도 장소에 하트를 눌러 나중을 위해 저장하세요.</p>
                     </li>
@@ -2114,7 +2118,7 @@ a { color: inherit; }
                         <li>Ivy League</li>
                         <li>+ 전 세계</li>
                     </ul>
-                    <p class="band-link campus-link"><a href="stamped-colleges.html">모든 대학과 로드트립 방식 보기 <i class="fas fa-arrow-right" aria-hidden="true"></i></a></p>
+                    <p class="band-link campus-link"><a href="stamped-colleges.html">모든 대학과 로드트립 방식 보기 <svg class="icon-svg" width="0.875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#arrow-right"></use></svg></a></p>
                 </div>
                 <div class="phone-row reveal">
                     <figure>
@@ -2192,39 +2196,39 @@ a { color: inherit; }
                 </div>
                 <ul class="more-grid reveal">
                     <li>
-                        <i class="fas fa-cloud" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.25em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#cloud"></use></svg>
                         <div><h3>iCloud 동기화</h3><p>스탬프, 여행, 목록이 기기 간에 함께해요.</p></div>
                     </li>
                     <li>
-                        <i class="fas fa-language" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.25em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#language"></use></svg>
                         <div><h3>9개 언어</h3><p>영어, 독일어, 스페인어, 프랑스어, 이탈리아어, 일본어, 한국어, 포르투갈어, 중국어.</p></div>
                     </li>
                     <li>
-                        <i class="fas fa-universal-access" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#universal-access"></use></svg>
                         <div><h3>모두를 위해 만들었어요</h3><p>VoiceOver, 동적 텍스트 크기, 동작 줄이기에 더해 고대비와 다크 모드도 지원해요.</p></div>
                     </li>
                     <li>
-                        <i class="fas fa-cloud-download-alt" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.25em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#cloud-download-alt"></use></svg>
                         <div><h3>오프라인용으로 저장</h3><p>도시의 사진과 이야기를 기기에 저장해 두면 비행 중이나 해외여행에서도 볼 수 있어요.</p></div>
                     </li>
                     <li>
-                        <i class="fas fa-headphones" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#headphones"></use></svg>
                         <div><h3>듣기</h3><p>랜드마크 앞에 서서, 따뜻하고 자연스러운 내레이터의 목소리로 그 이야기를 들어 보세요.</p></div>
                     </li>
                     <li>
-                        <i class="fas fa-share-square" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.125em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#share-square"></use></svg>
                         <div><h3>스탬프 공유</h3><p>도시나 캠퍼스 스탬프를 이미지 카드로 친구에게 보내 보세요.</p></div>
                     </li>
                     <li>
-                        <i class="fas fa-microphone" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="0.6875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#microphone"></use></svg>
                         <div><h3>Siri와 단축어</h3><p>“Stamped!에서 파리 열어 줘”라고 말하거나 단축어에 Stamped!를 추가해 보세요.</p></div>
                     </li>
                     <li>
-                        <i class="fas fa-ticket-alt" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.125em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#ticket-alt"></use></svg>
                         <div><h3>투어와 티켓</h3><p>GetYourGuide로 도시 랜드마크의 투어와 티켓을 찾아보세요.</p></div>
                     </li>
                     <li>
-                        <i class="fas fa-camera-retro" aria-hidden="true"></i>
+                        <svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#camera-retro"></use></svg>
                         <div><h3>역사적인 사진</h3><p>미국 의회도서관이 소장한 미국 랜드마크의 옛 사진과 도면.</p></div>
                     </li>
                 </ul>
@@ -2330,7 +2334,7 @@ a { color: inherit; }
                 ]
             };
     </script>
-    <script src="assets/js/stamped-app.js?v=1a54010c" defer></script>
+    <script src="assets/js/stamped-app.js?v=4db82aab" defer></script>
     <script src="stamped-cities/map-token.js" defer></script>
     <script src="assets/js/stamped-try.js?v=2" defer></script>
     <!-- GoatCounter: cookie-free page counts, no banner needed -->
