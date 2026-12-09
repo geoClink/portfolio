@@ -1,0 +1,73 @@
+// Read-only fetchers for figures.mjs --fetch, besides App Store downloads (appstore-downloads.mjs).
+// Paths and ids come from ~/.appstoreconnect/figures-config.json (outside the repo):
+//   "playServiceAccount": "~/squishy-build/play-api-key.json",   Google service account JSON
+//   "playBucket": "pubsite_prod_8512718458291991665",            Play Console > Download reports > Cloud Storage URI
+//   "tallyEnv": "~/Documents/GithubProjects/tally-web/.env"       has VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
+import { readFileSync } from 'node:fs'
+import { homedir } from 'node:os'
+import { createSign } from 'node:crypto'
+
+const CONFIG_PATH = `${homedir()}/.appstoreconnect/figures-config.json`
+const expand = p => p.replace(/^~(?=\/)/, homedir())
+const config = () => JSON.parse(readFileSync(CONFIG_PATH, 'utf8'))
+
+// App Store rating and rating count for one app, US storefront (Apple's public lookup API).
+export async function itunesLookup(appId) {
+  const res = await fetch(`https://itunes.apple.com/lookup?id=${appId}&country=us`)
+  const app = (await res.json()).results?.[0]
+  if (!app) throw new Error(`App Store lookup found no app ${appId}`)
+  return { averageUserRating: app.averageUserRating, userRatingCount: app.userRatingCount }
+}
+
+// Google service account -> OAuth token with read-only Cloud Storage scope.
+async function googleToken(keyFile) {
+  const key = JSON.parse(readFileSync(expand(keyFile), 'utf8'))
+  const now = Math.floor(Date.now() / 1000)
+  const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url')
+  const unsigned = `${b64({ alg: 'RS256', typ: 'JWT' })}.${b64({
+    iss: key.client_email, scope: 'https://www.googleapis.com/auth/devstorage.read_only',
+    aud: 'https://oauth2.googleapis.com/token', iat: now, exp: now + 3600 })}`
+  const assertion = `${unsigned}.${createSign('RSA-SHA256').update(unsigned).sign(key.private_key).toString('base64url')}`
+  const res = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion }),
+  })
+  if (!res.ok) throw new Error(`Google token: HTTP ${res.status}`)
+  return (await res.json()).access_token
+}
+
+// Lifetime Google Play device installs for a package: the sum of "Daily Device Installs" across every monthly
+// overview report Play has written. These run a day or two behind the Play Console.
+export async function playInstalls(pkg) {
+  const { playServiceAccount, playBucket } = config()
+  if (!playServiceAccount || !playBucket) throw new Error(`${CONFIG_PATH}: set playServiceAccount and playBucket`)
+  const headers = { Authorization: `Bearer ${await googleToken(playServiceAccount)}` }
+  const base = `https://storage.googleapis.com/storage/v1/b/${playBucket}/o`
+  const list = await (await fetch(`${base}?${new URLSearchParams({ prefix: `stats/installs/installs_${pkg}_`, maxResults: '1000' })}`, { headers })).json()
+  const files = (list.items ?? []).map(i => i.name).filter(n => n.endsWith('_overview.csv'))
+  if (!files.length) throw new Error(`No Play install reports for ${pkg} in ${playBucket}`)
+  let total = 0
+  for (const name of files) {
+    const buf = Buffer.from(await (await fetch(`${base}/${encodeURIComponent(name)}?alt=media`, { headers })).arrayBuffer())
+    const text = (buf[0] === 0xff && buf[1] === 0xfe) ? new TextDecoder('utf-16le').decode(buf.subarray(2)) : buf.toString('utf8').replace(/^﻿/, '')
+    const [header, ...rows] = text.trim().split(/\r?\n/).map(l => l.split(','))
+    const col = header.indexOf('Daily Device Installs')
+    total += rows.reduce((s, r) => s + (Number(r[col]) || 0), 0)
+  }
+  return total
+}
+
+// Tally account count, through a database function that returns only the total (public_account_count).
+export async function tallyAccounts() {
+  const { tallyEnv } = config()
+  if (!tallyEnv) throw new Error(`${CONFIG_PATH}: set tallyEnv`)
+  const env = Object.fromEntries(readFileSync(expand(tallyEnv), 'utf8').split('\n')
+    .map(l => l.match(/^\s*([A-Z0-9_]+)\s*=\s*"?([^"\n]*)"?\s*$/)).filter(Boolean).map(m => [m[1], m[2]]))
+  const url = env.VITE_SUPABASE_URL, key = env.VITE_SUPABASE_ANON_KEY
+  if (!url || !key) throw new Error(`${tallyEnv}: VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY missing`)
+  const res = await fetch(`${url}/rest/v1/rpc/public_account_count`, {
+    method: 'POST', headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, body: '{}',
+  })
+  if (!res.ok) throw new Error(`Tally account count: HTTP ${res.status} (does public_account_count exist?)`)
+  return Number(await res.json())
+}
