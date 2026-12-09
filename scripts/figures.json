@@ -1,5 +1,5 @@
 {
-  "_readme": "Change a value, then run: node scripts/figures.mjs (add --check to preview). Each pattern is the text around the figure on the site, with {n} where the number goes; a space matches any whitespace, including line breaks. If you reword a sentence on a page, update its pattern here too (the script warns when a pattern stops matching). Dates like '(Nov 2026)' next to a figure are not changed: update those by hand.",
+  "_readme": "Change a value, then run: node scripts/figures.mjs (add --check to preview). Each pattern is the text around the figure on the site, with {n} where the number goes; a space matches any whitespace, including line breaks. If you reword a sentence on a page, update its pattern here too (the script warns when a pattern stops matching). Run with --fetch to refresh App Store downloads, Google Play installs, the App Store rating and Tally accounts first; the 'fetch' entry on each figure says where it comes from.",
   "squishyDownloads": {
     "value": "4,700+",
     "about": "Squishy Butter downloads, App Store + Google Play",
@@ -15,8 +15,10 @@
       "appStore": [
         "6801368552"
       ],
-      "googlePlay": 3500,
-      "_googlePlayNote": "Play Console > Device acquisitions (3.51K on 2026-12-09), rounded down. Update by hand."
+      "googlePlay": {
+        "package": "com.squishybutter.app",
+        "min": 3500
+      }
     }
   },
   "combinedDownloads": {
@@ -29,7 +31,10 @@
     ],
     "fetch": {
       "appStore": "all",
-      "googlePlay": 3500
+      "googlePlay": {
+        "package": "com.squishybutter.app",
+        "min": 3500
+      }
     }
   },
   "squishySquishes": {
@@ -54,24 +59,50 @@
     "patterns": [
       "{n} stars on the App Store (",
       "<span class=\"sb-stat-num\">{n}</span><span class=\"sb-stat-label\">stars on the App Store"
-    ]
+    ],
+    "fetch": {
+      "itunes": "6801368552",
+      "field": "averageUserRating",
+      "format": "rating"
+    }
   },
   "squishyRatingCount": {
-    "value": "7",
+    "value": "10",
     "about": "Number of App Store ratings",
     "patterns": [
       "stars on the App Store ({n} ratings)",
       "stars on the App Store, from {n} ratings"
-    ]
+    ],
+    "fetch": {
+      "itunes": "6801368552",
+      "field": "userRatingCount",
+      "format": "integer"
+    }
   },
   "tallyAccounts": {
-    "value": "130+",
-    "about": "Tally accounts. Update the '(Nov 2026)' dates next to it by hand.",
+    "value": "140+",
+    "about": "Tally accounts (Supabase, via public_account_count)",
     "patterns": [
       "<span class=\"hero-proof-value\">{n}</span> <span class=\"hero-proof-label\">accounts on Tally",
       "<span class=\"tally-stat-value\">{n}</span><span class=\"tally-stat-label\">accounts",
       "<li>{n} accounts created",
       "on a client contract · {n} accounts"
+    ],
+    "fetch": {
+      "tally": "accounts"
+    }
+  },
+  "tallyAccountsDate": {
+    "value": "Dec 2026",
+    "about": "Month the Tally account count was taken",
+    "match": "[A-Z][a-z]{2} \\d{4}",
+    "fetch": {
+      "tally": "month",
+      "format": "month"
+    },
+    "patterns": [
+      "accounts ({n})",
+      "accounts created (as of {n})"
     ]
   }
 }

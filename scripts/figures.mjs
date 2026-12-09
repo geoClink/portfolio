@@ -17,27 +17,57 @@ const SKIP_DIRS = new Set(['.git', '.claude', 'node_modules', 'tools'])
 
 const figures = JSON.parse(readFileSync(join(ROOT, 'scripts/figures.json'), 'utf8'))
 
-// Rounds down to a figure that stays true for a while: 4,512 -> "4,500+", 27,340 -> "27,000+".
+// Rounds down to a figure that stays true for a while: 146 -> "140+", 4,725 -> "4,700+", 27,340 -> "27,000+".
 function roundDown(n) {
-  const step = n < 10000 ? 100 : n < 100000 ? 1000 : 10000
+  const step = n < 1000 ? 10 : n < 10000 ? 100 : n < 100000 ? 1000 : 10000
   return `${(Math.floor(n / step) * step).toLocaleString('en-US')}+`
 }
+const formats = {
+  roundDown,
+  rating: n => n.toFixed(1),
+  integer: n => String(Math.round(n)),
+  month: d => d.toLocaleString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }),
+}
 
+// Each figure's "fetch" says where its number comes from. A source that fails is reported and that figure
+// keeps its current value, so one broken source never blocks the rest.
 if (process.argv.includes('--fetch')) {
   const { appStoreDownloads } = await import('./appstore-downloads.mjs')
-  const apps = await appStoreDownloads()
+  const src = await import('./fetch-sources.mjs')
+  const once = fn => { let p; return () => (p ??= fn()) }
+  const apps = once(appStoreDownloads)
+  const lookups = {}
+  const lookup = id => (lookups[id] ??= src.itunesLookup(id))
+  const play = {}
+  const playFor = pkg => (play[pkg] ??= src.playInstalls(pkg))
+  const tally = once(src.tallyAccounts)
+
+  async function resolve(f) {
+    if (f.appStore) {
+      const all = await apps()
+      const ids = f.appStore === 'all' ? Object.keys(all) : f.appStore
+      const appStore = ids.reduce((sum, id) => sum + (all[id]?.downloads ?? 0), 0)
+      let googlePlay = 0
+      if (typeof f.googlePlay === 'number') googlePlay = f.googlePlay
+      else if (f.googlePlay) googlePlay = Math.max(await playFor(f.googlePlay.package), f.googlePlay.min ?? 0)
+      return { n: appStore + googlePlay, detail: `App Store ${appStore} + Google Play ${googlePlay}` }
+    }
+    if (f.itunes) return { n: (await lookup(f.itunes))[f.field] }
+    if (f.tally === 'accounts') return { n: await tally() }
+    if (f.tally === 'month') { await tally(); return { n: new Date() } }
+    throw new Error('unknown fetch source')
+  }
+
   for (const [key, fig] of Object.entries(figures)) {
     if (!fig.fetch) continue
-    if (typeof fig.fetch.googlePlay !== 'number') {
-      console.warn(`${key}: skipped, set fetch.googlePlay in figures.json to the Google Play installs (0 if none)`)
-      continue
+    try {
+      const { n, detail } = await resolve(fig.fetch)
+      const value = formats[fig.fetch.format ?? 'roundDown'](n)
+      console.log(`${key}: ${detail ? detail + ' = ' : ''}${n instanceof Date ? '' : n + ' -> '}${value}${value === fig.value ? ' (unchanged)' : ` (was ${fig.value})`}`)
+      fig.value = value
+    } catch (e) {
+      console.warn(`${key}: kept ${fig.value}, fetch failed: ${e.message}`)
     }
-    const ids = fig.fetch.appStore === 'all' ? Object.keys(apps) : fig.fetch.appStore
-    const appStore = ids.reduce((sum, id) => sum + (apps[id]?.downloads ?? 0), 0)
-    const total = appStore + fig.fetch.googlePlay
-    const value = roundDown(total)
-    console.log(`${key}: App Store ${appStore} + Google Play ${fig.fetch.googlePlay} = ${total} -> ${value}${value === fig.value ? ' (unchanged)' : ` (was ${fig.value})`}`)
-    fig.value = value
   }
   if (!CHECK) writeFileSync(join(ROOT, 'scripts/figures.json'), JSON.stringify(figures, null, 2) + '\n')
 }
@@ -60,7 +90,8 @@ const rules = Object.entries(figures)
   .flatMap(([key, fig]) => fig.patterns.map(pattern => {
     const [before, after] = pattern.split('{n}')
     if (after === undefined) throw new Error(`${key}: pattern has no {n}: ${pattern}`)
-    return { key, value: fig.value, pattern, re: new RegExp('(' + literal(before) + ')' + NUMBER + '(' + literal(after) + ')', 'g'), hits: 0 }
+    const capture = fig.match ? `(${fig.match})` : NUMBER
+    return { key, value: fig.value, pattern, re: new RegExp('(' + literal(before) + ')' + capture + '(' + literal(after) + ')', 'g'), hits: 0 }
   }))
 
 const changedFiles = []
