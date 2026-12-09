@@ -126,5 +126,94 @@
     "fetch": {
       "squishy": "accounts"
     }
+  },
+  "squishyPlayAcquisitions": {
+    "value": "1,129",
+    "about": "Google Play device acquisitions, last 28 days of Play reports",
+    "patterns": [
+      "<span class=\"sb-stat-num\">{n}</span><span class=\"sb-stat-label\">Android device acquisitions",
+      "{n} Android device acquisitions in the 28 days to"
+    ],
+    "fetch": {
+      "playWindow": "com.squishybutter.app",
+      "field": "acquisitions",
+      "format": "commas"
+    }
+  },
+  "squishyPlayAcquisitionsEnd": {
+    "value": "Dec 5",
+    "about": "Last day the Play acquisitions cover",
+    "match": "[A-Z][a-z]{2} \\d{1,2}",
+    "patterns": [
+      "Android device acquisitions in the 28 days to {n},"
+    ],
+    "fetch": {
+      "playWindow": "com.squishybutter.app",
+      "field": "acquisitionsEnd",
+      "format": "day"
+    }
+  },
+  "squishyPlayDevices": {
+    "value": "607",
+    "about": "Android devices with the app installed (Play Active Device Installs)",
+    "patterns": [
+      "<span class=\"sb-stat-num\">{n}</span><span class=\"sb-stat-label\">Android devices with the app installed"
+    ],
+    "fetch": {
+      "playWindow": "com.squishybutter.app",
+      "field": "installedDevices",
+      "format": "commas"
+    }
+  },
+  "squishyPlayDevicesDate": {
+    "value": "Dec 5",
+    "about": "Day of the installed-devices count",
+    "match": "[A-Z][a-z]{2} \\d{1,2}",
+    "patterns": [
+      "Android devices with the app installed ({n})"
+    ],
+    "fetch": {
+      "playWindow": "com.squishybutter.app",
+      "field": "installedDevicesDate",
+      "format": "day"
+    }
+  },
+  "squishyPlayConversion": {
+    "value": "9.2%",
+    "about": "Play store listing conversion, last 28 days",
+    "match": "\\d+(?:\\.\\d)?%",
+    "patterns": [
+      "<span class=\"sb-stat-num\">{n}</span><span class=\"sb-stat-label\">Play store listing conversion"
+    ],
+    "fetch": {
+      "playWindow": "com.squishybutter.app",
+      "field": "conversion",
+      "format": "percent"
+    }
+  },
+  "squishyPlayConversionEnd": {
+    "value": "Dec 3",
+    "about": "Last day the listing conversion covers",
+    "match": "[A-Z][a-z]{2} \\d{1,2}",
+    "patterns": [
+      "Play store listing conversion in the 28 days to {n}<"
+    ],
+    "fetch": {
+      "playWindow": "com.squishybutter.app",
+      "field": "conversionEnd",
+      "format": "day"
+    }
+  },
+  "squishyAppStoreLifetime": {
+    "value": "1,200+",
+    "about": "Squishy Butter first-time App Store downloads since launch (sales reports)",
+    "patterns": [
+      "<span class=\"sb-stat-num\">{n}</span><span class=\"sb-stat-label\">first-time App Store downloads since launch"
+    ],
+    "fetch": {
+      "appStore": [
+        "6801368552"
+      ]
+    }
   }
 }

@@ -80,6 +80,27 @@ export async function appStoreDownloads() {
   return apps
 }
 
+// First-time downloads and redownloads for one app over the last `days` days of DAILY reports, ending on the
+// newest day Apple has published (reports land a day or so late). Returns { firstTime, redownloads, end }.
+const REDOWNLOAD = new Set(['3', '3F', '3T', 'F3'])
+export async function appStoreWindow(appId, days = 30) {
+  const config = loadConfig()
+  const jwt = token(config)
+  const iso = d => d.toISOString().slice(0, 10)
+  let end = new Date(Date.now() - 86400000)
+  for (let i = 0; i < 4 && !(await report(config, jwt, 'DAILY', iso(end))).length; i++) end = new Date(end - 86400000)
+  let firstTime = 0, redownloads = 0
+  for (let i = 0; i < days; i++) {
+    for (const row of await report(config, jwt, 'DAILY', iso(new Date(end - i * 86400000)))) {
+      if (row['Apple Identifier'] !== String(appId)) continue
+      const type = row['Product Type Identifier'], units = Number(row['Units']) || 0
+      if (FIRST_TIME.has(type)) firstTime += units
+      else if (REDOWNLOAD.has(type)) redownloads += units
+    }
+  }
+  return { firstTime, redownloads, end }
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const apps = await appStoreDownloads()
   for (const [id, a] of Object.entries(apps).sort((x, y) => y[1].downloads - x[1].downloads))
