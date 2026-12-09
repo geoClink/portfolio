@@ -118,7 +118,7 @@
     ]
   },
   "squishyAccounts": {
-    "value": "500+",
+    "value": "570+",
     "about": "Squishy Butter player accounts, guests not counted (Supabase, via public_account_count)",
     "patterns": [
       "<span class=\"hero-proof-value\">{n}</span> <span class=\"hero-proof-label\">player accounts on Squishy Butter"
