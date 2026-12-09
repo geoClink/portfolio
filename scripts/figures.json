@@ -104,5 +104,16 @@
       "accounts ({n})",
       "accounts created (as of {n})"
     ]
+  },
+  "squishyPlayRating": {
+    "value": "4.5",
+    "about": "Google Play star rating (Play's ratings report)",
+    "fetch": {
+      "playRating": "com.squishybutter.app",
+      "format": "rating"
+    },
+    "patterns": [
+      "ratings) and {n} on Google Play"
+    ]
   }
 }
