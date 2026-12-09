@@ -1,0 +1,24 @@
+{
+  "_readme": "Change a value, then run: node scripts/figures.mjs. Each pattern is the exact text around the figure on the site, with {n} where the number goes. If you reword a sentence on a page, update its pattern here too (the script warns when a pattern stops matching).",
+  "squishyDownloads": {
+    "value": "4,500+",
+    "about": "Squishy Butter downloads, App Store + Google Play",
+    "patterns": [
+      "5 apps on the App Store, {n} Squishy Butter downloads",
+      "Apple Watch and VR. {n} downloads.",
+      "shipped on web, iOS, Android and Mac: {n} downloads with zero ad spend",
+      "<div class=\"case-glance-value\">{n} across Google Play and the App Store",
+      "<li><strong>{n} downloads, zero ad spend.</strong>",
+      "<li>Reached {n} downloads across the App Store and Google Play"
+    ]
+  },
+  "combinedDownloads": {
+    "value": "4,500+",
+    "about": "All five App Store apps combined (resume)",
+    "patterns": [
+      "Five App Store apps with {n} downloads",
+      "5 apps live on the App Store with {n} downloads",
+      "5 shipped apps with {n} combined downloads"
+    ]
+  }
+}
