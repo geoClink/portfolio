@@ -57,6 +57,24 @@ export async function playInstalls(pkg) {
   return total
 }
 
+// Overall Google Play star rating for a package: "Total Average Rating" on the newest day of Play's
+// monthly ratings report. (The public store page hides the rating until an app has enough of them.)
+export async function playRating(pkg) {
+  const { playServiceAccount, playBucket } = config()
+  const headers = { Authorization: `Bearer ${await googleToken(playServiceAccount)}` }
+  const base = `https://storage.googleapis.com/storage/v1/b/${playBucket}/o`
+  const list = await (await fetch(`${base}?${new URLSearchParams({ prefix: `stats/ratings/ratings_${pkg}_`, maxResults: '1000' })}`, { headers })).json()
+  const newest = (list.items ?? []).map(i => i.name).filter(n => n.endsWith('_overview.csv')).sort().pop()
+  if (!newest) throw new Error(`No Play ratings reports for ${pkg}`)
+  const buf = Buffer.from(await (await fetch(`${base}/${encodeURIComponent(newest)}?alt=media`, { headers })).arrayBuffer())
+  const text = (buf[0] === 0xff && buf[1] === 0xfe) ? new TextDecoder('utf-16le').decode(buf.subarray(2)) : buf.toString('utf8').replace(/^\uFEFF/, '')
+  const [header, ...rows] = text.trim().split(/\r?\n/).map(l => l.split(','))
+  const col = header.indexOf('Total Average Rating')
+  const rated = rows.map(r => Number(r[col])).filter(n => n > 0)
+  if (!rated.length) throw new Error(`No rating yet in ${newest}`)
+  return rated.at(-1)
+}
+
 // Tally account count, through a database function that returns only the total (public_account_count).
 export async function tallyAccounts() {
   const { tallyEnv } = config()

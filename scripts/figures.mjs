@@ -53,6 +53,7 @@ if (process.argv.includes('--fetch')) {
       return { n: appStore + googlePlay, detail: `App Store ${appStore} + Google Play ${googlePlay}` }
     }
     if (f.itunes) return { n: (await lookup(f.itunes))[f.field] }
+    if (f.playRating) return { n: await src.playRating(f.playRating) }
     if (f.tally === 'accounts') return { n: await tally() }
     if (f.tally === 'month') { await tally(); return { n: new Date() } }
     throw new Error('unknown fetch source')
