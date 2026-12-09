@@ -41,6 +41,7 @@ if (process.argv.includes('--fetch')) {
   const play = {}
   const playFor = pkg => (play[pkg] ??= src.playInstalls(pkg))
   const tally = once(src.tallyAccounts)
+  const squishy = once(src.squishyAccounts)
 
   async function resolve(f) {
     if (f.appStore) {
@@ -55,6 +56,7 @@ if (process.argv.includes('--fetch')) {
     if (f.itunes) return { n: (await lookup(f.itunes))[f.field] }
     if (f.playRating) return { n: await src.playRating(f.playRating) }
     if (f.tally === 'accounts') return { n: await tally() }
+    if (f.squishy === 'accounts') return { n: await squishy() }
     if (f.tally === 'month') { await tally(); return { n: new Date() } }
     throw new Error('unknown fetch source')
   }

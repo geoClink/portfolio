@@ -3,6 +3,7 @@
 //   "playServiceAccount": "~/squishy-build/play-api-key.json",   Google service account JSON
 //   "playBucket": "pubsite_prod_8512718458291991665",            Play Console > Download reports > Cloud Storage URI
 //   "tallyEnv": "~/Documents/GithubProjects/tally-web/.env"       has VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
+//   "squishyConfig" (optional): path to squishy-butter/src/lib/config.js, which holds the public URL and anon key
 import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { createSign } from 'node:crypto'
@@ -75,7 +76,15 @@ export async function playRating(pkg) {
   return rated.at(-1)
 }
 
-// Tally account count, through a database function that returns only the total (public_account_count).
+// Account count from a Supabase project, through a database function that returns only the total (public_account_count).
+async function publicAccountCount(label, url, key) {
+  const res = await fetch(`${url}/rest/v1/rpc/public_account_count`, {
+    method: 'POST', headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, body: '{}',
+  })
+  if (!res.ok) throw new Error(`${label} account count: HTTP ${res.status} (does public_account_count exist?)`)
+  return Number(await res.json())
+}
+
 export async function tallyAccounts() {
   const { tallyEnv } = config()
   if (!tallyEnv) throw new Error(`${CONFIG_PATH}: set tallyEnv`)
@@ -83,9 +92,15 @@ export async function tallyAccounts() {
     .map(l => l.match(/^\s*([A-Z0-9_]+)\s*=\s*"?([^"\n]*)"?\s*$/)).filter(Boolean).map(m => [m[1], m[2]]))
   const url = env.VITE_SUPABASE_URL, key = env.VITE_SUPABASE_ANON_KEY
   if (!url || !key) throw new Error(`${tallyEnv}: VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY missing`)
-  const res = await fetch(`${url}/rest/v1/rpc/public_account_count`, {
-    method: 'POST', headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, body: '{}',
-  })
-  if (!res.ok) throw new Error(`Tally account count: HTTP ${res.status} (does public_account_count exist?)`)
-  return Number(await res.json())
+  return publicAccountCount('Tally', url, key)
+}
+
+// Squishy Butter player accounts (guests not counted). The public URL and anon key are read from
+// the app's own src/lib/config.js (PROD_URL, PROD_ANON_KEY); set "squishyConfig" to point elsewhere.
+export async function squishyAccounts() {
+  const path = expand(config().squishyConfig ?? '~/Documents/GithubProjects/squishy-butter/src/lib/config.js')
+  const src = readFileSync(path, 'utf8')
+  const url = src.match(/PROD_URL\s*=\s*'([^']+)'/)?.[1], key = src.match(/PROD_ANON_KEY\s*=\s*'([^']+)'/)?.[1]
+  if (!url || !key) throw new Error(`${path}: PROD_URL or PROD_ANON_KEY not found`)
+  return publicAccountCount('Squishy Butter', url, key)
 }

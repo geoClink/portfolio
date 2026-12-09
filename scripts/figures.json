@@ -83,10 +83,10 @@
     "value": "140+",
     "about": "Tally accounts (Supabase, via public_account_count)",
     "patterns": [
-      "<span class=\"hero-proof-value\">{n}</span> <span class=\"hero-proof-label\">accounts on Tally",
       "<span class=\"tally-stat-value\">{n}</span><span class=\"tally-stat-label\">accounts",
       "<li>{n} accounts created",
-      "on a client contract · {n} accounts"
+      "on a client contract · {n} accounts",
+      "{n} people have created accounts"
     ],
     "fetch": {
       "tally": "accounts"
@@ -102,7 +102,8 @@
     },
     "patterns": [
       "accounts ({n})",
-      "accounts created (as of {n})"
+      "accounts created (as of {n})",
+      "have created accounts (as of {n})"
     ]
   },
   "squishyPlayRating": {
@@ -115,5 +116,15 @@
     "patterns": [
       "ratings) and {n} on Google Play"
     ]
+  },
+  "squishyAccounts": {
+    "value": "500+",
+    "about": "Squishy Butter player accounts, guests not counted (Supabase, via public_account_count)",
+    "patterns": [
+      "<span class=\"hero-proof-value\">{n}</span> <span class=\"hero-proof-label\">player accounts on Squishy Butter"
+    ],
+    "fetch": {
+      "squishy": "accounts"
+    }
   }
 }

@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-09e" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-09e" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-09f" />
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -115,11 +115,11 @@
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Status</div>
-                <div class="case-glance-value">Live — 60+ reservations across 15+ rooms (as of Oct 2026)</div>
+                <div class="case-glance-value">Live — taking direct bookings for motel rooms and weekly cottages</div>
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Key result</div>
-                <div class="case-glance-value">$1,935 in under a week at 0% commission</div>
+                <div class="case-glance-value">Direct bookings at 0% commission, instead of OTA fees</div>
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Search discovery</div>
@@ -215,7 +215,8 @@
                         <li>Record a Booking - manually log reservations from phone calls or OTA platforms so the dates stay blocked</li>
                         <li>Cancel &amp; Refund - cancel any booking and issue a full Stripe refund in one click</li>
                         <li>Custom email templates - subject and body editable with <code>{{variables}}</code> and a live preview</li>
-                        <li>Pricing rules - weekend and seasonal flat-rate adjustments ($/night); lodging tax applied automatically at checkout</li>
+                        <li>Pricing rules - one rate for every weekend, seasonal prices for any date range (editable), and lodging tax applied automatically at checkout</li>
+                        <li>Price calendar - set any room's price night by night on a full-width calendar with holidays marked; guests see the price for their dates in the room dropdown</li>
                         <li>Setup checklist - the owner pastes their own Stripe and Resend keys directly into the UI with guided instructions</li>
                     </ul>
                     <h4>Reservations</h4>
@@ -226,7 +227,7 @@
                         <li>Resend confirmation - re-send the booking confirmation email to any guest in one click</li>
                         <li>Status management - mark bookings confirmed, completed, cancelled, or no-show</li>
                         <li>Message guest - send a direct email to any guest from within the dashboard</li>
-                        <li>Section nav - sticky jump bar links directly to Today, Calendar, Reservations, Record Booking, Alerts, and all settings sections</li>
+                        <li>Five-page menu - Home, Calendar, Bookings, Messages and Settings; Home shows today's arrivals, the month, deposits and the price calendar, and Settings is laid out as cards</li>
                     </ul>
                     <h4>Overview &amp; Revenue</h4>
                     <ul>
@@ -458,7 +459,7 @@
 
         <div class="case-section" id="outcome">
             <h3>The Outcome</h3>
-            <p>The resort now takes bookings directly at <a href="https://crystallakeresortmi.com" target="_blank" rel="noopener noreferrer">crystallakeresortmi.com ↗</a> at zero commission, against the 15% the owner paid on OTA platforms. In under a week after launch the platform processed $1,935 across 7 bookings, with 3 months of earlier OTA reservations blocked so nothing double-booked. As of October 2026 it has handled 60+ reservations across 15+ rooms.</p>
+            <p>The resort now takes bookings directly at <a href="https://crystallakeresortmi.com" target="_blank" rel="noopener noreferrer">crystallakeresortmi.com ↗</a> at zero commission, instead of paying OTA platforms a cut of every stay. At launch, the reservations already made through OTAs were blocked on the calendar so nothing double-booked.</p>
             <p>By launch month the site was ranking organically for branded searches: 990 impressions and 29 clicks, with no paid ads and no OTA listing. By early November it had 160 clicks from Google, ranked 2nd to 3rd for the resort's name, and had 129 impressions in Google's AI-generated search results. Every page has its own full-length description, and new pages are submitted to Bing and other search engines through IndexNow. Post-stay emails send guests a Google review link the morning after checkout so each stay can add a review that helps the resort's local search ranking.</p>
             <p>A non-technical owner can connect Stripe and Resend, set up rooms, lodging tax and seasonal pricing, and start taking bookings entirely from the dashboard, with no developer needed after handoff. Because the platform is multi-tenant, setting it up for another property is one database row and a Vercel deploy. I designed and built it solo as part of the Small Business Suite.</p>
         </div>

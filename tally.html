@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-09e" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-09e" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-09f" />
     <style>
         :root { --case-accent: #4361EE; }
         .screenshot-scroll-track { display: flex; gap: 1.8em; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 1em 0 1.5em; scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
@@ -48,11 +48,6 @@
         .tally-hero-devices .phone-screen-static { border-radius: 13% / 6%; overflow: hidden; }
         .tally-hero-devices .phone-screen-static img { display: block; width: 100%; height: auto; }
         .tally-hero-devices .case-caption { margin-top: 0.75em; }
-        @media (max-width: 600px) {
-            .tally-hero-devices .phone-btns-left, .tally-hero-devices .phone-mockup::before { display: none; }
-            /* The phone shrinks to ~92px here, so the fixed 9px frame read as a thick bezel: scale it down. */
-            .tally-hero-devices .phone-mockup { padding: 2px 2px 3px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1), 0 0 0 1px #5c5c61, 0 0 0 2px #3e3e43, 0 6px 16px rgba(0,0,0,0.18); }
-        }
         /* Closing call to action for people who want to use Tally */
         .tally-try { padding: 1.75em; border-radius: 20px; border: 1px solid var(--color-border);
             background: radial-gradient(70% 70% at 80% 30%, rgba(67, 97, 238, 0.12), transparent 70%), var(--color-surface); }
@@ -671,7 +666,7 @@
         <div class="case-section" id="outcome" style="margin-top:3em;">
             <h3>The outcome</h3>
             <p>I use Tally every day on a real freelance contract: the person I work with and I both track our hours for the client in it. That daily use is where most fixes and features come from.</p>
-            <p>More than 130 people have created accounts (as of late November 2026), on an app built and shipped solo, with one account across every platform. New versions ship every week or so on iPhone, iPad, Mac, Vision Pro, the web and Android.</p>
+            <p>140+ people have created accounts (as of Dec 2026), on an app built and shipped solo, with one account across every platform. New versions ship every week or so on iPhone, iPad, Mac, Vision Pro, the web and Android.</p>
             <p>It's the most complex thing I've built. Not because any single piece is hard, but because seven platforms, several payment paths, a shared backend and a growing list of integrations all have to be right at once.</p>
         </div>
 

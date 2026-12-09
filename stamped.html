@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-09e" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-09e" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-09f" />
     <style>
         :root { --case-accent: #E8621A; }
 
@@ -117,7 +117,7 @@
         /* What's New grid */
         .stamped-timeline { list-style: none; margin: 1em 0 0; padding: 0; border-left: 2px solid var(--case-accent); }
         .stamped-timeline li { margin: 0 0 0.6em; padding-left: 1em; }
-        .stamped-timeline a { text-decoration: none; display: inline-block; min-width: 7.5em; }
+        .stamped-timeline a, .stamped-timeline .tl-version { text-decoration: none; display: inline-block; min-width: 7.5em; }
         .stamped-new-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75em; margin-top: 1.25em; }
         .stamped-new-item { background: var(--color-surface); border-radius: var(--radius-md); border-left: 3px solid var(--case-accent); padding: 1.1em 1.2em; }
         /* An odd card out at the end of a two-column grid spans the full row */
@@ -176,13 +176,7 @@
         .stamped-shots .phone-mockup { width: auto; margin: 0 6px; }
         .stamped-hero-shots .phone-mockup, .stamped-shots .phone-mockup { border-radius: 30px; }
         .stamped-hero-shots .phone-mockup::after, .stamped-shots .phone-mockup::after { display: none; }
-        /* Small phones in the grids: a fixed 9px bezel reads thick at ~170px wide, so slim it to scale */
-        .stamped-shots .phone-mockup { padding: 2px 2px 3px; border-radius: 26px;
-            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1), 0 0 0 1px #5c5c61, 0 0 0 2px #111113, 0 0 0 3px #3e3e43, 0 6px 18px rgba(0,0,0,0.16); }
-        .stamped-shots .phone-screen-static { border-radius: 24px; }
-        .stamped-shots .phone-mockup::before, .stamped-shots .phone-btns-left { width: 2px; }
-        .stamped-shots .phone-mockup::before { right: -5px; } .stamped-shots .phone-btns-left { left: -5px; }
-        .stamped-shots .phone-btns-left::before, .stamped-shots .phone-btns-left::after { width: 2px; }
+        .stamped-shots .phone-mockup { border-radius: 26px; }
         .stamped-hero-shots .phone-screen-static, .stamped-shots .phone-screen-static { border-radius: 26px; overflow: hidden; }
         .stamped-hero-shots img, .stamped-shots img { display: block; width: 100%; height: auto; }
         .stamped-shots figcaption { font-size: var(--text-md); color: var(--color-text-muted); margin-top: 0.9em; line-height: 1.45; }
@@ -237,8 +231,6 @@
             .stamped-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .stamped-type { grid-template-columns: 1fr; }
             .stamped-hero-shots { padding: 1.5em 0.5em 2.5em; height: auto; }
-            .stamped-shots .phone-btns-left, .stamped-shots .phone-mockup::before,
-            .stamped-hero-shots .phone-btns-left, .stamped-hero-shots .phone-mockup::before { display: none; }
             .stamped-hero-shots .phone-mockup, .stamped-shots .phone-mockup { border-radius: 20px; }
             .stamped-hero-shots .phone-screen-static, .stamped-shots .phone-screen-static { border-radius: 17px; }
             .stamped-demo { grid-template-columns: 1fr; padding: 1em; gap: 1em; }
@@ -261,7 +253,7 @@
        "name": "Stamped! A City Passport",
        "description": "A SwiftUI iOS app for discovering and collecting passport stamps at 2,400+ architectural landmarks across 166 cities and 122 university campuses.",
        "applicationCategory": "TravelApplication",
-       "dateModified": "2026-11-24",
+       "dateModified": "2026-12-09",
        "operatingSystem": "iOS, iPadOS, macOS, visionOS",
        "url": "https://apps.apple.com/us/app/stamped-a-city-passport/id6759680336",
        "author": { "@type": "Person", "name": "George Clinkscales Jr.", "url": "https://georgeclinkscalesdev.com/" }
@@ -354,7 +346,7 @@
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Status</div>
-                <div class="case-glance-value">2.19 live on Vision Pro and in App Review on iPhone, iPad and Mac; 2.20, with the new narrator, in App Review on Vision Pro (as of Nov 24, 2026)</div>
+                <div class="case-glance-value">2.20 live on iPhone, iPad, Mac and Vision Pro; 2.21 in App Review on all of them (as of Dec 9, 2026)</div>
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Origin</div>
@@ -539,6 +531,7 @@
                 <li><a href="#then-now"><strong>2.18</strong></a> 539 more archive photos, a Then &amp; Now map filter and a design polish pass.</li>
                 <li><a href="#then-now"><strong>2.19</strong></a> Old views of 52 cities, more archive photos, city details in 8 languages, design tokens.</li>
                 <li><a href="#version-2-20"><strong>2.20</strong></a> A real narrator for 2,405 landmark stories.</li>
+                <li><span class="tl-version"><strong>2.21</strong></span> In App Review: Look Around aimed at the landmark (Open in Maps on Mac), one map-card button style, roomier wide-window layouts, Wayne State's Old Main from the Walter P. Reuther Library, and 50+ narrator pronunciation fixes.</li>
             </ul>
             <p>The details of each release follow.</p>
         </section>
@@ -1030,7 +1023,7 @@
                 <div class="case-glance-item"><div class="case-glance-label">Archive photos</div><div class="case-glance-value">670, every one credited</div></div>
                 <div class="case-glance-item"><div class="case-glance-label">Archive partners</div><div class="case-glance-value">MSU Archives, Detroit Public Library</div></div>
             </div>
-            <p>Stamped! started in February 2026 as my Swift Student Challenge entry and became the first app I took from zero to the App Store on my own. In nine months it went from 1.0 to 2.17 on iPhone, iPad and Mac, with 2.18 in App Review on all four platforms including Apple Vision Pro. The patterns I worked out here (one observable store, computed state instead of duplicates, a clean split between content, state, and UI) are the ones I've used in every app since, including Tally. See the app itself on the <a href="stamped-app.html">Stamped! website</a>, which has a page for every <a href="stamped-cities/index.html">city</a> and <a href="stamped-colleges.html">college campus</a> in the app.</p>
+            <p>Stamped! started in February 2026 as my Swift Student Challenge entry and became the first app I took from zero to the App Store on my own. In ten months it went from 1.0 to 2.20 on iPhone, iPad, Mac and Apple Vision Pro, with 2.21 in App Review on all four. The patterns I worked out here (one observable store, computed state instead of duplicates, a clean split between content, state, and UI) are the ones I've used in every app since, including Tally. See the app itself on the <a href="stamped-app.html">Stamped! website</a>, which has a page for every <a href="stamped-cities/index.html">city</a> and <a href="stamped-colleges.html">college campus</a> in the app.</p>
         </div>
 
         <nav class="spec-nav" aria-label="Case study navigation">
