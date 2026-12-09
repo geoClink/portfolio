@@ -42,7 +42,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@112..120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@112..120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-09e" />
-    <link rel="stylesheet" href="assets/css/home.css?v=2026-12-09e" />
+    <link rel="stylesheet" href="assets/css/home.css?v=2026-12-09f" />
 <script src="assets/js/consent.js?v=2" defer></script>
     <meta name='impact-site-verification' value='50bace8a-3bde-46aa-9461-4bbeba216ce6'>
     <style>
@@ -858,6 +858,36 @@
                 const el = document.getElementById('sb-live-stats');
                 if (el && parts.length) el.textContent = parts.join(' · ');
             }).catch(function () {});
+        })();
+    </script>
+
+    <script>
+        // Signature motion: the butter card leans toward the cursor anywhere over the hero.
+        (function () {
+            const hero = document.querySelector('.hero-dark');
+            const wrap = document.querySelector('.hero-butter-wrap');
+            if (!hero || !wrap) return;
+            if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            let frame = 0;
+            const set = (x, y, sheen) => {
+                wrap.style.setProperty('--tx', x.toFixed(3));
+                wrap.style.setProperty('--ty', y.toFixed(3));
+                wrap.style.setProperty('--sheen', sheen);
+            };
+            hero.addEventListener('pointermove', function (e) {
+                if (frame) return;
+                frame = requestAnimationFrame(function () {
+                    frame = 0;
+                    if (wrap.classList.contains('is-loading') || wrap.classList.contains('is-playing')) return set(0, 0, 0);
+                    const r = wrap.getBoundingClientRect();
+                    // Distance from the card's centre, scaled so the full lean is reached about one card-width away
+                    const clamp = v => Math.max(-1, Math.min(1, v));
+                    set(clamp((e.clientX - (r.left + r.width / 2)) / r.width),
+                        clamp((e.clientY - (r.top + r.height / 2)) / r.height), 1);
+                });
+            });
+            hero.addEventListener('pointerleave', function () { set(0, 0, 0); });
         })();
     </script>
 
