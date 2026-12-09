@@ -1,7 +1,7 @@
 {
-  "_readme": "Change a value, then run: node scripts/figures.mjs. Each pattern is the exact text around the figure on the site, with {n} where the number goes. If you reword a sentence on a page, update its pattern here too (the script warns when a pattern stops matching).",
+  "_readme": "Change a value, then run: node scripts/figures.mjs (add --check to preview). Each pattern is the text around the figure on the site, with {n} where the number goes; a space matches any whitespace, including line breaks. If you reword a sentence on a page, update its pattern here too (the script warns when a pattern stops matching). Dates like '(Nov 2026)' next to a figure are not changed: update those by hand.",
   "squishyDownloads": {
-    "value": "4,500+",
+    "value": "4,700+",
     "about": "Squishy Butter downloads, App Store + Google Play",
     "patterns": [
       "5 apps on the App Store, {n} Squishy Butter downloads",
@@ -10,15 +10,68 @@
       "<div class=\"case-glance-value\">{n} across Google Play and the App Store",
       "<li><strong>{n} downloads, zero ad spend.</strong>",
       "<li>Reached {n} downloads across the App Store and Google Play"
-    ]
+    ],
+    "fetch": {
+      "appStore": [
+        "6801368552"
+      ],
+      "googlePlay": 3500,
+      "_googlePlayNote": "Play Console > Device acquisitions (3.51K on 2026-12-09), rounded down. Update by hand."
+    }
   },
   "combinedDownloads": {
-    "value": "4,500+",
+    "value": "5,000+",
     "about": "All five App Store apps combined (resume)",
     "patterns": [
       "Five App Store apps with {n} downloads",
       "5 apps live on the App Store with {n} downloads",
       "5 shipped apps with {n} combined downloads"
+    ],
+    "fetch": {
+      "appStore": "all",
+      "googlePlay": 3500
+    }
+  },
+  "squishySquishes": {
+    "value": "275,000+",
+    "about": "Lifetime squishes (resume). The Squishy Butter page and home hero show a live count instead.",
+    "patterns": [
+      "(100+ in the first 3 days) and {n} squishes"
+    ]
+  },
+  "squishyCollectibles": {
+    "value": "531",
+    "about": "Collectibles in the Squishy Butter catalogue",
+    "patterns": [
+      "{n} collectibles",
+      "{n} collectible butters",
+      "stick skins in October to {n} items today"
+    ]
+  },
+  "squishyRating": {
+    "value": "4.7",
+    "about": "App Store star rating",
+    "patterns": [
+      "{n} stars on the App Store (",
+      "<span class=\"sb-stat-num\">{n}</span><span class=\"sb-stat-label\">stars on the App Store"
+    ]
+  },
+  "squishyRatingCount": {
+    "value": "7",
+    "about": "Number of App Store ratings",
+    "patterns": [
+      "stars on the App Store ({n} ratings)",
+      "stars on the App Store, from {n} ratings"
+    ]
+  },
+  "tallyAccounts": {
+    "value": "130+",
+    "about": "Tally accounts. Update the '(Nov 2026)' dates next to it by hand.",
+    "patterns": [
+      "<span class=\"hero-proof-value\">{n}</span> <span class=\"hero-proof-label\">accounts on Tally",
+      "<span class=\"tally-stat-value\">{n}</span><span class=\"tally-stat-label\">accounts",
+      "<li>{n} accounts created",
+      "on a client contract · {n} accounts"
     ]
   }
 }
