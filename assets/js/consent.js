@@ -66,7 +66,8 @@
       '#gc-consent button{font:inherit;font-weight:600;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid #d1d5db;' +
       'background:transparent;color:#111827 !important;height:auto;line-height:1.4;text-transform:none;letter-spacing:normal;box-shadow:none}' +
       '#gc-consent button.gc-accept{background:#1d4ed8 !important;border-color:#1d4ed8 !important;color:#fff !important}' +
-      '@media (max-width:480px){#gc-consent{left:8px;right:8px;bottom:8px;width:auto;padding:10px 12px;font-size:12px}#gc-consent p{margin-bottom:8px}}' +
+      '@media (max-width:480px){#gc-consent{left:8px;right:8px;bottom:8px;width:auto;padding:8px 10px;font-size:11.5px;line-height:1.35;display:flex;align-items:center;gap:10px}' +
+      '#gc-consent p{margin:0;flex:1}#gc-consent .gc-row{flex-direction:column;flex-wrap:nowrap;gap:6px}#gc-consent button{padding:6px 12px}}' +
       '</style>' +
       '<p>This site uses ' + (STAMPED ? 'Google Analytics' : 'Google Analytics and Microsoft Clarity') + ' to understand how it\'s used. ' +
       (STAMPED ? 'It only runs' : 'They only run') + ' if you accept. <a href="/privacy.html">Privacy policy</a></p>' +

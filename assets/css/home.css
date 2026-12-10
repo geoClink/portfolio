@@ -438,6 +438,15 @@ body::before {
     .testimonial-indicators { justify-content: flex-start; }
 }
 
+/* Phones: proof of work right under the buttons, the game after it. */
+@media (max-width: 736px) {
+    .hero-dark { display: flex; flex-direction: column; }
+    .hero-inner { display: contents; }
+    .hero-text { order: 1; padding: 0 1.25em; }
+    .hero-proof { order: 2; width: 100%; }
+    .hero-butter-col { order: 3; box-sizing: border-box; padding: 0 1.25em; margin-top: 2em; }
+}
+
 @media (max-width: 480px) {
     .hero-name { font-size: var(--text-2xl); }
     .hero-role { font-size: 0.95em; }
