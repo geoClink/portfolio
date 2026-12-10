@@ -81,6 +81,9 @@
     transition: color 0.2s ease, border-bottom-color 0.2s ease !important;
 }
 
+/* Store badges match the 44px link height in the same row */
+.case-links > a > img, .case-links > div > a > img { display: block; height: 44px !important; width: auto !important; }
+
 .case-links a.button .icon-svg {
     font-size: var(--text-xl);
     margin-right: 0.45em;
