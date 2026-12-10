@@ -1749,18 +1749,26 @@ body::before {
     .tally-moment { animation: none; }
 }
 
+/* Tablet: two columns squeezed the text (stacked stats, four rows of pills, wrapped badges),
+   so stack it: text first with the stats on one row, then the phone with the notes either side. */
 @media (max-width: 900px) {
-    .tally-feature-inner { padding: 2.5em 2em 0; gap: 1.5em; }
-    .tally-feature-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    /* An odd last stat would sit alone on its row: stretch it across both columns */
-    .tally-feature-stats li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-    .tally-moment-jira { left: -30px; }
-    .tally-moment-github { left: -40px; }
+    .tally-feature-inner { grid-template-columns: 1fr; padding: 2.75em 2.75em 0; gap: 0.75em; }
+    .tally-feature-text { padding-bottom: 0.5em; }
+    .tally-feature-stats-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tally-feature-device { min-height: 430px; }
+    .tally-phone { width: 250px; margin-bottom: -150px; }
+    .tally-moment-jira { top: 40px; left: calc(50% - 300px); }
+    .tally-moment-calendar { top: 170px; right: calc(50% - 300px); }
+    .tally-moment-github { top: 300px; left: calc(50% - 310px); }
 }
 @media (max-width: 736px) {
     .tally-feature { padding: 2em 1em; }
     .tally-feature-card { border-radius: 22px; }
-    .tally-feature-inner { grid-template-columns: 1fr; padding: 2em 1.4em 0; gap: 0.5em; }
+    .tally-feature-inner { padding: 2em 1.4em 0; gap: 0.5em; }
+    .tally-feature-stats,
+    .tally-feature-stats-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* An odd last stat would sit alone on its row: stretch it across both columns */
+    .tally-feature-stats li:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .tally-feature-text { padding-bottom: 1em; }
     .tally-feature-title { font-size: var(--text-4xl); }
     .tally-feature-device { min-height: 400px; }
@@ -1798,13 +1806,15 @@ body::before {
 .stamped-moment-stamp { top: 130px; left: -14px; }
 .stamped-moment-trip { top: 290px; right: -14px; animation-delay: -3s; }
 @media (max-width: 900px) {
-    .stamped-moment-stamp { left: -30px; }
-    .stamped-moment-trip { right: -24px; }
+    .stamped-feature .tally-feature-inner { grid-template-columns: 1fr; }
+    .stamped-feature .tally-feature-device { order: 0; min-height: 430px; }
+    .stamped-feature .tally-phone { width: 250px; align-self: auto; margin-bottom: -150px; }
+    .stamped-moment-stamp { top: 70px; left: calc(50% - 300px); }
+    .stamped-moment-trip { top: 230px; right: calc(50% - 300px); }
 }
 @media (max-width: 736px) {
     .stamped-feature { padding-top: 0; }
-    .stamped-feature .tally-feature-inner { grid-template-columns: 1fr; }
-    .stamped-feature .tally-feature-device { order: 0; min-height: 400px; }
+    .stamped-feature .tally-feature-device { min-height: 400px; }
     .stamped-feature .tally-phone { width: 230px; margin-bottom: -130px; }
     .stamped-feature .tally-phone video { border-radius: 33px; }
     .stamped-moment-stamp { top: 70px; left: 0; }

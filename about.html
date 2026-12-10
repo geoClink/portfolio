@@ -93,15 +93,29 @@
 
         /* Photos: two even grids, tall shots then wide ones, so every photo shows without scrolling */
         .photo-grid-label { font-size: var(--text-md); font-weight: 600; margin: 1.75em 0 0.6em; }
-        .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75em; margin: 0; }
-        .photo-grid figure { margin: 0; }
-        .photo-grid img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius-lg); }
-        .photo-grid--wide img { aspect-ratio: 4 / 3; object-position: center 30%; }
-        .photo-grid figcaption { font-size: var(--text-md); color: var(--color-text-muted); margin-top: 0.4em; }
-        .photo-grid + .photo-grid-label { margin-top: 1.25em; }
+        /* One mosaic that keeps each photo's shape: portraits two rows tall, landscapes one row, the upper-deck shot double-wide.
+           Rows are 3/4 of a column so a one-cell tile is 4:3. Placement order in the markup fills every cell at 4 and 2 columns. */
+        .photo-grids { container-type: inline-size; }
+        .photo-mosaic {
+            --cols: 4; --gap: 0.6em;
+            display: grid;
+            grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+            grid-auto-rows: calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols) * 0.75);
+            gap: var(--gap);
+        }
+        .photo-mosaic figure { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--color-border); }
+        .photo-mosaic .is-tall { grid-row: span 2; }
+        .photo-mosaic .is-wide { grid-column: span 2; }
+        .photo-mosaic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+        .photo-mosaic figcaption {
+            position: absolute; left: 0; right: 0; bottom: 0;
+            padding: 1.6em 0.7em 0.55em;
+            font-size: var(--text-sm); font-weight: 500; line-height: 1.3; color: #fff;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
+        }
         .photo-grids { margin-bottom: 1.5em; }
         @media (max-width: 600px) {
-            .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .photo-mosaic { --cols: 2; }
         }
         .hf-video { margin: 1em 0 0; max-width: 240px; }
         .tl-clip { margin: 1em 0 0; max-width: 200px; }
@@ -448,50 +462,47 @@
                     <p>What I've learned is that being a developer is more than typing code. It's talking to the people who'll actually use what you build, choosing the right tool for the job, and building for the problem, not for what looks flashy. My first-year mentor told us that if we worked hard, by the fifth challenge people would be asking to join our team. By the time we picked teams, I got to choose mine, and we built <a href="coastcast.html">CoastCast</a>.</p>
                     <p>You don't need to know everything. You need to know how to learn. Outside of work I'm usually on a bike, walking Detroit neighborhoods studying the architecture, or picking up whatever a project needs next.</p>
                     <div class="photo-grids" aria-label="Photos of George">
-                    <h3 class="photo-grid-label">Work and Detroit</h3>
-                    <div class="photo-grid">
-                        <figure>
+                    <h3 class="photo-grid-label">Work and life in Michigan</h3>
+                    <div class="photo-mosaic">
+                        <figure class="is-tall">
                             <img src="assets/images/about/george-vision-pro.webp" alt="George wearing Apple Vision Pro while coding on a MacBook, with an iPad on the desk" width="900" height="1167" loading="lazy" />
                             <figcaption>Building for Vision Pro.</figcaption>
                         </figure>
-                        <figure>
+                        <figure class="is-tall">
                             <img src="assets/images/about/george-herald-lab.webp" alt="George standing next to the Herald Lab sign, a logo with a VR headset, a flame and a circuit-board tree" width="900" height="1200" loading="lazy" />
                             <figcaption>Visiting the Herald Lab.</figcaption>
                         </figure>
-                        <figure>
+                        <figure class="is-tall">
                             <img src="assets/images/about/george-313.webp" alt="George in a 313 cap and leather jacket holding up a medal in front of a red wall with a Teamwork sign" width="900" height="1200" loading="lazy" />
                             <figcaption>Repping the 313.</figcaption>
                         </figure>
-                        <figure>
+                        <figure class="is-tall">
                             <img src="assets/images/about/george-blazer.webp" alt="George in a navy blazer and white shirt, smiling" width="900" height="1200" loading="lazy" />
                             <figcaption>Ready for what's next.</figcaption>
                         </figure>
-                        <figure>
+                        <figure class="is-tall">
                             <img src="assets/images/about/george-detroit.webp" alt="George in a Detroit cap holding a basketball under an indoor hoop" width="900" height="1200" loading="lazy" />
                             <figcaption>Detroit is home base.</figcaption>
-                        </figure>
-                        <figure>
-                            <img src="assets/images/about/george-winter.webp" alt="George in a knit hat with a coffee, sitting on an ice-sculpture throne in the snow" width="900" height="1200" loading="lazy" />
-                            <figcaption>Michigan winters.</figcaption>
-                        </figure>
-                    </div>
-                    <h3 class="photo-grid-label">Life in Michigan</h3>
-                    <div class="photo-grid photo-grid--wide">
-                        <figure>
-                            <img src="assets/images/about/george-michigan.webp" alt="George in a cap and white polo beside a vintage red fire truck decked with American flags" width="900" height="1200" loading="lazy" />
-                            <figcaption>Michigan summers.</figcaption>
                         </figure>
                         <figure>
                             <img src="assets/images/about/life-tigers-mascot.webp" alt="George and a friend with the Detroit Tigers mascot at Comerica Park" width="900" height="675" loading="lazy" />
                             <figcaption>Peace signs at Comerica Park.</figcaption>
                         </figure>
-                        <figure>
-                            <img src="assets/images/about/life-tigers-upper-deck.webp" alt="George and a friend in the upper deck at a Tigers game, the field and downtown Detroit behind them" width="900" height="675" loading="lazy" />
-                            <figcaption>Tigers from the upper deck.</figcaption>
+                        <figure class="is-tall">
+                            <img src="assets/images/about/george-winter.webp" alt="George in a knit hat with a coffee, sitting on an ice-sculpture throne in the snow" width="900" height="1200" loading="lazy" />
+                            <figcaption>Michigan winters.</figcaption>
+                        </figure>
+                        <figure class="is-tall">
+                            <img src="assets/images/about/george-michigan.webp" alt="George in a cap and white polo beside a vintage red fire truck decked with American flags" width="900" height="1200" loading="lazy" />
+                            <figcaption>Michigan summers.</figcaption>
                         </figure>
                         <figure>
                             <img src="assets/images/about/life-lions-win.webp" alt="George and a friend in the stands after a Detroit Lions win" width="900" height="675" loading="lazy" />
                             <figcaption>Lions win.</figcaption>
+                        </figure>
+                        <figure class="is-wide">
+                            <img src="assets/images/about/life-tigers-upper-deck.webp" alt="George and a friend in the upper deck at a Tigers game, the field and downtown Detroit behind them" width="900" height="675" loading="lazy" />
+                            <figcaption>Tigers from the upper deck.</figcaption>
                         </figure>
                         <figure>
                             <img src="assets/images/about/life-sunset-bench.webp" alt="George and a friend on a garden bench overlooking northern Michigan hills at sunset" width="900" height="675" loading="lazy" />
