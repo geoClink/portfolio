@@ -24,8 +24,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-09f" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-09g" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-09g" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-09h" />
     <style>
         :root { --case-accent: #E8621A; }
 
@@ -137,7 +137,7 @@
            The recording already shows the Dynamic Island, so the mockup's CSS island is hidden. */
         .stamped-demo-stage .phone-mockup { width: 280px; max-width: 100%; }
         .stamped-demo-stage .phone-mockup.no-island::after { display: none; }
-        .stamped-demo-stage .phone-screen-static { border-radius: 36px; background: #000; }
+        .stamped-demo-stage .phone-screen-static { background: #000; }
         .stamped-demo-video { width: 100%; height: auto; aspect-ratio: 492 / 1078; display: block; background: #000; }
         .stamped-demo-chapters { display: flex; flex-direction: column; gap: 0.4em; }
         .stamped-demo-chapters button { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; text-align: left; font: inherit; color: inherit;
@@ -174,10 +174,8 @@
         .stamped-shots { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 1.6em; margin-top: 1.25em; }
         .stamped-shots figure { margin: 0; }
         .stamped-shots .phone-mockup { width: auto; margin: 0 6px; }
-        .stamped-hero-shots .phone-mockup, .stamped-shots .phone-mockup { border-radius: 30px; }
         .stamped-hero-shots .phone-mockup::after, .stamped-shots .phone-mockup::after { display: none; }
-        .stamped-shots .phone-mockup { border-radius: 26px; }
-        .stamped-hero-shots .phone-screen-static, .stamped-shots .phone-screen-static { border-radius: 26px; overflow: hidden; }
+        .stamped-hero-shots .phone-screen-static, .stamped-shots .phone-screen-static { overflow: hidden; }
         .stamped-hero-shots img, .stamped-shots img { display: block; width: 100%; height: auto; }
         .stamped-shots figcaption { font-size: var(--text-md); color: var(--color-text-muted); margin-top: 0.9em; line-height: 1.45; }
         .stamped-shots figcaption strong { display: block; color: var(--color-heading); font-size: var(--text-body); margin-bottom: 0.1em; }
@@ -231,8 +229,6 @@
             .stamped-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .stamped-type { grid-template-columns: 1fr; }
             .stamped-hero-shots { padding: 1.5em 0.5em 2.5em; height: auto; }
-            .stamped-hero-shots .phone-mockup, .stamped-shots .phone-mockup { border-radius: 20px; }
-            .stamped-hero-shots .phone-screen-static, .stamped-shots .phone-screen-static { border-radius: 17px; }
             .stamped-demo { grid-template-columns: 1fr; padding: 1em; gap: 1em; }
             .stamped-demo-stage { order: 0; }
             .stamped-demo-chapters { flex-direction: row; overflow-x: auto; scrollbar-width: none; gap: 0.35em; }
