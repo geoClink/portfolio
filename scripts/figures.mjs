@@ -48,6 +48,8 @@ if (process.argv.includes('--fetch')) {
   const playWin = {}
   const playWindowFor = pkg => (playWin[pkg] ??= src.playWindow(pkg))
   const asWin = {}
+  const yt = {}
+  const youtubeFor = ch => (yt[ch] ??= src.youtubeChannel(ch))
   const appStoreWindowFor = id => (asWin[id] ??= appStoreWindow(id))
 
   async function resolve(f) {
@@ -63,6 +65,7 @@ if (process.argv.includes('--fetch')) {
     if (f.itunes) return { n: (await lookup(f.itunes))[f.field] }
     if (f.playRating) return { n: await src.playRating(f.playRating) }
     if (f.tally === 'accounts') return { n: await tally() }
+    if (f.youtube) return { n: (await youtubeFor(f.youtube))[f.field] }
     if (f.playWindow) return { n: (await playWindowFor(f.playWindow))[f.field] }
     if (f.appStoreWindow) return { n: (await appStoreWindowFor(f.appStoreWindow))[f.field] }
     if (f.squishy === 'accounts') return { n: await squishy() }
