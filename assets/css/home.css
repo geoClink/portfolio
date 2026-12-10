@@ -1752,6 +1752,8 @@ body::before {
 @media (max-width: 900px) {
     .tally-feature-inner { padding: 2.5em 2em 0; gap: 1.5em; }
     .tally-feature-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* An odd last stat would sit alone on its row: stretch it across both columns */
+    .tally-feature-stats li:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .tally-moment-jira { left: -30px; }
     .tally-moment-github { left: -40px; }
 }
