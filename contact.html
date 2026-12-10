@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-09l" />
     <style>
         #main {
-            max-width: 600px !important;
+            max-width: 980px !important;
         }
 
         .contact-title {
@@ -87,50 +87,6 @@
             color: var(--color-text-muted);
         }
 
-        .contact-links {
-            display: flex;
-            gap: 0.75em;
-            flex-wrap: wrap;
-            margin-bottom: 3em;
-            padding-bottom: 3em;
-            border-bottom: 1px solid var(--color-border);
-        }
-
-        .contact-links a.button {
-            display: inline-flex !important;
-            align-items: center !important;
-            height: auto !important;
-            line-height: normal !important;
-            font-size: var(--text-base) !important;
-            font-weight: 600 !important;
-            text-transform: none !important;
-            letter-spacing: 0.04em !important;
-            padding: 0.7em 1.2em !important;
-            border-radius: var(--radius-xs) !important;
-            box-shadow: inset 0 0 0 1.5px var(--color-border) !important;
-            gap: 0.45em;
-        }
-        .contact-links a.button .icon {
-            margin: 0 !important;
-            padding: 0 !important;
-            font-size: var(--text-body);
-        }
-        .contact-links a[href*="linkedin"] {
-            background: var(--color-linkedin) !important;
-            color: var(--color-on-dark) !important;
-            box-shadow: none !important;
-            border: none !important;
-        }
-        .contact-links a[href*="linkedin"]:hover {
-            background: var(--color-linkedin-hover) !important;
-            color: var(--color-on-dark) !important;
-        }
-        .contact-links a[href*="github"]:hover {
-            background: var(--color-heading) !important;
-            color: var(--color-on-dark) !important;
-            box-shadow: inset 0 0 0 1.5px var(--color-heading) !important;
-        }
-
         .sr-only {
             position: absolute;
             width: 1px;
@@ -144,13 +100,10 @@
         }
 
         .contact-form-label {
-            font-size: var(--text-sm);
-            font-weight: 600;
-            letter-spacing: 0;
-            text-transform: none;
-            color: var(--color-text-muted);
-            display: block;
-            margin-bottom: 0.5em;
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            color: var(--color-heading);
+            margin: 0 0 0.75em;
         }
         .contact-response-note {
             font-size: var(--text-md);
@@ -313,57 +266,6 @@
             margin: 0;
         }
 
-        /* ── Intent cards ─────────────────────────────────────── */
-        .contact-intent-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 0.75em;
-            margin: 0 0 2.5em;
-        }
-
-        .contact-intent-card {
-            padding: 1.4em 1.5em;
-            border: 1.5px solid var(--color-border);
-            border-radius: var(--radius-md);
-            cursor: pointer;
-            transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
-            background: var(--color-bg);
-            user-select: none;
-        }
-
-        .contact-intent-card:hover {
-            border-color: var(--color-heading);
-            transform: translateY(-1px);
-        }
-
-        .contact-intent-card.selected {
-            border-color: var(--color-heading);
-            background: var(--color-surface);
-        }
-
-        .contact-intent-card-title {
-            font-size: var(--text-body);
-            font-weight: 700;
-            color: var(--color-heading);
-            margin: 0 0 0.4em;
-        }
-
-        .contact-intent-card-desc {
-            font-size: var(--text-base);
-            color: var(--color-text-muted);
-            line-height: 1.65;
-            margin: 0 0 0.85em;
-        }
-
-        .contact-intent-card-cta {
-            font-size: var(--text-md);
-            font-weight: 600;
-            color: var(--color-heading);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.25em;
-        }
-
         @media (max-width: 600px) {
             #main {
                 padding-top: 4em;
@@ -373,9 +275,60 @@
             .contact-title {
                 font-size: var(--text-3xl);
             }
+            .contact-form-label { font-size: var(--text-xl); }
         }
     
-        .contact-open-to-label, .contact-form-label { font-size: var(--text-sm); letter-spacing: 0.08em; color: var(--color-text); }
+        .contact-open-to-label { font-size: var(--text-sm); letter-spacing: 0.08em; color: var(--color-text); }
+
+        /* ── Layout: the form leads; direct links and the testimonial sit beside it ── */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+            gap: 3.5em;
+            align-items: start;
+            margin-top: 2.5em;
+        }
+        .contact-side { padding-top: 0.4em; }
+
+        /* "What's this about?": three plain choices instead of three big cards */
+        .contact-intent { border: 0; padding: 0; margin: 0 0 1.25em; min-width: 0; }
+        .contact-intent legend { font-size: var(--text-md); font-weight: 600; color: var(--color-heading); padding: 0; margin-bottom: 0.6em; }
+        .contact-intent-options { display: flex; flex-wrap: wrap; gap: 0.5em; }
+        .contact-intent-options label {
+            display: inline-flex; align-items: center; gap: 0.5em;
+            margin: 0; padding: 0.55em 0.95em;
+            font-size: var(--text-md); font-weight: 500; color: var(--color-text);
+            border: 1px solid var(--color-border); border-radius: var(--radius-md);
+            cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .contact-intent-options label:hover { border-color: var(--color-heading); }
+        .contact-intent-options label:has(input:checked) { border-color: var(--color-heading); background: var(--color-surface); color: var(--color-heading); }
+        .contact-intent-options label { width: auto; white-space: nowrap; line-height: 1.3; }
+        .contact-intent-options label::before, .contact-intent-options label::after { content: none !important; display: none !important; }
+        /* the whole label is the choice; the native dot stays in the DOM for keyboard and screen readers */
+        .contact-intent-options input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+        .contact-intent-options label:has(input:focus-visible) { outline: 2px solid var(--color-heading); outline-offset: 2px; }
+        .ci-short { display: none; }
+        .contact-intent-note { font-size: var(--text-md); color: var(--color-text-muted); line-height: 1.6; margin: 0.75em 0 0; }
+
+        /* Direct links: label above value, no buttons */
+        .contact-direct { list-style: none; margin: 0 0 1.5em; padding: 0; }
+        .contact-direct li { margin: 0; padding: 0.85em 0; border-bottom: 1px solid var(--color-border); }
+        .contact-direct li:first-child { padding-top: 0; }
+        .contact-direct span { display: block; font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); margin-bottom: 0.15em; }
+        .contact-direct a { font-size: var(--text-body); font-weight: 600; color: var(--color-heading); overflow-wrap: anywhere; }
+
+        @media (max-width: 860px) {
+            .contact-layout { grid-template-columns: 1fr; gap: 2.5em; }
+            .contact-side { padding-top: 0; }
+        }
+        /* Phones: the three choices share one row as equal segments, with shorter labels */
+        @media (max-width: 600px) {
+            .contact-intent-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.4em; }
+            .ci-long { display: none; }
+            .ci-short { display: inline; }
+            .contact-intent-options label { justify-content: center; padding: 0.6em 0.3em; font-size: var(--text-sm); }
+        }
     </style>
     <script type="application/ld+json">
     {
@@ -430,24 +383,38 @@
         <h1 class="contact-title">Get in touch</h1>
         <p class="contact-tagline">Open to full-time roles, contract work, and new clients - let's see if there's a fit.</p>
 
-        <div class="contact-intent-grid">
-            <div class="contact-intent-card" onclick="selectIntent('hiring', this)">
-                <div class="contact-intent-card-title">Hiring?</div>
-                <p class="contact-intent-card-desc">I'm open to full-time iOS and full-stack roles - remote or Detroit-based. Let's talk about what you're building and whether I'm the right fit.</p>
-                <span class="contact-intent-card-cta">I'm a hiring manager</span>
-            </div>
-            <div class="contact-intent-card" onclick="selectIntent('client', this)">
-                <div class="contact-intent-card-title">Need something built?</div>
-                <p class="contact-intent-card-desc">I build web platforms and iOS apps for small businesses - ordering, booking, client management, and more. Fast, with real clients already live. Let's see if what I've built fits what you need.</p>
-                <span class="contact-intent-card-cta">I'm a potential client</span>
-            </div>
-            <div class="contact-intent-card" onclick="selectIntent('nonprofit', this)">
-                <div class="contact-intent-card-title">Run a nonprofit?</div>
-                <p class="contact-intent-card-desc">Your team can use <a href="tally.html" onclick="event.stopPropagation()">Tally</a>'s full Premium plan free for a year to track staff and volunteer hours. I also take on one pro bono project at a time when I have room. Tell me what you need.</p>
-                <span class="contact-intent-card-cta">I'm with a nonprofit</span>
-            </div>
+        <div class="contact-layout">
+            <section class="contact-main" aria-labelledby="form-label">
+                <h2 class="contact-form-label" id="form-label">Send a message</h2>
+        <div id="form-success" class="form-success">
+            <p class="form-success-heading">Thanks, I'll be in touch.</p>
+            <p class="form-success-sub">I typically respond within a day or two.</p>
         </div>
-
+                <form id="contactForm" class="contact-form">
+                    <fieldset class="contact-intent">
+                        <legend>What's this about?</legend>
+                        <div class="contact-intent-options">
+                            <label><input type="radio" name="intent" value="hiring" /> <span class="ci-long">A full-time role</span><span class="ci-short">Full-time role</span></label>
+                            <label><input type="radio" name="intent" value="client" /> <span class="ci-long">Something to build</span><span class="ci-short">A project</span></label>
+                            <label><input type="radio" name="intent" value="nonprofit" /> <span class="ci-long">A nonprofit</span><span class="ci-short">Nonprofit</span></label>
+                        </div>
+                        <p class="contact-intent-note" data-intent="hiring" hidden>I'm open to full-time iOS and full-stack roles, remote or in Detroit. Tell me what you're building and the role.</p>
+                        <p class="contact-intent-note" data-intent="client" hidden>I build web platforms and iOS apps for small businesses: ordering, booking, client management and more, with real clients already live.</p>
+                        <p class="contact-intent-note" data-intent="nonprofit" hidden>Your team can use <a href="tally.html">Tally</a>'s full Premium plan free for a year to track staff and volunteer hours. I also take on one pro bono project at a time when I have room.</p>
+                    </fieldset>
+            <label for="name" class="sr-only">Your Name</label>
+            <input type="text" name="name" id="name" placeholder="Your Name" autocomplete="name" />
+            <label for="email" class="sr-only">Your Email</label>
+            <input type="email" name="email" id="email" placeholder="Your Email" autocomplete="email" required />
+            <label for="subject" class="sr-only">Subject</label>
+            <input type="text" name="subject" id="subject" placeholder="Subject" />
+            <label for="message" class="sr-only">Your Message</label>
+            <textarea name="message" id="message" placeholder="Your Message" rows="6" required></textarea>
+            <input type="hidden" name="inquiry_type" id="inquiry_type" value="" />
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" />
+            <input type="submit" value="Send Message" id="form-submit" />
+            <p id="form-error" class="form-error" aria-live="polite"></p>
+                </form>
         <div id="how-it-works" class="contact-hiw">
             <span class="contact-open-to-label">How it works</span>
             <ol class="contact-hiw-steps">
@@ -474,40 +441,21 @@
                 </li>
             </ol>
         </div>
+            </section>
 
-        <div class="contact-links">
-            <a href="https://www.linkedin.com/in/george-clinkscales/" class="button" target="_blank" rel="noopener noreferrer">LinkedIn <i class="icon"><svg class="icon-svg" width="0.875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#linkedin"></use></svg></i></a>
-            <a href="https://github.com/geoClink" class="button" target="_blank" rel="noopener noreferrer">GitHub <i class="icon"><svg class="icon-svg" width="0.9688em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#github"></use></svg></i></a>
-            <a href="mailto:GeorgeClinkscalesDev@proton.me" class="button">GeorgeClinkscalesDev@proton.me <i class="icon"><svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#envelope"></use></svg></i></a>
-        </div>
-
-        <span class="contact-form-label" id="form-label">Send a message</span>
-        <p class="contact-response-note">I typically respond within a day or two.</p>
-
+            <aside class="contact-side" aria-label="Other ways to reach me">
+                <ul class="contact-direct">
+                    <li><span>Email</span><a href="mailto:GeorgeClinkscalesDev@proton.me">GeorgeClinkscalesDev@proton.me</a></li>
+                    <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/george-clinkscales/" target="_blank" rel="noopener noreferrer">george-clinkscales ↗</a></li>
+                    <li><span>GitHub</span><a href="https://github.com/geoClink" target="_blank" rel="noopener noreferrer">geoClink ↗</a></li>
+                </ul>
+                <p class="contact-response-note">I usually reply within a day or two.</p>
         <blockquote class="contact-testimonial">
             <p>"George is fast, knowledgeable, proactive, and always willing to dig deeper than what's immediately in front of him. A fantastic fit for any fast-growing company looking for a team that truly takes ownership and delivers results."</p>
             <footer>- LaShelle McClaster (Lola), Founder, Tripsetta</footer>
         </blockquote>
-
-        <div id="form-success" class="form-success">
-            <p class="form-success-heading">Thanks, I'll be in touch.</p>
-            <p class="form-success-sub">I typically respond within a day or two.</p>
+            </aside>
         </div>
-
-        <form id="contactForm" class="contact-form">
-            <label for="name" class="sr-only">Your Name</label>
-            <input type="text" name="name" id="name" placeholder="Your Name" autocomplete="name" />
-            <label for="email" class="sr-only">Your Email</label>
-            <input type="email" name="email" id="email" placeholder="Your Email" autocomplete="email" required />
-            <label for="subject" class="sr-only">Subject</label>
-            <input type="text" name="subject" id="subject" placeholder="Subject" />
-            <label for="message" class="sr-only">Your Message</label>
-            <textarea name="message" id="message" placeholder="Your Message" rows="6" required></textarea>
-            <input type="hidden" name="inquiry_type" id="inquiry_type" value="" />
-            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" />
-            <input type="submit" value="Send Message" id="form-submit" />
-            <p id="form-error" class="form-error" aria-live="polite"></p>
-        </form>
 
     </div>
 
@@ -548,26 +496,25 @@
 
     <script>
         // Track intent card selection
-        function selectIntent(type, el) {
-            document.querySelectorAll('.contact-intent-card').forEach(function(c) {
-                c.classList.remove('selected');
+        // "What's this about?" sets the inquiry type, a default subject, the heading and the matching note
+        document.querySelectorAll('.contact-intent input[name="intent"]').forEach(function(radio) {
+            radio.addEventListener('change', function() {
+                const type = radio.value;
+                document.getElementById('inquiry_type').value = type;
+                if (typeof gtag === 'function') {
+                    gtag('event', 'intent_select', { label: type, page: 'contact' });
+                }
+                const subject = document.getElementById('subject');
+                const defaults = ['', 'Full-time role inquiry', 'Build inquiry', 'Nonprofit inquiry'];
+                if (defaults.includes(subject.value)) {
+                    subject.value = type === 'hiring' ? 'Full-time role inquiry' : type === 'nonprofit' ? 'Nonprofit inquiry' : 'Build inquiry';
+                }
+                document.getElementById('form-label').textContent = type === 'hiring' ? 'Tell me about the role' : type === 'nonprofit' ? 'Tell me about your nonprofit' : 'Tell me about your business';
+                document.querySelectorAll('.contact-intent-note').forEach(function(n) { n.hidden = n.dataset.intent !== type; });
+                const hiw = document.getElementById('how-it-works');
+                if (hiw) hiw.classList.toggle('visible', type === 'client');
             });
-            el.classList.add('selected');
-            document.getElementById('inquiry_type').value = type;
-            if (typeof gtag === 'function') {
-                gtag('event', 'intent_select', { label: type, page: 'contact' });
-            }
-            document.getElementById('subject').value = type === 'hiring' ? 'Full-time role inquiry' : type === 'nonprofit' ? 'Nonprofit inquiry' : 'Build inquiry';
-            const label = document.getElementById('form-label');
-            label.textContent = type === 'hiring' ? 'Tell me about the role' : type === 'nonprofit' ? 'Tell me about your nonprofit' : 'Tell me about your business';
-            const hiw = document.getElementById('how-it-works');
-            if (hiw) hiw.classList.toggle('visible', type === 'client');
-            const scrollTarget = (type === 'client' && hiw) ? hiw : document.getElementById('contactForm');
-            const headerHeight = document.getElementById('header')?.offsetHeight || 70;
-            const top = scrollTarget.getBoundingClientRect().top + window.pageYOffset - headerHeight - 16;
-            window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-            setTimeout(function() { document.getElementById('name').focus(); }, 500);
-        }
+        });
 
         function sanitize(value, maxLength) {
             return value
@@ -639,7 +586,6 @@
                     setTimeout(() => {
                         form.style.display = 'none';
                         document.querySelector('.contact-form-label').style.display = 'none';
-                        document.querySelector('.contact-intent-grid').style.display = 'none';
                         const hiwEl = document.getElementById('how-it-works');
                         if (hiwEl) hiwEl.style.display = 'none';
                         successMsg.style.display = 'block';
