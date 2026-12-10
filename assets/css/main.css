@@ -3999,6 +3999,8 @@ a:hover { text-decoration-color: currentColor; }
 /* iPhone mockup — frame comes from box-shadow rings, not padding */
 .phone-mockup {
     width: 280px;
+    /* Scale of the fixed-px frame rings and side buttons: 1 suits ~240-280px phones; small phones set less. */
+    --ring: 1;
     background: #111113;
     /* Corners, frame and buttons are percentages so the bezel keeps its shape at any size
        (15% of the width across, 7% of the height down: an iPhone corner). */
@@ -4012,11 +4014,11 @@ a:hover { text-decoration-color: currentColor; }
         /* glass edge highlight */
         inset 0 0 0 1px rgba(255,255,255,0.1),
         /* titanium bright edge */
-        0 0 0 1.5px #5c5c61,
+        0 0 0 calc(1.5px * var(--ring)) #5c5c61,
         /* dark body gap */
-        0 0 0 3.5px #111113,
+        0 0 0 calc(3.5px * var(--ring)) #111113,
         /* outer titanium band */
-        0 0 0 5px #3e3e43,
+        0 0 0 calc(5px * var(--ring)) #3e3e43,
         /* subtle drop shadow */
         0 8px 24px rgba(0,0,0,0.18);
 }
@@ -4033,9 +4035,9 @@ a:hover { text-decoration-color: currentColor; }
 .phone-mockup::before {
     content: '';
     position: absolute;
-    right: -8px;
+    right: calc(-8px * var(--ring));
     top: 24%;
-    width: 4px;
+    width: calc(4px * var(--ring));
     height: 9.5%;
     background: #4a4a50;
     border-radius: 0 3px 3px 0;
@@ -4045,9 +4047,9 @@ a:hover { text-decoration-color: currentColor; }
 /* Left side buttons: mute switch */
 .phone-btns-left {
     position: absolute;
-    left: -8px;
+    left: calc(-8px * var(--ring));
     top: 15%;
-    width: 4px;
+    width: calc(4px * var(--ring));
     height: 1.65%;
     background: #4a4a50;
     border-radius: 3px 0 0 3px;
@@ -4060,7 +4062,7 @@ a:hover { text-decoration-color: currentColor; }
     position: absolute;
     top: 280%;
     left: 0;
-    width: 4px;
+    width: 100%;
     height: 340%;
     background: #4a4a50;
     border-radius: 3px 0 0 3px;
@@ -4072,7 +4074,7 @@ a:hover { text-decoration-color: currentColor; }
     position: absolute;
     top: 720%;
     left: 0;
-    width: 4px;
+    width: 100%;
     height: 340%;
     background: #4a4a50;
     border-radius: 3px 0 0 3px;
@@ -4091,6 +4093,31 @@ a:hover { text-decoration-color: currentColor; }
     border-radius: var(--radius-md);
     z-index: 10;
     pointer-events: none;
+}
+
+/* Android variant (.phone-mockup.is-android): same frame, squarer corners, power and volume on the right only,
+   punch-hole camera. Markup is the same; .phone-btns-left becomes the right-side volume rocker. */
+.phone-mockup.is-android { border-radius: 11% / 5%; }
+.phone-mockup.is-android .phone-screen-static { border-radius: 9.5% / 4.3%; }
+.phone-mockup.is-android::before { top: 19%; height: 6.5%; }
+.phone-mockup.is-android .phone-btns-left {
+    left: auto;
+    right: calc(-8px * var(--ring));
+    top: 28%;
+    height: 12%;
+    border-radius: 0 3px 3px 0;
+}
+.phone-mockup.is-android .phone-btns-left::before,
+.phone-mockup.is-android .phone-btns-left::after { display: none; }
+/* div. raises specificity over the cover and gallery rules that hide the iPhone island */
+div.phone-mockup.is-android::after {
+    display: block;
+    top: var(--cam-top, 2.5%);
+    width: 3.6%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #111113;
 }
 
 /* Static image phone screen — no status bar row, height driven by image */

@@ -1016,9 +1016,9 @@ p.ipad-item-label {
 /* Lead figure with two phone screenshots side by side */
 .case-lead--phones { display: flex; justify-content: center; gap: 1em; }
 .case-lead--phones { gap: 1.5em; padding: 6px 0; }
-.case-lead--phones .phone-mockup { width: calc(50% - 0.75em); max-width: 200px; }
+.case-lead--phones .phone-mockup { width: calc(50% - 0.75em); max-width: 200px; --ring: 0.5; }
 .case-lead--phones .phone-mockup::after { display: none; }
 .case-lead--phones .phone-screen-static img { border: 0; border-radius: 0; box-shadow: none; }
 /* Three phones on a case-study cover, same shared bezel */
 .case-lead--phones.is-three { gap: 1.25em; }
-.case-lead--phones.is-three .phone-mockup { width: calc(33.333% - 0.9em); max-width: 190px; }
+.case-lead--phones.is-three .phone-mockup { width: calc(33.333% - 0.9em); max-width: 190px; --ring: 0.4; }
