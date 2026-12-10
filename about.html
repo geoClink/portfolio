@@ -179,6 +179,17 @@
             transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important;
         }
 
+        /* Buttons under the tagline, same place as the resume page: View my work is the filled main button, matching the home page hero */
+        .about-actions { display: flex; flex-wrap: wrap; gap: 0.75em; margin: 0 0 2em; }
+        .about-actions .about-btn { margin-top: 0 !important; box-sizing: border-box; height: 44px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+        .about-btn.is-primary,
+        .about-btn.is-primary:hover {
+            background: var(--color-heading) !important;
+            color: var(--color-on-dark) !important;
+            box-shadow: none !important;
+        }
+        .about-btn.is-primary:hover { opacity: 0.85; }
+
         .about-btn:hover {
             background: var(--color-heading) !important;
             color: var(--color-on-dark) !important;
@@ -452,6 +463,10 @@
 
         <h1 class="about-title">About Me</h1>
         <p class="about-tagline">Engineer in Detroit. I came for a weekend and stayed.</p>
+        <div class="about-actions">
+            <a href="case-studies.html" class="button about-btn is-primary">View my work</a>
+            <a href="assets/docs/Resume_George_Clinkscales.pdf?v=2026-12-09l" class="button about-btn" target="_blank" rel="noopener noreferrer">Download resume ↗</a>
+        </div>
         <img src="assets/images/site/myself.webp" alt="George Clinkscales Jr." class="about-avatar" width="800" height="1199" />
 
         <section class="about-section">
@@ -514,8 +529,6 @@
                         </figure>
                     </div>
                     </div>
-                    <a href="assets/docs/Resume_George_Clinkscales.pdf?v=2026-12-09l" class="button about-btn" target="_blank" rel="noopener noreferrer">Download resume ↗</a>
-                    <a href="case-studies.html" class="button about-btn">View my work</a>
             </div>
         </section>
 

@@ -1695,3 +1695,19 @@ body::before {
     .hero-butter-wrap::before { display: none; }
 }
 
+
+/* Home app cards: the two main actions share a row; the website is a quieter text link below */
+.feature-site-link { display: inline-block; margin-top: 0.9em; }
+.feature-site-link,
+.feature-site-link:link,
+.feature-site-link:visited {
+    font-weight: 600;
+    color: var(--tally-ink);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--tally-accent) 50%, transparent);
+    text-underline-offset: 0.2em;
+}
+.feature-site-link:hover { text-decoration-color: var(--tally-accent); }
+@media (max-width: 480px) {
+    .feature-site-link { display: block; text-align: center; }
+}

@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-09l" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-09m" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-09o" />
     <style>
         :root { --case-accent: #1f5c46; }
         .screenshot-scroll-track { display: flex; gap: 1.8em; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 1em 0.5em 1.5em; margin: 0 -0.5em 1.5em; scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
@@ -30,8 +30,26 @@
         .screenshot-scroll-item { flex: 0 0 auto; width: 260px; scroll-snap-align: start; }
         .screenshot-scroll-item p { font-size: 0.75em; color: var(--color-text-muted); margin-top: 0.65em; text-align: center; font-style: italic; line-height: 1.4; }
         .screenshot-bezel { max-width: 100% !important; }
-        .sa-demo { display: flex; justify-content: center; margin: 1em 0 0.5em; }
-        .sa-demo .phone-mockup { width: 260px; }
+        /* Demo: the video with chapter buttons beside it (same pattern as the Stamped case study) */
+        .sa-demo { display: grid; grid-template-columns: auto minmax(0, 300px); justify-content: center; gap: 2em; align-items: center; margin: 1.25em 0 0.5em;
+            padding: 1.5em; border-radius: 20px; border: 1px solid var(--color-border);
+            background: radial-gradient(70% 70% at 80% 30%, rgba(31, 92, 70, 0.12), transparent 70%), var(--color-surface); }
+        .sa-demo .phone-mockup { width: 260px; max-width: 100%; }
+        .sa-demo-chapters { display: flex; flex-direction: column; gap: 0.4em; }
+        .sa-demo-chapters button { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; text-align: left; font: inherit; color: inherit;
+            padding: 0.7em 1em; border-radius: var(--radius-lg); border: 1px solid transparent; transition: background 0.2s ease, border-color 0.2s ease; }
+        .sa-demo-chapters button:hover { background: rgba(255, 255, 255, 0.6); }
+        .sa-demo-chapters button:focus-visible { outline: 2px solid var(--case-accent); outline-offset: 2px; }
+        .sa-demo-chapters button[aria-current="true"] { background: var(--color-bg); border-color: var(--color-border); box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.25); }
+        .sa-demo-chapters strong { display: block; font-size: 0.92em; color: var(--color-heading); }
+        .sa-demo-chapters span { display: block; font-size: var(--text-sm); line-height: 1.45; color: var(--color-text-muted); margin-top: 0.2em; }
+        .sa-demo-chapters .sa-demo-time { display: inline; font-size: var(--text-sm); font-weight: 600; color: var(--case-accent); margin: 0 0 0 0.4em; }
+        @media (max-width: 600px) {
+            .sa-demo { grid-template-columns: 1fr; justify-items: center; padding: 1em; gap: 1em; }
+            .sa-demo-chapters { flex-direction: row; overflow-x: auto; scrollbar-width: none; gap: 0.35em; max-width: 100%; justify-self: stretch; }
+            .sa-demo-chapters button { flex: 0 0 auto; width: auto; padding: 0.55em 0.9em; border-radius: var(--radius-pill); }
+            .sa-demo-chapters span:not(.sa-demo-time) { display: none; }
+        }
         /* The Android screenshots and demo video crop the clock to the very edge, so the screen's rounded corner clipped it:
            inset them a little on the app's own background colour. */
         .phone-screen-static:has(> img), .phone-screen-static:has(> video) { background: #f3f4ef; padding: 3% 3% 0; }
@@ -161,6 +179,13 @@
             <p>A 42-second run through the shopper side: signing up, the next trip, the volunteer arriving, the trip done and a message thread. Recorded on an Android phone; the names, photos and stores are sample data.</p>
             <div class="sa-demo">
                 <div class="phone-mockup is-android"><div class="phone-btns-left"></div><div class="phone-screen-static"><video src="assets/videos/shopalong/shopalong-demo.mp4" poster="assets/videos/shopalong/shopalong-demo.jpg" width="1080" height="2400" controls muted playsinline preload="none" aria-label="ShopAlong demo: the shopper side of the app"></video></div></div>
+                <div class="sa-demo-chapters" aria-label="Video chapters">
+                    <button type="button" data-time="0" aria-current="true"><strong>Sign up<span class="sa-demo-time">0:00</span></strong><span>Phone number and a texted code. No password to remember.</span></button>
+                    <button type="button" data-time="18" aria-current="false"><strong>The next trip<span class="sa-demo-time">0:18</span></strong><span>Who is coming, when and which store, plus every trip coming up.</span></button>
+                    <button type="button" data-time="26" aria-current="false"><strong>The volunteer arrives<span class="sa-demo-time">0:26</span></strong><span>They check in at the door, and family can see the trip live.</span></button>
+                    <button type="button" data-time="32" aria-current="false"><strong>Trip done<span class="sa-demo-time">0:32</span></strong><span>Home again, with a quick way to say thank you.</span></button>
+                    <button type="button" data-time="36" aria-current="false"><strong>Messages<span class="sa-demo-time">0:36</span></strong><span>One-tap replies and Speak, for anyone who would rather not type.</span></button>
+                </div>
             </div>
         </div>
 
@@ -264,6 +289,27 @@
 
     <script src="assets/js/main.js?v=2026-11-23"></script>
     <script src="assets/js/case-toc.js" defer></script>
+    <script>
+    // Chapter buttons jump the demo video to their start time and follow along as it plays.
+    document.querySelectorAll('.sa-demo').forEach((demo) => {
+        const video = demo.querySelector('video');
+        const chapters = Array.from(demo.querySelectorAll('.sa-demo-chapters button'));
+        // Safari ignores a jump before the video has loaded its metadata, so wait for it.
+        const seek = (t) => {
+            const go = () => { video.currentTime = t; video.play().catch(() => {}); };
+            if (video.readyState >= 1) { go(); return; }
+            video.addEventListener('loadedmetadata', go, { once: true });
+            video.play().catch(() => {}); // starts loading even when preload is none
+        };
+        chapters.forEach((button) => button.addEventListener('click', () => {
+            seek(Number(button.dataset.time));
+        }));
+        video.addEventListener('timeupdate', () => {
+            const current = chapters.filter((b) => Number(b.dataset.time) <= video.currentTime).pop();
+            chapters.forEach((b) => b.setAttribute('aria-current', b === current ? 'true' : 'false'));
+        });
+    });
+    </script>
     <!-- GoatCounter: cookie-free page counts, no banner needed -->
     <script data-goatcounter="https://georgeclinkscales.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

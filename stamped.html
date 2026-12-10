@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-09l" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-09m" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-09o" />
     <style>
         :root { --case-accent: #E8621A; }
 
@@ -309,7 +309,7 @@
         </div>
 
         <div class="case-links">
-            <a href="stamped-app.html" class="button" style="align-self:flex-end;">App website</a>
+            <a href="stamped-app.html" class="button">Visit the app website&nbsp;<span aria-hidden="true">&rarr;</span></a>
             <a href="https://apps.apple.com/us/app/stamped-a-city-passport/id6759680336?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer"><img src="assets/images/site/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" width="108" height="36" class="u-block"></a>
             <a href="https://apps.apple.com/us/app/stamped-a-city-passport/id6759680336?platform=mac&amp;pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer"><img src="assets/images/site/Download_on_the_Mac_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the Mac App Store" width="141" height="36" class="u-block"></a>
         </div>
@@ -1102,13 +1102,19 @@
             loadVideo();
         }
 
+        // Safari ignores a jump before the video has loaded its metadata, so wait for it.
+        const seek = (t) => {
+            const go = () => { video.currentTime = t; video.play().catch(() => {}); };
+            if (video.readyState >= 1) { go(); return; }
+            video.addEventListener('loadedmetadata', go, { once: true });
+            video.play().catch(() => {}); // starts loading even when preload is none
+        };
         // Chapter buttons jump the video to their start time.
         const chapters = Array.from(demo.querySelectorAll('.stamped-demo-chapters button'));
         chapters.forEach((button) => {
             button.addEventListener('click', () => {
                 loadVideo();
-                video.currentTime = Number(button.dataset.time);
-                video.play().catch(() => {});
+                seek(Number(button.dataset.time));
             });
         });
 
