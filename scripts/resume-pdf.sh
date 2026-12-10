@@ -19,8 +19,8 @@ trap 'kill $SERVER 2>/dev/null || true' EXIT
 for _ in $(seq 50); do curl -s -o /dev/null "http://127.0.0.1:$PORT/resume.html" && break; sleep 0.1; done
 
 TMP="$(mktemp -t resume).pdf"
-"$CHROME" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="$TMP" \
-  "http://127.0.0.1:$PORT/resume.html?build=$(date +%s)" >/dev/null 2>&1
+# Tagged PDF via DevTools: Chrome's --print-to-pdf output is untagged and parses badly in resume screeners (ATS).
+CHROME="$CHROME" node "$ROOT/scripts/print-pdf.mjs" "http://127.0.0.1:$PORT/resume.html?build=$(date +%s)" "$TMP"
 [ -s "$TMP" ] || { echo "Chrome produced no PDF"; exit 1; }
 mv "$TMP" "$PDF"
 
