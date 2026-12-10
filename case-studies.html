@@ -535,12 +535,24 @@
             box-shadow: none;
         }
         #main .cs-cta:hover { background: #333; color: var(--color-on-dark); }
+        /* Website links: dark text with an accent underline, the same look as every other site link */
         #main .cs-cta-secondary {
             background: transparent;
             color: var(--color-heading);
-            box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.18);
+            box-shadow: none;
+            padding-left: 0.3em;
+            padding-right: 0.3em;
+            text-decoration: underline;
+            text-decoration-color: color-mix(in srgb, #2F6BFF 55%, transparent);
+            text-underline-offset: 0.2em;
+            transition: text-decoration-color 0.2s ease;
         }
-        #main .cs-cta-secondary:hover { background: rgba(0, 0, 0, 0.05); color: var(--color-heading); }
+        #main .cs-cta-secondary:hover { background: transparent; color: var(--color-heading); text-decoration-color: #2F6BFF; }
+        /* Text sits on the button's bottom edge, like the case study pages */
+        #main .cs-card-btns .cs-cta-secondary { align-self: flex-end; padding-top: 0; padding-bottom: 0; line-height: 1.2; }
+        #main .cs-card-btns > .cs-store, #main .cs-card-btns > .cs-card-badges { align-self: flex-end; }
+        #main .cs-card-badges { align-items: flex-end; }
+        #main .cs-store { line-height: 1.2; padding-bottom: 0; align-items: flex-end; }
         .cs-card-badges { flex-wrap: wrap; gap: 0.25em 1.1em; padding-top: 0; margin-left: 0.4em; }
         .cs-card-btns > .cs-store { margin-left: 0.4em; }
         .cs-store {
@@ -726,6 +738,7 @@
                         <div class="cs-card-btns">
                             <a href="stamped.html" class="cs-cta">Case study</a>
                             <a class="cs-store" href="https://apps.apple.com/us/app/stamped-a-city-passport/id6759680336?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><svg class="icon-svg" width="0.875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#app-store-ios"></use></svg>App Store</a>
+                            <a class="cs-store" href="https://apps.apple.com/us/app/stamped-a-city-passport/id6759680336?platform=mac&amp;pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the Mac App Store"><svg class="icon-svg" width="0.75em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#apple"></use></svg>Mac App Store</a>
                         </div>
                     </div>
                     <div class="cs-card-shot cs-card-phones" aria-hidden="true"><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/v218-06-then-now-map.webp" alt="" width="600" height="1303" loading="lazy" decoding="async" /></div></div><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/v218-05-then-viewer.webp" alt="" width="600" height="1303" loading="lazy" decoding="async" /></div></div><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/v218-07-time-walk.webp" alt="" width="600" height="1303" loading="lazy" decoding="async" /></div></div></div>
@@ -756,7 +769,7 @@
                         <p class="cs-card-desc">Direct booking site for a Michigan lakefront resort with motel rooms and weekly cottages: Stripe deposits, automated emails and a no-code admin dashboard, so they skip OTA commissions.</p>
                         <div class="cs-card-btns">
                             <a href="inn-co.html" class="cs-cta">Case study</a>
-                            <a href="https://crystallakeresortmi.com" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">View site ↗</a>
+                            <a href="https://crystallakeresortmi.com" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">Visit live site ↗</a>
                         </div>
                     </div>
                     <img src="assets/images/crystal-lake/card-hero-640w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="640" height="400" />
@@ -768,7 +781,7 @@
                         <p class="cs-card-desc">6-page marketing site for a Troy, MI fastener inspection company. Launched with 100/100 Lighthouse across all four categories, no framework, delivered in five days.</p>
                         <div class="cs-card-btns">
                             <a href="sort-tek.html" class="cs-cta">Case study</a>
-                            <a href="https://www.sort-tek.com" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">View site ↗</a>
+                            <a href="https://www.sort-tek.com" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">Visit live site ↗</a>
                         </div>
                     </div>
                     <img src="assets/images/sort-tek/card-hero-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />
@@ -792,7 +805,7 @@
                         <p class="cs-card-desc">Booking site for a Michigan energy healing and acupuncture practice, with Stripe checkout, gift cards, tiered refunds and a no-code owner dashboard.</p>
                         <div class="cs-card-btns">
                             <a href="wellness-co.html" class="cs-cta">Case study</a>
-                            <a href="https://whitebearharmonics.com" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">View site ↗</a>
+                            <a href="https://whitebearharmonics.com" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">Visit live site ↗</a>
                         </div>
                     </div>
                     <img src="assets/images/thewellnessco/card-hero-640w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="640" height="400" />
@@ -804,7 +817,7 @@
                         <p class="cs-card-desc">Stats for a school basketball team. Reads the paper stat sheet from a photo with AI, keeps working offline at the gym, and gives every player a progress page and families a year-end report. Full-stack web app with tests and a public demo.</p>
                         <div class="cs-card-btns">
                             <a href="hoops-stats.html" class="cs-cta">Case study</a>
-                            <a href="https://hoops-stats-hazel.vercel.app/?demo" target="_blank" rel="noopener noreferrer">Try the demo</a>
+                            <a href="https://hoops-stats-hazel.vercel.app/?demo" class="cs-cta cs-cta-secondary" target="_blank" rel="noopener noreferrer">Try the demo ↗</a>
                         </div>
                     </div>
                     <img src="assets/images/hoops-stats/card-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />
@@ -880,7 +893,7 @@
                         <p class="cs-card-desc">Brand landing page pitched to a craft hemp beverage company and built in 5 days, with a Three.js 3D product viewer, brutalist zine design, and dual-audience forms. The project didn't move forward.</p>
                         <div class="cs-card-btns">
                             <a href="beverage-co.html" class="cs-cta">Case study</a>
-                            <a href="https://beverage-webpage.vercel.app" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">View site ↗</a>
+                            <a href="https://beverage-webpage.vercel.app" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">Visit live site ↗</a>
                         </div>
                     </div>
                     <img src="assets/images/beverageco/card-panel-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />
