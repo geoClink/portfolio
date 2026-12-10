@@ -20,8 +20,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-09j" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-09h" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-09l" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-09l" />
     <style>
         :root { --case-accent: #1f5c46; }
         .screenshot-scroll-track { display: flex; gap: 1.8em; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 1em 0.5em 1.5em; margin: 0 -0.5em 1.5em; scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
@@ -32,6 +32,9 @@
         .screenshot-bezel { max-width: 100% !important; }
         .sa-demo { display: flex; justify-content: center; margin: 1em 0 0.5em; }
         .sa-demo .phone-mockup { width: 260px; }
+        /* The Android screenshots and demo video crop the clock to the very edge, so the screen's rounded corner clipped it:
+           inset them a little on the app's own background colour. */
+        .phone-screen-static:has(> img), .phone-screen-static:has(> video) { background: #f3f4ef; padding: 3% 3% 0; }
         .sa-demo video { width: 100%; height: 100%; object-fit: cover; display: block; }
     </style>
     <script type="application/ld+json">
@@ -102,9 +105,9 @@
         </div>
         </div>
         <figure class="case-lead case-lead--phones is-three">
-            <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/shopalong/next-trip.webp" alt="ShopAlong home: your next trip" width="600" height="1333" decoding="async" /></div></div>
-            <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/shopalong/shopping-now.webp" alt="ShopAlong trip in progress" width="600" height="1333" decoding="async" /></div></div>
-            <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/shopalong/messages.webp" alt="ShopAlong messages" width="600" height="1333" decoding="async" /></div></div>
+            <div class="phone-mockup is-android"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/shopalong/next-trip.webp" alt="ShopAlong home: your next trip" width="600" height="1333" decoding="async" /></div></div>
+            <div class="phone-mockup is-android"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/shopalong/shopping-now.webp" alt="ShopAlong trip in progress" width="600" height="1333" decoding="async" /></div></div>
+            <div class="phone-mockup is-android"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/shopalong/messages.webp" alt="ShopAlong messages" width="600" height="1333" decoding="async" /></div></div>
         </figure>
         </div>
 
@@ -157,7 +160,7 @@
             <h3>See it work</h3>
             <p>A 42-second run through the shopper side: signing up, the next trip, the volunteer arriving, the trip done and a message thread. Recorded on an Android phone; the names, photos and stores are sample data.</p>
             <div class="sa-demo">
-                <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><video src="assets/videos/shopalong/shopalong-demo.mp4" poster="assets/videos/shopalong/shopalong-demo.jpg" width="1080" height="2400" controls muted playsinline preload="none" aria-label="ShopAlong demo: the shopper side of the app"></video></div></div>
+                <div class="phone-mockup is-android"><div class="phone-btns-left"></div><div class="phone-screen-static"><video src="assets/videos/shopalong/shopalong-demo.mp4" poster="assets/videos/shopalong/shopalong-demo.jpg" width="1080" height="2400" controls muted playsinline preload="none" aria-label="ShopAlong demo: the shopper side of the app"></video></div></div>
             </div>
         </div>
 
@@ -165,27 +168,27 @@
             <h3>Screens</h3>
             <div class="screenshot-scroll-track">
                 <div class="screenshot-scroll-item">
-                    <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/shopalong/welcome.webp" alt="Welcome screen: get help with your grocery shopping from the same friendly volunteer every week" width="600" height="1333" decoding="async" /></div></div>
+                    <div class="phone-mockup is-android"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/shopalong/welcome.webp" alt="Welcome screen: get help with your grocery shopping from the same friendly volunteer every week" width="600" height="1333" decoding="async" /></div></div>
                     <p>Welcome</p>
                 </div>
                 <div class="screenshot-scroll-item">
-                    <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/shopalong/next-trip.webp" alt="Home: your next trip, with the volunteer, time and store" width="600" height="1333" decoding="async" /></div></div>
+                    <div class="phone-mockup is-android"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/shopalong/next-trip.webp" alt="Home: your next trip, with the volunteer, time and store" width="600" height="1333" decoding="async" /></div></div>
                     <p>Your next trip</p>
                 </div>
                 <div class="screenshot-scroll-item">
-                    <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/shopalong/your-trips.webp" alt="Trips tab: coming up and past trips, and Ask for an extra trip" width="600" height="1333" decoding="async" /></div></div>
+                    <div class="phone-mockup is-android"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/shopalong/your-trips.webp" alt="Trips tab: coming up and past trips, and Ask for an extra trip" width="600" height="1333" decoding="async" /></div></div>
                     <p>Your trips</p>
                 </div>
                 <div class="screenshot-scroll-item">
-                    <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/shopalong/shopping-now.webp" alt="Trip in progress: volunteer checked in, family can see it, Report a problem" width="600" height="1333" decoding="async" /></div></div>
+                    <div class="phone-mockup is-android"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/shopalong/shopping-now.webp" alt="Trip in progress: volunteer checked in, family can see it, Report a problem" width="600" height="1333" decoding="async" /></div></div>
                     <p>Shopping now</p>
                 </div>
                 <div class="screenshot-scroll-item">
-                    <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/shopalong/trip-done.webp" alt="Trip done, with Say thank you to Jordan" width="600" height="1333" decoding="async" /></div></div>
+                    <div class="phone-mockup is-android"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/shopalong/trip-done.webp" alt="Trip done, with Say thank you to Jordan" width="600" height="1333" decoding="async" /></div></div>
                     <p>Trip done</p>
                 </div>
                 <div class="screenshot-scroll-item">
-                    <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/shopalong/messages.webp" alt="Messages: quick replies, Speak button and a large text field" width="600" height="1333" decoding="async" /></div></div>
+                    <div class="phone-mockup is-android"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/shopalong/messages.webp" alt="Messages: quick replies, Speak button and a large text field" width="600" height="1333" decoding="async" /></div></div>
                     <p>Messages</p>
                 </div>
             </div>

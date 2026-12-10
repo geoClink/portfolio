@@ -20,8 +20,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-09j" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-09h" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-09l" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-09l" />
     <style>
         :root { --case-accent: #4361EE; }
         .screenshot-scroll-track { display: flex; gap: 1.8em; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 1em 0 1.5em; scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
@@ -31,9 +31,8 @@
         .screenshot-scroll-item { flex: 0 0 auto; width: 260px; scroll-snap-align: start; }
         .screenshot-scroll-item p { font-size: 0.75em; color: var(--color-text-muted); margin-top: 0.65em; text-align: center; font-style: italic; line-height: 1.4; }
         .screenshot-bezel { max-width: 100% !important; }
-        /* Android variant of .phone-mockup: buttons on the right only, a punch-hole camera in a status strip (the captures have none) */
-        .phone-mockup.is-android::before { top: 110px; height: 40px; box-shadow: 0 58px 0 #4a4a50; }
-        .screenshot-scroll-item .phone-mockup.is-android::after { display: block; top: 12px; width: 9px; height: 9px; border-radius: 50%; background: #111113; }
+        /* Shared .phone-mockup.is-android bezel; these captures have no status bar, so add a strip for the camera */
+        .phone-mockup.is-android { --cam-top: 12px; }
         .phone-mockup.is-android .phone-screen-static { overflow: hidden; padding-top: 22px; background: #f8fafb; }
         /* Gallery link: same look as the Web App link, inset to line up with the first phone in the track */
         .case-links.tally-gallery-cta { margin: 0.25em 0 0; padding-left: calc(2rem + 1.8em); }
@@ -410,6 +409,7 @@
             <div class="screenshot-scroll-track">
                 <div class="screenshot-scroll-item">
                     <div class="phone-mockup is-android">
+                        <div class="phone-btns-left"></div>
                         <div class="phone-screen-static">
                             <img class="u-img-fluid" src="assets/images/tallyios/app/android-dashboard-119.webp" alt="The Android dashboard on a Monday: 6 hours 32 minutes today across 2 clients, a prompt to invoice Acme Corp, and estimated earnings" loading="lazy" width="520" height="1126">
                         </div>
@@ -418,6 +418,7 @@
                 </div>
                 <div class="screenshot-scroll-item">
                     <div class="phone-mockup is-android">
+                        <div class="phone-btns-left"></div>
                         <div class="phone-screen-static">
                             <img class="u-img-fluid" src="assets/images/tallyios/app/android-timer-119.webp" alt="The Android timer running for Blue Sky Studio at 2 hours 47 minutes, with Pause, Stop and the task note" loading="lazy" width="520" height="1126">
                         </div>
@@ -426,6 +427,7 @@
                 </div>
                 <div class="screenshot-scroll-item">
                     <div class="phone-mockup is-android">
+                        <div class="phone-btns-left"></div>
                         <div class="phone-screen-static">
                             <img class="u-img-fluid" src="assets/images/tallyios/app/android-activity-119.webp" alt="The Android Activity calendar for November 2026, with hours on each day and a total for each week" loading="lazy" width="520" height="1126">
                         </div>
@@ -434,6 +436,7 @@
                 </div>
                 <div class="screenshot-scroll-item">
                     <div class="phone-mockup is-android">
+                        <div class="phone-btns-left"></div>
                         <div class="phone-screen-static">
                             <img class="u-img-fluid" src="assets/images/tallyios/app/android-reports-119.webp" alt="Android Reports for this week: 6 hours 32 minutes and $590.85, by client" loading="lazy" width="520" height="1126">
                         </div>
@@ -442,6 +445,7 @@
                 </div>
                 <div class="screenshot-scroll-item">
                     <div class="phone-mockup is-android">
+                        <div class="phone-btns-left"></div>
                         <div class="phone-screen-static">
                             <img class="u-img-fluid" src="assets/images/tallyios/app/android-team-119.webp" alt="The Android team view for Design Team: timesheets, 11 hours 32 minutes this week across 3 members" loading="lazy" width="520" height="1126">
                         </div>
