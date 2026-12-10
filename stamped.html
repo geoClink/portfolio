@@ -118,10 +118,9 @@
         .stamped-timeline { list-style: none; margin: 1em 0 0; padding: 0; border-left: 2px solid var(--case-accent); }
         .stamped-timeline li { margin: 0 0 0.6em; padding-left: 1em; }
         .stamped-timeline a, .stamped-timeline .tl-version { text-decoration: none; display: inline-block; min-width: 7.5em; }
-        .stamped-new-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75em; margin-top: 1.25em; }
-        .stamped-new-item { background: var(--color-surface); border-radius: var(--radius-md); border-left: 3px solid var(--case-accent); padding: 1.1em 1.2em; }
-        /* An odd card out at the end of a two-column grid spans the full row */
-        .stamped-new-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+        /* Release notes: a plain two-column list with hairlines, not boxed cards */
+        .stamped-new-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4em 2.25em; margin-top: 1.25em; }
+        .stamped-new-item { border-top: 1px solid var(--color-border); padding-top: 0.9em; }
         .case-section .stamped-new-item h4 { font-size: var(--text-base); margin: 0 0 0.35em; }
         .case-section .stamped-new-item p { font-size: var(--text-base); line-height: 1.65; color: var(--color-text-muted); margin: 0; }
         /* "Coming in 2.9" label on a section for a version that isn't out yet */
@@ -551,7 +550,7 @@
             </div>
             <div class="stamped-new-grid">
                 <div class="stamped-new-item">
-                    <h4>Guided City Tour</h4>
+                    <h4>Guided city tour</h4>
                     <p>The camera flies between every landmark in a city on its own, with Ticketmaster events on the cards.</p>
                 </div>
                 <div class="stamped-new-item">
@@ -580,19 +579,19 @@
             </div>
             <div class="stamped-new-grid">
                 <div class="stamped-new-item">
-                    <h4>Campus Traditions</h4>
+                    <h4>Campus traditions</h4>
                     <p>Over 250 traditions to do or see, like rubbing a statue for luck, checked off and synced through iCloud.</p>
                 </div>
                 <div class="stamped-new-item">
-                    <h4>Conference Achievements</h4>
+                    <h4>Conference achievements</h4>
                     <p>Stamp a building on every campus in a conference. Campus stamps come in school colors.</p>
                 </div>
                 <div class="stamped-new-item">
-                    <h4>Search by Nickname</h4>
+                    <h4>Search by nickname</h4>
                     <p>Find a school as "UGA", "Ole Miss" or "Hokies", not just its full name.</p>
                 </div>
                 <div class="stamped-new-item">
-                    <h4>Find Hotels</h4>
+                    <h4>Find hotels</h4>
                     <p>A Stay filter shows hotels on the map, and Find Hotels searches for your trip dates.</p>
                 </div>
             </div>
@@ -613,11 +612,11 @@
             </div>
             <div class="stamped-new-grid">
                 <div class="stamped-new-item">
-                    <h4>Shared iCloud Stamps</h4>
+                    <h4>Shared iCloud stamps</h4>
                     <p>Stamps and the Want to Visit list sync with iPhone through iCloud. No account.</p>
                 </div>
                 <div class="stamped-new-item">
-                    <h4>A 24 MB Download</h4>
+                    <h4>A 24 MB download</h4>
                     <p>The quiz and 9 languages came along, and leaving out the Detroit 3D model cut the download from 355 MB to about 24 MB.</p>
                 </div>
                 <div class="stamped-new-item">
@@ -625,7 +624,7 @@
                     <p>City weather moved to Apple's WeatherKit, and Look Around opens full screen.</p>
                 </div>
                 <div class="stamped-new-item">
-                    <h4>Website Links Open the App</h4>
+                    <h4>Website links open the app</h4>
                     <p>A link to a city or campus page on the Stamped! website opens that place in the app.</p>
                 </div>
             </div>
@@ -650,19 +649,19 @@
             </div>
             <div class="stamped-new-grid">
                 <div class="stamped-new-item">
-                    <h4>11 New Campuses</h4>
+                    <h4>11 new campuses</h4>
                     <p>Wayne State to Caltech, with Game Day home games and events from schools' own public calendars.</p>
                 </div>
                 <div class="stamped-new-item">
-                    <h4>Architect Pages</h4>
+                    <h4>Architect pages</h4>
                     <p>Tap "Designed by" for the architect's photo, a short bio and all their landmarks in the app.</p>
                 </div>
                 <div class="stamped-new-item">
-                    <h4>Photo Galleries</h4>
+                    <h4>Photo galleries</h4>
                     <p>A gallery on every landmark, plus historic photos and drawings from the Library of Congress.</p>
                 </div>
                 <div class="stamped-new-item">
-                    <h4>Tours &amp; More Events</h4>
+                    <h4>Tours and more events</h4>
                     <p>GetYourGuide tours on landmark pages, and events from SeatGeek merged with Ticketmaster, six months out.</p>
                 </div>
             </div>
@@ -679,7 +678,7 @@
             </div>
             <div class="stamped-new-grid">
                 <div class="stamped-new-item">
-                    <h4>Save for Offline</h4>
+                    <h4>Save for offline</h4>
                     <p>Keep a city's Wikipedia text and photos on the device, with progress, Cancel, and its size in Settings.</p>
                 </div>
                 <div class="stamped-new-item">
@@ -687,19 +686,19 @@
                     <p>The device's own voice reads a landmark's story aloud: its name, date, architect and style, then the history.</p>
                 </div>
                 <div class="stamped-new-item">
-                    <h4>Hotels &amp; Tours</h4>
+                    <h4>Hotels and tours</h4>
                     <p>Expedia, Booking.com and Vrbo for stays; Viator next to GetYourGuide for tours. All tracked partner links.</p>
                 </div>
                 <div class="stamped-new-item">
-                    <h4>Mac Windows</h4>
+                    <h4>Mac windows</h4>
                     <p>Features that opened as iPhone-style sheets on Mac now open in their own resizable windows.</p>
                 </div>
                 <div class="stamped-new-item">
-                    <h4>iPad Design Review</h4>
+                    <h4>iPad design review</h4>
                     <p>A wider sidebar, a full-screen World Map, larger sheets and a cleaner Passport.</p>
                 </div>
                 <div class="stamped-new-item">
-                    <h4>Vision Pro: 360° Panoramas</h4>
+                    <h4>Vision Pro: 360° panoramas</h4>
                     <p>Stand inside 26 landmarks, like the Colosseum, in a full-immersion panorama, with the photographer credited.</p>
                 </div>
                 <div class="stamped-new-item">
@@ -707,7 +706,7 @@
                     <p>The map flies landmark to landmark and reads each story aloud. Look Around comes to the landmark cards.</p>
                 </div>
                 <div class="stamped-new-item">
-                    <h4>Campaign Tracking</h4>
+                    <h4>Campaign tracking</h4>
                     <p>App Store links on the website and in shared passports carry campaign tags, so I can see which ones bring downloads.</p>
                 </div>
             </div>
@@ -718,15 +717,15 @@
             <p>2.9 shipped on Mac and Vision Pro and reached iPhone as part of 2.10. It made Listen sound better, kept the Vision Pro download small, and added a way to support the app without ads or a paywall.</p>
             <div class="stamped-new-grid">
                 <div class="stamped-new-item">
-                    <h4>A Better Listen Voice</h4>
+                    <h4>A better Listen voice</h4>
                     <p>Listen now picks the best voice installed on the device, a Premium or Enhanced one if you have it. If you only have the basic voice, a tip shows how to download a better one in Settings.</p>
                 </div>
                 <div class="stamped-new-item">
-                    <h4>Vision Pro: Detroit on Demand</h4>
+                    <h4>Vision Pro: Detroit on demand</h4>
                     <p>The Detroit 3D model is an Apple-hosted asset pack that Vision Pro downloads with Background Assets when you first open it, so the app itself stays about 26 MB.</p>
                 </div>
                 <div class="stamped-new-item">
-                    <h4>Tip Jar</h4>
+                    <h4>Tip jar</h4>
                     <p>An optional tip jar in Settings, and on Vision Pro, built with StoreKit 2: three consumable tips you can leave as often as you like. Nothing in the app is locked behind it.</p>
                 </div>
             </div>
@@ -741,11 +740,11 @@
                     <p>An app-wide pass on all four platforms: labels on every control, layouts that stack at the largest text sizes, and stills in place of motion. 74 new strings, in all 9 languages.</p>
                 </div>
                 <div class="stamped-new-item">
-                    <h4>Accessibility Audits as Tests</h4>
+                    <h4>Accessibility audits as tests</h4>
                     <p>A UI test target runs Xcode's <code>performAccessibilityAudit()</code> on 11 screens, at the default text size and at the largest accessibility size, so a missing label or clipped text fails the test run.</p>
                 </div>
                 <div class="stamped-new-item">
-                    <h4>Step-Free Access</h4>
+                    <h4>Step-free access</h4>
                     <p>Wheelchair and step-free information on 307 landmarks, pulled from OpenStreetMap by a Python script and credited on the landmark page, since MapKit has no accessibility data.</p>
                 </div>
                 <div class="stamped-new-item">
@@ -757,11 +756,11 @@
                     <p>Four new App Intents (Show My Progress, What's Near Me, Start a Walking Tour, Open a Landmark) in all 9 languages, on top of 2.9's Open My Passport and Open a City.</p>
                 </div>
                 <div class="stamped-new-item">
-                    <h4>Sync Without Losing Edits</h4>
+                    <h4>Sync without losing edits</h4>
                     <p>Trips, the college list and saved places now merge item by item across devices, instead of the last device to save winning.</p>
                 </div>
                 <div class="stamped-new-item">
-                    <h4>A New Widget</h4>
+                    <h4>A new widget</h4>
                     <p>Small, medium and large Home Screen widgets: your stamp count, your latest city, and your five most recent stamps. Tapping one opens that city in the app.</p>
                 </div>
                 <div class="stamped-new-item">
@@ -769,7 +768,7 @@
                     <p>Drag a landmark onto a trip day, real hover effects, menu commands with keyboard shortcuts, and a Help menu.</p>
                 </div>
                 <div class="stamped-new-item">
-                    <h4>10 Cities, 5 Campuses</h4>
+                    <h4>10 cities, 5 campuses</h4>
                     <p>Porto, Kraków, Granada, Hiroshima, Hanoi, Milwaukee and four more, plus the University of Tokyo, Coimbra and Salamanca: 166 cities and 122 campuses in all.</p>
                 </div>
             </div>
