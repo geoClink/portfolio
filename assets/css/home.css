@@ -1500,7 +1500,9 @@ body::before {
     transition: border-color 0.2s ease;
 }
 .tally-btn-secondary:hover { border-color: var(--tally-ink) !important; }
-.tally-feature-badge img { display: block; height: 40px; width: auto; }
+/* Buttons and store badges in one row share a 44px height */
+.tally-feature-badge img { display: block; height: 44px; width: auto; }
+.tally-btn-primary, .tally-btn-secondary { box-sizing: border-box; height: 44px; padding-top: 0 !important; padding-bottom: 0 !important; }
 .tally-feature-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75em; }
 .tally-feature-badge--beta { position: relative; }
 .tally-feature-beta {
