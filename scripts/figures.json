@@ -9,8 +9,7 @@
       "shipped on web, iOS, Android and Mac: {n} downloads with zero ad spend",
       "<div class=\"case-glance-value\">{n} across Google Play and the App Store",
       "<li><strong>{n} downloads, zero ad spend.</strong>",
-      "<li>Reached {n} downloads across the App Store and Google Play",
-      "<span class=\"hero-proof-value\">{n}</span> <span class=\"hero-proof-label\">Squishy Butter downloads"
+      "<li>Reached {n} downloads across the App Store and Google Play"
     ],
     "fetch": {
       "appStore": [
@@ -84,7 +83,6 @@
     "value": "140+",
     "about": "Tally accounts (Supabase, via public_account_count)",
     "patterns": [
-      "<span class=\"tally-stat-value\">{n}</span><span class=\"tally-stat-label\">accounts",
       "<li>{n} accounts created",
       "on a client contract · {n} accounts",
       "{n} people have created accounts"
