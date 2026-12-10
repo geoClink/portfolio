@@ -42,8 +42,17 @@
             display: flex;
             gap: 0.75em;
             flex-wrap: wrap;
+            align-items: center;
             margin-bottom: 3em;
         }
+        /* "View my work" is the filled main button, matching the home page hero */
+        .resume-actions a.button.is-primary,
+        .resume-actions a.button.is-primary:hover {
+            background: var(--color-heading) !important;
+            color: var(--color-on-dark) !important;
+            box-shadow: none !important;
+        }
+        .resume-actions a.button.is-primary:hover { opacity: 0.85; }
 
         .resume-actions a.button {
             display: inline-flex !important;
@@ -59,6 +68,8 @@
             gap: 0.45em;
             transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important;
         }
+        /* Same 44px height as the site's other buttons */
+        .resume-actions a.button { box-sizing: border-box; height: 44px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
 
         .resume-actions a.button:hover {
             background: var(--color-heading) !important;
@@ -640,7 +651,8 @@
         <p class="resume-tagline">Full-stack, Android &amp; iOS engineer: 5 apps live on the App Store with 5,000+ downloads, plus production web platforms serving real clients.</p>
 
         <div class="resume-actions">
-            <a href="assets/docs/Resume_George_Clinkscales.pdf?v=2026-12-09l" class="button primary" target="_blank" rel="noopener">
+            <a href="case-studies.html" class="button is-primary">View my work</a>
+            <a href="assets/docs/Resume_George_Clinkscales.pdf?v=2026-12-09l" class="button" target="_blank" rel="noopener">
                 Download PDF <svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#download"></use></svg>
             </a>
         </div>
