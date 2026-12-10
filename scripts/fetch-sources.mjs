@@ -3,6 +3,7 @@
 //   "playServiceAccount": "~/squishy-build/play-api-key.json",   Google service account JSON
 //   "playBucket": "pubsite_prod_8512718458291991665",            Play Console > Download reports > Cloud Storage URI
 //   "tallyEnv": "~/Documents/GithubProjects/tally-web/.env"       has VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
+//   "youtubeApiKey": "..."                                        YouTube Data API v3 key (public data only)
 //   "squishyConfig" (optional): path to squishy-butter/src/lib/config.js, which holds the public URL and anon key
 import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -110,6 +111,20 @@ export async function playWindow(pkg) {
     installedDevices: Number(last['Active Device Installs']) || 0, installedDevicesDate: day(last.Date),
     conversion: visitors ? acq / visitors * 100 : 0, conversionEnd: day(trafficEnd),
   }
+}
+
+// Public YouTube channel totals: lifetime views, number of public videos and subscribers. `channel` is a
+// handle like "@tallytimetracker" or a channel id starting with "UC". Needs youtubeApiKey (YouTube Data API v3).
+export async function youtubeChannel(channel) {
+  const { youtubeApiKey } = config()
+  if (!youtubeApiKey) throw new Error(`${CONFIG_PATH}: set youtubeApiKey`)
+  const which = channel.startsWith('@') ? `forHandle=${encodeURIComponent(channel)}` : `id=${encodeURIComponent(channel)}`
+  const res = await fetch(`https://www.googleapis.com/youtube/v3/channels?part=statistics&${which}&key=${youtubeApiKey}`)
+  const json = await res.json()
+  if (json.error) throw new Error(`YouTube ${channel}: ${json.error.code} ${json.error.message}`)
+  const stats = json.items?.[0]?.statistics
+  if (!stats) throw new Error(`YouTube found no channel ${channel}`)
+  return { views: Number(stats.viewCount), videos: Number(stats.videoCount), subscribers: Number(stats.subscriberCount) }
 }
 
 // Account count from a Supabase project, through a database function that returns only the total (public_account_count).

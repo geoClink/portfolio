@@ -215,5 +215,34 @@
         "6801368552"
       ]
     }
+  },
+  "_youtube": {
+    "_readme": "YouTube channels for figures: add an entry with fetch {\"youtube\": <handle or UC id>, \"field\": \"views\" | \"videos\" | \"subscribers\"}.",
+    "squishy": "UCsKn3fn_3-7Ngn45SIo-5Jg",
+    "tally": "@tallytimetracker",
+    "stamped": "@stampedcitypassport"
+  },
+  "squishyYouTubeViews": {
+    "value": "29,000+",
+    "about": "Squishy Butter YouTube channel, lifetime views",
+    "patterns": [
+      "<span class=\"sb-stat-num\">{n}</span><span class=\"sb-stat-label\">YouTube views"
+    ],
+    "fetch": {
+      "youtube": "UCsKn3fn_3-7Ngn45SIo-5Jg",
+      "field": "views"
+    }
+  },
+  "squishyYouTubeVideos": {
+    "value": "52",
+    "about": "Public videos on the Squishy Butter channel",
+    "patterns": [
+      "YouTube views across {n} Shorts"
+    ],
+    "fetch": {
+      "youtube": "UCsKn3fn_3-7Ngn45SIo-5Jg",
+      "field": "videos",
+      "format": "integer"
+    }
   }
 }
