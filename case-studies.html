@@ -99,7 +99,7 @@
 
         .cs-card-phones { display: flex; justify-content: center; align-items: flex-start; overflow: hidden; padding: 12px 8px 0; box-sizing: border-box;
             background: var(--color-surface); object-fit: initial; }
-        .cs-card-phones .phone-mockup { flex: none; width: 40%; }
+        .cs-card-phones .phone-mockup { flex: none; width: 40%; --ring: 0.35; } /* ~80-110px phones: thin the shared frame rings to scale */
         .cs-card-phones .phone-mockup::after { display: none; }
         .cs-card-status { display: inline-block; margin-left: 0.4em; padding: 0.1em 0.55em; font-size: 0.62em; font-weight: 600; letter-spacing: 0.01em; vertical-align: middle; border: 1px solid currentColor; border-radius: 999px; opacity: 0.75; }
         .cs-card-phones .phone-mockup:nth-child(1) { transform: translate(22%, 10%) rotate(-6deg); }
@@ -603,6 +603,8 @@
         @media (prefers-reduced-motion: reduce) {
             .cs-jump a, .cs-card { transition: none; }
         }
+        /* ShopAlong's Android captures crop the clock to the edge: inset them so the screen corner doesn't clip it (as on shopalong.html) */
+        .cs-card-phones .phone-screen-static:has(img[src*="shopalong/"]) { background: #f3f4ef; padding: 3% 3% 0; }
     </style>
     <script type="application/ld+json">
     {
@@ -731,7 +733,7 @@
                             <a href="shopalong.html" class="cs-cta">Case study</a>
                         </div>
                     </div>
-                    <div class="cs-card-shot cs-card-phones" aria-hidden="true"><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/shopalong/next-trip.webp" alt="" loading="lazy" decoding="async" width="600" height="1333" /></div></div><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/shopalong/messages.webp" alt="" loading="lazy" decoding="async" width="600" height="1333" /></div></div></div>
+                    <div class="cs-card-shot cs-card-phones" aria-hidden="true"><div class="phone-mockup is-android"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/shopalong/next-trip.webp" alt="" loading="lazy" decoding="async" width="600" height="1333" /></div></div><div class="phone-mockup is-android"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/shopalong/messages.webp" alt="" loading="lazy" decoding="async" width="600" height="1333" /></div></div></div>
                 </div>
             </div>
         </div>
