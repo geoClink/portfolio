@@ -4003,8 +4003,10 @@ a:hover { text-decoration-color: currentColor; }
     /* Corners, frame and buttons are percentages so the bezel keeps its shape at any size
        (15% of the width across, 7% of the height down: an iPhone corner). */
     border-radius: 15% / 7%;
-    /* ultra-thin bezels: about 4px sides and top, 6px chin at 280px wide */
-    padding: 1.4% 1.4% 2.1%;
+    /* Ultra-thin bezels: about 4px sides and top, 6px chin at 280px wide.
+       Set as margins on the contents (below), not padding here: percentage padding
+       is measured from the surrounding column, so wide columns made thick bezels. */
+    display: flow-root;
     position: relative;
     box-shadow:
         /* glass edge highlight */
@@ -4018,6 +4020,14 @@ a:hover { text-decoration-color: currentColor; }
         /* subtle drop shadow */
         0 8px 24px rgba(0,0,0,0.18);
 }
+
+/* The bezel: percentage margins on the phone's contents are measured from the phone's own width. */
+.phone-mockup > :not(.phone-btns-left) {
+    margin-left: 1.4%;
+    margin-right: 1.4%;
+}
+.phone-mockup > :nth-child(1 of :not(.phone-btns-left)) { margin-top: 1.4%; }
+.phone-mockup > :nth-last-child(1 of :not(.phone-btns-left)) { margin-bottom: 2.1%; }
 
 /* Power / lock button — right side, positioned beyond the 5px box-shadow frame */
 .phone-mockup::before {
