@@ -42,7 +42,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@112..120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@112..120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-09l" />
-    <link rel="stylesheet" href="assets/css/home.css?v=2026-12-09p" />
+    <link rel="stylesheet" href="assets/css/home.css?v=2026-12-09q" />
 <script src="assets/js/consent.js?v=3" defer></script>
     <meta name='impact-site-verification' value='50bace8a-3bde-46aa-9461-4bbeba216ce6'>
     <style>
@@ -288,8 +288,8 @@
                 </a>
             </li>
             <li>
-                <span class="hero-proof-value">570+</span>
-                <span class="hero-proof-label">player accounts on Squishy Butter, the 3D game I build and run solo</span>
+                <span class="hero-proof-value">4,700+</span>
+                <span class="hero-proof-label">Squishy Butter downloads across the App Store and Google Play, for the 3D game I build and run solo</span>
             </li>
             <li>
                 <span class="hero-proof-value">1 of 25</span>
@@ -845,12 +845,15 @@
 
             Promise.all([
                 fetch(URL + '/rest/v1/global_stats?id=eq.main&select=total_squishes', { headers: h }).then(r => r.json()),
-                fetch(URL + '/rest/v1/global_stats?id=eq.main&select=total_squish_ms', { headers: h }).then(r => r.json())
-            ]).then(function ([sq, tm]) {
+                fetch(URL + '/rest/v1/global_stats?id=eq.main&select=total_squish_ms', { headers: h }).then(r => r.json()),
+                fetch(URL + '/rest/v1/rpc/public_account_count', { method: 'POST', headers: { ...h, 'Content-Type': 'application/json' }, body: '{}' }).then(r => r.json())
+            ]).then(function ([sq, tm, col]) {
                 const parts = [];
                 if (sq[0]?.total_squishes != null) parts.push(fmt(sq[0].total_squishes) + ' squishes');
                 const t = fmtTime(tm[0]?.total_squish_ms);
                 if (t) parts.push(t);
+                const c = typeof col === 'number' ? col : col?.count;
+                if (c != null) parts.push(fmt(c) + ' player accounts');
                 const el = document.getElementById('sb-live-stats');
                 if (el && parts.length) el.textContent = parts.join(' · ');
             }).catch(function () {});

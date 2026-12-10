@@ -9,7 +9,8 @@
       "shipped on web, iOS, Android and Mac: {n} downloads with zero ad spend",
       "<div class=\"case-glance-value\">{n} across Google Play and the App Store",
       "<li><strong>{n} downloads, zero ad spend.</strong>",
-      "<li>Reached {n} downloads across the App Store and Google Play"
+      "<li>Reached {n} downloads across the App Store and Google Play",
+      "<span class=\"hero-proof-value\">{n}</span> <span class=\"hero-proof-label\">Squishy Butter downloads"
     ],
     "fetch": {
       "appStore": [
@@ -119,10 +120,8 @@
   },
   "squishyAccounts": {
     "value": "570+",
-    "about": "Squishy Butter player accounts, guests not counted (Supabase, via public_account_count)",
-    "patterns": [
-      "<span class=\"hero-proof-value\">{n}</span> <span class=\"hero-proof-label\">player accounts on Squishy Butter"
-    ],
+    "about": "Squishy Butter player accounts, guests not counted (Supabase, via public_account_count). Not written on any page now: the home page's live game line fetches it.",
+    "patterns": [],
     "fetch": {
       "squishy": "accounts"
     }
