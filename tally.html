@@ -470,7 +470,7 @@
 
         <div class="case-section">
             <h3>Apple Watch</h3>
-            <p>Start, pause, and stop a timer from your wrist — no phone needed. When you stop, the session syncs to your iPhone and every other device.</p>
+            <p>Start, pause, and stop a timer from your wrist: no phone needed. When you stop, the session syncs to your iPhone and every other device.</p>
             <div class="screenshot-scroll-track">
                 <div class="screenshot-scroll-item" style="width:220px;">
                     <div class="tally-watch-frame"><img src="assets/images/tallyios/tally-watch-start.webp" alt="Tally on Apple Watch: Acme Corp with a green play button to start the timer" width="422" height="514" loading="lazy"></div>
@@ -498,7 +498,7 @@
 
         <div class="case-section">
             <h3>Native macOS app</h3>
-            <p>A fully native macOS target — not Catalyst — with Mac patterns throughout: sidebar navigation with a Money section (Clients, Invoices, Expenses), keyboard shortcuts (⌘N to log hours, ⌘K to search, ⌥⌘S, ⌥⌘P and ⌥⌘. to start, pause and stop the timer), right-click to edit or delete sessions, and Mac-specific sign-in (Apple and email; Google has no Mac SDK).</p>
+            <p>A fully native macOS target (not Catalyst) with Mac patterns throughout: sidebar navigation with a Money section (Clients, Invoices, Expenses), keyboard shortcuts (⌘N to log hours, ⌘K to search, ⌥⌘S, ⌥⌘P and ⌥⌘. to start, pause and stop the timer), right-click to edit or delete sessions, and Mac-specific sign-in (Apple and email; Google has no Mac SDK).</p>
             <p>Mac and iOS share the same SwiftUI source, with iOS-only APIs excluded by <code>#if os(iOS)</code> guards. A shared bundle ID enables Universal Purchase: buy on iPhone, unlocked on Mac.</p>
             <img class="u-img-fluid" src="assets/images/tallyios/app/mac-team.webp" alt="Tally on macOS: the Design Team for Acme Corp at 23 hours 15 minutes of an 80 hour weekly goal, with the team total, active members, average per member and top contributor" loading="lazy" width="1760" height="660" style="max-width:820px;border-radius:10px 10px 0 0;margin-top:1.5em;box-shadow:0 0 0 1px var(--color-border);-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent);">
             <p class="case-caption">Team workspaces in the Mac app: a shared weekly goal, team totals and each member's hours</p>
@@ -625,10 +625,10 @@
             <p>Her feedback drove concrete product decisions:</p>
             <div style="display:flex;gap:1.75em;align-items:flex-start;flex-wrap:wrap;">
             <ul style="flex:1;min-width:260px;margin-top:0;">
-                <li><strong>Billing cycles per client</strong> — her clients bill on different schedules, some monthly and some weekly, so one fixed monthly cycle didn't fit. I added monthly (by day of month) and weekly (by weekday) billing cycles for each client, plus a "Last Billing Period" button on invoices that auto-fills the correct date range.</li>
-                <li><strong>Choose when the week starts</strong> — she asked to pick the first day of the week, since not everyone works Monday to Sunday. It's now a setting, and a team owner can set one for the whole team.</li>
-                <li><strong>Client settings that are easy to reach</strong> — editing a client meant going through Activity first. I moved Client Settings into the Account tab, with TipKit tips on first use.</li>
-                <li><strong>The tools she already uses</strong> — she works in Figma and Todoist. Todoist tasks can now start a timer the same way Jira, Linear and Notion tickets do, and edits to Figma files show up as untracked time you can add.</li>
+                <li><strong>Billing cycles per client</strong>: her clients bill on different schedules, some monthly and some weekly, so one fixed monthly cycle didn't fit. I added monthly (by day of month) and weekly (by weekday) billing cycles for each client, plus a "Last Billing Period" button on invoices that auto-fills the correct date range.</li>
+                <li><strong>Choose when the week starts</strong>: she asked to pick the first day of the week, since not everyone works Monday to Sunday. It's now a setting, and a team owner can set one for the whole team.</li>
+                <li><strong>Client settings that are easy to reach</strong>: editing a client meant going through Activity first. I moved Client Settings into the Account tab, with TipKit tips on first use.</li>
+                <li><strong>The tools she already uses</strong>: she works in Figma and Todoist. Todoist tasks can now start a timer the same way Jira, Linear and Notion tickets do, and edits to Figma files show up as untracked time you can add.</li>
             </ul>
             <figure style="flex-shrink:0;width:280px;max-width:100%;margin:0 auto;">
                 <img class="u-block-full" src="assets/images/tallyios/billing-cycles-clients.webp" alt="Tally Clients screen showing per-client billing cycles: Acme bills from the 15th, River North from the 1st, Blue Sky every Monday, with a tip explaining rates and billing cycles" loading="lazy" style="border-radius:var(--radius-lg);border:1px solid var(--color-border);" width="660" height="540">

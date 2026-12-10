@@ -115,7 +115,7 @@
         <div class="case-hero">
             <img src="assets/images/takeflight/TakeFlight.webp" alt="TakeFlight app icon" class="case-hero-icon" width="1200" height="1200" />
             <h1 class="case-title">TakeFlight</h1>
-            <p class="case-tagline">A 4-in-1 survival mini-game collection set on Detroit's Belle Isle — SpriteKit physics, a custom SwiftUI joystick with full keyboard support, and Game Center achievements. Built at the Apple Developer Academy in 6 weeks. Selected by Apple to demo at a downtown Detroit event after shipping.</p>
+            <p class="case-tagline">A 4-in-1 survival mini-game collection set on Detroit's Belle Isle: SpriteKit physics, a custom SwiftUI joystick with full keyboard support, and Game Center achievements. Built at the Apple Developer Academy in 6 weeks. Selected by Apple to demo at a downtown Detroit event after shipping.</p>
         </div>
 
         <div class="case-links">
@@ -189,13 +189,13 @@
 
         <div class="case-section" id="the-core-loop">
             <h3>The core loop</h3>
-            <img class="u-block-full" src="assets/images/takeflight/StartARun.webp" alt="TakeFlight — start a run on Belle Isle" style="border-radius:var(--radius-lg);margin-bottom:1.25em;" loading="lazy" width="1600" height="1222" />
-            <p>TakeFlight puts you in control of a bird surviving on Detroit's Belle Isle. Start a run, rotate through four quick challenges — memory, coordination, speed, and reflexes — while managing a hunger bar and building nests. Each mechanic feeds into the others. Let your hunger drop and the run ends. Build nests and it extends. Every session is short by design, every run a chance to improve.</p>
+            <img class="u-block-full" src="assets/images/takeflight/StartARun.webp" alt="TakeFlight: start a run on Belle Isle" style="border-radius:var(--radius-lg);margin-bottom:1.25em;" loading="lazy" width="1600" height="1222" />
+            <p>TakeFlight puts you in control of a bird surviving on Detroit's Belle Isle. Start a run, rotate through four quick challenges (memory, coordination, speed, and reflexes) while managing a hunger bar and building nests. Each mechanic feeds into the others. Let your hunger drop and the run ends. Build nests and it extends. Every session is short by design, every run a chance to improve.</p>
         </div>
 
         <div class="case-section" id="quick-challenges">
             <h3>Quick challenges</h3>
-            <p>Each run cycles through four challenges that each isolate a different skill — coordination, nesting, reflexes, and navigation. Game Center tracks achievements across all of them, giving every run a score worth chasing.</p>
+            <p>Each run cycles through four challenges that each isolate a different skill: coordination, nesting, reflexes, and navigation. Game Center tracks achievements across all of them, giving every run a score worth chasing.</p>
         </div>
 
         <div class="case-section" id="the-mini-games">
@@ -205,25 +205,25 @@
                     <div class="cs-thumb">
                         <img class="u-cover" src="assets/images/takeflight/GettingHungry.webp" alt="Getting Hungry mini-game" loading="lazy" width="1600" height="1210" />
                     </div>
-                    <p class="cs-caption">Getting Hungry — coordination feeding mechanic</p>
+                    <p class="cs-caption">Getting Hungry: coordination feeding mechanic</p>
                 </div>
                 <div>
                     <div class="cs-thumb">
                         <img class="u-cover" src="assets/images/takeflight/BuildNest.webp" alt="Build Your Home mini-game" loading="lazy" width="1600" height="1210" />
                     </div>
-                    <p class="cs-caption">Build Your Home — material collection and nesting</p>
+                    <p class="cs-caption">Build Your Home: material collection and nesting</p>
                 </div>
                 <div>
                     <div class="cs-thumb">
                         <img class="u-cover" src="assets/images/takeflight/EscapePredator.webp" alt="Avoid Predators mini-game" loading="lazy" width="1600" height="1210" />
                     </div>
-                    <p class="cs-caption">Avoid Predators — dodge-and-survive reaction test</p>
+                    <p class="cs-caption">Avoid Predators: dodge-and-survive reaction test</p>
                 </div>
                 <div>
                     <div class="cs-thumb">
                         <img class="u-cover" src="assets/images/takeflight/EscapeBelleIsle.webp" alt="Escape the Island mini-game" loading="lazy" width="1600" height="1117" />
                     </div>
-                    <p class="cs-caption">Escape the Island — navigation under pressure</p>
+                    <p class="cs-caption">Escape the Island: navigation under pressure</p>
                 </div>
             </div>
         </div>
@@ -234,7 +234,7 @@
                 <div class="phone-mockup" style="max-width:280px;width:100%;">
                     <div class="phone-btns-left"></div>
                     <div class="phone-screen-static">
-                        <img class="u-block-full" src="assets/images/takeflight/FinishRestReplay.jpg" alt="TakeFlight — Game Center achievements screen" style="border-radius:30px;" loading="lazy" width="789" height="1668" />
+                        <img class="u-block-full" src="assets/images/takeflight/FinishRestReplay.jpg" alt="TakeFlight: Game Center achievements screen" style="border-radius:30px;" loading="lazy" width="789" height="1668" />
                     </div>
                 </div>
             </div>
@@ -244,16 +244,16 @@
         <div class="case-section" id="key-implementations">
             <h3>Key implementations</h3>
             <p>My work covered four areas: Game Center integration, the virtual joystick controller, the tutorial system, and the core game loop.</p>
-            <p><strong>Game Center.</strong> Implemented the full authentication lifecycle — silent sign-in on launch, graceful degradation when the player isn't signed in, native banner notifications for unlocked achievements, and callbacks wired into the game loop so achievements fire at exactly the right moment.</p>
-            <p><strong>Custom joystick controller.</strong> Built a SwiftUI on-screen joystick that normalizes both touch drag and keyboard input into a single <code>CGPoint</code> velocity property. SpriteKit reads one source regardless of platform — no branching in the game logic. The joystick uses radius clamping and drag gesture recognition to stay responsive without oversteering. One clean interface, two very different input sources.</p>
-            <p><strong>Tutorial state machine.</strong> The tutorial tracks three phases — tutorial, active, game-over — and hands off cleanly to the main game loop when the player is ready. The state machine made it easy to iterate on pacing without touching the game logic.</p>
+            <p><strong>Game Center.</strong> Implemented the full authentication lifecycle: silent sign-in on launch, graceful degradation when the player isn't signed in, native banner notifications for unlocked achievements, and callbacks wired into the game loop so achievements fire at exactly the right moment.</p>
+            <p><strong>Custom joystick controller.</strong> Built a SwiftUI on-screen joystick that normalizes both touch drag and keyboard input into a single <code>CGPoint</code> velocity property. SpriteKit reads one source regardless of platform: no branching in the game logic. The joystick uses radius clamping and drag gesture recognition to stay responsive without oversteering. One clean interface, two very different input sources.</p>
+            <p><strong>Tutorial state machine.</strong> The tutorial tracks three phases (tutorial, active, game-over) and hands off cleanly to the main game loop when the player is ready. The state machine made it easy to iterate on pacing without touching the game logic.</p>
             <p><strong>Core game loop.</strong> Built the SpriteKit update loop with delta-time clamping to keep physics stable on slow frames, a hunger accumulator that depletes at a consistent rate regardless of frame rate, and position persistence across scene transitions. Five mini-games sharing one game state meant every scene handoff had to be airtight.</p>
         </div>
 
         <div class="case-section" id="what-was-hard">
             <h3>What was hard</h3>
             <p><strong>Learning SpriteKit cold.</strong> Zero SpriteKit experience at the start. I worked through Apple's documentation systematically, built isolated component tests before touching the main game, and used SwiftUI as a stable outer container while I found my footing in the scene graph. By the end of six weeks the game was shipping with multi-scene transitions, physics bodies, camera work, and a full input layer.</p>
-            <p><strong>Shared state across scenes.</strong> Each mini-game is its own SpriteKit scene. A centralized <code>RunState</code> model carries hunger, score, and nesting progress through every transition — one missed value breaks the sense that it's one continuous run. Getting this pattern right early made everything else go smoothly.</p>
+            <p><strong>Shared state across scenes.</strong> Each mini-game is its own SpriteKit scene. A centralized <code>RunState</code> model carries hunger, score, and nesting progress through every transition: one missed value breaks the sense that it's one continuous run. Getting this pattern right early made everything else go smoothly.</p>
             <p><strong>Cross-device input without branching.</strong> Once velocity was the only thing SpriteKit ever saw, keyboard support on Mac cost almost nothing. The normalization layer was the right call.</p>
         </div>
 
@@ -264,7 +264,7 @@
 
         <div class="case-section" id="the-team">
             <h3>The team</h3>
-            <p>TakeFlight was a 5-person team at the Apple Developer Academy — concept to App Store in 6 weeks.</p>
+            <p>TakeFlight was a 5-person team at the Apple Developer Academy: concept to App Store in 6 weeks.</p>
             <div style="display:flex;flex-wrap:wrap;gap:0.5em;margin-top:1em;">
                 <div class="cs-chip">
                     <span style="font-weight:600;">George Clinkscales Jr.</span>

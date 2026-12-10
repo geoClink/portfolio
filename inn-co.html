@@ -115,7 +115,7 @@
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Status</div>
-                <div class="case-glance-value">Live — taking direct bookings for motel rooms and weekly cottages</div>
+                <div class="case-glance-value">Live: taking direct bookings for motel rooms and weekly cottages</div>
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Key result</div>
@@ -123,7 +123,7 @@
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Search discovery</div>
-                <div class="case-glance-value">Ranking for branded search — 0 OTA referrals needed</div>
+                <div class="case-glance-value">Ranking for branded search: 0 OTA referrals needed</div>
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Onboarding</div>
@@ -146,22 +146,22 @@
         </nav>
 
         <div class="case-section" id="problem">
-            <h3>The Problem</h3>
+            <h3>The problem</h3>
             <p>Boutique hotels and inns pay 15–25% commission on every booking made through Booking.com, Expedia, or Airbnb - platforms that own the guest relationship and push the property to the bottom of results whenever a larger hotel bids higher. Dedicated hotel software like Cloudbeds or Little Hotelier runs $150–400/month and is designed for large properties, not independent boutique owners. The goal was a direct booking platform the owner controls outright, with no per-booking commission and no ongoing platform fee.</p>
         </div>
 
         <div class="case-section" id="client">
-            <h3>What the Real Client Changed</h3>
+            <h3>What the real client changed</h3>
             <p>Several assumptions from the spec phase didn't survive contact with how Crystal Lake Resort actually operates.</p>
             <p><strong>Rooms aren't all booked the same way.</strong> The spec modeled everything as nightly stays - pick a check-in date, pick a check-out date, book. Crystal Lake Resort runs two fundamentally different accommodation types: motel rooms that guests book nightly, and private cottages that rent by the week only. A single booking model couldn't express both. I extended the room configuration to support a per-room booking cadence - nightly or weekly - with the booking form adapting its date picker and minimum-stay enforcement based on whichever type the guest selects. Cottages surface a week-at-a-time calendar; motel rooms show the standard night-by-night picker.</p>
             <p><strong>Seasonal context matters to the guest.</strong> The spec treated every date the same - a room was available or it wasn't. Crystal Lake Resort's business is fundamentally seasonal; guests aren't just booking a room, they're booking their summer. The hero, the content, and the booking flow needed to speak to that context directly. The owner controls the hero copy, the promotional banner, and all site content from the admin dashboard - no code change, no developer call - so they can update messaging as the season progresses.</p>
-            <p><strong>Pricing is room-specific, not property-wide.</strong> The spec used a single nightly rate per room. Crystal Lake Resort's actual pricing is more granular: lake view rooms carry a premium, rooms without a lake view sit lower, and rates drop Sun–Wed across the board. The motel and cottages each carry their own ranges — not a percentage multiplier but specific dollar increments per unit. I updated the pricing engine to support per-room rates with day-of-week adjustments in dollar terms rather than percentages, giving the owner precise control without having to think in fractions.</p>
-            <p><strong>Peak season changes how guests book.</strong> During the busiest stretch — late June through mid-August — availability is tight enough that the owner manages motel rooms by phone rather than running the booking form unattended. After August 15, cottages shift to a 2-night minimum instead of weekly-only. The booking flow had to reflect these rules without confusing guests who hit the site outside peak season.</p>
-            <p><strong>Discovery caught things the spec missed.</strong> Frankfort — the nearest town — is 7 miles away, not 20 as initially documented. Room 9 doesn't have a lake view. Check-in is at 3pm. None of these would have surfaced from a brief — they came from sitting with the owner and going through the property room by room. Getting these right matters because guests arriving with wrong expectations is a worse outcome than not taking the booking at all.</p>
+            <p><strong>Pricing is room-specific, not property-wide.</strong> The spec used a single nightly rate per room. Crystal Lake Resort's actual pricing is more granular: lake view rooms carry a premium, rooms without a lake view sit lower, and rates drop Sun–Wed across the board. The motel and cottages each carry their own ranges: not a percentage multiplier but specific dollar increments per unit. I updated the pricing engine to support per-room rates with day-of-week adjustments in dollar terms rather than percentages, giving the owner precise control without having to think in fractions.</p>
+            <p><strong>Peak season changes how guests book.</strong> During the busiest stretch (late June through mid-August) availability is tight enough that the owner manages motel rooms by phone rather than running the booking form unattended. After August 15, cottages shift to a 2-night minimum instead of weekly-only. The booking flow had to reflect these rules without confusing guests who hit the site outside peak season.</p>
+            <p><strong>Discovery caught things the spec missed.</strong> Frankfort (the nearest town) is 7 miles away, not 20 as initially documented. Room 9 doesn't have a lake view. Check-in is at 3pm. None of these would have surfaced from a brief: they came from sitting with the owner and going through the property room by room. Getting these right matters because guests arriving with wrong expectations is a worse outcome than not taking the booking at all.</p>
         </div>
 
         <div class="case-section desktop-only" id="try">
-            <h3>Try It</h3>
+            <h3>Try it</h3>
             <div class="browser-mockup">
                 <div class="browser-bar">
                     <div class="browser-dots">
@@ -200,7 +200,7 @@
         </div>
 
         <div class="case-section" id="decisions">
-            <h3>Key Decisions</h3>
+            <h3>Key decisions</h3>
             <p><strong>Take a deposit, not the full stay.</strong> Guests pay a $100 deposit per room through Stripe Checkout and pay the balance at the front desk. A reservation is only written when Stripe confirms the payment, so an abandoned checkout never blocks a room. Guests cancel from a link in their confirmation email: more than 48 hours out, the deposit is refunded automatically.</p>
             <p><strong>Make the calendar the source of truth.</strong> The owner still takes bookings by phone and through Expedia, so the admin has a tape-chart grid of every room and night. Clicking any cell logs a reservation with the room and date filled in, and it blocks immediately. After launch the owner said the grid was hard to read, so I darkened the borders, added row shading and a "Room Name · Wed, Aug 26" tooltip on every cell.</p>
             <p><strong>The owner runs it without me.</strong> Rooms, pricing, lodging tax, email templates, site copy and the promotional banner are all edited from the dashboard, and the owner pastes in their own Stripe and Resend keys. The front desk prints the day's arrivals and departures in one click and can cancel and refund any booking in one more.</p>
@@ -241,7 +241,7 @@
                         <li>Booking source breakdown - horizontal bar chart showing share of bookings from online direct, phone, Expedia, Hotels.com, and other channels</li>
                         <li>Room performance table - per-room bookings, revenue, average nights, and cancellation rate at a glance</li>
                         <li>Monthly bookings chart - trailing 12-month bar chart showing booking volume trends over time</li>
-                        <li>All figures computed client-side from existing reservation data — no additional API calls</li>
+                        <li>All figures computed client-side from existing reservation data: no additional API calls</li>
                     </ul>
                     <h4>Property &amp; Settings</h4>
                     <ul>
@@ -256,7 +256,7 @@
         </div>
 
         <div class="case-section" id="features">
-            <h3>What It Does</h3>
+            <h3>What it does</h3>
             <p>Guests browse a page per room, check dates, pay the deposit and get a confirmation by email. The site also covers what guests ask before they arrive: an FAQ, a map, a Street View walk of the grounds, and a booking lookup by email and check-in date with no account. Click any screenshot to enlarge it.</p>
             <div class="cs-grid-2">
                 <figure class="u-m0">
@@ -318,51 +318,51 @@
                     </div>
 
                     <h4>Availability Calendar</h4>
-                    <p>The admin includes a tape-chart style occupancy grid — every room across every night of the month in a single view. Navigate by month to spot gaps, identify fully-booked nights, and block dates for maintenance or external bookings. No spreadsheet, no third-party channel manager.</p>
+                    <p>The admin includes a tape-chart style occupancy grid: every room across every night of the month in a single view. Navigate by month to spot gaps, identify fully-booked nights, and block dates for maintenance or external bookings. No spreadsheet, no third-party channel manager.</p>
                     <div class="ss-clickable shot-frame" onclick="openLightbox(this)">
                         <img class="u-block-full" loading="lazy" src="assets/images/crystal-lake/admin-room-calendar.webp" alt="Admin room calendar for July 2026, shown with demo data" width="1600" height="1125" />
                     </div>
-                    <p style="margin-top:1.25em;">After launch, the client flagged that the grid was hard to read — the day columns and room rows didn't have enough visual separation to track easily. I made three targeted changes: darkened cell borders from near-invisible <code>#f0eeee</code> to distinct values (columns lighter, rows heavier, so the eye tracks horizontally first); added alternating row shading so each room stripes consistently across the full horizontal scroll; and added a position tooltip to every cell — including empty ones — so hovering any cell shows "Room Name · Wed, Aug 26" instead of nothing. Small change, immediate clarity improvement. Shipping is not finishing.</p>
+                    <p style="margin-top:1.25em;">After launch, the client flagged that the grid was hard to read: the day columns and room rows didn't have enough visual separation to track easily. I made three targeted changes: darkened cell borders from near-invisible <code>#f0eeee</code> to distinct values (columns lighter, rows heavier, so the eye tracks horizontally first); added alternating row shading so each room stripes consistently across the full horizontal scroll; and added a position tooltip to every cell (including empty ones) so hovering any cell shows "Room Name · Wed, Aug 26" instead of nothing. Small change, immediate clarity improvement. Shipping is not finishing.</p>
                     <div class="ss-clickable shot-frame" onclick="openLightbox(this)" style="margin-top:1.25em;">
                         <img class="u-block-full" loading="lazy" src="assets/images/crystal-lake/hover-calendar-show-day-and-room.png" alt="Calendar hover tooltip showing room name and date for any cell" width="3078" height="1873" />
                     </div>
-                    <p style="margin-top:1.25em;">The calendar also doubles as a booking entry point. Clicking any cell opens a form to log a reservation directly — room and date pre-filled from the cell — so the owner can record phone-in bookings or OTA reservations from Expedia or Hotels.com without leaving the occupancy view. The grid stays the source of truth: book it here, it blocks immediately.</p>
+                    <p style="margin-top:1.25em;">The calendar also doubles as a booking entry point. Clicking any cell opens a form to log a reservation directly (room and date pre-filled from the cell) so the owner can record phone-in bookings or OTA reservations from Expedia or Hotels.com without leaving the occupancy view. The grid stays the source of truth: book it here, it blocks immediately.</p>
                     <div class="ss-clickable shot-frame" onclick="openLightbox(this)" style="margin-top:1.25em;">
                         <img class="u-block-full" loading="lazy" src="assets/images/crystal-lake/create-booking-inside-calendar.png" alt="Create booking form opened from calendar cell with room and date pre-filled" width="816" height="800" />
                     </div>
 
                     <h4>Booking Confirmation</h4>
-                    <p>After payment, the confirmation page fetches live booking details using the Stripe session ID and displays the confirmed room, dates, and total paid — no polling, no waiting. Guests also receive a confirmation email immediately with a cancel link tied to their unique reservation token.</p>
+                    <p>After payment, the confirmation page fetches live booking details using the Stripe session ID and displays the confirmed room, dates, and total paid: no polling, no waiting. Guests also receive a confirmation email immediately with a cancel link tied to their unique reservation token.</p>
                     <div class="ss-clickable shot-frame" onclick="openLightbox(this)">
                         <img class="u-block-full" loading="lazy" src="assets/images/theinnco/bookingconfirm-desktop.png" alt="Booking confirmation page showing room, dates, nights, and total paid" width="3412" height="1968" />
                     </div>
 
                     <h4>Reviews</h4>
-                    <p>Live Google and TripAdvisor review widgets pulled directly onto the homepage — guests see real ratings without leaving the site, and the owner doesn't maintain anything manually.</p>
+                    <p>Live Google and TripAdvisor review widgets pulled directly onto the homepage: guests see real ratings without leaving the site, and the owner doesn't maintain anything manually.</p>
                     <div class="ss-clickable shot-frame" onclick="openLightbox(this)">
                         <img class="u-block-full" loading="lazy" src="assets/images/theinnco/screenshot-reviews.png" alt="Google and TripAdvisor review widgets on the homepage" width="2214" height="1488" />
                     </div>
 
                     <h4>Explore the Inn</h4>
-                    <p>A clear navigation section that gives first-time visitors an immediate path forward — browse rooms, visit The Dining Room (open to guests and the public), or learn about the property. Designed so a guest can orient themselves and get to booking without hunting through the nav.</p>
+                    <p>A clear navigation section that gives first-time visitors an immediate path forward: browse rooms, visit The Dining Room (open to guests and the public), or learn about the property. Designed so a guest can orient themselves and get to booking without hunting through the nav.</p>
                     <div class="ss-clickable shot-frame" onclick="openLightbox(this)">
                         <img class="u-block-full" loading="lazy" src="assets/images/theinnco/screenshot-explore.png" alt="Explore section - rooms, menu, and about the inn" width="1440" height="839" />
                     </div>
 
                     <h4>FAQ</h4>
-                    <p>Three organized sections — Booking, Arrival, and Food — covering the questions guests actually ask before they show up. Structured around the guest's journey rather than a generic catch-all list.</p>
+                    <p>Three organized sections (Booking, Arrival, and Food) covering the questions guests actually ask before they show up. Structured around the guest's journey rather than a generic catch-all list.</p>
                     <div class="ss-clickable shot-frame" onclick="openLightbox(this)">
                         <img class="u-block-full" loading="lazy" src="assets/images/theinnco/screenshot-faq.png" alt="FAQ - Booking, Arrival, and Food sections" width="1440" height="811" />
                     </div>
 
                     <h4>Find Us</h4>
-                    <p>An embedded map section so guests can orient themselves before arrival — neighborhood, parking, and nearby landmarks at a glance without leaving the site.</p>
+                    <p>An embedded map section so guests can orient themselves before arrival: neighborhood, parking, and nearby landmarks at a glance without leaving the site.</p>
                     <div class="ss-clickable shot-frame" onclick="openLightbox(this)">
                         <img class="u-block-full" loading="lazy" src="assets/images/theinnco/screenshot-findus.webp" alt="Find Us - embedded map with inn location" width="1440" height="703" />
                     </div>
 
                     <h4>Explore the Area</h4>
-                    <p>A Google Street View embed lets guests virtually walk the resort grounds and surrounding area before they arrive — click the arrows to move through the neighborhood, see the lake, and get a feel for the property. No screenshot could show this; it's interactive and live on the site.</p>
+                    <p>A Google Street View embed lets guests virtually walk the resort grounds and surrounding area before they arrive: click the arrows to move through the neighborhood, see the lake, and get a feel for the property. No screenshot could show this; it's interactive and live on the site.</p>
                     <video class="u-block-full" autoplay muted loop playsinline style="border-radius:var(--radius-md);border:1px solid var(--color-border);box-shadow:0 4px 20px rgba(0,0,0,0.07);">
                         <source src="assets/videos/crystal-lake/explore-area-street-view.mp4" type="video/mp4">
                     </video>
@@ -423,13 +423,13 @@
                     <p>The admin dashboard is protected by Supabase Auth with a rate-limited login endpoint and JWT validation on every protected route. The architecture is multi-tenant from day one - a single middleware reads an <code>X-Tenant-Slug</code> request header and scopes every database query to that property. When an owner saves a Stripe or Resend key via the dashboard, it syncs to both the tenant's local settings table and the shared platform API so checkout sessions and webhooks both use the client's own keys. Onboarding a second hotel means inserting a row and deploying a new Vercel project - no schema changes, no code forks.</p>
 
                     <h4>SEO &amp; Analytics</h4>
-                    <p>Schema.org <code>Hotel</code> JSON-LD structured data on the homepage enables Google rich results. GA4 is wired to all public pages. Individual room pages have unique <code>&lt;title&gt;</code>, meta description, Open Graph, and canonical tags set dynamically per room. Verified passing in Google's Rich Results Test. Microsoft Clarity is deployed across all 16 public pages for session recordings and heatmaps — form inputs are masked by default so no guest data is captured. The privacy policy discloses both tools and the Stripe payment processor explicitly.</p>
+                    <p>Schema.org <code>Hotel</code> JSON-LD structured data on the homepage enables Google rich results. GA4 is wired to all public pages. Individual room pages have unique <code>&lt;title&gt;</code>, meta description, Open Graph, and canonical tags set dynamically per room. Verified passing in Google's Rich Results Test. Microsoft Clarity is deployed across all 16 public pages for session recordings and heatmaps: form inputs are masked by default so no guest data is captured. The privacy policy discloses both tools and the Stripe payment processor explicitly.</p>
                 </div>
             </details>
         </div>
 
         <div class="case-section" id="design">
-            <h3>Design: Built to Match the Building</h3>
+            <h3>Design: built to match the building</h3>
             <p>The look comes from the resort itself: deep navy like the building's siding, lake-water blue for highlights, and a cool off-white page. A classic serif for headings and a clean sans for everything else keep it calm, so the photos of the lake do the selling. Corners are square throughout.</p>
 
             <h4 class="cs-subhead">Two blues, one page color</h4>
@@ -470,14 +470,14 @@
         </div>
 
         <div class="case-section" id="outcome">
-            <h3>The Outcome</h3>
+            <h3>The outcome</h3>
             <p>The resort now takes bookings directly at <a href="https://crystallakeresortmi.com" target="_blank" rel="noopener noreferrer">crystallakeresortmi.com ↗</a> at zero commission, instead of paying OTA platforms a cut of every stay. At launch, the reservations already made through OTAs were blocked on the calendar so nothing double-booked.</p>
             <p>By launch month the site was ranking organically for branded searches: 990 impressions and 29 clicks, with no paid ads and no OTA listing. By early November it had 160 clicks from Google, ranked 2nd to 3rd for the resort's name, and had 129 impressions in Google's AI-generated search results. Every page has its own full-length description, and new pages are submitted to Bing and other search engines through IndexNow. Post-stay emails send guests a Google review link the morning after checkout so each stay can add a review that helps the resort's local search ranking.</p>
             <p>A non-technical owner can connect Stripe and Resend, set up rooms, lodging tax and seasonal pricing, and start taking bookings entirely from the dashboard, with no developer needed after handoff. Because the platform is multi-tenant, setting it up for another property is one database row and a Vercel deploy. I designed and built it solo as part of the Small Business Suite.</p>
         </div>
 
         <div class="case-section og-preview-section">
-            <h3>Live Client - Crystal Lake Resort</h3>
+            <h3>Live client: Crystal Lake Resort</h3>
             <a href="https://crystallakeresortmi.com/" class="og-card" target="_blank" rel="noopener noreferrer">
                 <img class="og-card-img" src="assets/images/crystal-lake/screenshot-home.webp" alt="Crystal Lake Resort" loading="lazy" width="1600" height="1090">
                 <div class="og-card-meta">

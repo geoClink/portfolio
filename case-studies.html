@@ -568,6 +568,16 @@
 
         @media (max-width: 900px) {
             .cs-card--flagship .cs-card-shot { width: 240px; }
+            /* Store links get their own row under the buttons, two per line, instead of
+               wrapping in the leftover space and stranding one link on its own line */
+            .cs-card-badges {
+                flex-basis: 100%;
+                display: grid;
+                grid-template-columns: repeat(2, max-content);
+                gap: 0.1em 1.5em;
+                margin-left: 0;
+                padding-top: 0.2em;
+            }
         }
         @media (max-width: 640px) {
             .cs-head { padding: 2.25em 0 1.5em; }

@@ -178,7 +178,7 @@
         <div class="case-hero">
             <img src="assets/images/knot/favicon.svg" alt="Small Business Suite" class="case-hero-icon" />
             <h1 class="case-title">Small Business Suite</h1>
-            <p class="case-tagline">A multi-tenant web platform built solo — one Node/Express API and one Supabase database powering custom customer websites, admin dashboards, booking flows, and payments for any small business vertical. 2 real clients live and taking bookings.</p>
+            <p class="case-tagline">A multi-tenant web platform built solo: one Node/Express API and one Supabase database powering customer websites, admin dashboards, booking flows, and payments for any small business vertical. 2 real clients live and taking bookings.</p>
         </div>
         </div>
         <figure class="case-lead">
@@ -202,14 +202,14 @@
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Status</div>
-                <div class="case-glance-value">Active — taking new clients</div>
+                <div class="case-glance-value">Active: taking new clients</div>
             </div>
         </div>
 
         <div class="case-section">
             <h3>The idea</h3>
-            <p>Small business owners pay $100–200/month for booking platforms like Mindbody or Vagaro that weren't designed for solo operators. The branding is generic, the features are overwhelming, and the pricing doesn't scale down. I built an alternative — a full-stack platform I can deploy for any small business vertical in days, with a no-code admin dashboard so the owner is never waiting on a developer for changes.</p>
-            <p>The architecture is multi-tenant: one Node/Express API and one Supabase database handle every deployment. Each tenant gets their own isolated data, their own Stripe account connected via Stripe Connect, and a fully custom-branded site. Adding a new client means a database row and a subdomain — not a new codebase.</p>
+            <p>Small business owners pay $100–200/month for booking platforms like Mindbody or Vagaro that weren't designed for solo operators. The branding is generic, the features are overwhelming, and the pricing doesn't scale down. I built an alternative: a full-stack platform I can deploy for any small business vertical in days, with a no-code admin dashboard so the owner is never waiting on a developer for changes.</p>
+            <p>The architecture is multi-tenant: one Node/Express API and one Supabase database handle every deployment. Each tenant gets their own isolated data, their own Stripe account connected via Stripe Connect, and a fully custom-branded site. Adding a new client means a database row and a subdomain: not a new codebase.</p>
         </div>
 
         <div class="case-section">
@@ -217,7 +217,7 @@
             <div class="knot-feature-row">
                 <div class="knot-feature-item">
                     <strong>Customer Website</strong>
-                    <p>Custom-branded public site — hero, services, bio, FAQ, reviews, and booking — all controlled from the admin dashboard with no code changes.</p>
+                    <p>Custom-branded public site (hero, services, bio, FAQ, reviews, and booking) all controlled from the admin dashboard with no code changes.</p>
                 </div>
                 <div class="knot-feature-item">
                     <strong>Booking + Stripe Checkout</strong>
@@ -229,30 +229,30 @@
                 </div>
                 <div class="knot-feature-item">
                     <strong>Gift Cards &amp; Packages</strong>
-                    <p>Gift cards purchased via Stripe, emailed to recipients, and redeemed at checkout — balance deducted server-side. Session packages issue codes through the same flow.</p>
+                    <p>Gift cards purchased via Stripe, emailed to recipients, and redeemed at checkout: balance deducted server-side. Session packages issue codes through the same flow.</p>
                 </div>
                 <div class="knot-feature-item">
                     <strong>Email Automations</strong>
-                    <p>Booking confirmations, cancellation receipts, reschedule confirmations, and post-appointment review request emails — all configurable from the dashboard with no developer involvement.</p>
+                    <p>Booking confirmations, cancellation receipts, reschedule confirmations, and post-appointment review request emails: all configurable from the dashboard with no developer involvement.</p>
                 </div>
                 <div class="knot-feature-item">
                     <strong>Custom Domain</strong>
-                    <p>Owners connect their own domain via a Cloudflare API integration in the dashboard. SSL provisioning, DNS configuration — handled server-side.</p>
+                    <p>Owners connect their own domain via a Cloudflare API integration in the dashboard. SSL provisioning, DNS configuration: handled server-side.</p>
                 </div>
             </div>
         </div>
 
         <div class="case-section">
             <h3>Architecture</h3>
-            <p>A single Express API handles every tenant. Middleware resolves the incoming hostname to a tenant record in Supabase, then attaches the tenant context to every downstream request. All booking, payment, admin, and auth logic runs once — the tenant context is what makes it specific to that client.</p>
-            <p><strong>Payments.</strong> Each client connects their own Stripe account via Stripe Connect. Stripe Checkout handles the booking payment — on success, the server writes the appointment to Supabase and fires confirmation emails via Resend. A Stripe webhook runs in parallel as a safety net for dropped browser sessions, with server-side idempotency to prevent duplicate bookings.</p>
-            <p><strong>Availability.</strong> Each tenant configures per-day availability rules independently — weekday hours and weekend hours can differ entirely. The booking calendar reads these rules and blocks time slots dynamically based on existing appointments.</p>
+            <p>A single Express API handles every tenant. Middleware resolves the incoming hostname to a tenant record in Supabase, then attaches the tenant context to every downstream request. All booking, payment, admin, and auth logic runs once: the tenant context is what makes it specific to that client.</p>
+            <p><strong>Payments.</strong> Each client connects their own Stripe account via Stripe Connect. Stripe Checkout handles the booking payment: on success, the server writes the appointment to Supabase and fires confirmation emails via Resend. A Stripe webhook runs in parallel as a safety net for dropped browser sessions, with server-side idempotency to prevent duplicate bookings.</p>
+            <p><strong>Availability.</strong> Each tenant configures per-day availability rules independently: weekday hours and weekend hours can differ entirely. The booking calendar reads these rules and blocks time slots dynamically based on existing appointments.</p>
             <p><strong>SEO.</strong> Title, description, and Open Graph tags are assembled from the database and injected server-side. Search engines see complete metadata with no JavaScript dependency. All business contact data is rendered server-side so crawlers index real information.</p>
         </div>
 
         <div class="case-section">
             <h3>Analytics &amp; monitoring</h3>
-            <p>For every live client I personally set up and configure Google Analytics, Microsoft Clarity, Google Search Console, and uptime monitoring. Shipping is the start — I review the data and make changes to copy, layout, and SEO based on what real users actually do on the site.</p>
+            <p>For every live client I personally set up and configure Google Analytics, Microsoft Clarity, Google Search Console, and uptime monitoring. Shipping is the start: I review the data and make changes to copy, layout, and SEO based on what real users actually do on the site.</p>
             <div class="knot-feature-row">
                 <div class="knot-feature-item">
                     <strong>Google Analytics</strong>
@@ -330,8 +330,8 @@
 
         <div class="case-section">
             <h3>The hard part</h3>
-            <p><strong>Building for real clients exposed every assumption.</strong> The spec phase caught the easy cases. Real clients exposed edge cases the spec never would — a practitioner whose schedule is evenings-only on weekdays and fully open on weekends; services that aren't single offerings but variants with independent pricing and duration; gift card balances that need to be partially applied and the remainder charged via Stripe. Every one of those required going back to the data model and rebuilding, not patching.</p>
-            <p><strong>Multi-tenancy from the start.</strong> Adding tenant resolution as middleware on day one meant every feature was automatically multi-tenant as I built it. It cost a day upfront and saved many hours later — a single booking fix, SEO update, or email template change applies to every deployment immediately.</p>
+            <p><strong>Building for real clients exposed every assumption.</strong> The spec phase caught the easy cases. Real clients exposed edge cases the spec never would: a practitioner whose schedule is evenings-only on weekdays and fully open on weekends; services that aren't single offerings but variants with independent pricing and duration; gift card balances that need to be partially applied and the remainder charged via Stripe. Every one of those required going back to the data model and rebuilding, not patching.</p>
+            <p><strong>Multi-tenancy from the start.</strong> Adding tenant resolution as middleware on day one meant every feature was automatically multi-tenant as I built it. It cost a day upfront and saved many hours later: a single booking fix, SEO update, or email template change applies to every deployment immediately.</p>
         </div>
 
         <div class="case-section" style="background:var(--color-surface);border-radius:8px;padding:var(--space-5);margin-top:var(--space-5);text-align:center;">
