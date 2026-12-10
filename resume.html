@@ -438,6 +438,13 @@
             .resume-section-contact { display: none !important; }
 
             body { background: #fff !important; margin: 0; font-size: 9pt; color: #111; }
+            /* ATS: a standard system font prints with full font metrics, so resume parsers
+               keep line breaks and word spacing (the Inter web font's embedded subset lacks them). */
+            body, body * { font-family: Helvetica, Arial, sans-serif !important; }
+            /* Letter-spaced headings come out of the PDF as "S U M M A R Y"; keep letters together */
+            body * { letter-spacing: 0 !important; }
+            /* No ligatures: a joined "fi" glyph turns "Certification" into a word parsers can't match */
+            body, body * { font-variant-ligatures: none !important; font-feature-settings: "liga" 0, "clig" 0 !important; }
             #main {
                 padding: 0.05in 0.55in 0.05in !important;
                 max-width: 100% !important;
@@ -486,7 +493,7 @@
             .resume-section { margin-bottom: 0.06in; }
             .resume-section h3 {
                 font-size: 7pt !important;
-                letter-spacing: 0.13em !important;
+                letter-spacing: 0 !important; /* spaced letters parse as "S U M M A R Y" */
                 color: #111 !important;
                 margin: 0 0 0.04in !important;
                 padding-bottom: 0.02in !important;
@@ -521,7 +528,10 @@
             .resume-item-links { display: none !important; }
 
             /* ── Skills ── */
-            .skill-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 0.06in 0.15in; }
+            /* One row per group (label, then its skills) so parsers read each group in order instead of across two columns */
+            .skill-groups { display: block; }
+            .skill-groups > div { display: flex; align-items: baseline; gap: 0.1in; margin-bottom: 0.03in; }
+            .skill-groups > div > .skill-group-label { flex: none; width: 1.2in; margin: 0 !important; }
             .skill-group-label { font-size: 7pt !important; color: #111 !important; margin-bottom: 0.02in; letter-spacing: 0.08em; }
             .skill-tags { display: block; line-height: 1.6; }
             .skill-tag {
@@ -538,7 +548,7 @@
 
             /* ── Certs ── */
             .cert-group { margin-bottom: 0.07in; }
-            .cert-group ul { margin: 0.02in 0 0 1em; padding: 0; columns: 2; column-gap: 0.3in; }
+            .cert-group ul { margin: 0.02in 0 0 1em; padding: 0; columns: 1; }
             .cert-group li { font-size: 7.5pt; line-height: 1.2; }
 
             /* ── Page breaks — avoid splitting individual entries ── */
@@ -630,7 +640,7 @@
         <p class="resume-tagline">Full-stack, Android &amp; iOS engineer: 5 apps live on the App Store with 5,000+ downloads, plus production web platforms serving real clients.</p>
 
         <div class="resume-actions">
-            <a href="assets/docs/Resume_George_Clinkscales.pdf?v=2026-12-09i" class="button primary" target="_blank" rel="noopener">
+            <a href="assets/docs/Resume_George_Clinkscales.pdf?v=2026-12-09l" class="button primary" target="_blank" rel="noopener">
                 Download PDF <svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#download"></use></svg>
             </a>
         </div>
@@ -723,7 +733,7 @@
         </section>
 
         <section class="resume-section">
-            <h3>Apps</h3>
+            <h3>Projects</h3>
             <ul class="resume-accordion-list">
                 <li>
                     <button class="resume-accordion-header">
@@ -936,7 +946,7 @@
         </section>
 
         <section class="resume-section">
-            <h3>Client Work</h3>
+            <h3>Client Projects</h3>
             <ul class="resume-accordion-list">
                 <li>
                     <button class="resume-accordion-header">
@@ -998,7 +1008,7 @@
         </section>
 
         <section class="resume-section">
-            <h3>Community</h3>
+            <h3>Volunteering</h3>
             <ul class="resume-accordion-list">
                 <li>
                     <button class="resume-accordion-header">
@@ -1056,7 +1066,7 @@
         </section>
 
         <section class="resume-section">
-            <h3>Certificates</h3>
+            <h3>Certifications</h3>
             <div class="cert-group">
                 <div class="skill-group-label">Formal Programs</div>
                 <ul>
