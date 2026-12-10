@@ -3,6 +3,7 @@
 //   "playServiceAccount": "~/squishy-build/play-api-key.json",   Google service account JSON
 //   "playBucket": "pubsite_prod_8512718458291991665",            Play Console > Download reports > Cloud Storage URI
 //   "tallyEnv": "~/Documents/GithubProjects/tally-web/.env"       has VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY
+//   "squishyConfig" (optional): path to squishy-butter/src/lib/config.js, which holds the public URL and anon key
 import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { createSign } from 'node:crypto'
@@ -75,7 +76,51 @@ export async function playRating(pkg) {
   return rated.at(-1)
 }
 
-// Tally account count, through a database function that returns only the total (public_account_count).
+// Google Play figures for the last 28 days, from the monthly report files: device acquisitions (Daily Device
+// Installs) and devices with the app installed (Active Device Installs) from stats/installs, and store listing
+// conversion from stats/store_performance. Each comes with the last day it covers.
+export async function playWindow(pkg) {
+  const { playServiceAccount, playBucket } = config()
+  if (!playServiceAccount || !playBucket) throw new Error(`${CONFIG_PATH}: set playServiceAccount and playBucket`)
+  const headers = { Authorization: `Bearer ${await googleToken(playServiceAccount)}` }
+  const base = `https://storage.googleapis.com/storage/v1/b/${playBucket}/o`
+  const list = async prefix => ((await (await fetch(`${base}?${new URLSearchParams({ prefix, maxResults: '1000' })}`, { headers })).json()).items ?? []).map(i => i.name).sort()
+  const rows = async name => {
+    const buf = Buffer.from(await (await fetch(`${base}/${encodeURIComponent(name)}?alt=media`, { headers })).arrayBuffer())
+    const text = (buf[0] === 0xff && buf[1] === 0xfe) ? new TextDecoder('utf-16le').decode(buf.subarray(2)) : buf.toString('utf8').replace(/^\uFEFF/, '')
+    const [header, ...lines] = text.trim().split(/\r?\n/).map(l => l.split(','))
+    return lines.map(l => Object.fromEntries(header.map((h, i) => [h, l[i]])))
+  }
+  const lastTwo = async (prefix, suffix) => (await Promise.all((await list(prefix)).filter(n => n.endsWith(suffix)).slice(-2).map(rows))).flat()
+  const day = s => new Date(`${s}T00:00:00Z`)
+
+  const installs = (await lastTwo(`stats/installs/installs_${pkg}_`, '_overview.csv')).sort((a, b) => a.Date < b.Date ? -1 : 1)
+  if (!installs.length) throw new Error(`No Play install reports for ${pkg}`)
+  const last = installs.at(-1), window = installs.slice(-28)
+  const acquisitions = window.reduce((s, r) => s + (Number(r['Daily Device Installs']) || 0), 0)
+
+  const traffic = await lastTwo(`stats/store_performance/store_performance_${pkg}_`, '_traffic_source.csv')
+  const trafficEnd = traffic.reduce((m, r) => r.Date > m ? r.Date : m, '')
+  const from = new Date(day(trafficEnd) - 27 * 86400000).toISOString().slice(0, 10)
+  let acq = 0, visitors = 0
+  for (const r of traffic) if (r.Date >= from) { acq += Number(r['Store listing acquisitions']) || 0; visitors += Number(r['Store listing visitors']) || 0 }
+
+  return {
+    acquisitions, acquisitionsEnd: day(last.Date),
+    installedDevices: Number(last['Active Device Installs']) || 0, installedDevicesDate: day(last.Date),
+    conversion: visitors ? acq / visitors * 100 : 0, conversionEnd: day(trafficEnd),
+  }
+}
+
+// Account count from a Supabase project, through a database function that returns only the total (public_account_count).
+async function publicAccountCount(label, url, key) {
+  const res = await fetch(`${url}/rest/v1/rpc/public_account_count`, {
+    method: 'POST', headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, body: '{}',
+  })
+  if (!res.ok) throw new Error(`${label} account count: HTTP ${res.status} (does public_account_count exist?)`)
+  return Number(await res.json())
+}
+
 export async function tallyAccounts() {
   const { tallyEnv } = config()
   if (!tallyEnv) throw new Error(`${CONFIG_PATH}: set tallyEnv`)
@@ -83,9 +128,15 @@ export async function tallyAccounts() {
     .map(l => l.match(/^\s*([A-Z0-9_]+)\s*=\s*"?([^"\n]*)"?\s*$/)).filter(Boolean).map(m => [m[1], m[2]]))
   const url = env.VITE_SUPABASE_URL, key = env.VITE_SUPABASE_ANON_KEY
   if (!url || !key) throw new Error(`${tallyEnv}: VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY missing`)
-  const res = await fetch(`${url}/rest/v1/rpc/public_account_count`, {
-    method: 'POST', headers: { apikey: key, Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' }, body: '{}',
-  })
-  if (!res.ok) throw new Error(`Tally account count: HTTP ${res.status} (does public_account_count exist?)`)
-  return Number(await res.json())
+  return publicAccountCount('Tally', url, key)
+}
+
+// Squishy Butter player accounts (guests not counted). The public URL and anon key are read from
+// the app's own src/lib/config.js (PROD_URL, PROD_ANON_KEY); set "squishyConfig" to point elsewhere.
+export async function squishyAccounts() {
+  const path = expand(config().squishyConfig ?? '~/Documents/GithubProjects/squishy-butter/src/lib/config.js')
+  const src = readFileSync(path, 'utf8')
+  const url = src.match(/PROD_URL\s*=\s*'([^']+)'/)?.[1], key = src.match(/PROD_ANON_KEY\s*=\s*'([^']+)'/)?.[1]
+  if (!url || !key) throw new Error(`${path}: PROD_URL or PROD_ANON_KEY not found`)
+  return publicAccountCount('Squishy Butter', url, key)
 }

@@ -1270,6 +1270,8 @@ body::before {
     z-index: 1;
 }
 .screenshot-strip-header {
+    position: relative;
+    z-index: 2; /* above the right-edge fade, so "View all case studies" isn't faded out */
     display: flex;
     align-items: center;
     justify-content: space-between;

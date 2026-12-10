@@ -197,9 +197,6 @@
         letter-spacing: 0.05em;
         font-size: var(--text-xs);
     }
-    .phone-mockup {
-        width: 220px;
-    }
     .phone-screen {
         height: 460px;
     }
@@ -234,91 +231,7 @@
     margin-bottom: var(--space-3);
 }
 
-/* iPhone mockup — frame comes from box-shadow rings, not padding */
-.phone-mockup {
-    width: 280px;
-    background: #111113;
-    border-radius: 40px;
-    /* ultra-thin bezels: 4px sides, 4px top, 6px bottom chin */
-    padding: 4px 4px 6px;
-    position: relative;
-    box-shadow:
-        /* glass edge highlight */
-        inset 0 0 0 1px rgba(255,255,255,0.1),
-        /* titanium bright edge */
-        0 0 0 1.5px #5c5c61,
-        /* dark body gap */
-        0 0 0 3.5px #111113,
-        /* outer titanium band */
-        0 0 0 5px #3e3e43,
-        /* subtle drop shadow */
-        0 8px 24px rgba(0,0,0,0.18);
-}
-
-/* Power / lock button — right side, positioned beyond the 5px box-shadow frame */
-.phone-mockup::before {
-    content: '';
-    position: absolute;
-    right: -8px;
-    top: 145px;
-    width: 4px;
-    height: 58px;
-    background: #4a4a50;
-    border-radius: 0 3px 3px 0;
-    z-index: 15;
-}
-
-/* Left side buttons: mute switch */
-.phone-btns-left {
-    position: absolute;
-    left: -8px;
-    top: 92px;
-    width: 4px;
-    height: 10px;
-    background: #4a4a50;
-    border-radius: 3px 0 0 3px;
-    z-index: 15;
-}
-
-/* Volume up */
-.phone-btns-left::before {
-    content: '';
-    position: absolute;
-    top: 28px;
-    left: 0;
-    width: 4px;
-    height: 34px;
-    background: #4a4a50;
-    border-radius: 3px 0 0 3px;
-}
-
-/* Volume down */
-.phone-btns-left::after {
-    content: '';
-    position: absolute;
-    top: 72px;
-    left: 0;
-    width: 4px;
-    height: 34px;
-    background: #4a4a50;
-    border-radius: 3px 0 0 3px;
-}
-
-/* Dynamic island — sits inside the status bar area */
-.phone-mockup::after {
-    content: '';
-    position: absolute;
-    top: 6px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 30%;
-    height: 18px;
-    background: #111113;
-    border-radius: var(--radius-md);
-    z-index: 10;
-    pointer-events: none;
-}
-
+/* The iPhone bezel (.phone-mockup, .phone-btns-left, .phone-screen-static) lives in main.css so every page shares one. */
 .phone-screen {
     border-radius: 36px;
     overflow: hidden;
@@ -567,16 +480,7 @@ p.ipad-item-label {
     text-align: center;
 }
 
-/* Static image phone screen — no status bar row, height driven by image */
-.phone-screen-static {
-    border-radius: 24px;
-    overflow: hidden;
-}
 
-.phone-screen-static img {
-    width: 100%;
-    display: block;
-}
 
 /* iPad mockup — landscape, horizontal scroll track */
 .ipad-showcase-grid {
@@ -1120,3 +1024,7 @@ p.ipad-item-label {
 .case-lead--phones .phone-mockup::after { display: none; }
 .case-lead--phones .phone-screen-static { border-radius: 30px; }
 .case-lead--phones .phone-screen-static img { border: 0; border-radius: 0; box-shadow: none; }
+/* Three phones on a case-study cover, same shared bezel */
+.case-lead--phones.is-three { gap: 1.25em; }
+.case-lead--phones.is-three .phone-mockup { width: calc(33.333% - 0.9em); max-width: 190px; border-radius: 30px; }
+.case-lead--phones.is-three .phone-screen-static { border-radius: 26px; }
