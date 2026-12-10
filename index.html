@@ -42,7 +42,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@112..120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@112..120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-09l" />
-    <link rel="stylesheet" href="assets/css/home.css?v=2026-12-09n" />
+    <link rel="stylesheet" href="assets/css/home.css?v=2026-12-09p" />
 <script src="assets/js/consent.js?v=3" defer></script>
     <meta name='impact-site-verification' value='50bace8a-3bde-46aa-9461-4bbeba216ce6'>
     <style>
@@ -241,12 +241,10 @@
     <section class="hero-dark">
         <div class="hero-inner">
             <div class="hero-text">
-                <p class="hero-location">
-                    <img loading="lazy" src="assets/images/site/pin.svg" alt="" aria-hidden="true" style="width:12px;height:12px;filter:invert(1);opacity:0.45;" />Detroit, MI<span class="hero-open">Open to full-time roles, local or remote</span>
-                </p>
+                <p class="hero-location">Based in Detroit. Open to full-time roles, local or remote.</p>
                 <h1 class="hero-name">George <span style="white-space:nowrap">Clinkscales Jr.</span></h1>
                 <p class="hero-role">Full-stack, Android &amp; iOS engineer.</p>
-                <p class="hero-bio">I build full-stack products end to end: web apps, backends and databases, and the native apps on top of them. Right now I'm building a visionOS app for a surgeon at Henry Ford Health through the Apple Developer Academy.</p>
+                <p class="hero-bio">I build products end to end: web apps, backends and databases, and the native apps on top of them. Right now I'm building a visionOS app for a surgeon at Henry Ford Health through the Apple Developer Academy.</p>
                 <div class="hero-ctas">
                     <a href="case-studies.html" class="hero-btn-primary">View my work</a>
                     <a href="assets/docs/Resume_George_Clinkscales.pdf?v=2026-12-09i" class="hero-btn-secondary" target="_blank" rel="noopener noreferrer">Download resume ↗</a>
@@ -313,10 +311,10 @@
                         <li><span class="tally-stat-value">14</span><span class="tally-stat-label">integrations</span></li>
                         <li><span class="tally-stat-value">140+</span><span class="tally-stat-label">accounts (Dec 2026)</span></li>
                     </ul>
-                    <ul class="tally-feature-pills" aria-label="Platforms and integrations">
-                        <li>iPhone</li><li>iPad</li><li>Apple Watch</li><li>Mac</li><li>Vision Pro</li><li>Web</li><li>Android beta</li>
-                        <li>Jira</li><li>Linear</li><li>GitHub</li><li>Slack</li><li>Calendar</li><li>+ more</li>
-                    </ul>
+                    <div class="tally-feature-facts">
+                        <p><strong>Runs on</strong> iPhone, iPad, Apple Watch, Mac, Vision Pro, the web and Android (beta).</p>
+                        <p><strong>Connects to</strong> Jira, Linear, GitHub, Slack, Google Calendar and more.</p>
+                    </div>
                     <div class="tally-feature-ctas">
                         <a href="tally.html" class="tally-btn-primary">Read the case study</a>
                         <a href="https://www.tallytimetracker.com/?utm_source=portfolio&amp;utm_campaign=portfolio_home" class="tally-btn-secondary" target="_blank" rel="noopener noreferrer">tallytimetracker.com ↗</a>
@@ -362,9 +360,10 @@
                         <li><span class="tally-stat-value">122</span><span class="tally-stat-label">campuses</span></li>
                         <li><span class="tally-stat-value">9</span><span class="tally-stat-label">languages</span></li>
                     </ul>
-                    <ul class="tally-feature-pills" aria-label="Platforms and technology">
-                        <li>iPhone</li><li>iPad</li><li>Mac</li><li>Vision Pro</li><li>SwiftUI</li><li>MapKit 3D</li><li>Apple Intelligence</li><li>iCloud sync</li>
-                    </ul>
+                    <div class="tally-feature-facts">
+                        <p><strong>Runs on</strong> iPhone, iPad, Mac and Vision Pro.</p>
+                        <p><strong>Built with</strong> SwiftUI, MapKit 3D, Apple Intelligence and iCloud sync.</p>
+                    </div>
                     <div class="tally-feature-ctas">
                         <a href="stamped.html" class="tally-btn-primary">Read the case study</a>
                         <a href="stamped-app.html" class="tally-btn-secondary">App website</a>
@@ -846,15 +845,12 @@
 
             Promise.all([
                 fetch(URL + '/rest/v1/global_stats?id=eq.main&select=total_squishes', { headers: h }).then(r => r.json()),
-                fetch(URL + '/rest/v1/global_stats?id=eq.main&select=total_squish_ms', { headers: h }).then(r => r.json()),
-                fetch(URL + '/rest/v1/rpc/public_account_count', { method: 'POST', headers: { ...h, 'Content-Type': 'application/json' }, body: '{}' }).then(r => r.json())
-            ]).then(function ([sq, tm, col]) {
+                fetch(URL + '/rest/v1/global_stats?id=eq.main&select=total_squish_ms', { headers: h }).then(r => r.json())
+            ]).then(function ([sq, tm]) {
                 const parts = [];
                 if (sq[0]?.total_squishes != null) parts.push(fmt(sq[0].total_squishes) + ' squishes');
                 const t = fmtTime(tm[0]?.total_squish_ms);
                 if (t) parts.push(t);
-                const c = typeof col === 'number' ? col : col?.count;
-                if (c != null) parts.push(fmt(c) + ' player accounts');
                 const el = document.getElementById('sb-live-stats');
                 if (el && parts.length) el.textContent = parts.join(' · ');
             }).catch(function () {});
