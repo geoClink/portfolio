@@ -120,6 +120,9 @@
         .hf-video { margin: 1em 0 0; max-width: 240px; }
         .tl-clip { margin: 1em 0 0; max-width: 200px; }
         .tl-clip--wide { max-width: 360px; }
+        .tl-photo { margin: 1em 0 0; max-width: 480px; }
+        .tl-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); }
+        .tl-photo figcaption { font-size: var(--text-md); color: var(--color-text-muted); margin-top: 0.5em; }
         .tl-clip video { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); background: #000; }
         .tl-clip figcaption { font-size: var(--text-md); color: var(--color-text-muted); margin-top: 0.5em; }
         .hf-video video {
@@ -546,6 +549,10 @@
                             <strong>Organizer:</strong> <a href="https://www.accelerate4kids.org" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Accelerate4KIDS Foundation ↗</a><br>
                             <strong>Where:</strong> Western International High School, Detroit<br>
                             <strong>Focus:</strong> AI, programming, digital marketing and entrepreneurship for Detroit high school students.
+                            <figure class="tl-photo u-zoom-in" onclick="event.stopPropagation(); openLightbox(this)" title="Click to expand">
+                                <img src="assets/images/about/dhack-2026-volunteers.webp" alt="D-Hack 2026 volunteer team in matching blue Music Impact Community shirts, posing together in the school cafeteria" width="1200" height="790" loading="lazy" />
+                                <figcaption>The D-Hack 2026 volunteer team at Western International High School.</figcaption>
+                            </figure>
                         </div>
                     </div>
                     <span class="timeline-arrow">›</span>
