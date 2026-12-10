@@ -1,0 +1,267 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>ShopAlong - Case Study | George Clinkscales Jr.</title>
+    <meta charset="utf-8" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://georgeclinkscalesdev.com/shopalong.html" />
+    <meta property="og:title" content="ShopAlong - Case Study | George Clinkscales Jr." />
+    <meta property="og:description" content="ShopAlong: a native Android app in Kotlin and Jetpack Compose that pairs older shoppers with a vetted volunteer for weekly grocery trips, with a family side and a volunteer side. In progress." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://georgeclinkscalesdev.com/shopalong.html" />
+    <meta property="og:image" content="https://georgeclinkscalesdev.com/assets/videos/shopalong/shopalong-demo.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ShopAlong - Case Study | George Clinkscales Jr." />
+    <meta name="twitter:description" content="ShopAlong: a native Android app in Kotlin and Jetpack Compose that pairs older shoppers with a vetted volunteer for weekly grocery trips, with a family side and a volunteer side. In progress." />
+    <meta name="twitter:image" content="https://georgeclinkscalesdev.com/assets/videos/shopalong/shopalong-demo.jpg" />
+    <meta name="description" content="ShopAlong: a native Android app in Kotlin and Jetpack Compose that pairs older shoppers with a vetted volunteer for weekly grocery trips, with a family side and a volunteer side. In progress." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-09g" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-09h" />
+    <style>
+        :root { --case-accent: #1f5c46; }
+        .screenshot-scroll-track { display: flex; gap: 1.8em; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 1em 0.5em 1.5em; margin: 0 -0.5em 1.5em; scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
+        .screenshot-scroll-track::-webkit-scrollbar { height: 6px; }
+        .screenshot-scroll-track::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+        .screenshot-scroll-item { flex: 0 0 auto; width: 260px; scroll-snap-align: start; }
+        .screenshot-scroll-item p { font-size: 0.75em; color: var(--color-text-muted); margin-top: 0.65em; text-align: center; font-style: italic; line-height: 1.4; }
+        .screenshot-bezel { max-width: 100% !important; }
+        .sa-demo { display: flex; justify-content: center; margin: 1em 0 0.5em; }
+        .sa-demo .phone-mockup { width: 260px; }
+        .sa-demo video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    </style>
+    <script type="application/ld+json">
+    {
+       "@context": "https://schema.org",
+       "@type": "SoftwareApplication",
+       "name": "ShopAlong",
+       "description": "ShopAlong: a native Android app in Kotlin and Jetpack Compose that pairs older shoppers with a vetted volunteer for weekly grocery trips, with a family side and a volunteer side. In progress.",
+       "applicationCategory": "MobileApplication",
+       "operatingSystem": "Android",
+       "url": "https://georgeclinkscalesdev.com/shopalong.html",
+       "author": { "@type": "Person", "name": "George Clinkscales Jr.", "url": "https://georgeclinkscalesdev.com/" }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://georgeclinkscalesdev.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Case Studies", "item": "https://georgeclinkscalesdev.com/case-studies.html" },
+            { "@type": "ListItem", "position": 3, "name": "ShopAlong", "item": "https://georgeclinkscalesdev.com/shopalong.html" }
+        ]
+    }
+    </script>
+<script src="assets/js/consent.js?v=2" defer></script>
+</head>
+<body class="is-preload">
+
+    <header id="header">
+        <div class="site-title"><a href="index.html" aria-label="George Clinkscales Jr. - Home"><img src="favicon.svg" alt="" class="site-favicon" aria-hidden="true" /><span class="nav-name">George Clinkscales Jr.</span></a></div>
+        <button id="menuToggle" aria-label="Open menu" class="menu-btn">
+            <span class="menu-icon"><span></span></span>
+        </button>
+        <nav class="links">
+            <ul>
+                <li><a href="index.html" class="button">Home</a></li>
+                <li><a href="about.html" class="button">About</a></li>
+                <li><a href="case-studies.html" class="button active" aria-current="page">Case Studies</a></li>
+                <li><a href="resume.html" class="button">Resume</a></li>
+                <li><a href="contact.html" class="button">Contact</a></li>
+            </ul>
+        </nav>
+        <aside id="sidebarMenu" class="sidebar-menu">
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="case-studies.html">Case Studies</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </aside>
+    </header>
+    <div id="menuOverlay" class="menu-overlay"></div>
+
+    <div id="main" role="main">
+
+        <a href="case-studies.html" class="back-link">← Case Studies</a>
+
+        <div class="case-head">
+        <div class="case-head-text">
+        <div class="case-hero">
+            <img src="assets/images/shopalong/appicon.webp" alt="ShopAlong app icon" class="case-hero-icon" width="256" height="256" />
+            <h1 class="case-title">ShopAlong</h1>
+            <p class="case-tagline">A native Android app that pairs an older shopper with the same vetted volunteer for a weekly grocery trip, and lets their family see that it went well. Built in Kotlin and Jetpack Compose. In progress.</p>
+        </div>
+        </div>
+        <figure class="case-lead case-lead--phones is-three">
+            <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/shopalong/next-trip.webp" alt="ShopAlong home: your next trip" width="600" height="1333" decoding="async" /></div></div>
+            <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/shopalong/shopping-now.webp" alt="ShopAlong trip in progress" width="600" height="1333" decoding="async" /></div></div>
+            <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/shopalong/messages.webp" alt="ShopAlong messages" width="600" height="1333" decoding="async" /></div></div>
+        </figure>
+        </div>
+
+        <div class="case-meta">Kotlin · Jetpack Compose · Material 3 · Navigation Compose · ViewModel · Android · 2026 · In progress</div>
+        <div class="case-glance">
+            <div class="case-glance-item">
+                <div class="case-glance-label">Role</div>
+                <div class="case-glance-value">Solo: design to code</div>
+            </div>
+            <div class="case-glance-item">
+                <div class="case-glance-label">Platform</div>
+                <div class="case-glance-value">Native Android</div>
+            </div>
+            <div class="case-glance-item">
+                <div class="case-glance-label">Stack</div>
+                <div class="case-glance-value">Kotlin · Jetpack Compose · Material 3</div>
+            </div>
+            <div class="case-glance-item">
+                <div class="case-glance-label">Screens</div>
+                <div class="case-glance-value">33 across 3 sides of the app</div>
+            </div>
+            <div class="case-glance-item">
+                <div class="case-glance-label">Started</div>
+                <div class="case-glance-value">Nov 2026 · 176 commits so far</div>
+            </div>
+            <div class="case-glance-item">
+                <div class="case-glance-label">Status</div>
+                <div class="case-glance-value">In progress · sample data, backend next</div>
+            </div>
+        </div>
+
+        <nav class="case-toc" aria-label="On this page">
+            <div class="case-toc-label">On this page</div>
+            <ul>
+                <li><a href="#problem">The problem</a></li>
+                <li><a href="#demo">See it work</a></li>
+                <li><a href="#screens">Screens</a></li>
+                <li><a href="#the-approach">The approach</a></li>
+                <li><a href="#what-was-hard">What was hard</a></li>
+                <li><a href="#where-it-stands">Where it stands</a></li>
+            </ul>
+        </nav>
+
+        <div class="case-section" id="problem">
+            <h3>The problem</h3>
+            <p>Many older people can still shop for themselves but need a hand: a ride, someone to reach the top shelf, someone to carry the bags. Asking a different stranger every week is hard, and their family, often living far away, has no way to know the trip happened. ShopAlong gives each shopper the same volunteer every week, checked by a local senior center, and keeps the family in the loop.</p>
+        </div>
+
+        <div class="case-section" id="demo">
+            <h3>See it work</h3>
+            <p>A 42-second run through the shopper side: signing up, the next trip, the volunteer arriving, the trip done and a message thread. Recorded on an Android phone; the names, photos and stores are sample data.</p>
+            <div class="sa-demo">
+                <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><video src="assets/videos/shopalong/shopalong-demo.mp4" poster="assets/videos/shopalong/shopalong-demo.jpg" width="1080" height="2400" controls muted playsinline preload="none" aria-label="ShopAlong demo: the shopper side of the app"></video></div></div>
+            </div>
+        </div>
+
+        <div class="case-section" id="screens">
+            <h3>Screens</h3>
+            <div class="screenshot-scroll-track">
+                <div class="screenshot-scroll-item">
+                    <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/shopalong/welcome.webp" alt="Welcome screen: get help with your grocery shopping from the same friendly volunteer every week" width="600" height="1333" decoding="async" /></div></div>
+                    <p>Welcome</p>
+                </div>
+                <div class="screenshot-scroll-item">
+                    <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/shopalong/next-trip.webp" alt="Home: your next trip, with the volunteer, time and store" width="600" height="1333" decoding="async" /></div></div>
+                    <p>Your next trip</p>
+                </div>
+                <div class="screenshot-scroll-item">
+                    <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/shopalong/your-trips.webp" alt="Trips tab: coming up and past trips, and Ask for an extra trip" width="600" height="1333" decoding="async" /></div></div>
+                    <p>Your trips</p>
+                </div>
+                <div class="screenshot-scroll-item">
+                    <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/shopalong/shopping-now.webp" alt="Trip in progress: volunteer checked in, family can see it, Report a problem" width="600" height="1333" decoding="async" /></div></div>
+                    <p>Shopping now</p>
+                </div>
+                <div class="screenshot-scroll-item">
+                    <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/shopalong/trip-done.webp" alt="Trip done, with Say thank you to Jordan" width="600" height="1333" decoding="async" /></div></div>
+                    <p>Trip done</p>
+                </div>
+                <div class="screenshot-scroll-item">
+                    <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/shopalong/messages.webp" alt="Messages: quick replies, Speak button and a large text field" width="600" height="1333" decoding="async" /></div></div>
+                    <p>Messages</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="case-section" id="the-approach">
+            <h3>The approach</h3>
+            <p>The app has three sides, each with its own home screen and navigation: the <strong>shopper</strong> (next trip, trips, messages, help), the <strong>volunteer</strong> (a week view, trips that need cover, a vetting checklist and an apply flow) and the <strong>family</strong> (an invite, then the shopper's trips and alerts). One <code>NavHost</code> per side keeps each flow separate.</p>
+            <p>Everything is designed for older eyes and hands first. The app uses Atkinson Hyperlegible, a typeface made for low vision, with large tap targets, plain words and haptic feedback on every button. A small design system of tokens, buttons, chips and cards keeps the screens consistent. Colours and spacing come from one token file that generates both the Android theme and an iOS version.</p>
+            <p>Each screen started as a prototype. I wrote the plan for each screen myself (the file, the parameters, the components) before writing the Compose code, then built it in small steps, one commit at a time.</p>
+        </div>
+
+        <div class="case-section" id="what-was-hard">
+            <h3>What was hard</h3>
+            <p>ShopAlong is my first native Android app. My earlier Android work was web apps wrapped for the Play Store. Compose made me think about state differently: where it lives, when it survives leaving a screen (the reason messages now sit in a <code>ViewModel</code>), and how navigation keeps a clean back stack across three bottom bars. Small mistakes, like the wrong <code>NavHost</code> import or a <code>val</code> that needed to be a <code>var</code>, taught me to read the compiler and the docs closely.</p>
+        </div>
+
+        <div class="case-section" id="where-it-stands">
+            <h3>Where it stands</h3>
+            <p>The shopper and volunteer sides are built and wired up, and the family side is under way. The app runs on sample data for now. Next is a Django REST backend with an admin the senior center can use to approve volunteers and match trips, then real sign-in, so the app can move to closed testing on Google Play.</p>
+        </div>
+
+        <nav class="spec-nav" aria-label="Case study navigation">
+            <a href="hoops-stats.html" class="spec-nav-btn">
+                <span class="spec-nav-label">Previous case study</span>
+                ← Hoops Stats
+            </a>
+            <a href="squishy-butter.html" class="spec-nav-btn next">
+                <span class="spec-nav-label">Next case study</span>
+                Squishy Butter
+            </a>
+        </nav>
+    </div>
+
+    <!-- CTA Band -->
+    <div class="page-cta">
+        <span><span class="availability-dot"></span><strong>Available now for iOS, visionOS and full-stack roles (remote or Detroit) and select freelance work.</strong></span>
+        <a href="contact.html">Let's talk</a>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-name">
+                    <img src="favicon.svg" alt="" class="site-favicon footer-favicon" aria-hidden="true" />
+                    <div class="footer-name-text">
+                        <strong>George Clinkscales Jr.</strong>
+                        <span>iOS, visionOS and full-stack engineer in Detroit</span>
+                        <a class="footer-email" href="mailto:GeorgeClinkscalesDev@proton.me">GeorgeClinkscalesDev@proton.me</a>
+                    </div>
+                </div>
+                <nav class="footer-nav" aria-label="Footer">
+                    <a href="case-studies.html">Case Studies</a>
+                    <a href="about.html">About</a>
+                    <a href="resume.html">Resume</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="links.html">Apps &amp; Beta Testing</a>
+                </nav>
+                <ul class="footer-social">
+                    <li><a href="https://github.com/geoClink" class="icon" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg class="icon-svg" width="0.9688em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#github"></use></svg><span class="label">GitHub</span></a></li>
+                    <li><a href="https://www.linkedin.com/in/george-clinkscales/" class="icon" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg class="icon-svg" width="0.875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#linkedin"></use></svg><span class="label">LinkedIn</span></a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 George Clinkscales Jr.</span>
+                <a class="footer-legal" href="/privacy.html">Privacy Policy</a>
+                <a class="footer-legal" href="#" onclick="window.gcConsent&&gcConsent.open();return false;">Cookie settings</a>
+                <span class="footer-squishy">I also make <a href="https://squishybutter.app" target="_blank" rel="noopener noreferrer">Squishy Butter</a>, a squishy collecting game with no forced ads.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js?v=2026-11-23"></script>
+    <script src="assets/js/case-toc.js" defer></script>
+    <!-- GoatCounter: cookie-free page counts, no banner needed -->
+    <script data-goatcounter="https://georgeclinkscales.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

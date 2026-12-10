@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-09f" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-09g" />
     <style>
         .cs-title {
             font-size: var(--text-5xl);
@@ -99,9 +99,9 @@
 
         .cs-card-phones { display: flex; justify-content: center; align-items: flex-start; overflow: hidden; padding: 12px 8px 0; box-sizing: border-box;
             background: var(--color-surface); object-fit: initial; }
-        .cs-card-phones .phone-mockup { flex: none; width: 40%; border-radius: 22px; }
+        .cs-card-phones .phone-mockup { flex: none; width: 40%; }
         .cs-card-phones .phone-mockup::after { display: none; }
-        .cs-card-phones .phone-screen-static { border-radius: 18px; }
+        .cs-card-status { display: inline-block; margin-left: 0.4em; padding: 0.1em 0.55em; font-size: 0.62em; font-weight: 600; letter-spacing: 0.01em; vertical-align: middle; border: 1px solid currentColor; border-radius: 999px; opacity: 0.75; }
         .cs-card-phones .phone-mockup:nth-child(1) { transform: translate(22%, 10%) rotate(-6deg); }
         .cs-card-phones .phone-mockup:nth-child(2) { z-index: 1; }
         .cs-card-phones .phone-mockup:nth-child(3) { transform: translate(-22%, 10%) rotate(6deg); }
@@ -672,7 +672,7 @@
         <!-- Apps -->
         <div class="cs-group cs-group--lead" id="apps">
             <div class="cs-lead-bg" aria-hidden="true"></div>
-            <h2 class="cs-group-label">Apps <span class="cs-group-count">4</span></h2>
+            <h2 class="cs-group-label">Apps <span class="cs-group-count">5</span></h2>
             <div class="cs-cards">
                 <div class="cs-card cs-card--flagship">
                     <span class="cs-card-featured-chip">Flagship</span>
@@ -733,6 +733,17 @@
                         </div>
                     </div>
                     <img src="assets/images/hoops-stats/card-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />
+                </div>
+                <div class="cs-card">
+                    <img src="assets/images/shopalong/appicon.webp" alt="ShopAlong app icon" class="cs-card-icon" width="256" height="256" />
+                    <div class="cs-card-body">
+                        <div class="cs-card-name">ShopAlong <span class="cs-card-status">In progress</span></div>
+                        <p class="cs-card-desc">Native Android app in Kotlin and Jetpack Compose that pairs older shoppers with the same vetted volunteer every week, with sides for the shopper, the volunteer and their family. Designed for low vision and large taps.</p>
+                        <div class="cs-card-btns">
+                            <a href="shopalong.html" class="cs-cta">Case study</a>
+                        </div>
+                    </div>
+                    <div class="cs-card-shot cs-card-phones" aria-hidden="true"><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/shopalong/next-trip.webp" alt="" loading="lazy" decoding="async" width="600" height="1333" /></div></div><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/shopalong/messages.webp" alt="" loading="lazy" decoding="async" width="600" height="1333" /></div></div></div>
                 </div>
             </div>
         </div>

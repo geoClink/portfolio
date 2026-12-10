@@ -4000,9 +4000,11 @@ a:hover { text-decoration-color: currentColor; }
 .phone-mockup {
     width: 280px;
     background: #111113;
-    border-radius: 40px;
-    /* ultra-thin bezels: 4px sides, 4px top, 6px bottom chin */
-    padding: 4px 4px 6px;
+    /* Corners, frame and buttons are percentages so the bezel keeps its shape at any size
+       (15% of the width across, 7% of the height down: an iPhone corner). */
+    border-radius: 15% / 7%;
+    /* ultra-thin bezels: about 4px sides and top, 6px chin at 280px wide */
+    padding: 1.4% 1.4% 2.1%;
     position: relative;
     box-shadow:
         /* glass edge highlight */
@@ -4022,9 +4024,9 @@ a:hover { text-decoration-color: currentColor; }
     content: '';
     position: absolute;
     right: -8px;
-    top: 145px;
+    top: 24%;
     width: 4px;
-    height: 58px;
+    height: 9.5%;
     background: #4a4a50;
     border-radius: 0 3px 3px 0;
     z-index: 15;
@@ -4034,9 +4036,9 @@ a:hover { text-decoration-color: currentColor; }
 .phone-btns-left {
     position: absolute;
     left: -8px;
-    top: 92px;
+    top: 15%;
     width: 4px;
-    height: 10px;
+    height: 1.65%;
     background: #4a4a50;
     border-radius: 3px 0 0 3px;
     z-index: 15;
@@ -4046,10 +4048,10 @@ a:hover { text-decoration-color: currentColor; }
 .phone-btns-left::before {
     content: '';
     position: absolute;
-    top: 28px;
+    top: 280%;
     left: 0;
     width: 4px;
-    height: 34px;
+    height: 340%;
     background: #4a4a50;
     border-radius: 3px 0 0 3px;
 }
@@ -4058,10 +4060,10 @@ a:hover { text-decoration-color: currentColor; }
 .phone-btns-left::after {
     content: '';
     position: absolute;
-    top: 72px;
+    top: 720%;
     left: 0;
     width: 4px;
-    height: 34px;
+    height: 340%;
     background: #4a4a50;
     border-radius: 3px 0 0 3px;
 }
@@ -4070,11 +4072,11 @@ a:hover { text-decoration-color: currentColor; }
 .phone-mockup::after {
     content: '';
     position: absolute;
-    top: 6px;
+    top: 1%;
     left: 50%;
     transform: translateX(-50%);
     width: 30%;
-    height: 18px;
+    height: 3%;
     background: #111113;
     border-radius: var(--radius-md);
     z-index: 10;
@@ -4083,11 +4085,13 @@ a:hover { text-decoration-color: currentColor; }
 
 /* Static image phone screen — no status bar row, height driven by image */
 .phone-screen-static {
-    border-radius: 24px;
+    border-radius: 13% / 6%;
     overflow: hidden;
 }
 
 .phone-screen-static img {
     width: 100%;
     display: block;
+    border-radius: 0 !important; /* the screen clips the corners */
 }
+
