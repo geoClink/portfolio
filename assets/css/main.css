@@ -3636,23 +3636,16 @@ footer#footer .footer-squishy a {
 footer#footer .footer-squishy a:hover {
     color: var(--color-on-dark);
 }
-/* Tablet: name and social links share the top row, the links sit in one row below */
+/* Tablet: name with the social links under it on the left, the page links stacked on the right */
 @media (min-width: 737px) and (max-width: 1024px) {
     footer#footer .footer-top {
         grid-template-columns: 1fr auto;
-        grid-template-areas: "name social" "nav nav";
-        row-gap: var(--space-5);
+        grid-template-areas: "name nav" "social nav";
+        gap: var(--space-4) var(--space-8);
     }
     footer#footer .footer-name { grid-area: name; }
     footer#footer .footer-social { grid-area: social; }
-    footer#footer .footer-nav {
-        grid-area: nav;
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: var(--space-2) var(--space-5);
-        padding-top: var(--space-4);
-        border-top: 1px solid var(--color-on-dark-dim);
-    }
+    footer#footer .footer-nav { grid-area: nav; }
     footer#footer .footer-squishy {
         flex-basis: 100%;
         margin-left: 0;
