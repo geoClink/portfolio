@@ -162,6 +162,7 @@
             <ul>
                 <li><a href="#problem">The problem</a></li>
                 <li><a href="#demo">See it work</a></li>
+                <li><a href="#design-system">Design system</a></li>
                 <li><a href="#screens">Screens</a></li>
                 <li><a href="#the-approach">The approach</a></li>
                 <li><a href="#what-was-hard">What was hard</a></li>
@@ -187,6 +188,17 @@
                     <button type="button" data-time="36" aria-current="false"><strong>Messages<span class="sa-demo-time">0:36</span></strong><span>One-tap replies and Speak, for anyone who would rather not type.</span></button>
                 </div>
             </div>
+        </div>
+
+        <div class="case-section" id="design-system">
+            <h3>Design system first</h3>
+            <p>Before building screens I made a design system for ShopAlong: a warm, calm palette in light and dark, one very readable typeface (Atkinson Hyperlegible Next, at larger sizes than usual because many shoppers are older), a spacing and corner scale, 20 custom icons and a brand book that maps each color to a Material 3 role. The screens were designed from those parts before any Kotlin was written.</p>
+            <figure style="margin:1.25em 0 0">
+                <img loading="lazy" src="assets/images/shopalong/tokens.webp" alt="ShopAlong design tokens: 16 colors shown in light and dark, the Atkinson Hyperlegible Next type scale, the spacing scale and corner sizes" width="1520" height="975" style="width:100%;height:auto;display:block;border:1px solid var(--color-border);border-radius:12px" />
+                <figcaption style="font-size:0.8em;color:var(--color-text-muted);margin-top:0.6em;text-align:center;font-style:normal">Rendered straight from the app's tokens.json file.</figcaption>
+            </figure>
+            <p><strong>One source of truth.</strong> Every value lives in a single <code>tokens.json</code>. A small script turns it into <code>ShopAlongTokens.kt</code> for Compose and <code>ShopAlongTokens.swift</code> for a future iPhone version, so the design and both platforms can't drift apart.</p>
+            <p><strong>No hard-coded values.</strong> The screens use tokens and shared components (cards, trip rows, buttons, chips, avatars) instead of raw numbers. Outside the design system there are no hard-coded colors and no hard-coded dp sizes; the only literal text sizes left are in the text size setting, where the sizes are the point of the screen. Dark mode comes from the same tokens.</p>
         </div>
 
         <div class="case-section" id="screens">

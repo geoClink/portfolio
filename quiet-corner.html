@@ -1,0 +1,268 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>Quiet Corner - Case Study | George Clinkscales Jr.</title>
+    <meta charset="utf-8" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://georgeclinkscalesdev.com/quiet-corner.html" />
+    <meta property="og:title" content="Quiet Corner - Case Study | George Clinkscales Jr." />
+    <meta property="og:description" content="Quiet Corner — a map of calm places in Metro Detroit with the hours they're quietest. Designed first as a token-based design system, then built in React on Supabase with database-level security, prerendered place pages and dark mode." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://georgeclinkscalesdev.com/quiet-corner.html" />
+    <meta property="og:image" content="https://georgeclinkscalesdev.com/assets/images/og/quiet-corner.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Quiet Corner - Case Study | George Clinkscales Jr." />
+    <meta name="twitter:description" content="Quiet Corner — a map of calm places in Metro Detroit with the hours they're quietest. Designed first as a token-based design system, then built in React on Supabase with database-level security, prerendered place pages and dark mode." />
+    <meta name="twitter:image" content="https://georgeclinkscalesdev.com/assets/images/og/quiet-corner.jpg" />
+    <meta name="description" content="Quiet Corner — a map of calm places in Metro Detroit with the hours they're quietest. Designed first as a token-based design system, then built in React on Supabase with database-level security, prerendered place pages and dark mode." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-09l" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-09o" />
+    <style>
+        :root { --case-accent: #2B5E63; }
+        .qc-figure { margin: 1.25em 0 0; }
+        .qc-figure img, .qc-figure video { width: 100%; height: auto; display: block; }
+        .qc-figure figcaption, .qc-pair figcaption { font-size: 0.8em; color: var(--color-text-muted); margin-top: 0.6em; text-align: center; font-style: normal; line-height: 1.4; }
+        .qc-sheet img { border: 1px solid var(--color-border); border-radius: 12px; }
+        .qc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25em; margin-top: 1.25em; }
+        .qc-pair figure { margin: 0; }
+        .qc-pair img { width: 100%; height: auto; display: block; border: 1px solid var(--color-border); border-radius: 8px; }
+        .qc-phones { display: flex; gap: 2em; justify-content: center; flex-wrap: wrap; margin-top: 1.5em; }
+        .qc-phones figure { margin: 0; flex: 0 0 240px; }
+        .qc-phones .phone-mockup { width: 230px; margin: 0 auto; }
+        .qc-phones .phone-mockup::after { display: none; }
+        .qc-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: 1em 1.2em; overflow-x: auto; line-height: 1.6; }
+        .qc-live-btn { display: inline-block; padding: 0.6em 1.2em; border-radius: 8px; background: var(--case-accent); color: #fff !important; font-weight: 600; text-decoration: none; }
+        .qc-live-btn:hover { filter: brightness(0.92); }
+        @media (max-width: 640px) { .qc-pair { grid-template-columns: 1fr; } }
+    </style>
+    <script type="application/ld+json">
+    {
+       "@context": "https://schema.org",
+       "@type": "WebApplication",
+       "name": "Quiet Corner",
+       "description": "A map of calm places in Metro Detroit with the hours they're quietest.",
+       "applicationCategory": "TravelApplication",
+       "operatingSystem": "Web",
+       "url": "https://quiet-corner.1lclink2.workers.dev",
+       "author": { "@type": "Person", "name": "George Clinkscales Jr.", "url": "https://georgeclinkscalesdev.com/" }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://georgeclinkscalesdev.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Case Studies", "item": "https://georgeclinkscalesdev.com/case-studies.html" },
+            { "@type": "ListItem", "position": 3, "name": "Quiet Corner", "item": "https://georgeclinkscalesdev.com/quiet-corner.html" }
+        ]
+    }
+    </script>
+<script src="assets/js/consent.js?v=3" defer></script>
+</head>
+<body class="is-preload">
+
+    <header id="header">
+        <div class="site-title"><a href="index.html" aria-label="George Clinkscales Jr. - Home"><img src="favicon.svg" alt="" class="site-favicon" aria-hidden="true" /><span class="nav-name">George Clinkscales Jr.</span></a></div>
+        <button id="menuToggle" aria-label="Open menu" class="menu-btn">
+            <span class="menu-icon"><span></span></span>
+        </button>
+        <nav class="links">
+            <ul>
+                <li><a href="index.html" class="button">Home</a></li>
+                <li><a href="about.html" class="button">About</a></li>
+                <li><a href="case-studies.html" class="button active" aria-current="page">Case Studies</a></li>
+                <li><a href="resume.html" class="button">Resume</a></li>
+                <li><a href="contact.html" class="button">Contact</a></li>
+            </ul>
+        </nav>
+        <aside id="sidebarMenu" class="sidebar-menu">
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="case-studies.html">Case Studies</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </aside>
+    </header>
+    <div id="menuOverlay" class="menu-overlay"></div>
+
+    <div id="main" role="main">
+
+        <a href="case-studies.html" class="back-link">← Case Studies</a>
+
+        <div class="case-head">
+        <div class="case-head-text">
+        <div class="case-hero">
+            <img src="assets/images/quiet-corner/icon.svg" alt="Quiet Corner logo" class="case-hero-icon" width="48" height="48" />
+            <h1 class="case-title">Quiet Corner</h1>
+            <p class="case-tagline">A map of calm places in Metro Detroit: libraries, gardens, lobbies and trails, with the hours they're quietest. I designed it first as a design system, then built every screen from the same tokens.</p>
+        </div>
+
+        <div class="case-links">
+            <a href="https://quiet-corner.1lclink2.workers.dev/?utm_source=portfolio&utm_campaign=portfolio_quiet_corner" class="qc-live-btn" target="_blank" rel="noopener noreferrer">Visit the live site</a>
+        </div>
+        </div>
+        <figure class="case-lead">
+            <img src="assets/images/quiet-corner/card-800w.webp" alt="Quiet Corner home page: the list of quiet places beside a map of Metro Detroit" width="800" height="500" decoding="async" />
+        </figure>
+        </div>
+
+        <div class="case-meta">React · Vite · Supabase (Postgres, Auth, Storage) · MapLibre · Cloudflare Workers · 2026 · Live</div>
+        <div class="case-glance">
+            <div class="case-glance-item"><div class="case-glance-label">Role</div><div class="case-glance-value">Solo: design system, design, front end, database</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Design</div><div class="case-glance-value">Token-based design system, designed before coding</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Rule</div><div class="case-glance-value">No hard-coded values: every size and color is a token</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Security</div><div class="case-glance-value">Row-level security with 67 database checks</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Themes</div><div class="case-glance-value">Light and dark, map included</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Search</div><div class="case-glance-value">A prerendered page and sitemap for every place</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Status</div><div class="case-glance-value">Live, 20 places in Metro Detroit</div></div>
+        </div>
+
+        <nav class="case-toc" aria-label="On this page">
+            <div class="case-toc-label">On this page</div>
+            <ul>
+                <li><a href="#problem">The problem</a></li>
+                <li><a href="#demo">See it work</a></li>
+                <li><a href="#design-system">Design system</a></li>
+                <li><a href="#screens">Screens</a></li>
+                <li><a href="#the-approach">The approach</a></li>
+                <li><a href="#what-was-hard">What was hard</a></li>
+                <li><a href="#what-s-next">What's next</a></li>
+            </ul>
+        </nav>
+
+        <div class="case-section" id="problem">
+            <h3>The problem</h3>
+            <p>I kept looking for somewhere quiet to read or work in Detroit and kept guessing. Maps tell you a library exists, not whether it's calm at 3 pm on a Tuesday. Quiet Corner is a map of calm places where people score how quiet a place was and when they went, so over time it shows the best time to go.</p>
+        </div>
+
+        <div class="case-section" id="demo">
+            <h3>See it work</h3>
+            <figure class="qc-figure">
+                <div class="browser-mockup">
+                    <div class="browser-bar">
+                        <div class="browser-dots"><div class="browser-dot close"></div><div class="browser-dot minimize"></div><div class="browser-dot maximize"></div></div>
+                        <div class="browser-url">quiet-corner.1lclink2.workers.dev</div>
+                    </div>
+                    <video src="assets/images/quiet-corner/demo.mp4" poster="assets/images/quiet-corner/demo-poster.webp" width="1280" height="800" muted loop playsinline controls preload="none"></video>
+                </div>
+                <figcaption>Pins show a card on hover, places are grouped by kind, Near me sorts by distance, and dark mode re-themes the map too.</figcaption>
+            </figure>
+        </div>
+
+        <div class="case-section" id="design-system">
+            <h3>Design system first</h3>
+            <p>Before writing any app code I built a small design system: color, type, spacing, radius, motion and layout tokens, a Lucide icon set, and the parts the product needed, like the five-bar quiet meter, map pins, place cards, chips and buttons. Then I designed the screens on a canvas from those parts: the web home and place page, the phone screens, dark versions, the admin tools and every empty state.</p>
+            <figure class="qc-figure qc-sheet">
+                <img loading="lazy" src="assets/images/quiet-corner/tokens.webp" alt="Quiet Corner design tokens: color swatches, the Newsreader and Atkinson Hyperlegible type scale, the five-step quiet meter, open and closed colors, the spacing scale and buttons" width="1520" height="977" />
+                <figcaption>The token sheet, rendered from the same tokens.css file the live site uses.</figcaption>
+            </figure>
+            <p><strong>No hard-coded values.</strong> Every size, color, radius, shadow and duration in the app comes from a token or a named component. There is no <code>13px</code> or <code>#2b5e63</code> in a component. That is what made dark mode a single swap of the color tokens, and the map style follows the same tokens.</p>
+<pre class="qc-code">/* tokens.css */
+--accent: #2B5E63;
+--status-open: var(--accent);
+--status-closed: var(--busy);
+
+/* a component */
+.qc-map-card { left: var(--space-4); top: var(--space-4); box-shadow: var(--shadow-float); }</pre>
+            <p>The type pairs Newsreader for headings with Atkinson Hyperlegible Next for everything you read, chosen for legibility. Motion respects reduced-motion settings everywhere.</p>
+        </div>
+
+        <div class="case-section" id="screens">
+            <h3>Screens</h3>
+            <div class="qc-pair">
+                <figure><img loading="lazy" src="assets/images/quiet-corner/place.webp" alt="A place page: photo with credit, quiet score, hours and directions" width="1440" height="900" /><figcaption>Place page: photo with its credit, hours from the place's own site, and when it's quietest.</figcaption></figure>
+                <figure><img loading="lazy" src="assets/images/quiet-corner/pin.webp" alt="The map with a place card open over it after clicking a pin" width="1440" height="900" /><figcaption>Click a pin and its card opens right on the map.</figcaption></figure>
+                <figure><img loading="lazy" src="assets/images/quiet-corner/home.webp" alt="Home page in light mode" width="1440" height="900" /><figcaption>Home: places grouped by kind, quietest first.</figcaption></figure>
+                <figure><img loading="lazy" src="assets/images/quiet-corner/dark.webp" alt="Home page in dark mode with a dark map" width="1440" height="900" /><figcaption>Dark mode: the same tokens, a different palette.</figcaption></figure>
+            </div>
+            <div class="qc-phones">
+                <figure><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/quiet-corner/phone-home.webp" alt="Quiet Corner home on a phone" width="585" height="1266" /></div></div></figure>
+                <figure><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/quiet-corner/phone-place.webp" alt="A place page on a phone" width="585" height="1266" /></div></div></figure>
+            </div>
+        </div>
+
+        <div class="case-section" id="the-approach">
+            <h3>The approach</h3>
+            <p><strong>Security in the database.</strong> Reviews, saved lists, suggestions, reports, blocks and photos are all protected by Postgres row-level security, not by hiding buttons. A test suite of 67 checks runs every migration against a fresh database and proves things like: a visitor can't post, a person can't approve their own photo, and a pending photo file can't be opened by anyone but its sender and the admin.</p>
+            <p><strong>Honest data.</strong> Hours come only from each place's official website, and are left blank when sources disagree. Every place says how it was checked. Free photos come from Wikimedia Commons with the photographer and license shown, and visitor photos are resized on the phone, stripped of location data and approved before they show.</p>
+            <p><strong>Found by search engines.</strong> It's a single-page React app, so at build time a script writes a real HTML page for every place, with its own title, description, structured data and sitemap entry.</p>
+            <p><strong>Small and fast.</strong> React and Vite on Cloudflare Workers, Supabase for the database, sign-in (Google and email links) and file storage, and MapLibre with open map tiles. Every push to main deploys automatically.</p>
+        </div>
+
+        <div class="case-section" id="what-was-hard">
+            <h3>What was hard</h3>
+            <p>Keeping a calm product calm. Each new feature, like photos, Near me or the map cards, added a reason to make the screen busier. The token rule helped: anything new had to fit the existing scale and palette, so the app stayed quiet as it grew. The other hard part was data honesty: it's tempting to fill a new map with guesses, but a quiet-place map is only useful if people can trust it.</p>
+        </div>
+
+        <div class="case-section" id="what-s-next">
+            <h3>What's next</h3>
+            <p>Real reviews from people in Detroit, a custom domain with its own email, and more areas once Metro Detroit has enough places.</p>
+        </div>
+
+        <nav class="spec-nav" aria-label="Case study navigation">
+            <a href="hoops-stats.html" class="spec-nav-btn">
+                <span class="spec-nav-label">Previous case study</span>
+                ← Hoops Stats
+            </a>
+            <a href="coastcast.html" class="spec-nav-btn next">
+                <span class="spec-nav-label">Next case study</span>
+                CoastCast →
+            </a>
+        </nav>
+    </div>
+
+    <!-- CTA Band -->
+    <div class="page-cta">
+        <span><span class="availability-dot"></span><strong>Available now for full-stack, Android and iOS roles (remote or Detroit) and select freelance work.</strong></span>
+        <a href="contact.html">Let's talk</a>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-name">
+                    <img src="favicon.svg" alt="" class="site-favicon footer-favicon" aria-hidden="true" />
+                    <div class="footer-name-text">
+                        <strong>George Clinkscales Jr.</strong>
+                        <span>Full-stack, Android and iOS engineer in Detroit</span>
+                        <a class="footer-email" href="mailto:GeorgeClinkscalesDev@proton.me">GeorgeClinkscalesDev@proton.me</a>
+                    </div>
+                </div>
+                <nav class="footer-nav" aria-label="Footer">
+                    <a href="case-studies.html">Case Studies</a>
+                    <a href="about.html">About</a>
+                    <a href="resume.html">Resume</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="links.html">Apps &amp; Beta Testing</a>
+                </nav>
+                <ul class="footer-social">
+                    <li><a href="https://github.com/geoClink" class="icon" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg class="icon-svg" width="0.9688em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#github"></use></svg><span class="label">GitHub</span></a></li>
+                    <li><a href="https://www.linkedin.com/in/george-clinkscales/" class="icon" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg class="icon-svg" width="0.875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#linkedin"></use></svg><span class="label">LinkedIn</span></a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 George Clinkscales Jr.</span>
+                <a class="footer-legal" href="/privacy.html">Privacy Policy</a>
+                <a class="footer-legal" href="#" onclick="window.gcConsent&&gcConsent.open();return false;">Cookie settings</a>
+                <span class="footer-squishy">I also make <a href="https://squishybutter.app" target="_blank" rel="noopener noreferrer">Squishy Butter</a>, a squishy collecting game with no forced ads.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js?v=2026-11-23"></script>
+    <script src="assets/js/case-toc.js" defer></script>
+    <!-- GoatCounter: cookie-free page counts, no banner needed -->
+    <script data-goatcounter="https://georgeclinkscales.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
