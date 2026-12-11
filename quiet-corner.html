@@ -38,7 +38,8 @@
         .qc-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: 1em 1.2em; overflow-x: auto; line-height: 1.6; }
         .qc-live-btn { display: inline-block; padding: 0.6em 1.2em; border-radius: 8px; background: var(--case-accent); color: #fff !important; font-weight: 600; text-decoration: none; }
         .qc-live-btn:hover { filter: brightness(0.92); }
-        @media (max-width: 640px) { .qc-pair { grid-template-columns: 1fr; } }
+        .qc-figure + p, .qc-figure + pre, .qc-code + p { margin-top: 2em; }
+        @media (max-width: 640px) { .qc-pair { grid-template-columns: 1fr; } .qc-figure + p, .qc-figure + pre, .qc-code + p { margin-top: 2.5em; } }
     </style>
     <script type="application/ld+json">
     {
