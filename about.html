@@ -116,6 +116,8 @@
             background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
         }
         .photo-grids { margin-bottom: 1.5em; }
+        .photo-mosaic.is-collapsed > figure:nth-child(n+5) { display: none; }
+        .photo-more { margin-top: 0.8em; }
         @media (max-width: 600px) {
             .photo-mosaic { --cols: 2; }
         }
@@ -1072,7 +1074,7 @@
                         </figure>
                     </div>
                     <h3 class="photo-grid-label">Life in Michigan</h3>
-                    <div class="photo-mosaic">
+                    <div class="photo-mosaic" id="michigan-photos" data-collapse-after="4">
                         <figure class="is-tall">
                             <img src="assets/images/about/george-313.webp" alt="George in a 313 cap and leather jacket holding up a medal in front of a red wall with a Teamwork sign" width="900" height="1200" loading="lazy" />
                             <figcaption>Repping the 313 at a Pistons game.</figcaption>
@@ -1244,6 +1246,25 @@
         }
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') closeLightbox();
+        });
+        // Long mosaics show their first row; a button reveals the rest. Without JS every photo shows.
+        document.querySelectorAll('.photo-mosaic[data-collapse-after]').forEach(function (grid) {
+            var total = grid.querySelectorAll(':scope > figure').length;
+            if (total <= +grid.dataset.collapseAfter) return;
+            grid.classList.add('is-collapsed');
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'button about-btn photo-more';
+            btn.setAttribute('aria-controls', grid.id);
+            btn.setAttribute('aria-expanded', 'false');
+            btn.textContent = 'Show all ' + total + ' photos';
+            btn.addEventListener('click', function () {
+                var open = grid.classList.toggle('is-collapsed') === false;
+                btn.setAttribute('aria-expanded', String(open));
+                btn.textContent = open ? 'Show fewer photos' : 'Show all ' + total + ' photos';
+                if (!open) grid.previousElementSibling.scrollIntoView({ block: 'start' });
+            });
+            grid.after(btn);
         });
         // Grid photos are cropped to fit their tiles; clicking (or Enter/Space) opens the whole photo.
         document.querySelectorAll('.photo-mosaic figure').forEach(function (fig) {
