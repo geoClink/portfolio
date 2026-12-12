@@ -116,7 +116,7 @@
             background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
         }
         .photo-grids { margin-bottom: 1.5em; }
-        .photo-mosaic.is-collapsed > figure:nth-child(n+5) { display: none; }
+        .photo-mosaic.is-collapsed > figure.is-extra { display: none; }
         .photo-more { margin-top: 0.8em; }
         @media (max-width: 600px) {
             .photo-mosaic { --cols: 2; }
@@ -1133,7 +1133,7 @@
                         </figure>
                     </div>
                     <h3 class="photo-grid-label">Family</h3>
-                    <div class="photo-mosaic">
+                    <div class="photo-mosaic" id="family-photos" data-collapse-after="3">
                         <figure class="is-big">
                             <img src="assets/images/about/family-astros.webp" alt="George and his dad in orange Astros cowboy hats, the Houston ballpark field behind them" width="1200" height="900" loading="lazy" />
                             <figcaption>Astros game in Houston.</figcaption>
@@ -1249,8 +1249,9 @@
         });
         // Long mosaics show their first row; a button reveals the rest. Without JS every photo shows.
         document.querySelectorAll('.photo-mosaic[data-collapse-after]').forEach(function (grid) {
-            var total = grid.querySelectorAll(':scope > figure').length;
-            if (total <= +grid.dataset.collapseAfter) return;
+            var figs = grid.querySelectorAll(':scope > figure'), total = figs.length, keep = +grid.dataset.collapseAfter;
+            if (total <= keep) return;
+            for (var i = keep; i < total; i++) figs[i].classList.add('is-extra');
             grid.classList.add('is-collapsed');
             var btn = document.createElement('button');
             btn.type = 'button';
