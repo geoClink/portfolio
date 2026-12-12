@@ -26,8 +26,7 @@
     "about": "All five App Store apps combined (resume)",
     "patterns": [
       "Five App Store apps with {n} downloads",
-      "5 apps live on the App Store with {n} downloads",
-      "5 shipped apps with {n} combined downloads"
+      "5 apps live on the App Store with {n} downloads"
     ],
     "fetch": {
       "appStore": "all",

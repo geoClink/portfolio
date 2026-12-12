@@ -89,6 +89,18 @@
 /* Store badges match the 44px link height in the same row */
 .case-links > a > img, .case-links > div > a > img { display: block; height: 44px !important; width: auto !important; }
 
+/* Store badges: keep them in tidy rows at every width, so no badge is ever left alone on a row.
+   .store-badges groups the badges so they wrap as one piece; four badges become a 2 x 2 grid when they no longer fit in a row.
+   .store-2x2 is for one web link + three badges: one row, else 2 x 2, else one column.
+   Sized by the box they sit in, not the screen. */
+.store-badges { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; }
+.case-links:has(> .store-badges) { container-type: inline-size; }
+@container (max-width: 680px) { .store-badges:has(> :nth-child(4)) { display: grid; grid-template-columns: repeat(2, max-content); } }
+@container (max-width: 340px) { .case-links > .store-badges:has(> :nth-child(3)) { display: grid; grid-template-columns: max-content; } }
+:has(> .case-links.store-2x2) { container-type: inline-size; }
+@container (max-width: 590px) { .case-links.store-2x2 { display: grid; grid-template-columns: repeat(2, max-content); align-items: end; justify-content: start; } }
+@container (max-width: 340px) { .case-links.store-2x2 { grid-template-columns: max-content; } }
+
 .case-links a.button .icon-svg {
     font-size: var(--text-xl);
     margin-right: 0.45em;

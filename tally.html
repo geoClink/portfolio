@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-11d" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-09o" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-12b" />
     <style>
         :root { --case-accent: #4361EE; }
         .screenshot-scroll-track { display: flex; gap: 1.8em; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 1em 0 1.5em; scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
@@ -49,10 +49,6 @@
         .tally-try { padding: 1.75em; border-radius: 20px; border: 1px solid var(--color-border);
             background: radial-gradient(70% 70% at 80% 30%, rgba(67, 97, 238, 0.12), transparent 70%), var(--color-surface); }
         .tally-try .case-links { margin-bottom: 0; }
-        /* Web link + 3 store badges: one row when they fit (about 574px), else a 2 x 2 grid so no badge sits alone, else one column. Sized by the box they sit in, not the screen. */
-        :has(> .tally-store-links) { container-type: inline-size; }
-        @container (max-width: 590px) { .case-links.tally-store-links { display: grid; grid-template-columns: repeat(2, max-content); align-items: end; justify-content: start; } }
-        @container (max-width: 336px) { .case-links.tally-store-links { grid-template-columns: max-content; } }
         /* Watch: crop the store headline off the top so only the watch shows */
         /* Real Watch screens in a drawn case, not marketing shots */
         .tally-watch-frame { width: 170px; margin: 0 auto; padding: 10px; background: #1c1c1e; border-radius: 44px; box-shadow: inset 0 0 0 1.5px #3a3a3c, 0 18px 40px -18px rgba(0,0,0,0.45); position: relative; }
@@ -199,7 +195,7 @@
             <p class="case-tagline">A time tracker for freelancers and small teams on seven platforms and one backend: native iPhone, iPad, Apple Watch, Mac and Vision Pro apps, a web app and an Android beta. It logs time back to tools like Jira and GitHub and turns hours into invoices. Designed, built and shipped solo.</p>
         </div>
 
-        <div class="case-links tally-store-links">
+        <div class="case-links store-2x2">
             <a href="https://www.tallytimetracker.com/?utm_source=portfolio&amp;utm_campaign=portfolio_tally" class="button" target="_blank" rel="noopener noreferrer" style="align-self:flex-end;">Web app ↗</a>
             <a href="https://apps.apple.com/us/app/tally-time-tracker/id6775275483?pt=128288066&amp;ct=portfolio_tally&amp;mt=8" target="_blank" rel="noopener noreferrer"><img class="u-block" src="assets/images/site/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" width="108" height="36"></a>
             <a href="https://apps.apple.com/us/app/tally-time-tracker/id6775275483?platform=mac&amp;pt=128288066&amp;ct=portfolio_tally&amp;mt=8" target="_blank" rel="noopener noreferrer"><img class="u-block" src="assets/images/site/Download_on_the_Mac_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the Mac App Store" width="140" height="36"></a>
@@ -688,7 +684,7 @@
         <div class="case-section tally-try" id="try">
             <h3>Try Tally</h3>
             <p>Free to start, no credit card needed. One account works on iPhone, iPad, Apple Watch, Mac, Vision Pro, the web and Android. Nonprofits get the Premium plan free for a year; <a href="contact.html">get in touch</a>.</p>
-            <div class="case-links tally-store-links">
+            <div class="case-links store-2x2">
                 <a href="https://www.tallytimetracker.com/?utm_source=portfolio&amp;utm_campaign=portfolio_tally" class="button" target="_blank" rel="noopener noreferrer" style="align-self:flex-end;">Web app ↗</a>
                 <a href="https://apps.apple.com/us/app/tally-time-tracker/id6775275483?pt=128288066&amp;ct=portfolio_tally&amp;mt=8" target="_blank" rel="noopener noreferrer"><img class="u-block" src="assets/images/site/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" width="108" height="36"></a>
                 <a href="https://apps.apple.com/us/app/tally-time-tracker/id6775275483?platform=mac&amp;pt=128288066&amp;ct=portfolio_tally&amp;mt=8" target="_blank" rel="noopener noreferrer"><img class="u-block" src="assets/images/site/Download_on_the_Mac_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the Mac App Store" width="140" height="36"></a>
