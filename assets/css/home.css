@@ -1711,3 +1711,17 @@ body::before {
 @media (max-width: 480px) {
     .feature-site-link { display: block; text-align: center; }
 }
+
+/* Clients strip */
+.clients-strip { background: var(--color-bg); padding: 2.2em 1.5em 0.6em; text-align: center; }
+.clients-title { margin: 0 0 1em; font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); }
+.clients-list { list-style: none; margin: 0 auto; padding: 0; max-width: 960px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1em 2.4em; }
+.client-logo { display: flex; align-items: center; gap: 0.55em; color: var(--color-text); text-decoration: none; font-weight: 600; font-size: var(--text-base); transition: opacity 0.2s; }
+.client-logo:hover { opacity: 0.7; }
+.client-logo img { width: 32px; height: 32px; border-radius: 8px; object-fit: contain; }
+.client-logo .client-wordmark { width: auto; height: 32px; border-radius: 0; }
+@media (max-width: 600px) {
+    .clients-list { gap: 0.9em 1.6em; }
+    .client-logo img, .client-logo .client-wordmark { height: 28px; }
+    .client-logo img:not(.client-wordmark) { width: 28px; }
+}
