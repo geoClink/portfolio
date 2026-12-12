@@ -590,6 +590,17 @@
         #main .cs-store { min-height: 34px; padding: 0 0.85em; align-items: center; border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.55); }
         #main .cs-store:hover { text-decoration: none; border-color: var(--color-heading); color: var(--color-heading); }
 
+        /* Desktop and tablet: centre the screenshot against the text and size it up, so no blank band sits under it */
+        @media (min-width: 641px) {
+            .cs-card { align-items: center; }
+            .cs-card:not(.cs-card--flagship) .cs-card-shot { width: 280px; }
+        }
+        @media (min-width: 641px) and (max-width: 900px) {
+            /* Tablet: the screenshot already identifies the project, so drop the logo column and give the text the room */
+            .cs-card:has(.cs-card-shot) > .cs-card-icon { display: none; }
+            .cs-card:not(.cs-card--flagship) .cs-card-shot { width: 240px; }
+        }
+
         @media (max-width: 900px) {
             .cs-card--flagship .cs-card-shot { width: 240px; }
             /* Store links get their own row under the buttons, two per line, instead of
