@@ -440,17 +440,23 @@
             gap: 0.4em 1.6em;
         }
         .cs-jump li { margin: 0; padding: 0; }
+        /* Section links as chips at every size (they scroll sideways on phones, below) */
+        .cs-jump { gap: 0.5em; }
         .cs-jump a {
-            font-size: var(--text-md);
+            display: inline-flex;
+            align-items: center;
+            min-height: 36px;
+            padding: 0 1em;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            border-radius: var(--radius-pill);
+            font-size: var(--text-sm);
             font-weight: 600;
             color: var(--color-on-dark);
-            text-decoration: underline;
-            text-decoration-color: rgba(255, 255, 255, 0.35);
-            text-decoration-thickness: 1px;
-            text-underline-offset: 5px;
-            transition: text-decoration-color 0.2s ease;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: border-color 0.2s ease, background 0.2s ease;
         }
-        .cs-jump a:hover { text-decoration-color: currentColor; }
+        .cs-jump a:hover, .cs-jump a:active { border-color: rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.06); }
         .cs-jump a:focus-visible, .cs-store:focus-visible { outline: 2px solid #7aa7ff; outline-offset: 2px; }
         .cs-group { scroll-margin-top: 5em; }
 
@@ -577,6 +583,12 @@
             border-radius: var(--radius-xs);
             padding: 0.05em 0.4em;
         }
+        /* Store links as chips on their own row under the card buttons, at every size (stacked on phones, below) */
+        #main .cs-card-btns { align-items: center; }
+        #main .cs-card-btns > .cs-store, #main .cs-card-btns > .cs-card-badges, #main .cs-card-btns > .cs-cta-secondary { align-self: auto; }
+        #main .cs-card-badges { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: 0.5em; align-items: center; margin: 0.35em 0 0; }
+        #main .cs-store { min-height: 34px; padding: 0 0.85em; align-items: center; border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.55); }
+        #main .cs-store:hover { text-decoration: none; border-color: var(--color-heading); color: var(--color-heading); }
 
         @media (max-width: 900px) {
             .cs-card--flagship .cs-card-shot { width: 240px; }
@@ -605,24 +617,14 @@
             }
             .cs-jump::-webkit-scrollbar { display: none; }
             .cs-jump li { flex: none; }
-            .cs-jump a {
-                display: inline-flex;
-                align-items: center;
-                min-height: 36px;
-                padding: 0 0.95em;
-                border: 1px solid rgba(255, 255, 255, 0.28);
-                border-radius: var(--radius-pill);
-                font-size: var(--text-sm);
-                text-decoration: none;
-                white-space: nowrap;
-                transition: border-color 0.2s ease, background 0.2s ease;
-            }
-            .cs-jump a:hover, .cs-jump a:active { border-color: rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.06); }
             .cs-lead-bg { height: 8em; }
             .cs-card--flagship { padding: 1.25em; }
             .cs-card--flagship .cs-card-shot, .cs-card-shot { width: 100%; }
             .cs-card-badges, .cs-card-btns > .cs-store { margin-left: 0; }
             .cs-card-badges { flex-basis: 100%; }
+            /* Phones: stack the store chips under the buttons, one per line, all the same width */
+            #main .cs-card-badges { flex-direction: column; align-items: flex-start; }
+            #main .cs-card-badges .cs-store { width: 220px; max-width: 100%; min-height: 36px; }
             /* The screenshot already identifies the project; drop the icon under it on phones */
             .cs-card:has(.cs-card-shot) > .cs-card-icon { display: none; }
         }
@@ -745,8 +747,10 @@
                         <p class="cs-card-desc">Passport stamps at 2,400+ landmarks in 166 cities and 122 campuses, on iPhone, iPad, Mac and Vision Pro. Fly through photoreal 3D cities, plan trips day by day and sync through iCloud.</p>
                         <div class="cs-card-btns">
                             <a href="stamped.html" class="cs-cta">Case study</a>
-                            <a class="cs-store" href="https://apps.apple.com/us/app/stamped-a-city-passport/id6759680336?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><svg class="icon-svg" width="0.875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#app-store-ios"></use></svg>App Store</a>
-                            <a class="cs-store" href="https://apps.apple.com/us/app/stamped-a-city-passport/id6759680336?platform=mac&amp;pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the Mac App Store"><svg class="icon-svg" width="0.75em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#apple"></use></svg>Mac App Store</a>
+                            <div class="cs-card-badges">
+                                <a class="cs-store" href="https://apps.apple.com/us/app/stamped-a-city-passport/id6759680336?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><svg class="icon-svg" width="0.875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#app-store-ios"></use></svg>App Store</a>
+                                <a class="cs-store" href="https://apps.apple.com/us/app/stamped-a-city-passport/id6759680336?platform=mac&amp;pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the Mac App Store"><svg class="icon-svg" width="0.75em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#apple"></use></svg>Mac App Store</a>
+                            </div>
                         </div>
                     </div>
                     <div class="cs-card-shot cs-card-phones" aria-hidden="true"><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/v218-06-then-now-map.webp" alt="" width="600" height="1303" loading="lazy" decoding="async" /></div></div><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/v218-05-then-viewer.webp" alt="" width="600" height="1303" loading="lazy" decoding="async" /></div></div><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/v218-07-time-walk.webp" alt="" width="600" height="1303" loading="lazy" decoding="async" /></div></div></div>
@@ -867,7 +871,9 @@
                         <p class="cs-card-desc">Built with a team of five. SwiftUI app with a Python FastAPI backend: real-time conditions for 54 Michigan beaches, on-device CoreML crowd prediction, Dynamic Island, and 120+ parameterized tests.</p>
                         <div class="cs-card-btns">
                             <a href="coastcast.html" class="cs-cta">Case study</a>
-                            <a class="cs-store" href="https://apps.apple.com/us/app/coastcast/id6760917476?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><svg class="icon-svg" width="0.875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#app-store-ios"></use></svg>App Store</a>
+                            <div class="cs-card-badges">
+                                <a class="cs-store" href="https://apps.apple.com/us/app/coastcast/id6760917476?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><svg class="icon-svg" width="0.875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#app-store-ios"></use></svg>App Store</a>
+                            </div>
                         </div>
                     </div>
                     <img src="assets/images/coastcast/card-screens-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />
@@ -879,7 +885,9 @@
                         <p class="cs-card-desc">SpriteKit survival game set on Detroit's Belle Isle, built in 6 weeks at the Apple Developer Academy and selected by Apple to demo at a downtown Detroit event.</p>
                         <div class="cs-card-btns">
                             <a href="takeflight.html" class="cs-cta">Case study</a>
-                            <a class="cs-store" href="https://apps.apple.com/us/app/takeflight-a-bird-life/id6758803964?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><svg class="icon-svg" width="0.875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#app-store-ios"></use></svg>App Store</a>
+                            <div class="cs-card-badges">
+                                <a class="cs-store" href="https://apps.apple.com/us/app/takeflight-a-bird-life/id6758803964?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><svg class="icon-svg" width="0.875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#app-store-ios"></use></svg>App Store</a>
+                            </div>
                         </div>
                     </div>
                     <img src="assets/images/takeflight/card-screens-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />
