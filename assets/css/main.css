@@ -4151,11 +4151,12 @@ div.phone-mockup.is-android::after {
 /* Program and partner logos (Academy, Henry Ford Health) */
 .org-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6em 1.4em; margin-top: 0.7em; }
 .org-logos img { display: block; width: auto; max-width: 100%; }
-.org-logos .org-academy { height: 36px; }
-.org-logos .org-hfh { height: 13px; }
+.org-logos .org-academy { height: 60px; }
+.org-logos .org-hfh { height: 17px; }
 .org-logos-note { flex-basis: 100%; font-size: 0.8em; line-height: 1.4; color: var(--color-text-muted); }
 .org-logos .org-badge { height: 56px; }
 .org-badge-inline { display: block; width: 88px; height: 88px; margin: 0.5em 0 0.3em; }
 .hero-dark .org-logos { margin: 0.2em 0 1.4em; }
 .hero-dark .org-logos img { filter: brightness(0) invert(1); opacity: 0.85; }
 .case-section .org-logos { margin-bottom: 1em; }
+.cs-group .org-logos { margin-bottom: 1.4em; }
