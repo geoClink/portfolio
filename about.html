@@ -240,6 +240,14 @@
             .timeline-date { flex: none; padding-top: 0; }
         }
 
+        .journey-map { margin: 1.4em 0 1.6em; }
+        .journey-map img { display: block; width: 100%; max-width: 560px; height: auto; }
+        .journey-legend { list-style: none; margin: 0.8em 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5em 1.4em; font-size: var(--text-sm); }
+        .journey-legend li { display: flex; gap: 0.55em; align-items: baseline; }
+        .journey-legend .n { flex: none; width: 1.5em; height: 1.5em; border-radius: 50%; background: #111; color: #fff; font-size: 0.8em; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; transform: translateY(0.15em); }
+        .journey-legend strong { display: block; }
+        .journey-legend span.d { color: var(--color-text-muted); }
+        @media (max-width: 600px) { .journey-legend { grid-template-columns: 1fr; } }
         .timeline-logo { display: block; width: 44px; height: 44px; border-radius: 10px; object-fit: contain; margin: 0 0 0.3em; }
         .timeline-logo--wide { width: auto; max-width: 100%; height: 32px; border-radius: 0; }
         .timeline-logo--dark { height: 40px; padding: 6px 10px; box-sizing: border-box; background: #111; border-radius: 8px; }
@@ -480,6 +488,15 @@
             <h3>My story</h3>
             <div class="story-text">
                     <p>I was born in Houston, went to college in Colorado, and worked in a wheat breeding lab at Colorado State extracting DNA to help farmers get the genetics they needed. After graduating I came to Michigan, and one weekend I went down to stay at Hostel Detroit. I stayed three weeks. The people I met there, from Germany, Afghanistan, Montreal, and Windsor, were so passionate about this city's history and architecture that it rubbed off on me. I moved here with no plan, working in restaurants and looking for a way forward.</p>
+                    <figure class="journey-map">
+                        <img src="assets/images/about/journey-map.svg" alt="Map of the US tracing my moves from Houston to Fort Collins, Colorado, to near Traverse City, Michigan, and then to Detroit" width="601" height="330" loading="lazy" decoding="async" />
+                        <ol class="journey-legend">
+                            <li><span class="n">1</span><span><strong>Houston</strong><span class="d">Born</span></span></li>
+                            <li><span class="n">2</span><span><strong>Fort Collins, Colorado</strong><span class="d">College and the wheat lab</span></span></li>
+                            <li><span class="n">3</span><span><strong>Near Traverse City</strong><span class="d">First stop in Michigan</span></span></li>
+                            <li><span class="n">4</span><span><strong>Detroit</strong><span class="d">Came for a weekend, stayed</span></span></li>
+                        </ol>
+                    </figure>
                     <p>That way turned out to be the <a href="https://developeracademy.msu.edu/" target="_blank" rel="noopener noreferrer">MSU Apple Developer Academy</a>. I'd tried a free Python course back in 2023 and didn't stick with it, but the interest never left, and in September 2025 I went all in. A year later I've shipped five apps to the App Store, built booking platforms for real businesses, and was selected for the Year 2 cohort to build a Vision Pro healthcare app.</p>
                     <p>What I've learned is that being a developer is more than typing code. It's talking to the people who'll actually use what you build and choosing the right tool for the job. My first-year mentor told us that if we worked hard, by the fifth challenge people would be asking to join our team. By the time we picked teams, I got to choose mine, and we built <a href="coastcast.html">CoastCast</a>.</p>
                     <p>Outside of work I'm usually on a bike, walking Detroit neighborhoods studying the architecture, or picking up whatever a project needs next.</p>
