@@ -593,10 +593,10 @@
         }
         @media (max-width: 640px) {
             .cs-head { padding: 2.25em 0 1.5em; }
-            /* Jump links: one plain row that scrolls sideways, no pills */
+            /* Jump links: one row of chips that scrolls sideways; a chip cut off at the edge shows there is more */
             .cs-jump {
                 flex-wrap: nowrap;
-                gap: 1.4em;
+                gap: 0.5em;
                 overflow-x: auto;
                 margin: 0 -1rem;
                 padding: 0 1rem 0.5em;
@@ -606,10 +606,18 @@
             .cs-jump::-webkit-scrollbar { display: none; }
             .cs-jump li { flex: none; }
             .cs-jump a {
-                display: inline-block;
-                padding: 0.5em 0;
-                font-size: var(--text-base);
+                display: inline-flex;
+                align-items: center;
+                min-height: 36px;
+                padding: 0 0.95em;
+                border: 1px solid rgba(255, 255, 255, 0.28);
+                border-radius: var(--radius-pill);
+                font-size: var(--text-sm);
+                text-decoration: none;
+                white-space: nowrap;
+                transition: border-color 0.2s ease, background 0.2s ease;
             }
+            .cs-jump a:hover, .cs-jump a:active { border-color: rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.06); }
             .cs-lead-bg { height: 8em; }
             .cs-card--flagship { padding: 1.25em; }
             .cs-card--flagship .cs-card-shot, .cs-card-shot { width: 100%; }
