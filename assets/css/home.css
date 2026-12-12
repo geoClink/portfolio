@@ -637,7 +637,7 @@ body::before {
 
 /* ── Testimonials ──────────────────────────────────────── */
 .testimonials-section {
-    margin: 0 0 3em;
+    margin: 0.5em 0 3em; /* with the page padding above, about 3em of space on each side */
     padding: 3em 2em;
     background: var(--color-surface);
     border-radius: var(--radius-lg);

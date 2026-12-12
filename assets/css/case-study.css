@@ -89,6 +89,16 @@
 /* Store badges match the 44px link height in the same row */
 .case-links > a > img, .case-links > div > a > img { display: block; height: 44px !important; width: auto !important; }
 
+/* Rows of text links only (no store badges): centre the text in its 44px tap area. It sits on the bottom edge
+   only to line up with badges; without them that leaves a blank band above the link. */
+.case-links:not(:has(img)) a.button { align-items: center !important; }
+/* Text-link rows sit closer to the tagline above and the screenshot below: a 32px tap area (still above the 24px minimum),
+   16px under the tagline, and no extra margin below because the page grid already adds 24px. */
+.case-links:not(:has(img)) { margin-bottom: 0; }
+.case-links:not(:has(img)) a.button { min-height: 32px !important; }
+.case-head-text:has(> .case-links):not(:has(.case-links img)) .case-hero,
+.case-head-text:has(> .case-links):not(:has(.case-links img)) .case-tagline { margin-bottom: var(--space-2); }
+
 /* Store badges: keep them in tidy rows at every width, so no badge is ever left alone on a row.
    .store-badges groups the badges so they wrap as one piece; four badges become a 2 x 2 grid when they no longer fit in a row.
    .store-2x2 is for one web link + three badges: one row, else 2 x 2, else one column.
