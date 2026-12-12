@@ -240,7 +240,9 @@
             .timeline-date { flex: none; padding-top: 0; }
         }
 
-        .timeline-logo { display: inline-block; width: 1.25em; height: 1.25em; border-radius: 0.25em; vertical-align: -0.25em; margin-right: 0.45em; }
+        .timeline-logo { display: block; width: 44px; height: 44px; border-radius: 10px; object-fit: contain; margin: 0 0 0.3em; }
+        .timeline-logo--wide { width: auto; max-width: 100%; height: 32px; border-radius: 0; }
+        .timeline-logo--dark { height: 40px; padding: 6px 10px; box-sizing: border-box; background: #111; border-radius: 8px; }
 
         .timeline-title {
             font-weight: 600;
@@ -611,7 +613,21 @@
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
                     <span class="timeline-date">Dec 2026</span>
                     <div>
-                        <div class="timeline-title">Tech Workshop Volunteer, D-Hack 2026</div>
+                        <div class="timeline-title"><img class="timeline-logo timeline-logo--wide" src="assets/images/sort-tek/sort-tek-logo.webp" alt="Sort-Tek Inspection Systems logo" width="763" height="151" loading="lazy" decoding="async" />Hired as Software Developer, Sort-Tek Inspection Systems</div>
+                        <div class="timeline-sub">Went from intern to a part-time Software Developer after four months on their confidential software project.</div>
+                        <div class="timeline-details">
+                            <strong>Company:</strong> <a href="sort-tek.html">Sort-Tek Inspection Systems</a> · Troy, MI<br>
+                            <strong>Role:</strong> Software Developer, part-time, since Dec 2026<br>
+                            <strong>Before:</strong> Software intern from Aug 2026, after building their website.
+                        </div>
+                    </div>
+                    <span class="timeline-arrow">›</span>
+                </li>
+
+                <li class="timeline-card" tabindex="0" aria-expanded="false">
+                    <span class="timeline-date">Dec 2026</span>
+                    <div>
+                        <div class="timeline-title"><img class="timeline-logo timeline-logo--wide" src="assets/images/about/logo-accelerate4kids.webp" alt="Accelerate4KIDS logo" width="726" height="132" loading="lazy" decoding="async" />Tech Workshop Volunteer, D-Hack 2026</div>
                         <div class="timeline-sub">Helped Detroit high school students with hands-on coding and AI activities in the tech workshop at the 10th annual D-Hack.</div>
                         <div class="timeline-details">
                             <strong>Organizer:</strong> <a href="https://www.accelerate4kids.org" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Accelerate4KIDS Foundation ↗</a><br>
@@ -629,7 +645,7 @@
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
                     <span class="timeline-date">Nov 2026</span>
                     <div>
-                        <div class="timeline-title">Build Guide, Devs313 Build Night</div>
+                        <div class="timeline-title"><img class="timeline-logo" src="assets/images/about/logo-devscreate-313.webp" alt="Devs Create 313 logo" width="109" height="132" loading="lazy" decoding="async" />Build Guide, Devs313 Build Night</div>
                         <div class="timeline-sub">Guided participants through building working prototypes with Claude Code in the terminal, and through Git and GitHub basics for saving and sharing their work.</div>
                         <div class="timeline-details">
                             <strong>Host:</strong> Devs313<br>
@@ -662,7 +678,7 @@
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
                     <span class="timeline-date">Oct 2026</span>
                     <div>
-                        <div class="timeline-title">Earned Claris AI Fundamentals I &amp; II</div>
+                        <div class="timeline-title"><img class="timeline-logo" src="assets/images/about/ai-fundamentals-ii-using-llms-in-claris-filemaker.png" alt="Claris AI Fundamentals badge" width="700" height="700" loading="lazy" decoding="async" />Earned Claris AI Fundamentals I &amp; II</div>
                         <div class="timeline-sub">Completed both AI Fundamentals courses at Claris Academy - semantic search and LLMs in Claris FileMaker.</div>
                         <div class="timeline-details">
                             <strong>Certificates:</strong> <a href="assets/docs/Claris_AI_Fundamentals_I_Certificate.pdf" target="_blank" rel="noopener noreferrer">AI Fundamentals I: Semantic Search (PDF)</a> · <a href="assets/docs/Claris_AI_Fundamentals_II_Certificate.pdf" target="_blank" rel="noopener noreferrer">AI Fundamentals II: Using LLMs (PDF)</a><br>
@@ -685,7 +701,7 @@
                 <li id="claris-certifications" class="timeline-card" tabindex="0" aria-expanded="false">
                     <span class="timeline-date">Sep – Oct 2026</span>
                     <div>
-                        <div class="timeline-title">Earned Claris FileMaker Pro Associate, Specialist &amp; Expert Certifications</div>
+                        <div class="timeline-title"><img class="timeline-logo" src="assets/images/about/app-developer-for-claris-filemaker-pro-expert.png" alt="Claris FileMaker Pro Expert badge" width="700" height="700" loading="lazy" decoding="async" />Earned Claris FileMaker Pro Associate, Specialist &amp; Expert Certifications</div>
                         <div class="timeline-sub">Completed all three App Developer for Claris FileMaker Pro courses at Claris Academy.</div>
                         <div class="timeline-details">
                             <strong>Certificates:</strong> <a href="assets/docs/Claris_FileMaker_Pro_Associate_Certificate.pdf" target="_blank" rel="noopener noreferrer">Associate (PDF)</a> · <a href="assets/docs/Claris_FileMaker_Pro_Specialist_Certificate.pdf" target="_blank" rel="noopener noreferrer">Specialist (PDF)</a> · <a href="assets/docs/Claris_FileMaker_Pro_Expert_Certificate.pdf" target="_blank" rel="noopener noreferrer">Expert (PDF)</a><br>
@@ -712,7 +728,7 @@
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
                     <span class="timeline-date">Sep 2026</span>
                     <div>
-                        <div class="timeline-title">Build Support, Venture 313 Buildathon</div>
+                        <div class="timeline-title"><img class="timeline-logo timeline-logo--wide timeline-logo--dark" src="assets/images/about/logo-venture-313.webp" alt="Venture 313 logo" width="439" height="132" loading="lazy" decoding="async" />Build Support, Venture 313 Buildathon</div>
                         <div class="timeline-sub">Supported teams building AI-assisted products for Detroit municipal challenges at a five-day buildathon with $50K in prizes.</div>
                         <div class="timeline-details">
                             <strong>Organizers:</strong> <a href="https://techtowndetroit.org/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">TechTown Detroit ↗</a> with Invest Detroit Ventures, the Detroit Development Fund, the Gilbert Family Foundation and the City of Detroit<br>
@@ -780,8 +796,8 @@
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
                     <span class="timeline-date">Aug 2026</span>
                     <div>
-                        <div class="timeline-title">Software Intern, Sort-Tek Inspection Systems</div>
-                        <div class="timeline-sub">Recommended by a colleague who met Sort-Tek's owner through the Apple Manufacturing Academy. Built their website first, then joined as a software intern.</div>
+                        <div class="timeline-title"><img class="timeline-logo timeline-logo--wide" src="assets/images/sort-tek/sort-tek-logo.webp" alt="Sort-Tek Inspection Systems logo" width="763" height="151" loading="lazy" decoding="async" />Software Intern, Sort-Tek Inspection Systems</div>
+                        <div class="timeline-sub">Recommended by a colleague who met Sort-Tek's owner through the Apple Manufacturing Academy. Built their website first, then joined as a software intern. Hired as a part-time Software Developer in Dec 2026.</div>
                         <div class="timeline-details">
                             <strong>Company:</strong> <a href="sort-tek.html">Sort-Tek Inspection Systems</a> · Troy, MI<br>
                             <strong>How:</strong> Rob Oda, Sort-Tek's owner, met a colleague of mine through the <a href="https://manufacturingacademy.msu.edu/" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Apple Manufacturing Academy</a>. When that colleague couldn't commit the time, he recommended me. I delivered their website in under a week, which led to the internship.<br>
@@ -802,7 +818,7 @@
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
                     <span class="timeline-date">Aug 2026</span>
                     <div>
-                        <div class="timeline-title">Crystal Lake Resort client website</div>
+                        <div class="timeline-title"><img class="timeline-logo" src="assets/images/crystal-lake/favicon.svg" alt="Crystal Lake Resort logo" width="32" height="32" loading="lazy" decoding="async" />Crystal Lake Resort client website</div>
                         <div class="timeline-sub">Crystal Lake Resort - Michigan lakefront resort live on the Small Business Suite direct booking platform.</div>
                         <div class="timeline-details">
                             <strong>Client:</strong> <a href="https://crystallakeresortmi.com/" target="_blank" rel="noopener noreferrer">Crystal Lake Resort ↗</a><br>
@@ -823,7 +839,7 @@
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
                     <span class="timeline-date">Jul 2026</span>
                     <div>
-                        <div class="timeline-title">Sort-Tek client website</div>
+                        <div class="timeline-title"><img class="timeline-logo timeline-logo--wide" src="assets/images/sort-tek/sort-tek-logo.webp" alt="Sort-Tek Inspection Systems logo" width="763" height="151" loading="lazy" decoding="async" />Sort-Tek client website</div>
                         <div class="timeline-sub">Sort-Tek Inspection Systems - hired directly to build their first website from scratch.</div>
                         <div class="timeline-details">
                             <strong>Client:</strong> <a href="sort-tek.html">Sort-Tek case study</a><br>
@@ -874,7 +890,7 @@
                 <li class="timeline-card" tabindex="0" aria-expanded="false">
                     <span class="timeline-date">Jul 2026</span>
                     <div>
-                        <div class="timeline-title">White Bear Harmonics client website</div>
+                        <div class="timeline-title"><img class="timeline-logo" src="assets/images/thewellnessco/whitebear-logo-128.webp" alt="White Bear Harmonics logo" width="128" height="128" loading="lazy" decoding="async" />White Bear Harmonics client website</div>
                         <div class="timeline-sub">White Bear Harmonics - a Michigan wellness studio live on my platform with booking, Stripe, and an owner dashboard.</div>
                         <div class="timeline-details">
                             <strong>Client:</strong> <a href="wellness-co.html">White Bear Harmonics case study</a><br>
