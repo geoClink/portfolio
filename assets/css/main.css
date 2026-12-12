@@ -4147,3 +4147,10 @@ div.phone-mockup.is-android::after {
     border-radius: 0 !important; /* the screen clips the corners */
 }
 
+
+/* Program and partner logos (Academy, Henry Ford Health) */
+.org-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6em 1.4em; margin-top: 0.7em; }
+.org-logos img { display: block; width: auto; max-width: 100%; }
+.org-logos .org-academy { height: 36px; }
+.org-logos .org-hfh { height: 13px; }
+.org-logos-note { flex-basis: 100%; font-size: 0.8em; line-height: 1.4; color: var(--color-text-muted); }
