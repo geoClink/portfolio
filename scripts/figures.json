@@ -105,6 +105,18 @@
       "have created accounts (as of {n})"
     ]
   },
+  "tallyDownloads": {
+    "value": "310+",
+    "about": "Tally first-time App Store downloads since launch (sales reports)",
+    "patterns": [
+      "the Apple app has {n} first-time App Store downloads"
+    ],
+    "fetch": {
+      "appStore": [
+        "6775275483"
+      ]
+    }
+  },
   "squishyPlayRating": {
     "value": "4.5",
     "about": "Google Play star rating (Play's ratings report)",
