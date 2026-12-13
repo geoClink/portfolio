@@ -70,7 +70,7 @@ PLACES = {
         "Philadelphia", "Cleveland", "Cupertino", "Buffalo", "Houston", "New York", "San Francisco",
         "Dallas", "Nashville", "Phoenix", "Austin", "St. Louis", "Minnesota", "Asheville",
         "Columbus, Indiana", "Oak Park", "Palm Springs", "Fort Worth", "Kansas City", "Savannah",
-        "Charleston", "Baltimore", "San Diego", "Milwaukee", "Tulsa"]},
+        "Charleston", "Baltimore", "San Diego", "Milwaukee", "Tulsa", "Anchorage", "Mackinac Island", "Traverse City"]},
     **{c: ("Canada", "North America") for c in ["Vancouver", "Victoria", "Montreal", "Toronto", "Quebec City"]},
     "Mexico City": ("Mexico", "North America"), "Guadalajara": ("Mexico", "North America"),
     "Havana": ("Cuba", "North America"),
@@ -167,6 +167,8 @@ def slug(name):
 
 
 def year_label(year):
+    if year == 0:   # the app's "year unknown" (natural sites, undated buildings)
+        return ""
     if isinstance(year, int):
         return f"{-year} BC" if year < 0 else str(year)
     return str(year)
@@ -174,6 +176,8 @@ def year_label(year):
 
 def year_sort(year):
     """A number for finding the oldest landmark; None when the year is text we can't read."""
+    if year == 0:   # year unknown
+        return None
     if isinstance(year, int):
         return year
     m = re.search(r"(\d{1,4})\s*(BCE|BC)?", str(year))
@@ -603,7 +607,8 @@ def city_page(city, landmarks, details, siblings, photos, links=None):
             <ol class="landmark-list">""")
     for i, l in enumerate(landmarks, 1):
         meta = []
-        meta.append(("Built", year_label(l["yearBuilt"])))
+        if year_label(l["yearBuilt"]):
+            meta.append(("Built", year_label(l["yearBuilt"])))
         if known(l.get("architect")):
             meta.append(("Architect", l["architect"]))
         if known(l.get("buildingStyle")):
@@ -762,6 +767,50 @@ def continent_page(continent, cities, registry, details, photos):
     out.append(FOOT.format(scripts="", app_store=APP_STORE, cta_title=f"Fly through {continent} in 3D.",
                            cta_text=f"All {len(cities)} cities, {len(landmarks):,} landmarks and a passport stamp for every one you visit. Free on iPhone, iPad, Mac and Apple Vision Pro."))
     return "".join(out)
+
+
+# State guides: a continent-style page for one US state, plus its campuses
+STATES = {
+    "Michigan": {
+        "cities": ["Detroit", "Mackinac Island", "Traverse City"],
+        "campuses": [("Michigan State University", "michigan-state-university"),
+                     ("University of Michigan", "university-of-michigan"),
+                     ("Wayne State University", "wayne-state-university"),
+                     ("Cranbrook Academy of Art", "cranbrook-academy-of-art"),
+                     ("Central Michigan University", "central-michigan-university"),
+                     ("Eastern Michigan University", "eastern-michigan-university"),
+                     ("Western Michigan University", "western-michigan-university"),
+                     ("Michigan Technological University", "michigan-technological-university")],
+        "intro": "Detroit's Art Deco skyscrapers, the Mackinac Bridge, Victorian Mackinac Island and Traverse City's lighthouses, plus eight college campuses.",
+    },
+}
+
+
+def state_page(state, info, registry, details, photos):
+    """A continent page reshaped for one state: its cities, then links to its campus guides."""
+    cities = [c for c in info["cities"] if c in registry]
+    CONTINENT_INTROS[state] = info["intro"]
+    page = continent_page(state, cities, registry, details, photos)
+    campuses = info["campuses"]
+    landmarks = sum(len(registry[c]) for c in cities)
+    swaps = [
+        (f"{state} Architecture: {len(cities)} Cities", f"{state} Architecture and Landmarks: {len(cities)} Cities, {len(campuses)} Campuses"),
+        ("<p class=\"kicker\">Continent guide · Stamped!</p>", "<p class=\"kicker\">State guide · Stamped!</p>"),
+        ("<span>Countries</span>", "<span>Campuses</span>"),
+    ]
+    for a, b in swaps:
+        page = page.replace(a, b)
+    page = page.replace("<li><strong>1</strong><span>Campuses</span></li>", f"<li><strong>{len(campuses)}</strong><span>Campuses</span></li>")
+    chips = "".join(f'<li><a href="../stamped-colleges/{sl}.html">{e(name)}</a></li>' for name, sl in campuses)
+    start = page.index('<section class="more-cities"')
+    end = page.index("</section>", start) + len("</section>")
+    page = page[:start] + f"""<section class="more-cities" aria-labelledby="more-title">
+        <div class="container">
+            <h2 id="more-title" class="section-title">{len(campuses)} campuses in {e(state)}</h2>
+            <ul class="city-chips">{chips}</ul>
+        </div>
+    </section>""" + page[end:]
+    return page
 
 
 # Architects featured on stamped-app.html: name -> (match substrings, ASCII-folded and lowercased; one-line intro)
@@ -1106,9 +1155,11 @@ def main():
     for continent in CONTINENTS:
         page = continent_page(continent, by_continent[continent], registry, details, photos)
         (OUT / f"{slug(continent)}.html").write_text(versioned(page), encoding="utf-8")
+    for state, info in STATES.items():
+        (OUT / f"{slug(state)}.html").write_text(versioned(state_page(state, info, registry, details, photos)), encoding="utf-8")
     update_landing_architects(links.pages)
     update_sitemap([slug(c) for c in cities],
-                   [slug(k) for k in CONTINENTS] + [architect_slug(n) for n in links.pages] + ["architects"])
+                   [slug(k) for k in CONTINENTS] + [slug(k) for k in STATES] + [architect_slug(n) for n in links.pages] + ["architects"])
     print(f"wrote {len(cities)} city pages and index.html to {OUT.relative_to(ROOT)}/ "
           f"({sum(counts.values()):,} landmarks), {len(links.pages)} architect pages, "
           f"and updated {LANDING.name} and {SITEMAP.name}")
