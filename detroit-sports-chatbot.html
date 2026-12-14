@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-13b" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14c" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14g" />
     <style>
         :root { --case-accent: #0b3d91; }
         .dsc-note { font-size: 0.85em; color: var(--color-text-muted); margin: 0.75em 0 0; }
@@ -122,8 +122,12 @@
             <p>A language model on its own doesn't know last night's score, and it will often guess one. I wanted a chatbot for Detroit fans that only answers from live data, and I wanted to learn how to build an agent that decides for itself which data to fetch.</p>
         </div>
 
-        <div class="case-section" id="what-i-built">
+        <div class="case-section cs-wrap" id="what-i-built">
             <h3>What I built</h3>
+            <figure class="cs-wrap-fig">
+                <div class="ss-clickable shot-frame" onclick="openLightbox(this)"><img src="assets/images/detroit-sports-chatbot/answer.webp" alt="The chatbot answering how the Pistons did in their last game" width="1000" height="378" loading="lazy" decoding="async" /></div>
+                <figcaption>A real answer from live ESPN data.</figcaption>
+            </figure>
             <ul class="dsc-list">
                 <li><strong>A tool-calling agent.</strong> The model chooses from 16 ESPN tools (scores, standings, schedules, injuries, rosters, depth charts, box scores, play-by-play and more), calls as many as it needs, then answers.</li>
                 <li><strong>Two providers.</strong> Claude and Groq behind the same tool loop, switchable in the sidebar. The live demo uses a key kept on the server, never sent to the browser.</li>
@@ -132,8 +136,12 @@
             </ul>
         </div>
 
-        <div class="case-section" id="evals">
+        <div class="case-section cs-wrap" id="evals">
             <h3>Measuring answers</h3>
+            <figure class="cs-wrap-fig is-left is-narrow">
+                <div class="ss-clickable shot-frame" onclick="openLightbox(this)"><img src="assets/images/detroit-sports-chatbot/sidebar.webp" alt="Sidebar with the AI provider picker, voice responses and clear chat" width="480" height="820" loading="lazy" decoding="async" /></div>
+                <figcaption>Claude or Groq, switchable in the sidebar.</figcaption>
+            </figure>
             <p>I wrote an eval script that asks 8 test questions and has a model grade each answer from 1 to 5. I changed the system prompt one step at a time and kept only the changes that raised the score. The average went from 3.2 to 4.1 out of 5, and the latest score shows in the app's sidebar.</p>
         </div>
 

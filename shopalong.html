@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-13b" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14c" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14g" />
     <style>
         :root { --case-accent: #1f5c46; }
         .screenshot-scroll-track { display: flex; gap: 1.8em; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 1em 0.5em 1.5em; margin: 0 -0.5em 1.5em; scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
@@ -197,8 +197,13 @@
                 <img loading="lazy" src="assets/images/shopalong/tokens.webp" alt="ShopAlong design tokens: 16 colors shown in light and dark, the Atkinson Hyperlegible Next type scale, the spacing scale and corner sizes" width="1520" height="975" style="width:100%;height:auto;display:block;border:1px solid var(--color-border);border-radius:12px" />
                 <figcaption style="font-size:0.8em;color:var(--color-text-muted);margin-top:0.6em;text-align:center;font-style:normal">Rendered straight from the app's tokens.json file.</figcaption>
             </figure>
-            <p><strong>One source of truth.</strong> Every value lives in a single <code>tokens.json</code>. A small script turns it into <code>ShopAlongTokens.kt</code> for Compose and <code>ShopAlongTokens.swift</code> for a future iPhone version, so the design and both platforms can't drift apart.</p>
-            <p><strong>No hard-coded values.</strong> The screens use tokens and shared components (cards, trip rows, buttons, chips, avatars) instead of raw numbers. Outside the design system there are no hard-coded colors and no hard-coded dp sizes; the only literal text sizes left are in the text size setting, where the sizes are the point of the screen. Dark mode comes from the same tokens.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+                    <p><strong>One source of truth.</strong> Every value lives in a single <code>tokens.json</code>. A small script turns it into <code>ShopAlongTokens.kt</code> for Compose and <code>ShopAlongTokens.swift</code> for a future iPhone version, so the design and both platforms can't drift apart.</p>
+                    <p><strong>No hard-coded values.</strong> The screens use tokens and shared components (cards, trip rows, buttons, chips, avatars) instead of raw numbers. Outside the design system there are no hard-coded colors and no hard-coded dp sizes; the only literal text sizes left are in the text size setting, where the sizes are the point of the screen. Dark mode comes from the same tokens.</p>
+                </div>
+            </details>
         </div>
 
         <div class="case-section" id="screens">
@@ -234,8 +239,13 @@
         <div class="case-section" id="the-approach">
             <h3>The approach</h3>
             <p>The app has three sides, each with its own home screen and navigation: the <strong>shopper</strong> (next trip, trips, messages, help), the <strong>volunteer</strong> (a week view, trips that need cover, a vetting checklist and an apply flow) and the <strong>family</strong> (an invite, then the shopper's trips and alerts). One <code>NavHost</code> per side keeps each flow separate.</p>
-            <p>Everything is designed for older eyes and hands first. The app uses Atkinson Hyperlegible, a typeface made for low vision, with large tap targets, plain words and haptic feedback on every button. A small design system of tokens, buttons, chips and cards keeps the screens consistent. Colours and spacing come from one token file that generates both the Android theme and an iOS version.</p>
-            <p>Each screen started as a prototype. I wrote the plan for each screen myself (the file, the parameters, the components) before writing the Compose code, then built it in small steps, one commit at a time.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+                    <p>Everything is designed for older eyes and hands first. The app uses Atkinson Hyperlegible, a typeface made for low vision, with large tap targets, plain words and haptic feedback on every button. A small design system of tokens, buttons, chips and cards keeps the screens consistent. Colours and spacing come from one token file that generates both the Android theme and an iOS version.</p>
+                    <p>Each screen started as a prototype. I wrote the plan for each screen myself (the file, the parameters, the components) before writing the Compose code, then built it in small steps, one commit at a time.</p>
+                </div>
+            </details>
         </div>
 
         <div class="case-section" id="what-was-hard">

@@ -24,7 +24,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-13b" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14c" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14g" />
     <style>
         :root { --case-accent: #f0c14b; }
         .sb-live-bar { display: flex; align-items: center; gap: 0.5em; font-size: 0.78em; color: var(--color-text-muted); min-height: 1.2em; }
@@ -370,8 +370,13 @@ return Math.max(6, Math.min(cap, affordable));</div>
                 <img src="assets/images/squishy-butter/butter-skins-grid.webp" alt="Squishy Butter skin lineup: Classic, Aurora, Striped, Wood, and more" width="969" height="1969" loading="lazy" decoding="async">
             </div>
             <p style="font-size:0.8em;color:var(--color-text-muted);margin:-1em 0 1.5em;text-align:center;">148 of the skins are also bundled iMessage stickers. Hover to pause the lineup.</p>
-            <p>A collectible is data plus a look: a compressed texture map or a generator that paints one at runtime, plus its own material, physics and sound. The same engine, shaders, sound model and certificate system drive all of them, so adding one means describing it, not building a new feature. That's what let the catalogue grow from 214 stick skins in October to 531 items today: 212 butters, 204 snacks, 46 objects and 69 clickers.</p>
-            <p>Some skins push the engine further. Frozen barely yields until you warm it, and it warms where you touch it, so one end can soften while the rest stays solid. Fur is 16 stacked shell layers, each run through the squish shader so the coat dents with the butter. Gold reflects the actual room instead of painted highlights. Sound is generated live in Web Audio and fed the dent's depth and speed every frame, so it tracks what your hand is doing.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+                    <p>A collectible is data plus a look: a compressed texture map or a generator that paints one at runtime, plus its own material, physics and sound. The same engine, shaders, sound model and certificate system drive all of them, so adding one means describing it, not building a new feature. That's what let the catalogue grow from 214 stick skins in October to 531 items today: 212 butters, 204 snacks, 46 objects and 69 clickers.</p>
+                    <p>Some skins push the engine further. Frozen barely yields until you warm it, and it warms where you touch it, so one end can soften while the rest stays solid. Fur is 16 stacked shell layers, each run through the squish shader so the coat dents with the butter. Gold reflects the actual room instead of painted highlights. Sound is generated live in Web Audio and fed the dent's depth and speed every frame, so it tracks what your hand is doing.</p>
+                </div>
+            </details>
         </div>
 
         <div class="case-section" id="mechanics">
@@ -383,7 +388,12 @@ return Math.max(6, Math.min(cap, affordable));</div>
                 <li><strong>Drag.</strong> A joystick tilts and springs back, a combination-lock dial spins, a kitchen timer winds up and unwinds to a ding. On the computer mouse, a drag only grabs if it lands on the scroll wheel; it rolls with ticks and coasts after a flick.</li>
                 <li><strong>Rigid parts.</strong> Any mesh named <code>rigid_*</code> doesn't deform, so the mashed potatoes squish while the bowl stays a bowl.</li>
             </ul>
-            <p>The models are built by headless Blender scripts rather than sculpted by hand, so a new shape or colourway is a code change that can be reviewed and rebuilt. When the 61 models reached 93 MB and pushed the Android bundle to 116 MB, I added Draco compression to the pipeline: <strong>93 MB down to 8.1 MB</strong>, with part names and transforms identical so every press and pop still worked. The decoder runs as plain JavaScript because the site's content security policy doesn't allow WebAssembly.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+                    <p>The models are built by headless Blender scripts rather than sculpted by hand, so a new shape or colourway is a code change that can be reviewed and rebuilt. When the 61 models reached 93 MB and pushed the Android bundle to 116 MB, I added Draco compression to the pipeline: <strong>93 MB down to 8.1 MB</strong>, with part names and transforms identical so every press and pop still worked. The decoder runs as plain JavaScript because the site's content security policy doesn't allow WebAssembly.</p>
+                </div>
+            </details>
             <figure style="margin:1.5em 0 0;">
                 <img class="u-img-fluid" src="assets/images/squishy-butter/thanksgiving-feast.webp" alt="Eight 3D Thanksgiving squishies: turkey leg, pumpkin pie slice, cornbread, a ridged cranberry sauce log with a slice, mashed potatoes in a rigid bowl, a sweet potato with a pat of butter, a dinner roll and corn on the cob" width="1600" height="800" loading="lazy" decoding="async" style="border-radius:var(--radius-lg);border:1px solid var(--color-border);">
                 <figcaption class="case-caption">The Thanksgiving Feast bundle, eight new models built by script and rendered in the game engine. Went on sale November 20.</figcaption>
@@ -426,7 +436,12 @@ return Math.max(6, Math.min(cap, affordable));</div>
             </div>
             <p style="font-size:0.75em;color:var(--color-text-muted);margin:0.5em 0 1.5em;">Base rates across the 394-item pull pool as of November 2026. The game loads them live from the database, and each drop of new items is weighted so these shares stay the same. A script compares the app catalogue with the live pool before every release.</p>
             <p>Pulls run entirely on the server. One Postgres transaction locks the player's row, deducts the coins, applies the pity counters, draws only from skins the player doesn't own, assigns the next serial and refuses the pull if a limited skin has sold out. All or nothing. The client doesn't decide what you get or how many coins you have.</p>
-            <p>Before a release I audited the economy end to end and found real holes. A server-only function that credits purchases had never had its default public access revoked, so in principle anyone with the public API key could grant themselves coins. And because players could edit their own profile row, they could reset the last daily claim and collect the same reward again. One migration locked every coin-granting function to the server and turned the profile guard from a block-list into an allow-list. Purchases are now capped by what the store actually reports, so a fabricated transaction ID can't mint coins.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+                    <p>Before a release I audited the economy end to end and found real holes. A server-only function that credits purchases had never had its default public access revoked, so in principle anyone with the public API key could grant themselves coins. And because players could edit their own profile row, they could reset the last daily claim and collect the same reward again. One migration locked every coin-granting function to the server and turned the profile guard from a block-list into an allow-list. Purchases are now capped by what the store actually reports, so a fabricated transaction ID can't mint coins.</p>
+                </div>
+            </details>
             <div role="img" aria-label="Purchase flow: the app sends a purchase to a server function, which verifies it with the store, then a locked database function credits coins exactly once." style="display:flex;flex-wrap:wrap;gap:0.75em;margin:1.25em 0 1.5em;">
                 <div class="cs-stat-card"><span class="cs-eyebrow">Client</span><strong style="font-size:0.95em;">iOS · Android · Mac · Web</strong><span class="cs-note">Sign in before checkout. Doesn't decide coins or pulls.</span></div>
                 <div aria-hidden="true" style="align-self:center;color:var(--color-text-muted);font-size:1.2em;"></div>
@@ -434,25 +449,35 @@ return Math.max(6, Math.min(cap, affordable));</div>
                 <div aria-hidden="true" style="align-self:center;color:var(--color-text-muted);font-size:1.2em;"></div>
                 <div class="cs-stat-card"><span class="cs-eyebrow">Postgres</span><strong style="font-size:0.95em;">Credit exactly once</strong><span class="cs-note">Server-only functions, per-user lock, idempotent transaction IDs. Profile changes allow-listed.</span></div>
             </div>
-            <p>The same pattern now covers more ways to pay. Every purchase, whether a Stripe checkout, a StoreKit transaction or a RevenueCat receipt, is verified on the server and credited inside one database transaction keyed by the store's transaction ID, so a retried webhook or a replayed receipt credits nothing twice. Limited holiday bundles grant their butters and coins in that same transaction and skip butters you already own. Refund take-backs are written and tested for the next payments release. Coin packs cost about half the US price in Indonesia, Brazil and the Philippines on both stores, where a large share of players live.</p>
-            <p>To test all of this without touching real players, I rebuilt the backend so a complete local copy comes up with one command, seeded with the full catalogue and test accounts. Now 22 SQL test files with more than 400 checks cover pulls, payments, bundles, permissions, consent and account deletion, 219 Deno tests run the server functions against forged and replayed store receipts, and 1,053 Vitest tests cover the game code, including the time limits that keep a slow phone from stalling a reveal. One command runs every suite locally before each push. The tests found four more real bugs, all fixed and deployed the same day, each with the test that proves it: limited skins could sell past their supply cap, two players pulling at the same instant could get the same serial number, buying the same coin pack on Mac and then iPhone didn't credit the second one, and a web bank transfer was credited before the money arrived.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 2 min</span></summary>
+                <div class="tech-details-body">
+                    <p>The same pattern now covers more ways to pay. Every purchase, whether a Stripe checkout, a StoreKit transaction or a RevenueCat receipt, is verified on the server and credited inside one database transaction keyed by the store's transaction ID, so a retried webhook or a replayed receipt credits nothing twice. Limited holiday bundles grant their butters and coins in that same transaction and skip butters you already own. Refund take-backs are written and tested for the next payments release. Coin packs cost about half the US price in Indonesia, Brazil and the Philippines on both stores, where a large share of players live.</p>
+                    <p>To test all of this without touching real players, I rebuilt the backend so a complete local copy comes up with one command, seeded with the full catalogue and test accounts. Now 22 SQL test files with more than 400 checks cover pulls, payments, bundles, permissions, consent and account deletion, 219 Deno tests run the server functions against forged and replayed store receipts, and 1,053 Vitest tests cover the game code, including the time limits that keep a slow phone from stalling a reveal. One command runs every suite locally before each push. The tests found four more real bugs, all fixed and deployed the same day, each with the test that proves it: limited skins could sell past their supply cap, two players pulling at the same instant could get the same serial number, buying the same coin pack on Mac and then iPhone didn't credit the second one, and a web bank transfer was credited before the money arrived.</p>
+                </div>
+            </details>
         </div>
 
         <div class="case-section" id="retention">
             <h3>Bringing players back</h3>
             <p>Downloads grew, but most players squished for one day and left. I added a cohort query (signups by day, then whether each player came back on day 1 and day 7, split by platform) and measured a baseline before changing anything: <strong>3.8% day-1 return and 2.2% day-7</strong> for the 186 signed-in players who joined between October 6 and November 2 (recounted November 22 with the same query). Those numbers are low, and they're useful: every feature below is now judged against them instead of against downloads.</p>
-            <ul>
-                <li><strong>Squisher Levels.</strong> An account level from 1 to 50 with coin rewards and a free case every five levels. XP is derived on the server from what players already do (squishes capped per day, days played, collection, spins, finished sets), so there is no stored XP to drift or tamper with. Levels show as badges on the leaderboard.</li>
-                <li><strong>Daily spin.</strong> One free spin a day with the odds printed under the wheel and a streak bonus. Spins can't be bought.</li>
-                <li><strong>Butter Kitchen.</strong> An idle mode: squishes earn pats, and kitchen helpers keep earning while you are away, with upgrades, a cloud save and coin milestones that pay once per account. The server checks milestones against real squishes, so a tampered save earns nothing.</li>
-                <li><strong>A free first case.</strong> New players open a real case before making an account, then sign in to keep the butter with a serial number. Analytics showed 28% left the case screen without opening it, so a case started from a card now opens in one tap, and time limits stop a slow network or a struggling phone from stalling the reveal.</li>
-                <li><strong>Sign-in that finishes.</strong> Auth logs showed about half of Google sign-ins started in the phone apps never came back from the browser. The apps now use the phone's own account picker, with the browser kept as a fallback, and every step of the sign-in box reports to analytics so each fix can be measured.</li>
-                <li><strong>Butter Club.</strong> A monthly membership with a members-only butter each month and a free first week, sold through the App Store, Google Play and Stripe, with each renewal verified on the server like any other purchase.</li>
-                <li><strong>Friends.</strong> Add someone only by a link or six-character code they chose to share: no chat and no username search, because the audience skews young. Block works at any time and looks like a wrong code to the blocked player.</li>
-                <li><strong>Rewarded videos.</strong> An optional video for coins in the iOS and Android apps. Coins are credited only after an edge function verifies Google's signed server-side callback, the daily cap is enforced in the database, ads are non-personalised, and iOS shows no tracking prompt. Too early for revenue numbers.</li>
-                <li><strong>Celebrations sized to the moment.</strong> One shared component for pulls, level-ups, purchases and unlocks with three tiers of particles, sound and haptics, so a Legendary feels bigger than a daily spin. It respects reduced motion.</li>
-                <li><strong>A better notification ask.</strong> Instead of the system prompt on launch, the apps ask right after a good moment such as a first unlock or a level-up, and back off if the player says not now.</li>
-            </ul>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 2 min</span></summary>
+                <div class="tech-details-body">
+                    <ul>
+                        <li><strong>Squisher Levels.</strong> An account level from 1 to 50 with coin rewards and a free case every five levels. XP is derived on the server from what players already do (squishes capped per day, days played, collection, spins, finished sets), so there is no stored XP to drift or tamper with. Levels show as badges on the leaderboard.</li>
+                        <li><strong>Daily spin.</strong> One free spin a day with the odds printed under the wheel and a streak bonus. Spins can't be bought.</li>
+                        <li><strong>Butter Kitchen.</strong> An idle mode: squishes earn pats, and kitchen helpers keep earning while you are away, with upgrades, a cloud save and coin milestones that pay once per account. The server checks milestones against real squishes, so a tampered save earns nothing.</li>
+                        <li><strong>A free first case.</strong> New players open a real case before making an account, then sign in to keep the butter with a serial number. Analytics showed 28% left the case screen without opening it, so a case started from a card now opens in one tap, and time limits stop a slow network or a struggling phone from stalling the reveal.</li>
+                        <li><strong>Sign-in that finishes.</strong> Auth logs showed about half of Google sign-ins started in the phone apps never came back from the browser. The apps now use the phone's own account picker, with the browser kept as a fallback, and every step of the sign-in box reports to analytics so each fix can be measured.</li>
+                        <li><strong>Butter Club.</strong> A monthly membership with a members-only butter each month and a free first week, sold through the App Store, Google Play and Stripe, with each renewal verified on the server like any other purchase.</li>
+                        <li><strong>Friends.</strong> Add someone only by a link or six-character code they chose to share: no chat and no username search, because the audience skews young. Block works at any time and looks like a wrong code to the blocked player.</li>
+                        <li><strong>Rewarded videos.</strong> An optional video for coins in the iOS and Android apps. Coins are credited only after an edge function verifies Google's signed server-side callback, the daily cap is enforced in the database, ads are non-personalised, and iOS shows no tracking prompt. Too early for revenue numbers.</li>
+                        <li><strong>Celebrations sized to the moment.</strong> One shared component for pulls, level-ups, purchases and unlocks with three tiers of particles, sound and haptics, so a Legendary feels bigger than a daily spin. It respects reduced motion.</li>
+                        <li><strong>A better notification ask.</strong> Instead of the system prompt on launch, the apps ask right after a good moment such as a first unlock or a level-up, and back off if the player says not now.</li>
+                    </ul>
+                </div>
+            </details>
         </div>
 
         <div class="case-section" id="design-system">
@@ -485,21 +510,31 @@ return Math.max(6, Math.min(cap, affordable));</div>
                 <div class="sb-stat" role="listitem"><span class="sb-stat-num">4.2%</span><span class="sb-stat-label">day-1 return for signed-in players who joined since Nov 3 (3.8% before), the number to move next</span></div>
             </div>
             <p>Android launched September 16 with no paid promotion, and Google Play's recommendation rows did most of the work. Almost all of that traffic came through browse surfaces rather than search: people install an interesting icon and only about a third open it. Acquisition is no longer the bottleneck; keeping players past day one is. The first real in-app purchase came on November 16. The retention features above are live on every platform, and the honest result so far is no real change: re-running the same cohort query on November 22 gave 4.2% day-1 return (4 of 96) for players who joined since November 3, against 3.8% for the October group, and none of 71 back on day 7. The samples are small and some features only reached phones in the last week, but nothing yet beats the baseline. The latest releases go after the two biggest leaks analytics found: new players leaving the free case screen, and Google sign-ins that never made it back from the browser.</p>
-            <p><strong>What I'd do differently.</strong> Set up a local database from day one; for months every change was tested against the live project. Treat the economy as adversarial from the first coin, because every hole I closed came from trusting the client somewhere. Check store state by API before every release: an audit of App Store Connect found the iOS coin packs had never been submitted for review, weeks after launch. All eight in-app purchases are approved now. And measure retention before growth; I tracked downloads for weeks before building the cohort query that showed where players drop off.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+                    <p><strong>What I'd do differently.</strong> Set up a local database from day one; for months every change was tested against the live project. Treat the economy as adversarial from the first coin, because every hole I closed came from trusting the client somewhere. Check store state by API before every release: an audit of App Store Connect found the iOS coin packs had never been submitted for review, weeks after launch. All eight in-app purchases are approved now. And measure retention before growth; I tracked downloads for weeks before building the cohort query that showed where players drop off.</p>
+                </div>
+            </details>
         </div>
 
         <div class="case-section" id="also-built">
             <h3>Also built</h3>
-            <ul>
-                <li><strong>Auth.</strong> Sign in with Apple, Google or an eight-digit email code, chosen over a magic link so you stay in the same app whichever email client opens. Profiles track coins, squishes and time squished, with 38 colours, 59 expressions and unlockable titles.</li>
-                <li><strong>Five languages.</strong> About 69% of players don't use English, so in October I translated everything into Indonesian, Spanish and Portuguese, including about 5,000 lines of skin lore per language, then added Vietnamese. A screen smoke test checks every screen in each language at phone and desktop size.</li>
-                <li><strong>Beyond the phone.</strong> Three home-screen widget sizes plus Lock Screen widgets, an Apple Watch app that keeps your count on your wrist, 148 butters as iMessage stickers, and an App Clip that lets someone squish before installing.</li>
-                <li><strong>Reminders and privacy.</strong> Push reminders arrive in the player's own language. Email opt-in keeps a consent record, EU and UK visitors get a cookie choice, and the app ships an Apple privacy manifest.</li>
-                <li><strong>VR on Vision Pro, Quest and Android XR.</strong> Open squishybutter.app in the headset browser and pinch to squish across five themed rooms. Small items are fitted to a reachable size on entry and both hands resize them. A VR room with your collection shelf, cases, the daily spin and the leaderboard is built for the next release. It's WebXR, so there's no native port, and an automated test drives the flow in an emulated Quest headset.</li>
-                <li><strong>On every screen.</strong> One Capacitor and Three.js codebase for web, iPhone, iPad, Android, Mac and Apple Watch, with store screenshots in five languages rendered from the running app by a headless-browser pipeline.</li>
-                <li><strong>The landing page.</strong> <a href="https://squishybutter.app/landing.html" target="_blank" rel="noopener noreferrer">A full product page ↗</a> with the collection, rarity tiers, drop rates and coin packs, responsive down to a phone.</li>
-                <li><strong>Lighthouse.</strong> The landing page scores 93 Performance on mobile (up from 30 after a November speed pass), 97 Accessibility and 100 for Best Practices and SEO.</li>
-            </ul>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 2 min</span></summary>
+                <div class="tech-details-body">
+                    <ul>
+                        <li><strong>Auth.</strong> Sign in with Apple, Google or an eight-digit email code, chosen over a magic link so you stay in the same app whichever email client opens. Profiles track coins, squishes and time squished, with 38 colours, 59 expressions and unlockable titles.</li>
+                        <li><strong>Five languages.</strong> About 69% of players don't use English, so in October I translated everything into Indonesian, Spanish and Portuguese, including about 5,000 lines of skin lore per language, then added Vietnamese. A screen smoke test checks every screen in each language at phone and desktop size.</li>
+                        <li><strong>Beyond the phone.</strong> Three home-screen widget sizes plus Lock Screen widgets, an Apple Watch app that keeps your count on your wrist, 148 butters as iMessage stickers, and an App Clip that lets someone squish before installing.</li>
+                        <li><strong>Reminders and privacy.</strong> Push reminders arrive in the player's own language. Email opt-in keeps a consent record, EU and UK visitors get a cookie choice, and the app ships an Apple privacy manifest.</li>
+                        <li><strong>VR on Vision Pro, Quest and Android XR.</strong> Open squishybutter.app in the headset browser and pinch to squish across five themed rooms. Small items are fitted to a reachable size on entry and both hands resize them. A VR room with your collection shelf, cases, the daily spin and the leaderboard is built for the next release. It's WebXR, so there's no native port, and an automated test drives the flow in an emulated Quest headset.</li>
+                        <li><strong>On every screen.</strong> One Capacitor and Three.js codebase for web, iPhone, iPad, Android, Mac and Apple Watch, with store screenshots in five languages rendered from the running app by a headless-browser pipeline.</li>
+                        <li><strong>The landing page.</strong> <a href="https://squishybutter.app/landing.html" target="_blank" rel="noopener noreferrer">A full product page ↗</a> with the collection, rarity tiers, drop rates and coin packs, responsive down to a phone.</li>
+                        <li><strong>Lighthouse.</strong> The landing page scores 93 Performance on mobile (up from 30 after a November speed pass), 97 Accessibility and 100 for Best Practices and SEO.</li>
+                    </ul>
+                </div>
+            </details>
             <details class="tech-details" style="margin-top:1.5em;">
                 <summary>Full details: sign-in, languages, VR, every screen and the landing page</summary>
                 <div class="tech-details-body">

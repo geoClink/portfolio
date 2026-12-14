@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-13b" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14c" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14g" />
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -244,9 +244,14 @@
         <div class="case-section">
             <h3>Architecture</h3>
             <p>A single Express API handles every tenant. Middleware resolves the incoming hostname to a tenant record in Supabase, then attaches the tenant context to every downstream request. All booking, payment, admin, and auth logic runs once: the tenant context is what makes it specific to that client.</p>
-            <p><strong>Payments.</strong> Each client connects their own Stripe account via Stripe Connect. Stripe Checkout handles the booking payment: on success, the server writes the appointment to Supabase and fires confirmation emails via Resend. A Stripe webhook runs in parallel as a safety net for dropped browser sessions, with server-side idempotency to prevent duplicate bookings.</p>
-            <p><strong>Availability.</strong> Each tenant configures per-day availability rules independently: weekday hours and weekend hours can differ entirely. The booking calendar reads these rules and blocks time slots dynamically based on existing appointments.</p>
-            <p><strong>SEO.</strong> Title, description, and Open Graph tags are assembled from the database and injected server-side. Search engines see complete metadata with no JavaScript dependency. All business contact data is rendered server-side so crawlers index real information.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+                    <p><strong>Payments.</strong> Each client connects their own Stripe account via Stripe Connect. Stripe Checkout handles the booking payment: on success, the server writes the appointment to Supabase and fires confirmation emails via Resend. A Stripe webhook runs in parallel as a safety net for dropped browser sessions, with server-side idempotency to prevent duplicate bookings.</p>
+                    <p><strong>Availability.</strong> Each tenant configures per-day availability rules independently: weekday hours and weekend hours can differ entirely. The booking calendar reads these rules and blocks time slots dynamically based on existing appointments.</p>
+                    <p><strong>SEO.</strong> Title, description, and Open Graph tags are assembled from the database and injected server-side. Search engines see complete metadata with no JavaScript dependency. All business contact data is rendered server-side so crawlers index real information.</p>
+                </div>
+            </details>
         </div>
 
         <div class="case-section">

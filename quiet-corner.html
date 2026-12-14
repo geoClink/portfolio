@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-13b" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14c" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14g" />
     <style>
         :root { --case-accent: #2B5E63; }
         .qc-figure { margin: 1.25em 0 0; }
@@ -165,15 +165,20 @@
                 <img loading="lazy" src="assets/images/quiet-corner/tokens.webp" alt="Quiet Corner design tokens: color swatches, the Newsreader and Atkinson Hyperlegible type scale, the five-step quiet meter, open and closed colors, the spacing scale and buttons" width="1520" height="977" />
                 <figcaption>The token sheet, rendered from the same tokens.css file the live site uses.</figcaption>
             </figure>
-            <p><strong>No hard-coded values.</strong> Every size, color, radius, shadow and duration in the app comes from a token or a named component. There is no <code>13px</code> or <code>#2b5e63</code> in a component. That is what made dark mode a single swap of the color tokens, and the map style follows the same tokens.</p>
-<pre class="qc-code">/* tokens.css */
---accent: #2B5E63;
---status-open: var(--accent);
---status-closed: var(--busy);
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+                    <p><strong>No hard-coded values.</strong> Every size, color, radius, shadow and duration in the app comes from a token or a named component. There is no <code>13px</code> or <code>#2b5e63</code> in a component. That is what made dark mode a single swap of the color tokens, and the map style follows the same tokens.</p>
+        <pre class="qc-code">/* tokens.css */
+        --accent: #2B5E63;
+        --status-open: var(--accent);
+        --status-closed: var(--busy);
 
-/* a component */
-.qc-map-card { left: var(--space-4); top: var(--space-4); box-shadow: var(--shadow-float); }</pre>
-            <p>The type pairs Newsreader for headings with Atkinson Hyperlegible Next for everything you read, chosen for legibility. Motion respects reduced-motion settings everywhere.</p>
+        /* a component */
+        .qc-map-card { left: var(--space-4); top: var(--space-4); box-shadow: var(--shadow-float); }</pre>
+                    <p>The type pairs Newsreader for headings with Atkinson Hyperlegible Next for everything you read, chosen for legibility. Motion respects reduced-motion settings everywhere.</p>
+                </div>
+            </details>
         </div>
 
         <div class="case-section" id="screens">
@@ -193,9 +198,14 @@
         <div class="case-section" id="the-approach">
             <h3>The approach</h3>
             <p><strong>Security in the database.</strong> Reviews, saved lists, suggestions, reports, blocks and photos are all protected by Postgres row-level security, not by hiding buttons. A test suite of 67 checks runs every migration against a fresh database and proves things like: a visitor can't post, a person can't approve their own photo, and a pending photo file can't be opened by anyone but its sender and the admin.</p>
-            <p><strong>Honest data.</strong> Hours come only from each place's official website, and are left blank when sources disagree. Every place says how it was checked. Free photos come from Wikimedia Commons with the photographer and license shown, and visitor photos are resized on the phone, stripped of location data and approved before they show.</p>
-            <p><strong>Found by search engines.</strong> It's a single-page React app, so at build time a script writes a real HTML page for every place, with its own title, description, structured data and sitemap entry.</p>
-            <p><strong>Small and fast.</strong> React and Vite on Cloudflare Workers, Supabase for the database, sign-in (Google and email links) and file storage, and MapLibre with open map tiles. Every push to main deploys automatically.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+                    <p><strong>Honest data.</strong> Hours come only from each place's official website, and are left blank when sources disagree. Every place says how it was checked. Free photos come from Wikimedia Commons with the photographer and license shown, and visitor photos are resized on the phone, stripped of location data and approved before they show.</p>
+                    <p><strong>Found by search engines.</strong> It's a single-page React app, so at build time a script writes a real HTML page for every place, with its own title, description, structured data and sitemap entry.</p>
+                    <p><strong>Small and fast.</strong> React and Vite on Cloudflare Workers, Supabase for the database, sign-in (Google and email links) and file storage, and MapLibre with open map tiles. Every push to main deploys automatically.</p>
+                </div>
+            </details>
         </div>
 
         <div class="case-section" id="what-was-hard">

@@ -1183,3 +1183,86 @@ p.ipad-item-label {
 .phone-open-pop img { display: block; margin: 0 auto 0.6em; width: 132px; height: 132px; }
 .phone-open-pop p { margin: 0 0 0.5em; font-size: var(--text-xs, 0.75rem); line-height: 1.4; color: var(--color-text-muted); }
 .phone-open-pop a { font-size: var(--text-xs, 0.75rem); }
+
+/* "Read more" toggles for dense section text (lighter than .tech-details boxes) */
+.tech-details.read-more {
+    border: none;
+    border-radius: 0;
+    margin: 0.25em 0 0;
+}
+.tech-details.read-more summary {
+    display: inline-flex;
+    justify-content: flex-start;
+    gap: 0.45em;
+    padding: 0.35em 0;
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--color-border);
+}
+.tech-details.read-more summary:hover { text-decoration-color: currentColor; }
+.tech-details.read-more summary::after { font-size: var(--text-lg); text-decoration: none; }
+.tech-details.read-more .read-more-time { font-weight: 400; color: var(--color-text-muted); }
+.tech-details.read-more[open] summary { border-bottom: none; }
+.tech-details.read-more[open] summary { font-size: 0; }
+.tech-details.read-more[open] summary::before { content: 'Show less'; font-size: 0.875rem; }
+.tech-details.read-more[open] summary::after { font-size: 1.125rem; }
+.tech-details.read-more .tech-details-body {
+    padding: 0.5em 0 0 1em;
+    border-left: 2px solid var(--color-border);
+}
+.tech-details.read-more .tech-details-body > :last-child { margin-bottom: 0; }
+
+/* ── Visual rhythm: wrapped, side-by-side and cropped shots ─────────── */
+/* Text wraps around a floated screenshot. Alternate .is-left / .is-right. */
+.cs-wrap { overflow: hidden; } /* contains the float, so the next section starts below it */
+.cs-wrap-fig {
+    float: right;
+    width: 42%;
+    margin: 0.3em 0 1em 1.75em;
+}
+.cs-wrap-fig.is-left { float: left; margin: 0.3em 1.75em 1em 0; }
+.cs-wrap-fig.is-narrow { width: 30%; }
+.cs-wrap-fig.is-phone { width: 24%; }
+.cs-wrap-fig.is-phone .shot-frame { border-radius: 18px; }
+.cs-wrap-fig img { display: block; width: 100%; height: auto; }
+.cs-wrap-fig figcaption,
+.cs-split figcaption {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin-top: 0.55em;
+    line-height: 1.4;
+}
+
+/* Image beside a short block of text; .is-flip puts the image on the right */
+.cs-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 1.75em;
+    align-items: center;
+    margin: 1.75em 0;
+}
+.cs-split.is-flip > figure { order: 2; }
+.cs-split > figure { margin: 0; }
+.cs-split img { display: block; width: 100%; height: auto; }
+.cs-split h4 { margin: 0 0 0.4em; font-size: var(--text-base); }
+.cs-split p { margin: 0 0 0.6em; }
+.cs-split p:last-child { margin-bottom: 0; }
+
+/* Crop a screenshot to the part that matters: set --focus (object-position) and --ratio */
+.shot-crop { aspect-ratio: var(--ratio, 4 / 3); overflow: hidden; }
+.shot-crop img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, top center); }
+
+/* Phone-sized shot in a slim frame */
+.shot-phone { border-radius: 22px; overflow: hidden; border: 1px solid var(--color-border); box-shadow: var(--shadow-lg); }
+
+@media (max-width: 720px) {
+    .cs-wrap-fig, .cs-wrap-fig.is-left, .cs-wrap-fig.is-narrow {
+        float: none;
+        width: 100%;
+        margin: 1em 0 1.25em;
+    }
+    .cs-wrap-fig.is-phone { width: 62%; margin-left: auto; margin-right: auto; }
+    .cs-split { grid-template-columns: 1fr; gap: 1em; }
+    .cs-split.is-flip > figure { order: 0; }
+}
