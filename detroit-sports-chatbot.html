@@ -1,0 +1,206 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>Detroit Sports Chatbot - Case Study | George Clinkscales Jr.</title>
+    <meta charset="utf-8" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://georgeclinkscalesdev.com/detroit-sports-chatbot.html" />
+    <meta property="og:title" content="Detroit Sports Chatbot - Case Study | George Clinkscales Jr." />
+    <meta property="og:description" content="Detroit Sports Chatbot: an AI agent that answers questions about the Lions, Tigers, Red Wings and Pistons with live ESPN data, using 16 tools, Claude and Groq, and an eval pipeline that raised answer scores from 3.2 to 4.1 out of 5." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://georgeclinkscalesdev.com/detroit-sports-chatbot.html" />
+    <meta property="og:image" content="https://georgeclinkscalesdev.com/assets/images/detroit-sports-chatbot/chat-800w.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Detroit Sports Chatbot - Case Study | George Clinkscales Jr." />
+    <meta name="twitter:description" content="Detroit Sports Chatbot: an AI agent that answers questions about the Lions, Tigers, Red Wings and Pistons with live ESPN data, using 16 tools, Claude and Groq, and an eval pipeline that raised answer scores from 3.2 to 4.1 out of 5." />
+    <meta name="twitter:image" content="https://georgeclinkscalesdev.com/assets/images/detroit-sports-chatbot/chat-800w.webp" />
+    <meta name="description" content="Detroit Sports Chatbot: an AI agent that answers questions about the Lions, Tigers, Red Wings and Pistons with live ESPN data, using 16 tools, Claude and Groq, and an eval pipeline that raised answer scores from 3.2 to 4.1 out of 5." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-13b" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-13a" />
+    <style>
+        :root { --case-accent: #0b3d91; }
+        .dsc-note { font-size: 0.85em; color: var(--color-text-muted); margin: 0.75em 0 0; }
+        .dsc-list { margin: 0.75em 0 0; padding-left: 1.2em; }
+        .dsc-list li { margin-bottom: 0.5em; }
+        .dsc-shot { margin: 1.25em 0 0; }
+        .dsc-shot img { width: 100%; height: auto; display: block; border: 1px solid var(--color-border); border-radius: 8px; }
+        .dsc-shot figcaption { font-size: 0.8em; color: var(--color-text-muted); margin-top: 0.6em; text-align: center; line-height: 1.4; }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://georgeclinkscalesdev.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Case Studies", "item": "https://georgeclinkscalesdev.com/case-studies.html" },
+            { "@type": "ListItem", "position": 3, "name": "Detroit Sports Chatbot", "item": "https://georgeclinkscalesdev.com/detroit-sports-chatbot.html" }
+        ]
+    }
+    </script>
+<script src="assets/js/consent.js?v=3" defer></script>
+</head>
+<body class="is-preload">
+
+    <header id="header">
+        <div class="site-title"><a href="index.html" aria-label="George Clinkscales Jr. - Home"><img src="favicon.svg" alt="" class="site-favicon" aria-hidden="true" /><span class="nav-name">George Clinkscales Jr.</span></a></div>
+        <button id="menuToggle" aria-label="Open menu" class="menu-btn">
+            <span class="menu-icon"><span></span></span>
+        </button>
+        <nav class="links">
+            <ul>
+                <li><a href="index.html" class="button">Home</a></li>
+                <li><a href="about.html" class="button">About</a></li>
+                <li><a href="case-studies.html" class="button active" aria-current="page">Case Studies</a></li>
+                <li><a href="resume.html" class="button">Resume</a></li>
+                <li><a href="contact.html" class="button">Contact</a></li>
+            </ul>
+        </nav>
+        <aside id="sidebarMenu" class="sidebar-menu">
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="case-studies.html">Case Studies</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </aside>
+    </header>
+    <div id="menuOverlay" class="menu-overlay"></div>
+
+    <div id="main" role="main">
+
+        <a href="case-studies.html" class="back-link">← Case Studies</a>
+
+        <div class="case-head">
+        <div class="case-head-text">
+        <div class="case-hero">
+            <img src="assets/images/detroit-sports-chatbot/icon.svg" alt="" class="case-hero-icon" width="48" height="48" />
+            <h1 class="case-title">Detroit Sports Chatbot</h1>
+            <p class="case-tagline">An AI agent that answers questions about the Lions, Tigers, Red Wings and Pistons with live data from ESPN. It picks which of 16 tools to call, then writes the answer from what comes back.</p>
+        </div>
+
+        <div class="case-links">
+            <a href="https://detroitsportchatbot.onrender.com" class="button" target="_blank" rel="noopener noreferrer">Try it ↗</a>
+            <a href="https://github.com/geoClink/DetroitSportChatBot" target="_blank" rel="noopener noreferrer"><i class="icon" aria-hidden="true"><svg class="icon-svg" width="0.9688em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#github"></use></svg></i> Code on GitHub</a>
+        </div>
+        <p class="dsc-note">It runs on a free server that sleeps when nobody is using it, so the first visit can take about a minute to wake up.</p>
+        </div>
+        <figure class="case-lead">
+            <img src="assets/images/detroit-sports-chatbot/chat-800w.webp" alt="The Detroit Sports Chatbot answering a question about the Pistons' last game with a table of the score" width="800" height="500" decoding="async" />
+        </figure>
+        </div>
+
+        <div class="case-meta">Python · Streamlit · Claude · Groq · ESPN API · Render · 2026 · Personal project</div>
+        <div class="case-glance">
+            <div class="case-glance-item"><div class="case-glance-label">Role</div><div class="case-glance-value">Solo: agent, tools, interface, evals</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Tools</div><div class="case-glance-value">16 live ESPN tools for all four Detroit teams</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Models</div><div class="case-glance-value">Claude and Groq, switchable in the sidebar</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Evals</div><div class="case-glance-value">Answer score raised from 3.2 to 4.1 out of 5</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Tests</div><div class="case-glance-value">11 pytest tests for the ESPN tools</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Status</div><div class="case-glance-value">Live</div></div>
+        </div>
+
+        <nav class="case-toc" aria-label="On this page">
+            <div class="case-toc-label">On this page</div>
+            <ul>
+                <li><a href="#problem">The problem</a></li>
+                <li><a href="#what-i-built">What I built</a></li>
+                <li><a href="#evals">Measuring answers</a></li>
+                <li><a href="#what-was-hard">What was hard</a></li>
+            </ul>
+        </nav>
+
+        <div class="case-section" id="problem">
+            <h3>The problem</h3>
+            <p>A language model on its own doesn't know last night's score, and it will often guess one. I wanted a chatbot for Detroit fans that only answers from live data, and I wanted to learn how to build an agent that decides for itself which data to fetch.</p>
+        </div>
+
+        <div class="case-section" id="what-i-built">
+            <h3>What I built</h3>
+            <ul class="dsc-list">
+                <li><strong>A tool-calling agent.</strong> The model chooses from 16 ESPN tools (scores, standings, schedules, injuries, rosters, depth charts, box scores, play-by-play and more), calls as many as it needs, then answers.</li>
+                <li><strong>Two providers.</strong> Claude and Groq behind the same tool loop, switchable in the sidebar. The live demo uses a key kept on the server, never sent to the browser.</li>
+                <li><strong>Live sidebar.</strong> Any Detroit game happening today, refreshed every 5 minutes.</li>
+                <li><strong>Built to stay up.</strong> Streaming answers, ESPN responses cached for 30 seconds, a limit of 10 questions a minute, and clear messages when a key or model fails.</li>
+            </ul>
+        </div>
+
+        <div class="case-section" id="evals">
+            <h3>Measuring answers</h3>
+            <p>I wrote an eval script that asks 8 test questions and has a model grade each answer from 1 to 5. I changed the system prompt one step at a time and kept only the changes that raised the score. The average went from 3.2 to 4.1 out of 5, and the latest score shows in the app's sidebar.</p>
+        </div>
+
+        <div class="case-section" id="what-was-hard">
+            <h3>What was hard</h3>
+            <p>ESPN's data comes in different shapes for each sport and endpoint, and some fields change between a live game and a finished one. Each tool cleans the data into a small, plain result so the model has less to misread. When the bot once swapped home and away teams, the fix was to name both teams outright in the tool's result instead of leaving the model to work them out.</p>
+        </div>
+
+        <nav class="spec-nav" aria-label="Case study navigation">
+            <a href="case-studies.html" class="spec-nav-btn">
+                <span class="spec-nav-label">Back to</span>
+                ← All case studies
+            </a>
+        </nav>
+    </div>
+
+    <!-- CTA Band -->
+    <div class="page-cta">
+        <span><span class="availability-dot"></span><strong>Available now for full-stack, Android and iOS roles (remote or Detroit) and select freelance work.</strong></span>
+        <a href="contact.html">Let's talk</a>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-name">
+                    <img src="favicon.svg" alt="" class="site-favicon footer-favicon" aria-hidden="true" />
+                    <div class="footer-name-text">
+                        <strong>George Clinkscales Jr.</strong>
+                        <span>Full-stack, Android and iOS engineer in Detroit</span>
+                        <a class="footer-email" href="mailto:GeorgeClinkscalesDev@proton.me">GeorgeClinkscalesDev@proton.me</a>
+                    </div>
+                </div>
+                <nav class="footer-cols" aria-label="Footer">
+                    <div>
+                        <h2>Pages</h2>
+                        <ul>
+                            <li><a href="case-studies.html">Case Studies</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="resume.html">Resume</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2>Elsewhere</h2>
+                        <ul>
+                            <li><a href="https://github.com/geoClink" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                            <li><a href="https://www.linkedin.com/in/george-clinkscales/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                            <li><a href="https://mittenmadesoftware.com" target="_blank" rel="noopener noreferrer">Mitten Made Software</a></li>
+                            <li><a href="links.html">Apps &amp; Beta Testing</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 George Clinkscales Jr.</span>
+                <a class="footer-legal" href="/privacy.html">Privacy Policy</a>
+                <a class="footer-legal" href="#" onclick="window.gcConsent&&gcConsent.open();return false;">Cookie settings</a>
+                <span class="footer-squishy">I also make <a href="https://squishybutter.app" target="_blank" rel="noopener noreferrer">Squishy Butter</a>, a squishy collecting game with no forced ads.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js?v=2026-11-23"></script>
+    <script src="assets/js/case-toc.js" defer></script>
+    <!-- GoatCounter: cookie-free page counts, no banner needed -->
+    <script data-goatcounter="https://georgeclinkscales.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
