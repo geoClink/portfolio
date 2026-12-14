@@ -43,7 +43,7 @@
         return `https://maps.apple.com/?${query.toString()}`;
     };
 
-    // Booking.com's search for this hotel, through our CJ affiliate link (publisher 101916315,
+    // Booking.com's search for this hotel, through our CJ affiliate link (publisher 101916313,
     // deep-linkable ad 17370148; the same as the app's Compare on Booking.com). sid labels these
     // clicks "website-nearby" in CJ's reports. Centred on the hotel so the right one comes up first.
     const hotelPricesLink = (place) => {
@@ -53,7 +53,7 @@
             longitude: place.coordinate.longitude.toFixed(5)
         });
         const destination = `https://www.booking.com/searchresults.html?${search.toString()}`;
-        return `https://www.tkqlhce.com/click-101916315-17370148?sid=website-nearby&url=${encodeURIComponent(destination)}`;
+        return `https://www.tkqlhce.com/click-101916313-17370148?sid=website-nearby&url=${encodeURIComponent(destination)}`;
     };
 
     // One search; resolves to the closest places of that category, nearest first. Like the app
