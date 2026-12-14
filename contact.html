@@ -109,6 +109,24 @@
             color: var(--color-text-muted);
             margin: 0 0 1.5em;
         }
+        .contact-business {
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xs);
+            padding: 1.25em;
+            margin: 0 0 2em;
+        }
+        .contact-business-label {
+            display: block;
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: var(--color-text-muted);
+            margin-bottom: 0.35em;
+        }
+        .contact-business p {
+            font-size: var(--text-md);
+            color: var(--color-heading);
+            margin: 0 0 1em;
+        }
         .contact-testimonial {
             border-left: 2px solid var(--color-border);
             margin: 0 0 2em;
@@ -469,8 +487,11 @@
                     <li><span>GitHub</span><a href="https://github.com/geoClink" target="_blank" rel="noopener noreferrer">geoClink ↗</a></li>
                 </ul>
                 <p class="contact-response-note">I usually reply within a day or two.</p>
-                <p class="contact-response-note">Need a website or app for your business? Book a free 15-minute call with Mitten Made Software.</p>
-                <p><a class="contact-book-btn" href="https://cal.com/mittenmade/intro-call" target="_blank" rel="noopener noreferrer">Book a 15-minute call</a></p>
+                <div class="contact-business">
+                    <span class="contact-business-label">For businesses</span>
+                    <p>Need a website, online ordering or an app? Book a free 15-minute call with my studio, Mitten Made Software.</p>
+                    <a class="contact-book-btn" href="https://cal.com/mittenmade/intro-call" target="_blank" rel="noopener noreferrer">Book a 15-minute call</a>
+                </div>
         <blockquote class="contact-testimonial">
             <p>"George is fast, knowledgeable, proactive, and always willing to dig deeper than what's immediately in front of him. A fantastic fit for any fast-growing company looking for a team that truly takes ownership and delivers results."</p>
             <footer>- LaShelle McClaster (Lola), Founder, Tripsetta</footer>
