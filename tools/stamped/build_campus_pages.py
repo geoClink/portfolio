@@ -23,7 +23,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_city_pages import (APP_STORE, FOOT, HEAD, SITE, ArchitectLinks, architect_html, booking_link, hotels_com_link, COMING_SOON_CAMPUSES, coming_soon_note,
                               coming_soon_tag, e,
-                              expedia_link, height_label, jsonld, known, local_photos, photo_figure, slug,
+                              expedia_link, height_label, jsonld, known, landmark_ld, local_photos, nearby_pages, photo_figure,
+                              place_center, slug, state_of, OUT as CITY_PAGES, PLACES,
                               suggest_section, versioned, vrbo_link, year_label, year_sort)
 from campus_cards import CampusData, campus_cards
 
@@ -67,7 +68,7 @@ def sort_name(name):
     return name.lower()
 
 
-def campus_page(campus, buildings, traditions, siblings, photos, data, architect_links=None):
+def campus_page(campus, buildings, traditions, siblings, photos, data, architect_links=None, cities_near=()):
     name = campus["name"]
     details = campus.get("details", {})
     group = group_of(campus)
@@ -77,7 +78,8 @@ def campus_page(campus, buildings, traditions, siblings, photos, data, architect
     n = len(buildings)
     t = len(traditions)
     names = [b["name"] for b in buildings]
-    title = f"{name} Campus Visit Guide: Architecture and Traditions | Stamped!"
+    # Words college visitors search for: "<school> campus tour", "self-guided", "campus visit"
+    title = f"{name} Self-Guided Campus Tour | Stamped!"
     description = (f"A campus visit guide to {name}: {', '.join(names[:3])}" + (" and more" if n > 3 else "")
                    + (f", plus {t} campus tradition{'s' if t != 1 else ''} to try" if t else "")
                    + ". Architects, build dates and history, from the Stamped! app.")
@@ -94,9 +96,7 @@ def campus_page(campus, buildings, traditions, siblings, photos, data, architect
          **({"sameAs": f"https://en.wikipedia.org/wiki/{campus['wiki'].replace(' ', '_')}"} if campus.get("wiki") else {})},
         {"@context": "https://schema.org", "@type": "ItemList", "name": f"Buildings to see at {name}",
          "numberOfItems": n, "itemListElement": [
-            {"@type": "ListItem", "position": i + 1, "item": {
-                "@type": "LandmarksOrHistoricalBuildings", "name": b["name"],
-                **({"address": b["address"]} if known(b.get("address")) else {})}}
+            {"@type": "ListItem", "position": i + 1, "item": landmark_ld(b)}
             for i, b in enumerate(buildings)]},
     ]
 
@@ -267,6 +267,20 @@ def campus_page(campus, buildings, traditions, siblings, photos, data, architect
         "a fix, or your own photo of a building. Every suggestion is checked before it goes into the app.",
         ["Tradition", "Building", "Correction", "Photo"]))
 
+    # City guides nearby and the state guide: links between college, city and state pages
+    state = state_of(name)
+    if cities_near or state:
+        chips = "".join(f'<li><a href="../stamped-cities/{sl}.html">{e(c)}</a></li>' for c, sl in cities_near)
+        state_line = (f'<p>Part of the <a href="../stamped-cities/{slug(state)}.html">{e(state)} architecture guide</a>.</p>' if state else "")
+        out.append(f"""
+    <section class="more-cities" aria-labelledby="near-title">
+        <div class="container">
+            <h2 id="near-title" class="section-title">{e("Explore nearby" if cities_near else "More of " + state)}</h2>
+            {state_line}{f'<ul class="city-chips">{chips}</ul>' if chips else ""}
+        </div>
+    </section>
+""")
+
     if siblings:
         links = "".join(f'<li><a href="{slug(c)}.html">{e(c)}</a></li>' for c in siblings)
         heading = "More schools around the world" if group == "Around the world" else (
@@ -357,10 +371,12 @@ def main():
     groups = {g: sorted((c["name"] for c in campuses if group_of(c) == g), key=sort_name) for g in GROUPS}
     OUT.mkdir(exist_ok=True)
     architect_links = ArchitectLinks(registry)
+    city_centers = {c: place_center(registry[c]) for c in PLACES if c in registry}
     for campus in campuses:
         name = campus["name"]
         siblings = [c for c in groups[group_of(campus)] if c != name]
-        page = campus_page(campus, registry[name], traditions.get(name, []), siblings, photos, data, architect_links)
+        near = nearby_pages(place_center(registry[name]), city_centers, CITY_PAGES)
+        page = campus_page(campus, registry[name], traditions.get(name, []), siblings, photos, data, architect_links, near)
         (OUT / f"{slug(name)}.html").write_text(versioned(page, OUT, "../stamped-cities/"), encoding="utf-8")
     update_landing(groups, len(campuses))
     update_sitemap(sorted(slug(c["name"]) for c in campuses))

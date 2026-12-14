@@ -292,6 +292,54 @@ def jsonld(items):
     return "\n".join("    " + line for line in json.dumps(items, ensure_ascii=False, indent=4).splitlines())
 
 
+def place_center(landmarks):
+    """The average position of a city's or campus's landmarks, or None if none has coordinates."""
+    points = [(l["latitude"], l["longitude"]) for l in landmarks
+              if isinstance(l.get("latitude"), (int, float)) and isinstance(l.get("longitude"), (int, float))]
+    if not points:
+        return None
+    return (sum(p[0] for p in points) / len(points), sum(p[1] for p in points) / len(points))
+
+
+def km_between(a, b):
+    from math import asin, cos, radians, sin, sqrt
+    dlat, dlon = radians(b[0] - a[0]), radians(b[1] - a[1])
+    h = sin(dlat / 2) ** 2 + cos(radians(a[0])) * cos(radians(b[0])) * sin(dlon / 2) ** 2
+    return 6371 * 2 * asin(sqrt(h))
+
+
+# City and campus pages link to each other when they're this close (km), for visitors and search engines
+NEARBY_KM = 80
+
+
+def nearby_pages(center, candidates, folder, limit=8):
+    """[(name, slug)] of `candidates` ({name: center}) within NEARBY_KM of `center` whose page exists in
+    `folder`, nearest first."""
+    if center is None:
+        return []
+    close = sorted((km_between(center, c), name) for name, c in candidates.items()
+                   if c is not None and km_between(center, c) <= NEARBY_KM)
+    return [(name, slug(name)) for d, name in close if d > 0.5 and (folder / f"{slug(name)}.html").exists()][:limit]
+
+
+def state_of(place):
+    """The state guide a city or campus belongs to (only Michigan has one so far), or None."""
+    for state, info in STATES.items():
+        if place in info["cities"] or place in [name for name, _ in info["campuses"]]:
+            return state
+    return None
+
+
+def landmark_ld(l, extra=None):
+    """A landmark as schema.org: a historic building that is also a tourist attraction, with its position."""
+    item = {"@type": ["LandmarksOrHistoricalBuildings", "TouristAttraction"], "name": l["name"]}
+    if known(l.get("address")):
+        item["address"] = l["address"]
+    if isinstance(l.get("latitude"), (int, float)) and isinstance(l.get("longitude"), (int, float)):
+        item["geo"] = {"@type": "GeoCoordinates", "latitude": round(l["latitude"], 6), "longitude": round(l["longitude"], 6)}
+    return {**item, **(extra or {})}
+
+
 def local_photos(photos, prefix=""):
     """`photos` with each image pointed at its small local WebP copy (localize_photos.py writes them
     to stamped-cities/photos/), so pages don't hotlink Wikimedia. The credit fields stay exactly as
@@ -457,19 +505,20 @@ def viator_link(city, country):
             f"&pid={VIATOR_PARTNER_ID}&mcid={VIATOR_CAMPAIGN_NUMBER}&medium=link&campaign=website")
 
 
-def city_page(city, landmarks, details, siblings, photos, links=None):
+def city_page(city, landmarks, details, siblings, photos, links=None, campuses_near=()):
     country, continent = PLACES[city]
     s = slug(city)
     url = f"{SITE}/stamped-cities/{s}.html"
     n = len(landmarks)
     noun = "landmark" if n == 1 else "landmarks"
-    title = f"{city} Landmarks and Architecture: {n} {'Building' if n == 1 else 'Buildings'} to See | Stamped!"
+    # Words people search for: "<city> architecture", "walking tour", "landmarks", "history"
+    title = f"{city} Architecture Walking Guide: {n} Landmarks | Stamped!"
     if n == 1:
         title = f"{city} Architecture: A Landmark to See | Stamped!"
     names = [l["name"] for l in landmarks]
-    description = (f"A guide to {n} architectural {noun} in {city}, {country}: "
-                   + ", ".join(names[:3]) + (" and more" if n > 3 else "")
-                   + ". Architects, build dates, styles and history, from the Stamped! app.")
+    description = (f"A self-guided architecture walk through {city}, {country}: "
+                   + ", ".join(names[:3]) + (f" and {n - 3} more landmarks" if n > 3 else "")
+                   + ". Architects, build dates, history and old photos, from the free Stamped! app.")
 
     dated = [(year_sort(l["yearBuilt"]), l) for l in landmarks if year_sort(l["yearBuilt"]) is not None]
     oldest = min(dated, key=lambda x: x[0])[1] if dated else None
@@ -485,14 +534,22 @@ def city_page(city, landmarks, details, siblings, photos, links=None):
             {"@type": "ListItem", "position": 3, "name": city, "item": url}]},
         {"@context": "https://schema.org", "@type": "ItemList", "name": f"Architectural landmarks in {city}",
          "numberOfItems": n, "itemListElement": [
-            {"@type": "ListItem", "position": i + 1, "item": {
-                "@type": "LandmarksOrHistoricalBuildings", "name": l["name"],
-                **({"address": l["address"]} if known(l.get("address")) else {})}}
+            {"@type": "ListItem", "position": i + 1, "item": landmark_ld(l)}
             for i, l in enumerate(landmarks)]},
+        {"@context": "https://schema.org", "@type": "TouristDestination", "name": city, "url": url,
+         "containedInPlace": {"@type": "Country", "name": country},
+         "touristType": ["Architecture lovers", "History lovers"]},
     ]
 
-    out = [HEAD.format(title=e(title), description=e(description), url=url, site=SITE,
-                       jsonld=jsonld(ld), app_store=APP_STORE)]
+    head = HEAD.format(title=e(title), description=e(description), url=url, site=SITE,
+                       jsonld=jsonld(ld), app_store=APP_STORE)
+    # Share previews show one of the city's own landmark photos, not the app logo. Like the school
+    # pages, this keeps the original full-size JPEG: previews need an absolute address and not every app shows WebP.
+    cover = next((photos[l["id"]] for l in landmarks if l["id"] in photos), None)
+    if cover:
+        head = head.replace(f'content="{SITE}/assets/images/stamped/app/og-image.png"',
+                            f'content="{e(cover.get("remote", cover["src"]))}"')
+    out = [head]
     out.append(f"""
     <main id="main">
     <section class="hero">
@@ -666,6 +723,21 @@ def city_page(city, landmarks, details, siblings, photos, links=None):
         "Locals know their city best. Suggest a landmark we're missing, a fix to one we have, "
         "or share your own photo of one. Every suggestion is checked before it goes into the app.",
         ["Landmark", "Correction", "Photo"]))
+
+    # Campuses nearby and the state guide: links between city, state and college pages
+    state = state_of(city)
+    if campuses_near or state:
+        chips = "".join(f'<li><a href="../stamped-colleges/{sl}.html">{e(name)}</a></li>' for name, sl in campuses_near)
+        state_line = (f'<p>Part of the <a href="{slug(state)}.html">{e(state)} architecture guide</a>.</p>' if state else "")
+        heading = f"College campuses near {city}" if campuses_near else f"More of {state}"
+        out.append(f"""
+    <section class="more-cities" aria-labelledby="near-title">
+        <div class="container">
+            <h2 id="near-title" class="section-title">{e(heading)}</h2>
+            {state_line}{f'<ul class="city-chips">{chips}</ul>' if chips else ""}
+        </div>
+    </section>
+""")
 
     # More cities on the same continent
     if siblings:
@@ -960,7 +1032,11 @@ def architect_page(name, intro, works, photos, featured=()):
     intro = intro or generated_intro(name, works)
     title = f"{name}: {len(works)} Buildings to See | Stamped!"
     description = f"{len(works)} buildings by {name} in the Stamped! app, in {', '.join(places[:4])}{' and more' if len(places) > 4 else ''}. {intro}"
-    ld = [{"@context": "https://schema.org", "@type": "Person", "name": name, "description": intro, "url": url}]
+    ld = [{"@context": "https://schema.org", "@type": "Person", "name": name, "description": intro, "url": url},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Stamped!", "item": f"{SITE}/stamped-app.html"},
+              {"@type": "ListItem", "position": 2, "name": "Architects", "item": f"{SITE}/stamped-cities/architects.html"},
+              {"@type": "ListItem", "position": 3, "name": name, "item": url}]}]
     out = [HEAD.format(title=e(title), description=e(description[:300]), url=url, site=SITE, jsonld=jsonld(ld), app_store=APP_STORE)]
     out.append(f"""
     <main id="main">
@@ -1153,9 +1229,11 @@ def main():
 
     OUT.mkdir(exist_ok=True)
     links = ArchitectLinks(registry)
+    campus_centers = {name: place_center(ls) for name, ls in registry.items() if name not in PLACES}
     for city in cities:
         siblings = [c for c in by_continent[PLACES[city][1]] if c != city]
-        page = city_page(city, registry[city], details.get(city, {}), siblings, photos, links)
+        near = nearby_pages(place_center(registry[city]), campus_centers, COLLEGES)
+        page = city_page(city, registry[city], details.get(city, {}), siblings, photos, links, near)
         (OUT / f"{slug(city)}.html").write_text(versioned(page), encoding="utf-8")
     (OUT / "index.html").write_text(versioned(index_page(by_continent, counts)), encoding="utf-8")
 
