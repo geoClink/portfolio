@@ -3521,9 +3521,8 @@ footer#footer .footer-inner {
 footer#footer .footer-top {
     display: grid;
     grid-template-columns: 1fr auto;
-    grid-template-areas: "name nav" "social nav";
     align-items: start;
-    gap: var(--space-4) var(--space-8);
+    gap: var(--space-5) var(--space-8);
     padding-bottom: var(--space-5);
     border-bottom: 1px solid var(--color-on-dark-dim);
 }
@@ -3564,51 +3563,43 @@ footer#footer a.footer-email {
 footer#footer a.footer-email:hover {
     border-bottom-color: var(--color-on-dark);
 }
-footer#footer .footer-name { grid-area: name; }
-footer#footer .footer-social { grid-area: social; }
-/* Page links in two even columns, so the right side is as tidy as the left */
-footer#footer .footer-nav {
-    grid-area: nav;
+/* Page links and outside links in two labeled columns */
+footer#footer .footer-cols {
     display: grid;
     grid-template-columns: repeat(2, max-content);
-    gap: 0.6em var(--space-5);
+    gap: var(--space-8);
 }
-footer#footer .footer-nav a {
-    font-size: var(--text-base);
-    color: rgba(255, 255, 255, 0.8);
-    text-decoration: none;
-    border-bottom: none;
-}
-footer#footer .footer-nav a:hover {
+footer#footer .footer-cols h2 {
+    margin: 0 0 0.6em;
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    letter-spacing: normal;
+    text-transform: none;
     color: var(--color-on-dark);
-    text-decoration: underline;
-    text-underline-offset: 3px;
 }
-footer#footer .footer-social {
-    display: flex;
-    gap: 0.5em;
+footer#footer .footer-cols ul {
     list-style: none;
     margin: 0;
     padding: 0;
 }
-footer#footer .footer-social li {
+footer#footer .footer-cols li {
+    margin: 0;
     padding: 0;
 }
-footer#footer .footer-social li a {
+footer#footer .footer-cols a {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    border-radius: var(--radius-round);
-    border: 1px solid var(--color-on-dark-dim);
-    font-size: var(--text-lg);
-    color: rgba(255, 255, 255, 0.8);
-    transition: border-color 0.15s ease, color 0.15s ease;
+    min-height: 28px;
+    font-size: var(--text-md);
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    border-bottom: none;
 }
-footer#footer .footer-social li a:hover {
-    color: var(--color-on-dark) !important;
-    border-color: rgba(255, 255, 255, 0.5);
+footer#footer .footer-cols a:hover {
+    color: var(--color-on-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 footer#footer a:hover::before {
     color: var(--color-on-dark) !important;
@@ -3641,16 +3632,8 @@ footer#footer .footer-squishy a {
 footer#footer .footer-squishy a:hover {
     color: var(--color-on-dark);
 }
-/* Tablet: name with the social links under it on the left, the page links stacked on the right */
+/* Tablet: the closing line gets its own row */
 @media (min-width: 737px) and (max-width: 1024px) {
-    footer#footer .footer-top {
-        grid-template-columns: 1fr auto;
-        grid-template-areas: "name nav" "social nav";
-        gap: var(--space-4) var(--space-8);
-    }
-    footer#footer .footer-name { grid-area: name; }
-    footer#footer .footer-social { grid-area: social; }
-    footer#footer .footer-nav { grid-area: nav; }
     footer#footer .footer-squishy {
         flex-basis: 100%;
         margin-left: 0;
@@ -3662,20 +3645,13 @@ footer#footer .footer-squishy a:hover {
     }
     footer#footer .footer-top {
         grid-template-columns: 1fr;
+    }
+    footer#footer .footer-cols {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: var(--space-4);
     }
-    footer#footer .footer-top {
-        grid-template-areas: "name" "nav" "social";
-    }
-    footer#footer .footer-nav {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0 var(--space-3);
-    }
-    footer#footer .footer-nav a:last-child { grid-column: 1 / -1; }
-    footer#footer .footer-nav a {
-        display: inline-flex;
-        align-items: center;
-        min-height: 44px;
+    footer#footer .footer-cols a {
+        min-height: 36px;
     }
     footer#footer .footer-bottom {
         flex-direction: column;

@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-13a" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-13b" />
     <style>
         .cs-title {
             font-size: var(--text-5xl);
@@ -801,9 +801,20 @@
 
         <!-- Client Work -->
         <div class="cs-group" id="client-work">
-            <h2 class="cs-group-label">Client work <span class="cs-group-count">5</span></h2>
+            <h2 class="cs-group-label">Client work <span class="cs-group-count">6</span></h2>
             <p class="cs-group-intro">Built solo for clients, except Tripsetta, where I fix bugs and ship features in the owner&apos;s existing app.</p>
             <div class="cs-cards">
+                <div class="cs-card">
+                    <img src="assets/images/grand-river-grill/logo-128.webp" alt="Grand River Grill crest" class="cs-card-icon" style="border-radius:8px;background:#000;" width="48" height="48" />
+                    <div class="cs-card-body">
+                        <div class="cs-card-name">Grand River Grill <span class="cs-card-status">In testing</span></div>
+                        <p class="cs-card-desc">Custom online ordering for a Detroit restaurant, built solo in Django and Postgres: a menu of more than 200 dishes with their options, pickup times, a kitchen screen that prints tickets, and card payments through Stripe Connect.</p>
+                        <div class="cs-card-btns">
+                            <a href="grand-river-grill.html" class="cs-cta">Case study</a>
+                        </div>
+                    </div>
+                    <img src="assets/images/grand-river-grill/menu-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />
+                </div>
                 <div class="cs-card">
                     <img src="assets/images/sort-tek/sort-tek-logo.webp" alt="Sort-Tek Inspection Systems" class="cs-card-icon" style="border-radius:6px;object-fit:contain;background:var(--color-surface);" width="763" height="151" />
                     <div class="cs-card-body">
@@ -970,17 +981,26 @@
                         <a class="footer-email" href="mailto:GeorgeClinkscalesDev@proton.me">GeorgeClinkscalesDev@proton.me</a>
                     </div>
                 </div>
-                <nav class="footer-nav" aria-label="Footer">
-                    <a href="case-studies.html">Case Studies</a>
-                    <a href="about.html">About</a>
-                    <a href="resume.html">Resume</a>
-                    <a href="contact.html">Contact</a>
-                    <a href="links.html">Apps &amp; Beta Testing</a>
+                <nav class="footer-cols" aria-label="Footer">
+                    <div>
+                        <h2>Pages</h2>
+                        <ul>
+                            <li><a href="case-studies.html">Case Studies</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="resume.html">Resume</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2>Elsewhere</h2>
+                        <ul>
+                            <li><a href="https://github.com/geoClink" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                            <li><a href="https://www.linkedin.com/in/george-clinkscales/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                            <li><a href="https://mittenmadesoftware.com" target="_blank" rel="noopener noreferrer">Mitten Made Software</a></li>
+                            <li><a href="links.html">Apps &amp; Beta Testing</a></li>
+                        </ul>
+                    </div>
                 </nav>
-                <ul class="footer-social">
-                    <li><a href="https://github.com/geoClink" class="icon" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg class="icon-svg" width="0.9688em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#github"></use></svg><span class="label">GitHub</span></a></li>
-                    <li><a href="https://www.linkedin.com/in/george-clinkscales/" class="icon" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg class="icon-svg" width="0.875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#linkedin"></use></svg><span class="label">LinkedIn</span></a></li>
-                </ul>
             </div>
             <div class="footer-bottom">
                 <span>&copy; 2026 George Clinkscales Jr.</span>

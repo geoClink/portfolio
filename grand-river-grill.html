@@ -1,0 +1,228 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>Grand River Grill - Case Study | George Clinkscales Jr.</title>
+    <meta charset="utf-8" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://georgeclinkscalesdev.com/grand-river-grill.html" />
+    <meta property="og:title" content="Grand River Grill - Case Study | George Clinkscales Jr." />
+    <meta property="og:description" content="Grand River Grill: a custom online ordering system for a Detroit restaurant, built solo in Django and Postgres, with a menu of more than 200 dishes and their options, pickup times, a kitchen screen that prints tickets, and card payments through Stripe Connect." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://georgeclinkscalesdev.com/grand-river-grill.html" />
+    <meta property="og:image" content="https://georgeclinkscalesdev.com/assets/images/grand-river-grill/menu-800w.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Grand River Grill - Case Study | George Clinkscales Jr." />
+    <meta name="twitter:description" content="Grand River Grill: a custom online ordering system for a Detroit restaurant, built solo in Django and Postgres, with a menu of more than 200 dishes and their options, pickup times, a kitchen screen that prints tickets, and card payments through Stripe Connect." />
+    <meta name="twitter:image" content="https://georgeclinkscalesdev.com/assets/images/grand-river-grill/menu-800w.webp" />
+    <meta name="description" content="Grand River Grill: a custom online ordering system for a Detroit restaurant, built solo in Django and Postgres, with a menu of more than 200 dishes and their options, pickup times, a kitchen screen that prints tickets, and card payments through Stripe Connect." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-13b" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-13a" />
+    <style>
+        :root { --case-accent: #7d1a22; }
+        .grg-hero-icon { background: #000; border-radius: 10px; }
+        .grg-pair { display: grid; grid-template-columns: 2fr 1fr; gap: 1.25em; align-items: end; margin-top: 1.25em; }
+        .grg-pair figure { margin: 0; }
+        .grg-pair img { width: 100%; height: auto; display: block; border: 1px solid var(--color-border); border-radius: 8px; }
+        .grg-pair figcaption { font-size: 0.8em; color: var(--color-text-muted); margin-top: 0.6em; text-align: center; line-height: 1.4; }
+        .grg-list { margin: 0.75em 0 0; padding-left: 1.2em; }
+        .grg-list li { margin-bottom: 0.5em; }
+        @media (max-width: 640px) { .grg-pair { grid-template-columns: 1fr; } .grg-pair figure:last-child { max-width: 240px; margin: 0 auto; } }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://georgeclinkscalesdev.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Case Studies", "item": "https://georgeclinkscalesdev.com/case-studies.html" },
+            { "@type": "ListItem", "position": 3, "name": "Grand River Grill", "item": "https://georgeclinkscalesdev.com/grand-river-grill.html" }
+        ]
+    }
+    </script>
+<script src="assets/js/consent.js?v=3" defer></script>
+</head>
+<body class="is-preload">
+
+    <header id="header">
+        <div class="site-title"><a href="index.html" aria-label="George Clinkscales Jr. - Home"><img src="favicon.svg" alt="" class="site-favicon" aria-hidden="true" /><span class="nav-name">George Clinkscales Jr.</span></a></div>
+        <button id="menuToggle" aria-label="Open menu" class="menu-btn">
+            <span class="menu-icon"><span></span></span>
+        </button>
+        <nav class="links">
+            <ul>
+                <li><a href="index.html" class="button">Home</a></li>
+                <li><a href="about.html" class="button">About</a></li>
+                <li><a href="case-studies.html" class="button active" aria-current="page">Case Studies</a></li>
+                <li><a href="resume.html" class="button">Resume</a></li>
+                <li><a href="contact.html" class="button">Contact</a></li>
+            </ul>
+        </nav>
+        <aside id="sidebarMenu" class="sidebar-menu">
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="case-studies.html">Case Studies</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </aside>
+    </header>
+    <div id="menuOverlay" class="menu-overlay"></div>
+
+    <div id="main" role="main">
+
+        <a href="case-studies.html" class="back-link">← Case Studies</a>
+
+        <div class="case-head">
+        <div class="case-head-text">
+        <div class="case-hero">
+            <img src="assets/images/grand-river-grill/logo-128.webp" alt="Grand River Grill crest" class="case-hero-icon grg-hero-icon" width="48" height="48" />
+            <h1 class="case-title">Grand River Grill</h1>
+            <p class="case-tagline">A custom online ordering system for a Detroit restaurant, so pickup orders come straight to the kitchen instead of through delivery apps. Built solo through my studio, Mitten Made Software. In testing before launch.</p>
+        </div>
+
+        <div class="case-links">
+            <a href="https://mittenmadesoftware.com/work#grand-river-grill" class="cs-cta" target="_blank" rel="noopener noreferrer">See it on Mitten Made Software</a>
+        </div>
+        </div>
+        <figure class="case-lead">
+            <img src="assets/images/grand-river-grill/menu-800w.webp" alt="Grand River Grill's online menu on a computer, showing breakfast specials with photos" width="800" height="500" decoding="async" />
+        </figure>
+        </div>
+
+        <div class="case-meta">Django · Python · Postgres · Stripe Connect · Render · 2026 · Client work, in testing</div>
+        <div class="case-glance">
+            <div class="case-glance-item"><div class="case-glance-label">Role</div><div class="case-glance-value">Solo: design, back end, front end, payments</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Menu</div><div class="case-glance-value">More than 200 dishes with their options, imported from DoorDash</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Payments</div><div class="case-glance-value">Stripe Connect, paid straight to the restaurant</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Kitchen</div><div class="case-glance-value">Orders screen with 80mm printed tickets</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Tests</div><div class="case-glance-value">More than 200, including accessibility checks</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Status</div><div class="case-glance-value">In testing before launch</div></div>
+        </div>
+
+        <nav class="case-toc" aria-label="On this page">
+            <div class="case-toc-label">On this page</div>
+            <ul>
+                <li><a href="#problem">The problem</a></li>
+                <li><a href="#screens">Screens</a></li>
+                <li><a href="#what-i-built">What I built</a></li>
+                <li><a href="#what-was-hard">What was hard</a></li>
+                <li><a href="#what-s-next">What's next</a></li>
+            </ul>
+        </nav>
+
+        <div class="case-section" id="problem">
+            <h3>The problem</h3>
+            <p>Grand River Grill is a diner on Grand River Avenue in Detroit, open every day from 7 am to 11:30 pm. Its online orders came through delivery apps, which take a large cut of every order. The owner wanted the restaurant's own ordering site, so pickup customers order and pay the restaurant directly.</p>
+        </div>
+
+        <div class="case-section" id="screens">
+            <h3>Screens</h3>
+            <div class="grg-pair">
+                <figure>
+                    <img src="assets/images/grand-river-grill/home-800w.webp" alt="Grand River Grill's home page with photos, the restaurant's hours and address, and popular dishes" width="800" height="500" loading="lazy" decoding="async" />
+                    <figcaption>The home page, laid out like a store page in a delivery app: photos, hours, popular dishes, then the menu</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/images/grand-river-grill/menu-phone.webp" alt="The menu on a phone" width="404" height="874" loading="lazy" decoding="async" />
+                    <figcaption>The menu on a phone</figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <div class="case-section" id="what-i-built">
+            <h3>What I built</h3>
+            <ul class="grg-list">
+                <li><strong>Menu with options.</strong> Each dish has its own choices, with required picks, limits and free picks, priced on the server so the browser can never set a price.</li>
+                <li><strong>Pickup times.</strong> ASAP or a later time until close, with a limit on orders per 15 minutes so the kitchen isn't swamped.</li>
+                <li><strong>Payments.</strong> Stripe Connect direct charges on the restaurant's own account. Each order gets one payment page, so it can't be paid twice, and refunds work from the dashboard.</li>
+                <li><strong>Kitchen screen.</strong> New orders ring and print an 80mm ticket. With two screens open, only one prints each order.</li>
+                <li><strong>Alerts.</strong> An email when an order comes in, and another if it's still untouched 5 minutes later.</li>
+                <li><strong>Owner dashboard.</strong> Daily sales, customers, reviews, deals, loyalty rewards, hours and holidays, and the menu editor.</li>
+            </ul>
+        </div>
+
+        <div class="case-section" id="what-was-hard">
+            <h3>What was hard</h3>
+            <p>Menu options. One dish can require a pick, allow several more, and give some of them for free. I modeled option groups once and attached them to many dishes, then made the server re-price every order from the menu and enforce every rule, because a price sent from the browser can't be trusted.</p>
+            <p>Built for more than one restaurant. Every menu, order and setting belongs to a restaurant, and each owner sees only their own in the dashboard, so the same code can run another restaurant later.</p>
+        </div>
+
+        <div class="case-section" id="what-s-next">
+            <h3>What's next</h3>
+            <p>Testing with the owner and staff, then launch on the restaurant's own domain. After that: delivery and sending web orders to the restaurant's point-of-sale printer.</p>
+        </div>
+
+        <nav class="spec-nav" aria-label="Case study navigation">
+            <a href="tripsetta.html" class="spec-nav-btn">
+                <span class="spec-nav-label">Previous case study</span>
+                ← Tripsetta
+            </a>
+            <a href="sort-tek.html" class="spec-nav-btn next">
+                <span class="spec-nav-label">Next case study</span>
+                Sort-Tek →
+            </a>
+        </nav>
+    </div>
+
+    <!-- CTA Band -->
+    <div class="page-cta">
+        <span><span class="availability-dot"></span><strong>Available now for full-stack, Android and iOS roles (remote or Detroit) and select freelance work.</strong></span>
+        <a href="contact.html">Let's talk</a>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-name">
+                    <img src="favicon.svg" alt="" class="site-favicon footer-favicon" aria-hidden="true" />
+                    <div class="footer-name-text">
+                        <strong>George Clinkscales Jr.</strong>
+                        <span>Full-stack, Android and iOS engineer in Detroit</span>
+                        <a class="footer-email" href="mailto:GeorgeClinkscalesDev@proton.me">GeorgeClinkscalesDev@proton.me</a>
+                    </div>
+                </div>
+                <nav class="footer-cols" aria-label="Footer">
+                    <div>
+                        <h2>Pages</h2>
+                        <ul>
+                            <li><a href="case-studies.html">Case Studies</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="resume.html">Resume</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2>Elsewhere</h2>
+                        <ul>
+                            <li><a href="https://github.com/geoClink" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                            <li><a href="https://www.linkedin.com/in/george-clinkscales/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                            <li><a href="https://mittenmadesoftware.com" target="_blank" rel="noopener noreferrer">Mitten Made Software</a></li>
+                            <li><a href="links.html">Apps &amp; Beta Testing</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 George Clinkscales Jr.</span>
+                <a class="footer-legal" href="/privacy.html">Privacy Policy</a>
+                <a class="footer-legal" href="#" onclick="window.gcConsent&&gcConsent.open();return false;">Cookie settings</a>
+                <span class="footer-squishy">I also make <a href="https://squishybutter.app" target="_blank" rel="noopener noreferrer">Squishy Butter</a>, a squishy collecting game with no forced ads.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js?v=2026-11-23"></script>
+    <script src="assets/js/case-toc.js" defer></script>
+    <!-- GoatCounter: cookie-free page counts, no banner needed -->
+    <script data-goatcounter="https://georgeclinkscales.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
