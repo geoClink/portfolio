@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-13b" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-12g" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14c" />
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -91,7 +91,7 @@
 
         <div class="case-links">
             <a href="https://whitebearharmonics.com" class="button" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
-            <a href="https://the-wellness-co.vercel.app/" class="button" target="_blank" rel="noopener noreferrer">View demo ↗</a>
+            <a href="https://the-wellness-co.vercel.app/" class="button" target="_blank" rel="noopener noreferrer">Try the demo ↗</a>
         </div>
         </div>
         <figure class="case-lead">
@@ -157,7 +157,7 @@
                     <div class="browser-url">whitebearharmonics.com</div>
                 </div>
                 <iframe
-                    src="https://whitebearharmonics.com/"
+                    data-src="https://whitebearharmonics.com/" data-poster="assets/images/embed-posters/wellness.jpg"
                     title="White Bear Harmonics - Live Site"
                     loading="lazy"
                 ></iframe>
@@ -176,7 +176,7 @@
                     <div class="browser-url">the-wellness-co.vercel.app/admin</div>
                 </div>
                 <iframe
-                    src="https://the-wellness-co.vercel.app/admin.html?demo=true"
+                    data-src="https://the-wellness-co.vercel.app/admin.html?demo=true" data-poster="assets/images/embed-posters/wellness-admin.jpg"
                     title="The Wellness Co. - Admin Dashboard Demo"
                     loading="lazy"
                 ></iframe>
@@ -262,7 +262,7 @@
                                     </div>
                                 </div>
                                 <div class="phone-viewport">
-                                    <iframe class="phone-demo" src="https://whitebearharmonics.com/" title="White Bear Harmonics - Live Site Mobile" loading="lazy"></iframe>
+                                    <img class="phone-demo-shot" src="assets/images/embed-posters/wellness-m.jpg?v=2" alt="White Bear Harmonics - Live Site Mobile (screenshot)" data-site="https://whitebearharmonics.com/" data-qr="assets/images/embed-posters/qr-wellness.svg" width="390" height="832" loading="lazy" decoding="async" />
                                 </div>
                             </div>
                         </div>
@@ -417,6 +417,7 @@
         </div>
     </footer>
 
+    <script src="assets/js/embed-facade.js?v=3" defer></script>
     <script src="assets/js/main.js?v=2026-11-23"></script>
     <script src="assets/js/case-toc.js" defer></script>
     <!-- GoatCounter: cookie-free page counts, no banner needed -->

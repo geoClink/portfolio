@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-13b" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-12g" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14c" />
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -82,7 +82,7 @@
 
         <div class="case-links">
             <a href="https://geoclink.github.io/javascript-calculator/" class="button" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
-            <a href="https://github.com/geoClink/javascript-calculator" class="button" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://github.com/geoClink/javascript-calculator" class="button" target="_blank" rel="noopener noreferrer"><i class="icon" aria-hidden="true"><svg class="icon-svg" width="0.9688em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#github"></use></svg></i> View on GitHub ↗</a>
         </div>
         </div>
         <figure class="case-lead">
@@ -119,7 +119,7 @@
         <div class="case-section">
             <h3>Try it</h3>
             <iframe
-                src="https://geoclink.github.io/javascript-calculator/"
+                data-src="https://geoclink.github.io/javascript-calculator/" data-poster="assets/images/embed-posters/calculator.jpg"
                 title="JavaScript Calculator"
                 style="width: 100%; height: 560px; border: 1px solid var(--color-border); border-radius: 8px; display: block;"
                 loading="lazy"
@@ -217,6 +217,7 @@
         </div>
     </footer>
 
+    <script src="assets/js/embed-facade.js?v=3" defer></script>
     <script src="assets/js/main.js?v=2026-11-23"></script>
     <!-- GoatCounter: cookie-free page counts, no banner needed -->
     <script data-goatcounter="https://georgeclinkscales.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

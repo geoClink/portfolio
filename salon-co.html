@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-13b" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-12g" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14c" />
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -140,7 +140,7 @@
                     <div class="browser-url">the-salon-co.vercel.app</div>
                 </div>
                 <iframe
-                    src="https://the-salon-co.vercel.app/"
+                    data-src="https://the-salon-co.vercel.app/" data-poster="assets/images/embed-posters/salon.jpg"
                     title="The Salon Co. - Live Site"
                     loading="lazy"
                 ></iframe>
@@ -162,7 +162,7 @@
                     <div class="browser-url">the-salon-co.vercel.app/admin — demo mode</div>
                 </div>
                 <iframe
-                    src="assets/admin-demo/admin.html?demo=true"
+                    data-src="assets/admin-demo/admin.html?demo=true" data-poster="assets/images/embed-posters/salon-admin.jpg"
                     title="The Salon Co. Admin Dashboard — Demo"
                     loading="lazy"
                     style="height:700px;"
@@ -208,7 +208,7 @@
                                 <svg width="17" height="9" viewBox="0 0 22 11" xmlns="http://www.w3.org/2000/svg"><rect x="0.5" y="0.5" width="18" height="10" rx="3" fill="none" stroke="#fff" stroke-opacity="0.5"/><path d="M19.5 3.5v4a2 2 0 0 0 0-4z" fill="#fff" fill-opacity="0.4"/><rect x="2" y="2" width="13" height="7" rx="1.5" fill="#fff"/></svg>
                             </div>
                         </div>
-                        <div class="phone-viewport"><iframe class="phone-demo" src="https://the-salon-co.vercel.app/" title="The Salon Co. - Mobile" loading="lazy"></iframe></div>
+                        <div class="phone-viewport"><img class="phone-demo-shot" src="assets/images/embed-posters/salon-m.jpg?v=2" alt="The Salon Co. - Mobile (screenshot)" data-site="https://the-salon-co.vercel.app/" data-qr="assets/images/embed-posters/qr-salon.svg" width="390" height="832" loading="lazy" decoding="async" /></div>
                     </div>
                 </div>
             </div>
@@ -327,6 +327,7 @@
         </div>
     </footer>
 
+    <script src="assets/js/embed-facade.js?v=3" defer></script>
     <script src="assets/js/main.js?v=2026-11-23"></script>
     <script src="assets/js/case-toc.js" defer></script>
     <!-- GoatCounter: cookie-free page counts, no banner needed -->
