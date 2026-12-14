@@ -3520,7 +3520,8 @@ footer#footer .footer-inner {
 }
 footer#footer .footer-top {
     display: grid;
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "name nav" "social nav";
     align-items: start;
     gap: var(--space-4) var(--space-8);
     padding-bottom: var(--space-5);
@@ -3563,10 +3564,14 @@ footer#footer a.footer-email {
 footer#footer a.footer-email:hover {
     border-bottom-color: var(--color-on-dark);
 }
+footer#footer .footer-name { grid-area: name; }
+footer#footer .footer-social { grid-area: social; }
+/* Page links in two even columns, so the right side is as tidy as the left */
 footer#footer .footer-nav {
-    display: flex;
-    flex-direction: column;
-    gap: 0.6em;
+    grid-area: nav;
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0.6em var(--space-5);
 }
 footer#footer .footer-nav a {
     font-size: var(--text-base);
@@ -3659,11 +3664,14 @@ footer#footer .footer-squishy a:hover {
         grid-template-columns: 1fr;
         gap: var(--space-4);
     }
-    footer#footer .footer-nav {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 0 1.25em;
+    footer#footer .footer-top {
+        grid-template-areas: "name" "nav" "social";
     }
+    footer#footer .footer-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 var(--space-3);
+    }
+    footer#footer .footer-nav a:last-child { grid-column: 1 / -1; }
     footer#footer .footer-nav a {
         display: inline-flex;
         align-items: center;
