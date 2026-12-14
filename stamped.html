@@ -345,7 +345,7 @@
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Status</div>
-                <div class="case-glance-value">Live on the App Store (v2.20)</div>
+                <div class="case-glance-value">Live on the App Store</div>
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Origin</div>
@@ -385,7 +385,7 @@
                     <div class="phone-mockup no-island">
                         <div class="phone-btns-left"></div>
                         <div class="phone-screen-static">
-                            <video class="stamped-demo-video lazy-video" data-src="assets/videos/stamped/stamped-3d-map-screen.mp4" poster="assets/videos/stamped/stamped-3d-map-screen-poster.jpg" width="492" height="1078" muted loop playsinline controls preload="none" aria-label="Stamped! on iPhone: flying low over 3D Manhattan from the Empire State Building past skyscrapers, then a street-level Look Around view of the Apple store glass cube on Fifth Avenue"></video>
+                            <video class="stamped-demo-video lazy-video" data-src="assets/videos/stamped/stamped-3d-map-screen.mp4" poster="assets/videos/stamped/stamped-3d-map-screen-poster.webp" width="492" height="1078" muted loop playsinline controls preload="none" aria-label="Stamped! on iPhone: flying low over 3D Manhattan from the Empire State Building past skyscrapers, then a street-level Look Around view of the Apple store glass cube on Fifth Avenue"></video>
                         </div>
                     </div>
                 </div>
@@ -932,11 +932,11 @@
             <h4 class="appstore-platform">App Previews (2.19)</h4>
             <div class="appstore-previews">
                 <figure>
-                    <video class="lazy-video" data-src="assets/videos/stamped/stamped-219-mac-preview.mp4" poster="assets/videos/stamped/stamped-219-mac-preview-poster.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Mac App Preview: Then &amp; Now and Time Walk on the Mac"></video>
+                    <video class="lazy-video" data-src="assets/videos/stamped/stamped-219-mac-preview.mp4" poster="assets/videos/stamped/stamped-219-mac-preview-poster.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Mac App Preview: Then &amp; Now and Time Walk on the Mac"></video>
                     <figcaption>Mac</figcaption>
                 </figure>
                 <figure>
-                    <video class="lazy-video" data-src="assets/videos/stamped/stamped-219-vision-preview.mp4" poster="assets/videos/stamped/stamped-219-vision-preview-poster.jpg" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Vision Pro App Preview: Then &amp; Now and Time Walk in a window over the room"></video>
+                    <video class="lazy-video" data-src="assets/videos/stamped/stamped-219-vision-preview.mp4" poster="assets/videos/stamped/stamped-219-vision-preview-poster.webp" width="1280" height="720" muted loop playsinline controls preload="none" aria-label="Vision Pro App Preview: Then &amp; Now and Time Walk in a window over the room"></video>
                     <figcaption>Vision Pro</figcaption>
                 </figure>
             </div>
@@ -1089,6 +1089,20 @@
     <script src="assets/js/main.js?v=2026-11-23"></script>
     <script src="assets/js/case-toc.js" defer></script>
     <script>
+    // The Mac and Vision Pro App Previews: fetch each video when it scrolls near, so its play
+    // button works. They have controls and don't autoplay. (Without this they never got a source.)
+    document.querySelectorAll('.appstore-previews video.lazy-video').forEach((video) => {
+        const load = () => { if (!video.src) { video.src = video.dataset.src; video.preload = 'metadata'; } };
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) { load(); observer.disconnect(); }
+            }, { rootMargin: '300px 0px' });
+            observer.observe(video);
+        } else {
+            load();
+        }
+    });
+
     // Load and play each demo video only when it scrolls into view (keeps the page fast on mobile).
     document.querySelectorAll('.stamped-demo').forEach((demo) => {
         const video = demo.querySelector('.stamped-demo-video');
