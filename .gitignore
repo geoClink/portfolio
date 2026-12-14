@@ -1,3 +1,6 @@
 .DS_Store
 .continue/
 .claude/launch.json
+node_modules/
+test-results/
+playwright-report/

@@ -1,0 +1,19 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "serve": "node scripts/serve.mjs 8765",
+    "test": "npm run test:static && npm run test:e2e",
+    "test:static": "npm run test:versions && npm run test:html && npm run test:links",
+    "test:versions": "node scripts/check-asset-versions.mjs",
+    "test:html": "node scripts/check-html.mjs",
+    "test:links": "node scripts/check-links.mjs",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
+    "html-validate": "^11.29.0"
+  }
+}
