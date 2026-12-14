@@ -39,6 +39,9 @@
         /* On phones the track overflows and snaps its first item to scroll-padding-left (1.5em) */
         @media (max-width: 736px) { .case-links.tally-gallery-cta { padding-left: 1.5em; } }
         /* Hero: the Mac app with the iPhone in front of it, bottom right */
+        .tally-hero-store { margin: 0 0 var(--space-5); }
+        .tally-hero-store img { display: block; width: 100%; height: auto; }
+        .tally-hero-store .case-caption { margin-top: 0.75em; }
         .tally-hero-devices { position: relative; margin: 0 0 var(--space-5); padding: 0 14% 0 0; }
         .tally-hero-mac { display: block; width: 100%; height: auto; }
         .tally-hero-devices .phone-mockup { position: absolute; right: 2%; bottom: 1.6em; width: clamp(92px, 21%, 180px); }
@@ -205,15 +208,9 @@
             </a>
         </div>
 
-        <figure class="tally-hero-devices">
-            <img class="tally-hero-mac" src="assets/images/tallyios/app/mac-running.webp" alt="Tally on a Mac: the Timer showing 4 hours 30 minutes today, 38 hours 30 minutes this week and $4,067.50 earned, in one centered column" width="1760" height="1077" fetchpriority="high">
-            <div class="phone-mockup">
-                <div class="phone-btns-left"></div>
-                <div class="phone-screen-static">
-                    <img src="assets/images/tallyios/app/iphone-running-119.webp" alt="Tally on iPhone: the Timer showing 4 hours 30 minutes today, 38 hours 30 minutes this week and $4,067.50 earned, with weekly goals for Northwind Studio and Harbor &amp; Pine" width="520" height="1130">
-                </div>
-            </div>
-            <figcaption class="case-caption">The native Mac and iPhone apps</figcaption>
+        <figure class="tally-hero-store">
+            <img src="assets/images/tallyios/store-lead.webp" alt="Tally's App Store screenshots: the Timer with today's hours and earnings, the weekly report by client, and picking a client before starting the timer" width="1306" height="900" fetchpriority="high" decoding="async" />
+            <figcaption class="case-caption">From Tally's App Store listing</figcaption>
         </figure>
 
         <div class="case-meta">Swift · SwiftUI · React · Vite · Supabase · StoreKit · Stripe · Capacitor · 2026</div>
