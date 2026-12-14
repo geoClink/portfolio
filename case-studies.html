@@ -651,6 +651,22 @@
         }
         /* ShopAlong's Android captures crop the clock to the edge: inset them so the screen corner doesn't clip it (as on shopalong.html) */
         .cs-card-phones .phone-screen-static:has(img[src*="shopalong/"]) { background: #f3f4ef; padding: 3% 3% 0; }
+        /* More projects: compact two-column list under the featured cards */
+        .cs-more-label { scroll-margin-top: 5em; margin: 1.6em 0 0.7em; font-size: var(--text-base); font-weight: 600; color: var(--color-text-muted); letter-spacing: 0; text-transform: none; }
+        .cs-more-label:first-of-type { margin-top: 0.4em; }
+        #more .org-logos { margin: 0 0 0.8em; }
+        .cs-more { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6em; }
+        .cs-more li { margin: 0; padding: 0; }
+        .cs-more-item { display: flex; align-items: center; gap: 0.85em; height: 100%; box-sizing: border-box; padding: 0.85em 1em; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-heading); text-decoration: none; border-bottom: 1px solid var(--color-border); transition: border-color 0.15s; }
+        a.cs-more-item:hover { border-color: var(--color-accent); color: var(--color-heading); }
+        a.cs-more-item:focus-visible { outline: 2px solid #7aa7ff; outline-offset: 2px; }
+        .cs-more-icon { width: 40px; height: 40px; flex: none; border-radius: 9px; object-fit: cover; }
+        .cs-more-text { display: flex; flex-direction: column; gap: 0.2em; min-width: 0; line-height: 1.35; }
+        .cs-more-name { font-weight: 600; font-size: var(--text-base); }
+        .cs-more-desc { font-size: var(--text-sm); color: var(--color-text-muted); }
+        .cs-more-arrow { margin-left: auto; padding-left: 0.4em; color: var(--color-text-muted); }
+        @media (max-width: 700px) { .cs-more { grid-template-columns: 1fr; } }
+        @media (prefers-reduced-motion: reduce) { .cs-more-item { transition: none; } }
     </style>
     <script type="application/ld+json">
     {
@@ -708,20 +724,18 @@
             <p class="cs-tagline">Every project here needed something I hadn't done before: a new stack, a new domain, or a real client.</p>
             <nav aria-label="Jump to a group">
                 <ul class="cs-jump">
-                <li><a href="#apps">My apps</a></li>
+                <li><a href="#featured">Featured</a></li>
                 <li><a href="#client-work">Client work</a></li>
                 <li><a href="#academy">Apple Developer Academy</a></li>
-                <li><a href="#ai">AI</a></li>
-                <li><a href="#business-os">Business OS</a></li>
-                <li><a href="#brand">Brand &amp; marketing</a></li>
+                <li><a href="#side-projects">Side projects</a></li>
                 </ul>
             </nav>
         </div>
 
-        <!-- Apps -->
-        <div class="cs-group cs-group--lead" id="apps">
+        <!-- Featured -->
+        <div class="cs-group cs-group--lead" id="featured">
             <div class="cs-lead-bg" aria-hidden="true"></div>
-            <h2 class="cs-group-label">My apps <span class="cs-group-count">5</span></h2>
+            <h2 class="cs-group-label">Featured <span class="cs-group-count">6</span></h2>
             <div class="cs-cards">
                 <div class="cs-card cs-card--flagship">
                     <span class="cs-card-featured-chip">Flagship</span>
@@ -774,37 +788,6 @@
                     </div>
                     <div class="cs-card-shot cs-card-phones" aria-hidden="true"><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/v218-06-then-now-map.webp" alt="" width="600" height="1303" loading="lazy" decoding="async" /></div></div><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/v218-05-then-viewer.webp" alt="" width="600" height="1303" loading="lazy" decoding="async" /></div></div><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/v218-07-time-walk.webp" alt="" width="600" height="1303" loading="lazy" decoding="async" /></div></div></div>
                 </div>
-                <div class="cs-card cs-card--shopalong">
-                    <img src="assets/images/shopalong/appicon.webp" alt="ShopAlong app icon" class="cs-card-icon" width="256" height="256" />
-                    <div class="cs-card-body">
-                        <div class="cs-card-name">ShopAlong <span class="cs-card-status">In progress</span></div>
-                        <p class="cs-card-desc">Native Android app in Kotlin and Jetpack Compose that pairs older shoppers with the same vetted volunteer every week, with sides for the shopper, the volunteer and their family. Designed for low vision and large taps.</p>
-                        <div class="cs-card-btns">
-                            <a href="shopalong.html" class="cs-cta">Case study</a>
-                        </div>
-                    </div>
-                    <div class="cs-card-shot cs-card-phones" aria-hidden="true"><div class="phone-mockup is-android"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/shopalong/next-trip.webp" alt="" loading="lazy" decoding="async" width="600" height="1333" /></div></div><div class="phone-mockup is-android"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/shopalong/messages.webp" alt="" loading="lazy" decoding="async" width="600" height="1333" /></div></div></div>
-                </div>
-                <div class="cs-card">
-                    <img src="assets/images/quiet-corner/icon.svg" alt="Quiet Corner logo" class="cs-card-icon" width="48" height="48" />
-                    <div class="cs-card-body">
-                        <div class="cs-card-name">Quiet Corner</div>
-                        <p class="cs-card-desc">A map of calm places in Metro Detroit with the hours they're quietest. Designed first as a token-based design system with no hard-coded values, then built in React on Supabase with database-level security and dark mode.</p>
-                        <div class="cs-card-btns">
-                            <a href="quiet-corner.html" class="cs-cta">Case study</a>
-                            <a href="https://quiet-corner.1lclink2.workers.dev/?utm_source=portfolio&amp;utm_campaign=portfolio_case_studies" class="cs-cta cs-cta-secondary" target="_blank" rel="noopener noreferrer">Visit live site ↗</a>
-                        </div>
-                    </div>
-                    <img src="assets/images/quiet-corner/card-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />
-                </div>
-            </div>
-        </div>
-
-        <!-- Client Work -->
-        <div class="cs-group" id="client-work">
-            <h2 class="cs-group-label">Client work <span class="cs-group-count">6</span></h2>
-            <p class="cs-group-intro">Built solo for clients, except Tripsetta, where I fix bugs and ship features in the owner&apos;s existing app.</p>
-            <div class="cs-cards">
                 <div class="cs-card">
                     <img src="assets/images/grand-river-grill/logo-grg-128.webp" alt="Grand River Grill crest" class="cs-card-icon" style="border-radius:8px;" width="48" height="48" />
                     <div class="cs-card-body">
@@ -815,6 +798,16 @@
                         </div>
                     </div>
                     <img src="assets/images/grand-river-grill/menu-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />
+                </div>
+                <div class="cs-card">
+                    <img src="assets/images/detroit-sports-chatbot/icon.svg" alt="Detroit Sports Chatbot" class="cs-card-icon" />
+                    <div class="cs-card-body">
+                        <div class="cs-card-name">Detroit Sports Chatbot</div>
+                        <p class="cs-card-desc">An AI agent that answers questions about Detroit's four teams with live ESPN data. It picks from 16 tools, runs on Claude or Groq, and an eval pipeline raised its answer scores from 3.2 to 4.1 out of 5.</p>
+                        <div class="cs-card-btns">
+                            <a href="detroit-sports-chatbot.html" class="cs-cta">Case study</a>
+                        </div>
+                    </div>
                 </div>
                 <div class="cs-card">
                     <img src="assets/images/sort-tek/sort-tek-logo.webp" alt="Sort-Tek Inspection Systems" class="cs-card-icon" style="border-radius:6px;object-fit:contain;background:var(--color-surface);" width="763" height="151" />
@@ -828,153 +821,32 @@
                     </div>
                     <img src="assets/images/sort-tek/card-hero-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />
                 </div>
-                <div class="cs-card">
-                    <img src="assets/images/crystal-lake/favicon.svg" alt="Crystal Lake Resort" class="cs-card-icon" />
-                    <div class="cs-card-body">
-                        <div class="cs-card-name">Crystal Lake Resort</div>
-                        <p class="cs-card-desc">Direct booking site for a Michigan lakefront resort with motel rooms and weekly cottages: Stripe deposits, automated emails and a no-code admin dashboard, so they skip OTA commissions.</p>
-                        <div class="cs-card-btns">
-                            <a href="inn-co.html" class="cs-cta">Case study</a>
-                            <a href="https://crystallakeresortmi.com" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">Visit live site ↗</a>
-                        </div>
-                    </div>
-                    <img src="assets/images/crystal-lake/card-hero-640w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="640" height="400" />
-                </div>
-                <div class="cs-card">
-                    <img src="assets/images/thewellnessco/whitebear-logo-tight.webp" alt="White Bear Harmonics" class="cs-card-icon" style="border-radius:6px;object-fit:contain;background:var(--color-surface);" width="106" height="106" />
-                    <div class="cs-card-body">
-                        <div class="cs-card-name">White Bear Harmonics</div>
-                        <p class="cs-card-desc">Booking site for a Michigan energy healing and acupuncture practice, with Stripe checkout, gift cards, tiered refunds and a no-code owner dashboard.</p>
-                        <div class="cs-card-btns">
-                            <a href="wellness-co.html" class="cs-cta">Case study</a>
-                            <a href="https://whitebearharmonics.com" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">Visit live site ↗</a>
-                        </div>
-                    </div>
-                    <img src="assets/images/thewellnessco/card-hero-640w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="640" height="400" />
-                </div>
-                <div class="cs-card">
-                    <img src="assets/images/hoops-stats/icon.svg" alt="Hoops Stats logo" class="cs-card-icon" width="1200" height="1200" />
-                    <div class="cs-card-body">
-                        <div class="cs-card-name">Hoops Stats</div>
-                        <p class="cs-card-desc">Stats for a school basketball team. Reads the paper stat sheet from a photo with AI, keeps working offline at the gym, and gives every player a progress page and families a year-end report. Full-stack web app with tests and a public demo.</p>
-                        <div class="cs-card-btns">
-                            <a href="hoops-stats.html" class="cs-cta">Case study</a>
-                            <a href="https://hoops-stats-hazel.vercel.app/?demo" class="cs-cta cs-cta-secondary" target="_blank" rel="noopener noreferrer">Try the demo ↗</a>
-                        </div>
-                    </div>
-                    <img src="assets/images/hoops-stats/card-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />
-                </div>
-                <div class="cs-card">
-                    <img src="assets/images/tripsetta/appicon.webp" alt="Tripsetta app icon" class="cs-card-icon" width="200" height="196" />
-                    <div class="cs-card-body">
-                        <div class="cs-card-name">Tripsetta</div>
-                        <p class="cs-card-desc">Currently shipping iOS, Android and web features and fixes for a live travel platform with an AI copilot, trip planning and CRM.</p>
-                        <div class="cs-card-btns">
-                            <a href="tripsetta.html" class="cs-cta">Product overview</a>
-                            <a href="https://www.tripsetta.com" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">Visit Tripsetta ↗</a>
-                        </div>
-                    </div>
-                    <img src="assets/images/tripsetta/card-screens-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />
-                </div>
             </div>
         </div>
 
-        <!-- Apple Developer Academy -->
-        <div class="cs-group" id="academy">
-            <h2 class="cs-group-label">Apple Developer Academy <span class="cs-group-count">3</span></h2>
-            <p class="cs-group-intro">Projects from the MSU Apple Developer Academy, 2026.</p>
-            <div class="org-logos"><img class="org-academy" src="assets/images/about/logo-msu-apple-developer-academy.webp" alt="Michigan State University and Apple Developer Academy" width="360" height="132" loading="lazy" decoding="async" /><span class="org-logos-note">Student projects. I'm not employed by Apple, MSU or Henry Ford Health, and the logo doesn't imply endorsement.</span></div>
-            <div class="cs-cards">
-                <div class="cs-card">
-                    <img src="assets/images/henry-ford/innovision-logo-256.webp" alt="InnoVision team logo" class="cs-card-icon" width="256" height="256" loading="lazy" decoding="async" />
-                    <div class="cs-card-body">
-                        <div class="cs-card-name">Vision Pro Healthcare App · Henry Ford Health</div>
-                        <p class="cs-card-desc">In progress: a visionOS app for a surgeon at Henry Ford Health, built in the Academy's Year 2 cohort. One of 25 students picked from 240. Shown with a simulated patient. Project details are confidential.</p>
-                        <div class="org-logos"><img class="org-hfh" src="assets/images/about/logo-henry-ford-health.svg" alt="Henry Ford Health" width="425" height="25" loading="lazy" decoding="async" /></div>
-                    </div>
-                    <img src="assets/images/site/vision-pro-card.jpg" alt="Simulated patient in the Vision Pro app" class="cs-card-shot" loading="lazy" decoding="async" width="640" height="400" />
-                </div>
-                <div class="cs-card">
-                    <img src="assets/images/coastcast/coastcast-app-icon.webp" alt="CoastCast app icon" class="cs-card-icon" width="1024" height="1024" />
-                    <div class="cs-card-body">
-                        <div class="cs-card-name">CoastCast</div>
-                        <p class="cs-card-desc">Built with a team of five. SwiftUI app with a Python FastAPI backend: real-time conditions for 54 Michigan beaches, on-device CoreML crowd prediction, Dynamic Island, and 120+ parameterized tests.</p>
-                        <div class="cs-card-btns">
-                            <a href="coastcast.html" class="cs-cta">Case study</a>
-                            <div class="cs-card-badges">
-                                <a class="cs-store" href="https://apps.apple.com/us/app/coastcast/id6760917476?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><svg class="icon-svg" width="0.875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#app-store-ios"></use></svg>App Store</a>
-                            </div>
-                        </div>
-                    </div>
-                    <img src="assets/images/coastcast/card-store-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />
-                </div>
-                <div class="cs-card">
-                    <img src="assets/images/takeflight/TakeFlight-128.webp" alt="TakeFlight app icon" class="cs-card-icon" width="128" height="128" />
-                    <div class="cs-card-body">
-                        <div class="cs-card-name">TakeFlight</div>
-                        <p class="cs-card-desc">SpriteKit survival game set on Detroit's Belle Isle, built in 6 weeks at the Apple Developer Academy and selected by Apple to demo at a downtown Detroit event.</p>
-                        <div class="cs-card-btns">
-                            <a href="takeflight.html" class="cs-cta">Case study</a>
-                            <div class="cs-card-badges">
-                                <a class="cs-store" href="https://apps.apple.com/us/app/takeflight-a-bird-life/id6758803964?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer" aria-label="Download on the App Store"><svg class="icon-svg" width="0.875em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#app-store-ios"></use></svg>App Store</a>
-                            </div>
-                        </div>
-                    </div>
-                    <img src="assets/images/takeflight/card-screens-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />
-                </div>
-            </div>
-        </div>
-
-        <!-- Small Business Suite -->
-        <div class="cs-group" id="ai">
-            <h2 class="cs-group-label">AI <span class="cs-group-count">1</span></h2>
-            <div class="cs-cards">
-                <div class="cs-card">
-                    <img src="assets/images/detroit-sports-chatbot/icon.svg" alt="Detroit Sports Chatbot" class="cs-card-icon" />
-                    <div class="cs-card-body">
-                        <div class="cs-card-name">Detroit Sports Chatbot</div>
-                        <p class="cs-card-desc">An AI agent that answers questions about Detroit's four teams with live ESPN data. It picks from 16 tools, runs on Claude or Groq, and an eval pipeline raised its answer scores from 3.2 to 4.1 out of 5.</p>
-                        <div class="cs-card-btns">
-                            <a href="detroit-sports-chatbot.html" class="cs-cta">Case study</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="cs-group" id="business-os">
-            <h2 class="cs-group-label">Business OS <span class="cs-group-count">1</span></h2>
-            <div class="cs-cards">
-                <div class="cs-card">
-                    <img src="assets/images/knot/favicon.svg" alt="Small Business Suite" class="cs-card-icon" />
-                    <div class="cs-card-body">
-                        <div class="cs-card-name">Small Business Suite</div>
-                        <p class="cs-card-desc">One Node/Express API and one Supabase database powering websites, booking and payments for small businesses. It runs both White Bear Harmonics and Crystal Lake Resort, plus spec demos for a landscaper, bakery, salon and sports bar.</p>
-                        <div class="cs-card-btns">
-                            <a href="knot.html" class="cs-cta">Platform overview</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Brand & Marketing -->
-        <div class="cs-group" id="brand">
-            <h2 class="cs-group-label">Brand &amp; marketing <span class="cs-group-count">1</span></h2>
-            <div class="cs-cards">
-                <div class="cs-card">
-                    <img src="assets/images/beverageco/favicon-128.webp" alt="Botanical Archive" class="cs-card-icon" style="border-radius:6px;object-fit:contain;background:var(--color-surface);" width="128" height="128" />
-                    <div class="cs-card-body">
-                        <div class="cs-card-name">Botanical Archive <span class="cs-card-badge review">Pitch</span></div>
-                        <p class="cs-card-desc">Brand landing page pitched to a craft hemp beverage company and built in 5 days, with a Three.js 3D product viewer, brutalist zine design, and dual-audience forms. The project didn't move forward.</p>
-                        <div class="cs-card-btns">
-                            <a href="beverage-co.html" class="cs-cta">Case study</a>
-                            <a href="https://beverage-webpage.vercel.app" target="_blank" rel="noopener noreferrer" class="cs-cta cs-cta-secondary">Visit live site ↗</a>
-                        </div>
-                    </div>
-                    <img src="assets/images/beverageco/card-panel-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />
-                </div>
-            </div>
+        <!-- More projects -->
+        <div class="cs-group" id="more">
+            <h2 class="cs-group-label">More projects <span class="cs-group-count">10</span></h2>
+            <h3 class="cs-more-label" id="client-work">Client work</h3>
+            <ul class="cs-more">
+                    <li><a class="cs-more-item" href="inn-co.html"><img src="assets/images/crystal-lake/favicon.svg" alt="" class="cs-more-icon" loading="lazy" decoding="async" width="40" height="40" /><span class="cs-more-text"><span class="cs-more-name">Crystal Lake Resort</span><span class="cs-more-desc">Direct booking for a Michigan lakefront resort: Stripe deposits, automated emails, owner dashboard.</span></span><span class="cs-more-arrow" aria-hidden="true">→</span></a></li>
+                    <li><a class="cs-more-item" href="wellness-co.html"><img src="assets/images/thewellnessco/whitebear-logo-tight.webp" alt="" class="cs-more-icon" style="border-radius:6px;object-fit:contain;background:var(--color-surface);" loading="lazy" decoding="async" width="40" height="40" /><span class="cs-more-text"><span class="cs-more-name">White Bear Harmonics</span><span class="cs-more-desc">Booking site for a healing practice: Stripe checkout, gift cards, tiered refunds.</span></span><span class="cs-more-arrow" aria-hidden="true">→</span></a></li>
+                    <li><a class="cs-more-item" href="knot.html"><img src="assets/images/knot/favicon.svg" alt="" class="cs-more-icon" loading="lazy" decoding="async" width="40" height="40" /><span class="cs-more-text"><span class="cs-more-name">Small Business Suite</span><span class="cs-more-desc">The one Node/Express API and Supabase database that runs both sites above, plus four spec demos.</span></span><span class="cs-more-arrow" aria-hidden="true">→</span></a></li>
+                    <li><a class="cs-more-item" href="hoops-stats.html"><img src="assets/images/hoops-stats/icon.svg" alt="" class="cs-more-icon" loading="lazy" decoding="async" width="40" height="40" /><span class="cs-more-text"><span class="cs-more-name">Hoops Stats</span><span class="cs-more-desc">Team stats from a photo of the paper sheet with AI, offline at the gym, reports for families.</span></span><span class="cs-more-arrow" aria-hidden="true">→</span></a></li>
+                    <li><a class="cs-more-item" href="tripsetta.html"><img src="assets/images/tripsetta/appicon.webp" alt="" class="cs-more-icon" loading="lazy" decoding="async" width="40" height="40" /><span class="cs-more-text"><span class="cs-more-name">Tripsetta</span><span class="cs-more-desc">Currently shipping iOS, Android and web features for a live travel platform.</span></span><span class="cs-more-arrow" aria-hidden="true">→</span></a></li>
+            </ul>
+            <h3 class="cs-more-label" id="academy">Apple Developer Academy</h3>
+            <div class="org-logos"><img class="org-academy" src="assets/images/about/logo-msu-apple-developer-academy.webp" alt="Michigan State University and Apple Developer Academy" width="360" height="132" loading="lazy" decoding="async" /><span class="org-logos-note">Student projects, 2026. I'm not employed by Apple, MSU or Henry Ford Health, and the logo doesn't imply endorsement.</span></div>
+            <ul class="cs-more">
+                    <li><div class="cs-more-item"><img src="assets/images/henry-ford/innovision-logo-256.webp" alt="" class="cs-more-icon" loading="lazy" decoding="async" width="40" height="40" /><span class="cs-more-text"><span class="cs-more-name">Vision Pro Healthcare App · Henry Ford Health <span class="cs-card-status">In progress</span></span><span class="cs-more-desc">visionOS app for a surgeon, Year 2 cohort: one of 25 students picked from 240. Details confidential.</span></span></div></li>
+                    <li><a class="cs-more-item" href="coastcast.html"><img src="assets/images/coastcast/coastcast-app-icon.webp" alt="" class="cs-more-icon" loading="lazy" decoding="async" width="40" height="40" /><span class="cs-more-text"><span class="cs-more-name">CoastCast</span><span class="cs-more-desc">Team of five: SwiftUI and FastAPI, live conditions for 54 Michigan beaches, CoreML crowd prediction.</span></span><span class="cs-more-arrow" aria-hidden="true">→</span></a></li>
+                    <li><a class="cs-more-item" href="takeflight.html"><img src="assets/images/takeflight/TakeFlight-128.webp" alt="" class="cs-more-icon" loading="lazy" decoding="async" width="40" height="40" /><span class="cs-more-text"><span class="cs-more-name">TakeFlight</span><span class="cs-more-desc">SpriteKit game on Belle Isle, built in 6 weeks and picked by Apple to demo in downtown Detroit.</span></span><span class="cs-more-arrow" aria-hidden="true">→</span></a></li>
+            </ul>
+            <h3 class="cs-more-label" id="side-projects">Side projects</h3>
+            <ul class="cs-more">
+                    <li><a class="cs-more-item" href="shopalong.html"><img src="assets/images/shopalong/appicon.webp" alt="" class="cs-more-icon" loading="lazy" decoding="async" width="40" height="40" /><span class="cs-more-text"><span class="cs-more-name">ShopAlong <span class="cs-card-status">In progress</span></span><span class="cs-more-desc">Kotlin and Jetpack Compose app pairing older shoppers with the same volunteer each week.</span></span><span class="cs-more-arrow" aria-hidden="true">→</span></a></li>
+                    <li><a class="cs-more-item" href="quiet-corner.html"><img src="assets/images/quiet-corner/icon.svg" alt="" class="cs-more-icon" loading="lazy" decoding="async" width="40" height="40" /><span class="cs-more-text"><span class="cs-more-name">Quiet Corner</span><span class="cs-more-desc">Calm places in Metro Detroit and their quietest hours, in React on Supabase.</span></span><span class="cs-more-arrow" aria-hidden="true">→</span></a></li>
+            </ul>
         </div>
 
 
