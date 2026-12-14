@@ -89,6 +89,9 @@
             .tool-grid { grid-template-columns: 1fr; }
             .pipeline-step-desc { display: none; }
         }
+        .ls-figure { margin: 1.5em 0 0; }
+        .ls-figure img { display: block; width: 100%; height: auto; }
+        .ls-figure figcaption { margin-top: 0.6em; font-size: var(--text-sm); color: var(--color-text-muted); }
     </style>
 <script src="assets/js/consent.js?v=3" defer></script>
 </head>
@@ -212,6 +215,16 @@
         <div class="case-section">
             <h3>The dashboard</h3>
             <p>A Node and Express server hosts the tools and a plain JavaScript dashboard. It shows the speaker's status and model, CPU, memory and uptime, the conversation history (saved in SQLite), what's playing with pause and skip, the running timer and alarm, and the shopping list. WebSockets push changes to the page, so adding to the list by voice shows up without a refresh.</p>
+            <figure class="ls-figure">
+                <div class="browser-mockup">
+                    <div class="browser-bar">
+                        <div class="browser-dots"><div class="browser-dot close"></div><div class="browser-dot minimize"></div><div class="browser-dot maximize"></div></div>
+                        <div class="browser-url">localhost:3000</div>
+                    </div>
+                    <img loading="lazy" decoding="async" src="assets/images/llm-speaker/dashboard.webp" alt="The Local Speaker dashboard: online with Qwen3 4B, system stats, three conversations (Detroit weather, a joke, adding to the shopping list) and the tool list" width="1600" height="619" />
+                </div>
+                <figcaption>The dashboard after three questions typed into the real pipeline: live Detroit weather, a joke and the shopping list, all answered by Qwen3 4B on a Mac.</figcaption>
+            </figure>
         </div>
 
         <div class="case-section">
@@ -222,7 +235,7 @@
         <div class="case-section">
             <h3>What's next</h3>
             <ul>
-                <li><strong>A real speaker.</strong> Move the software onto a Raspberry Pi 5, with a custom ESP32-S3 board for the mic and amp that streams audio to the Pi over Wi-Fi. The <a href="https://github.com/geoClink/local-llm-speaker-firmware" target="_blank" rel="noopener noreferrer">firmware repo</a> and parts list are started; the board isn't designed yet.</li>
+                <li><strong>A real speaker.</strong> First a Raspberry Pi 5 with off-the-shelf parts: a USB speakerphone for the mic and speaker. Then a custom ESP32-S3 board for the mic and amp that streams audio to the Pi over Wi-Fi. The <a href="https://github.com/geoClink/local-llm-speaker-firmware" target="_blank" rel="noopener noreferrer">firmware repo</a> and parts list are started; the board isn't designed yet.</li>
                 <li><strong>A wake word</strong> in place of push-to-talk.</li>
                 <li><strong>Calendar and reminders</strong>, which are stubbed out but not built.</li>
             </ul>
