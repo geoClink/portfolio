@@ -1051,3 +1051,8 @@ p.ipad-item-label {
 /* Three phones on a case-study cover, same shared bezel */
 .case-lead--phones.is-three { gap: 1.25em; }
 .case-lead--phones.is-three .phone-mockup { width: calc(33.333% - 0.9em); max-width: 190px; --ring: 0.4; }
+
+/* A photo between case study sections, with a short caption */
+.case-photo { margin: var(--space-4) 0; }
+.case-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); }
+.case-photo figcaption { margin-top: var(--space-1); font-size: 0.85em; color: var(--color-text-muted); }
