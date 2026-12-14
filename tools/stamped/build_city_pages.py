@@ -378,6 +378,22 @@ def expedia_link(destination, pins):
     return f"https://prf.hn/click/camref:{EXPEDIA_CAMREF}/pubref:website/destination:{quote(search, safe='')}"
 
 
+# Hotels.com's own Partnerize campaign (program us-hcom), the same camref as the app's Compare on
+# Hotels.com button. Checked 14 Dec 2026: lands on hotels.com's partner network with this camref.
+HOTELS_COM_CAMREF = "1100l6yuAk"
+
+
+def hotels_com_link(destination, pins):
+    """A tracked Hotels.com hotel search for a place, centred on its landmarks."""
+    query = [("destination", destination)]
+    if pins:
+        lat = sorted(l["latitude"] for l in pins)[len(pins) // 2]
+        lng = sorted(l["longitude"] for l in pins)[len(pins) // 2]
+        query.append(("latLong", f"{lat:.5f},{lng:.5f}"))
+    search = "https://www.hotels.com/Hotel-Search?" + "&".join(f"{k}={quote(v, safe='')}" for k, v in query)
+    return f"https://prf.hn/click/camref:{HOTELS_COM_CAMREF}/pubref:website/destination:{quote(search, safe='')}"
+
+
 # Booking.com through CJ: our publisher ID and the Booking.com North America ad that allows deep
 # links ("Accommodation Banners - V1"), the same as the app's Compare on Booking.com button.
 # sid labels these clicks "website" in CJ's reports. Checked 2 Nov 2026: lands on the same search
@@ -558,6 +574,7 @@ def city_page(city, landmarks, details, siblings, photos, links=None):
     facts.append(("Where to stay",
                   f'<a class="hotel-link" href="{e(hotels)}" rel="sponsored noopener" target="_blank">Find hotels in {e(city)} on Expedia</a>'
                   f' <a class="hotel-link" href="{e(booking_link(stay_destination(city, country), pins))}" rel="sponsored noopener" target="_blank">Compare on Booking.com</a>'
+                  f' <a class="hotel-link" href="{e(hotels_com_link(stay_destination(city, country), pins))}" rel="sponsored noopener" target="_blank">Compare on Hotels.com</a>'
                   f' <a class="hotel-link" href="{e(rentals_link(city, country))}" rel="sponsored noopener" target="_blank">Vacation rentals on Vrbo</a>',
                   "Stamped! may earn a commission when you book through these links."))
     facts.append(("Tours and tickets",

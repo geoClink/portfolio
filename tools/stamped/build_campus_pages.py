@@ -21,7 +21,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_city_pages import (APP_STORE, FOOT, HEAD, SITE, ArchitectLinks, architect_html, booking_link, COMING_SOON_CAMPUSES, coming_soon_note,
+from build_city_pages import (APP_STORE, FOOT, HEAD, SITE, ArchitectLinks, architect_html, booking_link, hotels_com_link, COMING_SOON_CAMPUSES, coming_soon_note,
                               coming_soon_tag, e,
                               expedia_link, height_label, jsonld, known, local_photos, photo_figure, slug,
                               suggest_section, versioned, vrbo_link, year_label, year_sort)
@@ -183,6 +183,7 @@ def campus_page(campus, buildings, traditions, siblings, photos, data, architect
     facts.append(("Where to stay",
                   f'<a class="hotel-link" href="{e(expedia_link(name, pins))}" rel="sponsored noopener" target="_blank">Find hotels near {e(name)} on Expedia</a>'
                   f' <a class="hotel-link" href="{e(booking_link(name, pins))}" rel="sponsored noopener" target="_blank">Compare on Booking.com</a>'
+                  f' <a class="hotel-link" href="{e(hotels_com_link(name, pins))}" rel="sponsored noopener" target="_blank">Compare on Hotels.com</a>'
                   f' <a class="hotel-link" href="{e(vrbo_link(name))}" rel="sponsored noopener" target="_blank">Vacation rentals on Vrbo</a>',
                   "Stamped! may earn a commission when you book through these links."))
     if facts:
