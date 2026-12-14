@@ -182,6 +182,24 @@
             opacity: 0.8 !important;
         }
 
+        /* Same look as the Send Message button */
+        .contact-book-btn {
+            display: inline-block;
+            background: var(--color-heading);
+            color: var(--color-on-dark) !important;
+            border-radius: var(--radius-xs);
+            font-size: var(--text-base);
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            padding: 0.8em 1.75em;
+            text-decoration: none;
+            transition: opacity 0.2s ease;
+        }
+
+        .contact-book-btn:hover {
+            opacity: 0.8;
+        }
+
         .contact-form input[type="submit"]:disabled {
             opacity: 0.55 !important;
             cursor: not-allowed !important;
@@ -450,7 +468,7 @@
                 </ul>
                 <p class="contact-response-note">I usually reply within a day or two.</p>
                 <p class="contact-response-note">Need a website or app for your business? Book a free 15-minute call with Mitten Made Software.</p>
-                <p><a class="button" href="https://cal.com/mittenmade/intro-call" target="_blank" rel="noopener noreferrer">Book a 15-minute call</a></p>
+                <p><a class="contact-book-btn" href="https://cal.com/mittenmade/intro-call" target="_blank" rel="noopener noreferrer">Book a 15-minute call</a></p>
         <blockquote class="contact-testimonial">
             <p>"George is fast, knowledgeable, proactive, and always willing to dig deeper than what's immediately in front of him. A fantastic fit for any fast-growing company looking for a team that truly takes ownership and delivers results."</p>
             <footer>- LaShelle McClaster (Lola), Founder, Tripsetta</footer>
