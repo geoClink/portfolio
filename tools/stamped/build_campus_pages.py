@@ -68,6 +68,14 @@ def sort_name(name):
     return name.lower()
 
 
+# App Store Custom Product Pages, by school: "Campus visit guide" (made 2026-12-14). The link shows the
+# normal App Store page until Apple approves the custom one.
+CUSTOM_PRODUCT_PAGES = {
+    "Michigan State University": "https://apps.apple.com/us/app/stamped-a-city-passport/id6759680336"
+                                 "?ppid=99d1c8d4-1b0e-4b35-99d9-b4921d4c4bb9&pt=128288066&ct=website-msu&mt=8",
+}
+
+
 def campus_page(campus, buildings, traditions, siblings, photos, data, architect_links=None, cities_near=()):
     name = campus["name"]
     details = campus.get("details", {})
@@ -377,7 +385,12 @@ def main():
         siblings = [c for c in groups[group_of(campus)] if c != name]
         near = nearby_pages(place_center(registry[name]), city_centers, CITY_PAGES)
         page = campus_page(campus, registry[name], traditions.get(name, []), siblings, photos, data, architect_links, near)
-        (OUT / f"{slug(name)}.html").write_text(versioned(page, OUT, "../stamped-cities/"), encoding="utf-8")
+        page = versioned(page, OUT, "../stamped-cities/")
+        # Schools with their own App Store page (college screenshots and campus promo text). After
+        # versioned(), so the quiz's download link it adds points there too.
+        if name in CUSTOM_PRODUCT_PAGES:
+            page = page.replace(APP_STORE, CUSTOM_PRODUCT_PAGES[name])
+        (OUT / f"{slug(name)}.html").write_text(page, encoding="utf-8")
     update_landing(groups, len(campuses))
     update_sitemap(sorted(slug(c["name"]) for c in campuses))
     with_photos = sum(1 for c in campuses if any(b["id"] in photos for b in registry[c["name"]]))
