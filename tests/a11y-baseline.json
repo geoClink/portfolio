@@ -1,0 +1,76 @@
+{
+  "404": {},
+  "about": {
+    "label-content-name-mismatch": 19
+  },
+  "bakery-spec": {
+    "label-content-name-mismatch": 2
+  },
+  "beverage-co": {
+    "label-content-name-mismatch": 1
+  },
+  "case-studies": {
+    "label-content-name-mismatch": 2
+  },
+  "coastcast": {
+    "scrollable-region-focusable": 1
+  },
+  "contact": {},
+  "detroit-sports-chatbot": {},
+  "grand-river-grill": {},
+  "hoops-stats": {},
+  "index": {
+    "color-contrast": 1
+  },
+  "inn-co": {
+    "label-content-name-mismatch": 2
+  },
+  "javascript-calculator": {
+    "label-content-name-mismatch": 1
+  },
+  "knot": {
+    "color-contrast": 4
+  },
+  "knotemployee": {
+    "scrollable-region-focusable": 1
+  },
+  "landscape-co": {
+    "label-content-name-mismatch": 1
+  },
+  "llm-speaker": {},
+  "quiet-corner": {},
+  "resume": {
+    "nested-interactive": 13,
+    "target-size": 5
+  },
+  "salon-co": {
+    "label-content-name-mismatch": 2
+  },
+  "shopalong": {
+    "scrollable-region-focusable": 1
+  },
+  "sort-tek": {
+    "label-content-name-mismatch": 1
+  },
+  "sports-bar-co": {
+    "label-content-name-mismatch": 1
+  },
+  "squishy-butter": {
+    "scrollable-region-focusable": 1
+  },
+  "stamped": {
+    "color-contrast": 11,
+    "scrollable-region-focusable": 3
+  },
+  "takeflight": {},
+  "tally": {
+    "color-contrast": 3,
+    "scrollable-region-focusable": 2
+  },
+  "tripsetta": {
+    "scrollable-region-focusable": 2
+  },
+  "wellness-co": {
+    "label-content-name-mismatch": 2
+  }
+}

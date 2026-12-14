@@ -32,6 +32,10 @@
             font-weight: 600;
             color: var(--color-heading);
             margin: 0 0 0.5em;
+            font-family: inherit;
+            letter-spacing: normal;
+            text-transform: none;
+            line-height: 1.4;
         }
         .not-found-sub {
             color: var(--color-text-muted);
@@ -55,7 +59,7 @@
 <body>
 
     <header id="header">
-        <div class="site-title"><a href="index.html" aria-label="George Clinkscales Jr. - Home"><img src="favicon.svg" alt="" class="site-favicon" aria-hidden="true" /><span class="nav-name">George Clinkscales Jr.</span></a></div>
+        <div class="site-title"><a href="index.html" aria-label="George Clinkscales Jr. - Home"><img src="favicon.svg" alt="" class="site-favicon" /><span class="nav-name">George Clinkscales Jr.</span></a></div>
         <button id="menuToggle" aria-label="Open menu" class="menu-btn">
             <span class="menu-icon"><span></span></span>
         </button>
@@ -85,7 +89,7 @@
     <div id="main" role="main">
         <div class="not-found-wrap">
             <p class="not-found-code">404</p>
-            <p class="not-found-msg">This page took a wrong turn on Woodward.</p>
+            <h1 class="not-found-msg">This page took a wrong turn on Woodward.</h1>
             <p class="not-found-sub">Let's get you somewhere that exists.</p>
             <div class="not-found-btns">
                 <a href="index.html" class="button">Go home</a>
