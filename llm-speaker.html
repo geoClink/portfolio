@@ -3,19 +3,18 @@
 <head>
     <title>Local LLM Speaker - Case Study | George Clinkscales Jr.</title>
     <meta charset="utf-8" />
-    <meta name="robots" content="noindex">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://georgeclinkscalesdev.com/llm-speaker.html" />
     <meta property="og:title" content="Local LLM Speaker - Case Study | George Clinkscales Jr." />
-    <meta property="og:description" content="Case study: A fully private offline smart speaker built from scratch - Raspberry Pi 5, custom ESP32-S3 PCB, local LLM, no cloud." />
+    <meta property="og:description" content="Offline voice assistant: Whisper, Qwen3 via Ollama with tool calling, and Piper, all running locally." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://georgeclinkscalesdev.com/llm-speaker.html" />
     <meta property="og:image" content="https://georgeclinkscalesdev.com/assets/images/site/og-preview-2026-12.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Local LLM Speaker - Case Study | George Clinkscales Jr." />
-    <meta name="twitter:description" content="A fully private offline smart speaker - Raspberry Pi 5, custom ESP32-S3 PCB, local LLM, no cloud." />
+    <meta name="twitter:description" content="Offline voice assistant: Whisper, Qwen3 via Ollama with tool calling, and Piper, all running locally." />
     <meta name="twitter:image" content="https://georgeclinkscalesdev.com/assets/images/site/og-preview-2026-12.jpg" />
-    <meta name="description" content="A fully private offline smart speaker built on Raspberry Pi 5 with a custom ESP32-S3 PCB, faster-Whisper STT, Ollama LLM, and Piper TTS. No cloud, no data sent." />
+    <meta name="description" content="A voice assistant that runs entirely on my own computer: faster-whisper, Qwen3 4B through Ollama with tool calling, and Piper, with a live web dashboard. A Raspberry Pi and custom speaker board come next." />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,105 +129,113 @@
         <div class="case-hero">
             <img src="assets/images/llm-speaker/favicon.svg" alt="Local LLM Speaker icon" class="case-hero-icon" />
             <h1 class="case-title">Local LLM Speaker</h1>
-            <p class="case-tagline">A fully private, offline smart speaker built from scratch - no cloud, no subscription, no voice data leaving the home network.</p>
+            <p class="case-tagline">A voice assistant that runs entirely on my own computer. Speech-to-text, the language model and the voice all run locally, with no cloud AI in the loop. Next, it moves onto a Raspberry Pi with a speaker board of my own.</p>
         </div>
 
-        <div class="case-meta">Python · Faster-Whisper · Ollama · Qwen3 4B · Piper TTS · Node.js · Express · WebSockets · Raspberry Pi 5 · ESP32-S3 · 2026 · Personal Project</div>
+        <div class="case-links">
+            <a href="https://github.com/geoClink/local-llm-speaker" target="_blank" rel="noopener noreferrer" class="button">View on GitHub ↗</a>
+        </div>
+
+        <div class="case-meta">Python · faster-whisper · Ollama · Qwen3 4B · Piper · Node.js · Express · WebSockets · SQLite · 2026 · Personal project</div>
         <div class="case-glance">
             <div class="case-glance-item">
                 <div class="case-glance-label">Status</div>
-                <div class="case-glance-value">In progress</div>
+                <div class="case-glance-value">Software works; hardware planned</div>
+            </div>
+            <div class="case-glance-item">
+                <div class="case-glance-label">Runs on</div>
+                <div class="case-glance-value">My Mac, push-to-talk</div>
+            </div>
+            <div class="case-glance-item">
+                <div class="case-glance-label">Tools</div>
+                <div class="case-glance-value">10 the model can call</div>
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Privacy</div>
-                <div class="case-glance-value">Fully local - no cloud</div>
-            </div>
-            <div class="case-glance-item">
-                <div class="case-glance-label">Hardware</div>
-                <div class="case-glance-value">Raspberry Pi 5 + ESP32-S3</div>
-            </div>
-            <div class="case-glance-item">
-                <div class="case-glance-label">Pipeline</div>
-                <div class="case-glance-value">Voice → LLM → voice</div>
+                <div class="case-glance-value">Voice and model stay on the machine</div>
             </div>
         </div>
 
 
         <div class="case-section">
             <h3>The problem</h3>
-            <p>Every mainstream smart speaker - Alexa, Google Home, Siri - sends your voice to a remote server to process it. Your home conversations, your daily schedule, your shopping list: all of it leaves the house. The only way to get a capable AI assistant without that tradeoff is to build one that never makes the call.</p>
+            <p>Mainstream smart speakers send your voice to a company's servers to understand it. I wanted to see how much of a useful assistant I could run without that: hearing, thinking and talking all on hardware I own.</p>
         </div>
 
         <div class="case-section">
-            <h3>The hardware</h3>
-            <p>The speaker runs on a Raspberry Pi 5 (8GB) with an NVMe SSD for fast model loading and persistent storage. Audio capture and wake word detection are handled by a custom ESP32-S3 PCB - a microcontroller board I designed specifically for this build, responsible for listening at the edge and only waking the Pi when a trigger is detected. The result is a device that idles at near-zero power and wakes in under a second.</p>
-        </div>
-
-        <div class="case-section">
-            <h3>The pipeline</h3>
-            <p>Every request runs through a four-stage local pipeline - nothing touches the internet except for data fetches like weather or sports scores.</p>
+            <h3>How it works</h3>
+            <p>A Python loop (<code>pipeline.py</code>) runs four local steps for every request.</p>
 
             <div class="pipeline-steps">
                 <div class="pipeline-step">
                     <span class="pipeline-step-num">01</span>
-                    <span class="pipeline-step-name">faster-Whisper</span>
-                    <span class="pipeline-step-desc">Voice → text, on-device</span>
+                    <span class="pipeline-step-name">Record</span>
+                    <span class="pipeline-step-desc">Push-to-talk from the mic</span>
                 </div>
                 <div class="pipeline-step">
                     <span class="pipeline-step-num">02</span>
-                    <span class="pipeline-step-name">Ollama / Qwen3 4B</span>
-                    <span class="pipeline-step-desc">LLM inference, fully local</span>
+                    <span class="pipeline-step-name">faster-whisper</span>
+                    <span class="pipeline-step-desc">Voice → text, on the CPU</span>
                 </div>
                 <div class="pipeline-step">
                     <span class="pipeline-step-num">03</span>
-                    <span class="pipeline-step-name">Tool Execution</span>
-                    <span class="pipeline-step-desc">Weather, music, calendar…</span>
+                    <span class="pipeline-step-name">Qwen3 4B via Ollama</span>
+                    <span class="pipeline-step-desc">Answers, or calls a tool</span>
                 </div>
                 <div class="pipeline-step">
                     <span class="pipeline-step-num">04</span>
-                    <span class="pipeline-step-name">Piper TTS</span>
-                    <span class="pipeline-step-desc">Text → speech, on-device</span>
+                    <span class="pipeline-step-name">Piper</span>
+                    <span class="pipeline-step-desc">Text → speech, locally</span>
                 </div>
             </div>
 
-            <p>A Python pipeline (<code>pipeline.py</code>) orchestrates the full loop. Voice is captured and transcribed locally by faster-Whisper. The transcript is handed to Qwen3 4B running via Ollama - fully on-device - which selects the right tool and generates a response. Piper TTS converts the response to speech and plays it back. A Node.js and Express backend with WebSockets keeps the web dashboard updated in real time throughout.</p>
+            <p>The model uses Ollama's built-in tool calling. Each tool has a schema and a description that tells the model when to use it; the weather tool, for example, says not to answer weather questions from memory. When the model picks a tool, the pipeline calls it through the Node server, hands the result back, and the model writes the final answer. Before Piper speaks it, a cleanup step strips markdown, lists and links so the voice doesn't read out symbols.</p>
+            <p>Music commands (play, pause, skip) skip the model entirely: they're caught by keyword so the song starts right away, streamed from YouTube with yt-dlp.</p>
         </div>
 
         <div class="case-section">
             <h3>Tools</h3>
-            <p>The LLM picks from a set of registered tools based on the request. All tool logic runs locally or fetches from external APIs - no personal data is ever sent.</p>
             <ul class="tool-grid">
-                <li>Weather conditions and forecast</li>
-                <li>Sports scores and standings</li>
-                <li>YouTube music streaming</li>
-                <li>BBQ probe temps via Meater</li>
-                <li>Timers and alarms</li>
-                <li>Reminders</li>
-                <li>Google Calendar integration</li>
-                <li>Shopping list</li>
+                <li>Weather and forecast (Open-Meteo)</li>
+                <li>Sports scores (ESPN)</li>
+                <li>Music from YouTube</li>
+                <li>BBQ probe temps (Meater)</li>
                 <li>News headlines</li>
+                <li>Morning briefing: weather plus news</li>
+                <li>Timers</li>
+                <li>Alarms</li>
+                <li>Shopping list</li>
                 <li>Jokes</li>
             </ul>
         </div>
 
         <div class="case-section">
             <h3>The dashboard</h3>
-            <p>A vanilla JS web dashboard served at <code>http://speaker.local:3000</code> gives full control over the device from any browser on the home network. Features include a voice selector, wake word settings, LLM model switcher, per-tool toggles, full conversation history, live system stats (CPU, RAM, uptime), music controls, shopping list management, and active timers. WebSockets push real-time updates from the pipeline to the dashboard without polling.</p>
+            <p>A Node and Express server hosts the tools and a plain JavaScript dashboard. It shows the speaker's status and model, CPU, memory and uptime, the conversation history (saved in SQLite), what's playing with pause and skip, the running timer and alarm, and the shopping list. WebSockets push changes to the page, so adding to the list by voice shows up without a refresh.</p>
         </div>
 
         <div class="case-section">
-            <h3>The outcome</h3>
-            <p>A capable AI assistant that handles weather, music, sports, cooking, and calendar - entirely on a $90 single-board computer, with zero monthly cost and zero data leaving the house. The only outbound calls are weather and sports data fetches and Meater cook temperatures. Everything else - transcription, inference, speech synthesis - runs on-device. The custom PCB means the device listens at the edge and only draws full power when it needs to respond.</p>
+            <h3>What leaves the computer</h3>
+            <p>Your voice, the transcript, the model and the spoken reply never leave the machine. The only outside calls are the data the tools need: weather, sports, news, Meater cook temps and YouTube for music.</p>
+        </div>
+
+        <div class="case-section">
+            <h3>What's next</h3>
+            <ul>
+                <li><strong>A real speaker.</strong> Move the software onto a Raspberry Pi 5, with a custom ESP32-S3 board for the mic and amp that streams audio to the Pi over Wi-Fi. The <a href="https://github.com/geoClink/local-llm-speaker-firmware" target="_blank" rel="noopener noreferrer">firmware repo</a> and parts list are started; the board isn't designed yet.</li>
+                <li><strong>A wake word</strong> in place of push-to-talk.</li>
+                <li><strong>Calendar and reminders</strong>, which are stubbed out but not built.</li>
+            </ul>
         </div>
 
         <nav class="spec-nav" aria-label="Case study navigation">
-            <a href="beverage-co.html" class="spec-nav-btn">
+            <a href="quiet-corner.html" class="spec-nav-btn">
                 <span class="spec-nav-label">Previous case study</span>
-                ← Botanical Archive
+                ← Quiet Corner
             </a>
-            <a href="javascript-calculator.html" class="spec-nav-btn next">
-                <span class="spec-nav-label">Next case study</span>
-                JavaScript Calculator →
+            <a href="case-studies.html" class="spec-nav-btn next">
+                <span class="spec-nav-label">Back to</span>
+                All case studies →
             </a>
         </nav>
     </div>
