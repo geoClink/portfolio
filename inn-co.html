@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-13b" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-12g" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14g" />
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -153,11 +153,16 @@
         <div class="case-section" id="client">
             <h3>What the real client changed</h3>
             <p>Several assumptions from the spec phase didn't survive contact with how Crystal Lake Resort actually operates.</p>
-            <p><strong>Rooms aren't all booked the same way.</strong> The spec modeled everything as nightly stays - pick a check-in date, pick a check-out date, book. Crystal Lake Resort runs two fundamentally different accommodation types: motel rooms that guests book nightly, and private cottages that rent by the week only. A single booking model couldn't express both. I extended the room configuration to support a per-room booking cadence - nightly or weekly - with the booking form adapting its date picker and minimum-stay enforcement based on whichever type the guest selects. Cottages surface a week-at-a-time calendar; motel rooms show the standard night-by-night picker.</p>
-            <p><strong>Seasonal context matters to the guest.</strong> The spec treated every date the same - a room was available or it wasn't. Crystal Lake Resort's business is fundamentally seasonal; guests aren't just booking a room, they're booking their summer. The hero, the content, and the booking flow needed to speak to that context directly. The owner controls the hero copy, the promotional banner, and all site content from the admin dashboard - no code change, no developer call - so they can update messaging as the season progresses.</p>
-            <p><strong>Pricing is room-specific, not property-wide.</strong> The spec used a single nightly rate per room. Crystal Lake Resort's actual pricing is more granular: lake view rooms carry a premium, rooms without a lake view sit lower, and rates drop Sun–Wed across the board. The motel and cottages each carry their own ranges: not a percentage multiplier but specific dollar increments per unit. I updated the pricing engine to support per-room rates with day-of-week adjustments in dollar terms rather than percentages, giving the owner precise control without having to think in fractions.</p>
-            <p><strong>Peak season changes how guests book.</strong> During the busiest stretch (late June through mid-August) availability is tight enough that the owner manages motel rooms by phone rather than running the booking form unattended. After August 15, cottages shift to a 2-night minimum instead of weekly-only. The booking flow had to reflect these rules without confusing guests who hit the site outside peak season.</p>
-            <p><strong>Discovery caught things the spec missed.</strong> Frankfort (the nearest town) is 7 miles away, not 20 as initially documented. Room 9 doesn't have a lake view. Check-in is at 3pm. None of these would have surfaced from a brief: they came from sitting with the owner and going through the property room by room. Getting these right matters because guests arriving with wrong expectations is a worse outcome than not taking the booking at all.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 2 min</span></summary>
+                <div class="tech-details-body">
+                    <p><strong>Rooms aren't all booked the same way.</strong> The spec modeled everything as nightly stays - pick a check-in date, pick a check-out date, book. Crystal Lake Resort runs two fundamentally different accommodation types: motel rooms that guests book nightly, and private cottages that rent by the week only. A single booking model couldn't express both. I extended the room configuration to support a per-room booking cadence - nightly or weekly - with the booking form adapting its date picker and minimum-stay enforcement based on whichever type the guest selects. Cottages surface a week-at-a-time calendar; motel rooms show the standard night-by-night picker.</p>
+                    <p><strong>Seasonal context matters to the guest.</strong> The spec treated every date the same - a room was available or it wasn't. Crystal Lake Resort's business is fundamentally seasonal; guests aren't just booking a room, they're booking their summer. The hero, the content, and the booking flow needed to speak to that context directly. The owner controls the hero copy, the promotional banner, and all site content from the admin dashboard - no code change, no developer call - so they can update messaging as the season progresses.</p>
+                    <p><strong>Pricing is room-specific, not property-wide.</strong> The spec used a single nightly rate per room. Crystal Lake Resort's actual pricing is more granular: lake view rooms carry a premium, rooms without a lake view sit lower, and rates drop Sun–Wed across the board. The motel and cottages each carry their own ranges: not a percentage multiplier but specific dollar increments per unit. I updated the pricing engine to support per-room rates with day-of-week adjustments in dollar terms rather than percentages, giving the owner precise control without having to think in fractions.</p>
+                    <p><strong>Peak season changes how guests book.</strong> During the busiest stretch (late June through mid-August) availability is tight enough that the owner manages motel rooms by phone rather than running the booking form unattended. After August 15, cottages shift to a 2-night minimum instead of weekly-only. The booking flow had to reflect these rules without confusing guests who hit the site outside peak season.</p>
+                    <p><strong>Discovery caught things the spec missed.</strong> Frankfort (the nearest town) is 7 miles away, not 20 as initially documented. Room 9 doesn't have a lake view. Check-in is at 3pm. None of these would have surfaced from a brief: they came from sitting with the owner and going through the property room by room. Getting these right matters because guests arriving with wrong expectations is a worse outcome than not taking the booking at all.</p>
+                </div>
+            </details>
         </div>
 
         <div class="case-section desktop-only" id="try">
@@ -172,7 +177,7 @@
                     <div class="browser-url">crystallakeresortmi.com</div>
                 </div>
                 <iframe
-                    src="https://crystallakeresortmi.com/"
+                    data-src="https://crystallakeresortmi.com/" data-poster="assets/images/embed-posters/inn.jpg"
                     title="Crystal Lake Resort - Live Site"
                     loading="lazy"
                 ></iframe>
@@ -191,7 +196,7 @@
                     <div class="browser-url">Admin dashboard demo · sample data</div>
                 </div>
                 <iframe
-                    src="https://crystallakeresortmi.com/admin.html?demo=true"
+                    data-src="https://crystallakeresortmi.com/admin.html?demo=true" data-poster="assets/images/embed-posters/inn-admin.jpg"
                     title="Crystal Lake Resort - Admin Dashboard Demo"
                     loading="lazy"
                 ></iframe>
@@ -202,8 +207,13 @@
         <div class="case-section" id="decisions">
             <h3>Key decisions</h3>
             <p><strong>Take a deposit, not the full stay.</strong> Guests pay a $100 deposit per room through Stripe Checkout and pay the balance at the front desk. A reservation is only written when Stripe confirms the payment, so an abandoned checkout never blocks a room. Guests cancel from a link in their confirmation email: more than 48 hours out, the deposit is refunded automatically.</p>
-            <p><strong>Make the calendar the source of truth.</strong> The owner still takes bookings by phone and through Expedia, so the admin has a tape-chart grid of every room and night. Clicking any cell logs a reservation with the room and date filled in, and it blocks immediately. After launch the owner said the grid was hard to read, so I darkened the borders, added row shading and a "Room Name · Wed, Aug 26" tooltip on every cell.</p>
-            <p><strong>The owner runs it without me.</strong> Rooms, pricing, lodging tax, email templates, site copy and the promotional banner are all edited from the dashboard, and the owner pastes in their own Stripe and Resend keys. The front desk prints the day's arrivals and departures in one click and can cancel and refund any booking in one more.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+                    <p><strong>Make the calendar the source of truth.</strong> The owner still takes bookings by phone and through Expedia, so the admin has a tape-chart grid of every room and night. Clicking any cell logs a reservation with the room and date filled in, and it blocks immediately. After launch the owner said the grid was hard to read, so I darkened the borders, added row shading and a "Room Name · Wed, Aug 26" tooltip on every cell.</p>
+                    <p><strong>The owner runs it without me.</strong> Rooms, pricing, lodging tax, email templates, site copy and the promotional banner are all edited from the dashboard, and the owner pastes in their own Stripe and Resend keys. The front desk prints the day's arrivals and departures in one click and can cancel and refund any booking in one more.</p>
+                </div>
+            </details>
 
             <details class="tech-details" style="margin-top:1.25em;">
                 <summary>Full admin feature list</summary>
@@ -385,7 +395,7 @@
                                     </div>
                                 </div>
                                 <div class="phone-viewport">
-                                    <iframe class="phone-demo" src="https://crystallakeresortmi.com/" title="Crystal Lake Resort - Guest Mobile" loading="lazy"></iframe>
+                                    <img class="phone-demo-shot" src="assets/images/embed-posters/inn-m.jpg?v=2" alt="Crystal Lake Resort - Guest Mobile (screenshot)" data-site="https://crystallakeresortmi.com/" data-qr="assets/images/embed-posters/qr-inn.svg" width="390" height="832" loading="lazy" decoding="async" />
                                 </div>
                             </div>
                         </div>
@@ -443,12 +453,17 @@
                 <div><span class="sample serif">Your Getaway on Crystal Lake</span><small>Playfair Display for headings.</small></div>
                 <div><span class="sample sans">Reserve Your Stay</span><small>Inter for text, labels and buttons.</small></div>
             </div>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
 
-            <h4 class="cs-subhead">One file controls the look</h4>
-            <p>Every color, font and layout size lives in one small stylesheet, so the whole site can be re-branded for another property by changing one file. In November 2026 I wrote these up as a design system: tokens, a short brand guide, and the site's buttons, room cards and form fields.</p>
+                    <h4 class="cs-subhead">One file controls the look</h4>
+                    <p>Every color, font and layout size lives in one small stylesheet, so the whole site can be re-branded for another property by changing one file. In November 2026 I wrote these up as a design system: tokens, a short brand guide, and the site's buttons, room cards and form fields.</p>
 
-            <h4 class="cs-subhead">A consistency pass</h4>
-            <p>Writing the system showed where the site had drifted from it, so I cleaned those spots up:</p>
+                    <h4 class="cs-subhead">A consistency pass</h4>
+                    <p>Writing the system showed where the site had drifted from it, so I cleaned those spots up:</p>
+                </div>
+            </details>
             <ul>
                 <li><strong>Leftover colors</strong>: warm grays and a gold hover left over from an earlier template now use the brand colors, and no stray color codes remain in the stylesheet</li>
                 <li><strong>Readable everywhere</strong>: the "Not Available" button on sold-out rooms was faded twice over and hard to read; now only the photo fades and the button is a solid gray with 4.6:1 contrast. Every text color passes the 4.5:1 accessibility standard, and a test checks it on every change</li>
@@ -472,8 +487,13 @@
         <div class="case-section" id="outcome">
             <h3>The outcome</h3>
             <p>The resort now takes bookings directly at <a href="https://crystallakeresortmi.com" target="_blank" rel="noopener noreferrer">crystallakeresortmi.com ↗</a> at zero commission, instead of paying OTA platforms a cut of every stay. From mid-August to early December it logged 58 bookings: 39 made online through the site with a $100 Stripe deposit, worth about $11,000 in stays, against 6 from Expedia, with the rest entered by the owner for returning guests. That's two in three bookings coming in directly, and guests are already booking as far ahead as August 2027. At launch, the reservations already made through OTAs were blocked on the calendar so nothing double-booked.</p>
-            <p>By launch month the site was ranking organically for branded searches: 990 impressions and 29 clicks, with no paid ads and no OTA listing. By early November it had 160 clicks from Google, ranked 2nd to 3rd for the resort's name, and had 129 impressions in Google's AI-generated search results. Every page has its own full-length description, and new pages are submitted to Bing and other search engines through IndexNow. Post-stay emails send guests a Google review link the morning after checkout so each stay can add a review that helps the resort's local search ranking.</p>
-            <p>A non-technical owner can connect Stripe and Resend, set up rooms, lodging tax and seasonal pricing, and start taking bookings entirely from the dashboard, with no developer needed after handoff. Because the platform is multi-tenant, setting it up for another property is one database row and a Vercel deploy. I designed and built it solo as part of the Small Business Suite.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+                    <p>By launch month the site was ranking organically for branded searches: 990 impressions and 29 clicks, with no paid ads and no OTA listing. By early November it had 160 clicks from Google, ranked 2nd to 3rd for the resort's name, and had 129 impressions in Google's AI-generated search results. Every page has its own full-length description, and new pages are submitted to Bing and other search engines through IndexNow. Post-stay emails send guests a Google review link the morning after checkout so each stay can add a review that helps the resort's local search ranking.</p>
+                    <p>A non-technical owner can connect Stripe and Resend, set up rooms, lodging tax and seasonal pricing, and start taking bookings entirely from the dashboard, with no developer needed after handoff. Because the platform is multi-tenant, setting it up for another property is one database row and a Vercel deploy. I designed and built it solo as part of the Small Business Suite.</p>
+                </div>
+            </details>
         </div>
 
         <div class="case-section og-preview-section">
@@ -556,6 +576,7 @@
         </div>
     </footer>
 
+    <script src="assets/js/embed-facade.js?v=3" defer></script>
     <script src="assets/js/main.js?v=2026-11-23"></script>
     <script src="assets/js/case-toc.js" defer></script>
     <!-- GoatCounter: cookie-free page counts, no banner needed -->

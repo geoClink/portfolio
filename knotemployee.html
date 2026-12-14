@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-13b" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-12g" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14g" />
     <style>
         :root { --case-accent: #6366f1; }
         .screenshot-scroll-track { gap: 2.4em; padding: 1em 2em 1.5em 0; }
@@ -113,10 +113,15 @@
         <div class="case-section">
             <h3>The approach</h3>
             <p>The Employee Scheduler is two complete experiences in one binary - a full manager surface and a staff surface, gated by role from the moment of sign-in. The manager gets a drag-and-drop weekly schedule builder, a labor cost report with CSV export, and real-time alerts for overtime warnings and pending approvals. Staff get clock-in and out with break tracking, time-off requests with balance tracking, shift swaps, and direct messaging - every workflow that previously happened over text.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
 
-            <p>The backend is built on Supabase with multi-tenancy enforced at the database level. Every table carries a tenant ID, and row-level security policies ensure a JWT can only read rows belonging to its tenant. Adding a second business is a configuration change, not a code change.</p>
+                    <p>The backend is built on Supabase with multi-tenancy enforced at the database level. Every table carries a tenant ID, and row-level security policies ensure a JWT can only read rows belonging to its tenant. Adding a second business is a configuration change, not a code change.</p>
 
-            <p>Push notifications flow entirely through the database - an insert into a notifications table triggers a Deno Edge Function that calls APNs directly, with no third-party SDK. Schedule changes and messages sync live via Supabase Realtime websocket channels scoped per tenant, so every connected device updates the instant a row changes.</p>
+                    <p>Push notifications flow entirely through the database - an insert into a notifications table triggers a Deno Edge Function that calls APNs directly, with no third-party SDK. Schedule changes and messages sync live via Supabase Realtime websocket channels scoped per tenant, so every connected device updates the instant a row changes.</p>
+                </div>
+            </details>
         </div>
 
         

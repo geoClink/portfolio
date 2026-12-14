@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-13b" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-12g" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14g" />
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -142,7 +142,7 @@
                     <div class="browser-url">beverage-webpage.vercel.app</div>
                 </div>
                 <iframe
-                    src="https://beverage-webpage.vercel.app"
+                    data-src="https://beverage-webpage.vercel.app" data-poster="assets/images/embed-posters/beverage.jpg"
                     title="Botanical Archive - Live Spec Site"
                     loading="lazy"
                 ></iframe>
@@ -167,7 +167,7 @@
                                 </div>
                             </div>
                             <div class="phone-viewport">
-                                <iframe class="phone-demo" src="https://beverage-webpage.vercel.app" title="Botanical Archive - Mobile" loading="lazy"></iframe>
+                                <img class="phone-demo-shot" src="assets/images/embed-posters/beverage-m.jpg?v=2" alt="Botanical Archive - Mobile (screenshot)" data-site="https://beverage-webpage.vercel.app" data-qr="assets/images/embed-posters/qr-beverage.svg" width="390" height="832" loading="lazy" decoding="async" />
                             </div>
                         </div>
                     </div>
@@ -319,6 +319,7 @@
         </div>
     </footer>
 
+    <script src="assets/js/embed-facade.js?v=3" defer></script>
     <script src="assets/js/main.js?v=2026-11-23"></script>
     <script src="assets/js/case-toc.js" defer></script>
     <!-- GoatCounter: cookie-free page counts, no banner needed -->

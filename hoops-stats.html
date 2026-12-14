@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-13b" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-12g" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14g" />
     <style>
         :root { --case-accent: #c25515; }
         .hs-browser img { width: 100%; height: auto; display: block; }
@@ -105,7 +105,7 @@
 
         <div class="case-links">
             <a href="https://hoops-stats-hazel.vercel.app/?demo" class="button" target="_blank" rel="noopener noreferrer">Try the demo ↗</a>
-            <a href="https://github.com/geoClink/hoops-stats" target="_blank" rel="noopener noreferrer"><i class="icon" aria-hidden="true"><svg class="icon-svg" width="0.9688em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#github"></use></svg></i> Code on GitHub</a>
+            <a href="https://github.com/geoClink/hoops-stats" class="button" target="_blank" rel="noopener noreferrer"><i class="icon" aria-hidden="true"><svg class="icon-svg" width="0.9688em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#github"></use></svg></i> View on GitHub ↗</a>
         </div>
         </div>
         <figure class="case-lead">
@@ -158,8 +158,12 @@
             </ul>
         </nav>
 
-        <div class="case-section" id="problem">
+        <div class="case-section cs-wrap" id="problem">
             <h3>The problem</h3>
+            <figure class="cs-wrap-fig">
+                <div class="ss-clickable shot-frame" onclick="openLightbox(this)"><img src="assets/images/hoops-stats/enter-game.webp" alt="Enter a game screen: one row per player with attendance and stat boxes" width="900" height="587" loading="lazy" decoding="async" /></div>
+                <figcaption>Entering a game straight from the paper sheet, or filling it in from a photo of it.</figcaption>
+            </figure>
             <p>School basketball stats live on a paper sheet. A volunteer tallies shots and rebounds at the scorer's table, and when the game ends the sheet goes in a bag and nobody sees it again. The coach can't tell who's improving, and families never see their kid's progress. Any fix had to be free to run, quick for a volunteer to use mid-game, work in a gym with bad signal, and keep each family's view limited to their own child.</p>
         </div>
 
@@ -203,18 +207,27 @@
             </div>
         </div>
 
-        <div class="case-section" id="the-approach">
+        <div class="case-section cs-wrap" id="the-approach">
             <h3>The approach</h3>
+            <figure class="cs-wrap-fig is-left is-narrow">
+                <div class="ss-clickable shot-frame" onclick="openLightbox(this)"><img src="assets/images/hoops-stats/roster.webp" alt="Settings screen with season name, team name and roster" width="900" height="630" loading="lazy" decoding="async" /></div>
+                <figcaption>Season and roster settings: jersey numbers and short names, nothing more.</figcaption>
+            </figure>
             <p><strong>Reading the paper sheet.</strong> Some games will always be scored on paper, so the coach can take a photo of the filled-in sheet. The photo is shrunk on the phone, then sent to the Claude vision API with the team's roster and a strict JSON schema. The model returns each player's numbers plus a list of the boxes it wasn't sure about. Those boxes are highlighted for the coach to check, and the app warns if the players' points don't add up to the final score.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 2 min</span></summary>
+                <div class="tech-details-body">
 
-            <p><strong>Privacy enforced in the database.</strong> There are three kinds of login: coaches who can edit, helpers who can only view, and parents. A parent's limit is applied inside every SQL query, not hidden by the page, so their browser never even receives another child's stats. When the roster is copied into a new season, parents stay linked to their child automatically.</p>
+                    <p><strong>Privacy enforced in the database.</strong> There are three kinds of login: coaches who can edit, helpers who can only view, and parents. A parent's limit is applied inside every SQL query, not hidden by the page, so their browser never even receives another child's stats. When the roster is copied into a new season, parents stay linked to their child automatically.</p>
 
-            <p><strong>Small on purpose.</strong> There's no framework and no build step: one JavaScript file, one stylesheet and a single Node API running as a Vercel function on Neon Postgres. Locally and in the tests, the same SQL runs on PGlite, an embedded Postgres, so setting it up is just <code>npm install</code>. The charts, including the trend lines, are hand-drawn SVG with no chart library.</p>
+                    <p><strong>Small on purpose.</strong> There's no framework and no build step: one JavaScript file, one stylesheet and a single Node API running as a Vercel function on Neon Postgres. Locally and in the tests, the same SQL runs on PGlite, an embedded Postgres, so setting it up is just <code>npm install</code>. The charts, including the trend lines, are hand-drawn SVG with no chart library.</p>
 
-            <p><strong>A demo that can't leak anything.</strong> The public demo runs a made-up team entirely in the browser. It never calls the server, so visitors can click everything, including live entry, without seeing real kids' data or running up the AI bill.</p>
+                    <p><strong>A demo that can't leak anything.</strong> The public demo runs a made-up team entirely in the browser. It never calls the server, so visitors can click everything, including live entry, without seeing real kids' data or running up the AI bill.</p>
 
-            <p><strong>Printouts in the team's colors.</strong> Coaches still hand out paper, so everything that prints shares one Print page with plain descriptions and big buttons: a blank stat sheet for the scorer's table, one game's box score, a one-page team handout for families, a season card for each player and the full end-of-season report. All of them print in the school's red and white, and the blank sheet's columns, free throws included, match what the photo reader expects. Before shipping, each one was printed to PDF to check that it still fits its page.</p>
-            <p><strong>Tested and accessible.</strong> 19 tests use Node's built-in runner and run on GitHub Actions on every push. The API tests run the real SQL on a throwaway database, checking login blocking, view-only limits and that a parent can never load another child's data. The stat tests cover points, percentages, badges, attendance and the early vs. late season comparison. The color palette meets WCAG AA contrast, with a separate darker orange for text and buttons.</p>
+                    <p><strong>Printouts in the team's colors.</strong> Coaches still hand out paper, so everything that prints shares one Print page with plain descriptions and big buttons: a blank stat sheet for the scorer's table, one game's box score, a one-page team handout for families, a season card for each player and the full end-of-season report. All of them print in the school's red and white, and the blank sheet's columns, free throws included, match what the photo reader expects. Before shipping, each one was printed to PDF to check that it still fits its page.</p>
+                    <p><strong>Tested and accessible.</strong> 19 tests use Node's built-in runner and run on GitHub Actions on every push. The API tests run the real SQL on a throwaway database, checking login blocking, view-only limits and that a parent can never load another child's data. The stat tests cover points, percentages, badges, attendance and the early vs. late season comparison. The color palette meets WCAG AA contrast, with a separate darker orange for text and buttons.</p>
+                </div>
+            </details>
         </div>
 
         <div class="case-section" id="what-was-hard">

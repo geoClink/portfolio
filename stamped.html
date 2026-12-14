@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-13b" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-12g" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14g" />
     <style>
         :root { --case-accent: #E8621A; }
         .vp-teaser-store { display: inline-block; margin-top: 1.1em; }
@@ -516,24 +516,29 @@
         <section class="case-section" id="how-it-grew">
             <h3>How it grew</h3>
             <p>From 1.0 to 2.18 in nine months, every release shipped to the App Store. The short version:</p>
-            <ul class="stamped-timeline">
-                <li><a href="#trips"><strong>2.3 to 2.4</strong></a> A photoreal 3D map at the center, and a day-by-day trip planner on top of it.</li>
-                <li><a href="#college"><strong>2.5</strong></a> College visits: 101 campuses, a college list and road trips.</li>
-                <li><a href="#vision-pro"><strong>2.6</strong></a> Apple Vision Pro.</li>
-                <li><a href="#campus-pages"><strong>2.7</strong></a> Campus pages, food and places to stay.</li>
-                <li><a href="#offline-mac"><strong>2.8</strong></a> Offline cities, Listen, and a real Mac app.</li>
-                <li><a href="#next-version"><strong>2.9</strong></a> A better voice, Detroit on demand, a tip jar.</li>
-                <li><a href="#version-2-10"><strong>2.10</strong></a> Accessibility, SharePlay, Siri and iCloud sync.</li>
-                <li><a href="#then-now"><strong>2.11</strong></a> Then &amp; Now: old maps, archive photos, Time Walk.</li>
-                <li><a href="#version-2-13"><strong>2.13</strong></a> Planning the college visit.</li>
-                <li><a href="#version-2-17"><strong>2.14 to 2.17</strong></a> Transit, the first archive partners, one design system, the passport on Vision Pro.</li>
-                <li><a href="#then-now"><strong>2.18</strong></a> 539 more archive photos, a Then &amp; Now map filter and a design polish pass.</li>
-                <li><a href="#then-now"><strong>2.19</strong></a> Old views of 52 cities, more archive photos, city details in 8 languages, design tokens.</li>
-                <li><a href="#version-2-20"><strong>2.20</strong></a> A real narrator for 2,405 landmark stories.</li>
-                <li><span class="tl-version"><strong>2.21</strong></span> Look Around aimed at the landmark (Open in Maps on Mac), one map-card button style, roomier wide-window layouts, Wayne State's Old Main from the Walter P. Reuther Library, and 50+ narrator pronunciation fixes.</li>
-                <li><span class="tl-version"><strong>2.23</strong></span> In App Review: Cross the Bridge in 3D over 20 famous bridges, film and sports cards with 27 famous venues, landmark names and stories in 8 languages, Anchorage, Mackinac Island and Traverse City, faster landmark pages, and nearly 200 map pins moved to their exact spots.</li>
-            </ul>
-            <p>The details of each release follow.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 2 min</span></summary>
+                <div class="tech-details-body">
+                    <ul class="stamped-timeline">
+                        <li><a href="#trips"><strong>2.3 to 2.4</strong></a> A photoreal 3D map at the center, and a day-by-day trip planner on top of it.</li>
+                        <li><a href="#college"><strong>2.5</strong></a> College visits: 101 campuses, a college list and road trips.</li>
+                        <li><a href="#vision-pro"><strong>2.6</strong></a> Apple Vision Pro.</li>
+                        <li><a href="#campus-pages"><strong>2.7</strong></a> Campus pages, food and places to stay.</li>
+                        <li><a href="#offline-mac"><strong>2.8</strong></a> Offline cities, Listen, and a real Mac app.</li>
+                        <li><a href="#next-version"><strong>2.9</strong></a> A better voice, Detroit on demand, a tip jar.</li>
+                        <li><a href="#version-2-10"><strong>2.10</strong></a> Accessibility, SharePlay, Siri and iCloud sync.</li>
+                        <li><a href="#then-now"><strong>2.11</strong></a> Then &amp; Now: old maps, archive photos, Time Walk.</li>
+                        <li><a href="#version-2-13"><strong>2.13</strong></a> Planning the college visit.</li>
+                        <li><a href="#version-2-17"><strong>2.14 to 2.17</strong></a> Transit, the first archive partners, one design system, the passport on Vision Pro.</li>
+                        <li><a href="#then-now"><strong>2.18</strong></a> 539 more archive photos, a Then &amp; Now map filter and a design polish pass.</li>
+                        <li><a href="#then-now"><strong>2.19</strong></a> Old views of 52 cities, more archive photos, city details in 8 languages, design tokens.</li>
+                        <li><a href="#version-2-20"><strong>2.20</strong></a> A real narrator for 2,405 landmark stories.</li>
+                        <li><span class="tl-version"><strong>2.21</strong></span> Look Around aimed at the landmark (Open in Maps on Mac), one map-card button style, roomier wide-window layouts, Wayne State's Old Main from the Walter P. Reuther Library, and 50+ narrator pronunciation fixes.</li>
+                        <li><span class="tl-version"><strong>2.23</strong></span> In App Review: Cross the Bridge in 3D over 20 famous bridges, film and sports cards with 27 famous venues, landmark names and stories in 8 languages, Anchorage, Mackinac Island and Traverse City, faster landmark pages, and nearly 200 map pins moved to their exact spots.</li>
+                    </ul>
+                    <p>The details of each release follow.</p>
+                </div>
+            </details>
         </section>
 
         <div class="case-section" id="trips">
@@ -976,24 +981,34 @@
         <div class="case-section" id="architecture">
             <h3>Architecture</h3>
             <p>Stamped! is pure SwiftUI with no backend. Landmark, city and campus content ships with the app as bundled JSON (<code>BuildingRegistry.json</code>, <code>CityDetails.json</code>, <code>CampusTraditions.json</code>), so browsing and tracking work offline; weather, events, and dining layer on top when there's a connection. The one CloudKit piece, 3D building scans people captured with ARKit, is switched off behind a single flag (<code>BuildingScanService.isEnabled</code>) so the app has no user-uploaded content to moderate; everything else is on-device or iCloud key-value storage.</p>
-            <p>One <code>ObservableObject</code>, <code>GlobalProgressManager</code>, owns visited IDs and photos. It writes to <code>UserDefaults</code> and <code>NSUbiquitousKeyValueStore</code>, so progress syncs through iCloud with no account. Rank and completion are computed from the visited set, so they can never drift out of sync.</p>
-            <p>The 3D map is SwiftUI's <code>Map</code> with realistic elevation and a <code>MapCamera</code> pitched 60–65°. Guided and trip tours are one cancellable <code>Task</code> that flies stop to stop; any tap cancels it, so the tour never fights you for the camera.</p>
-            <p><strong>One codebase, four platforms.</strong> iPhone, iPad and Mac share the SwiftUI views; on the Mac, sheets become windows. A <code>MacPanelWindows</code> scene declares a <code>Window</code> for single panels (World Map, My Journey) and a <code>WindowGroup(for:)</code> for ones that take a value (one quiz window per city). An <code>opensWindow(id:when:)</code> modifier turns the existing <code>showingX = true</code> flags into <code>openWindow</code> calls on macOS, so none of the call sites changed and iOS keeps its sheets. The Vision Pro app is its own target that reuses the models, the bundled JSON and the iCloud key-value store.</p>
-            <p><strong>Immersive panoramas on visionOS.</strong> A 360° photo is wrapped on the inside of a 1,000 m RealityKit sphere: a sphere's faces point outward, so its x scale is flipped to <code>-1</code> to turn it inside out without mirroring the photo. It opens in a full-immersion <code>ImmersiveSpace</code>, and since visionOS allows one immersive space at a time, opening a panorama first dismisses any open one. The 26 panoramas were found by a Python script (Wikidata, Commons categories, per-city searches), every pick checked by eye, and each licence is credited on screen.</p>
-            <p><strong>Partner links with tests.</strong> Hotel and tour buttons are built by small link builders (<code>HotelLinks.swift</code>, <code>TourLinks.swift</code>) across three styles of tracking: Partnerize click links for Expedia and Vrbo, CJ deep links for Booking.com, and plain query-parameter IDs for GetYourGuide and Viator. Each button hides itself when its ID isn't set, and unit tests pin down the tracking parameters, place names and trip dates in every link.</p>
-            <p><strong>Offline cache.</strong> Save for Offline writes a manifest, one JSON file per city and shared photo files to Application Support, excluded from iCloud backup. The Wikipedia service reads memory first, then the saved copy, then the network, so a saved city works without a connection and an unsaved one behaves as before. Removing a city keeps photos another saved city still uses; that rule has its own tests.</p>
-            <p><strong>Merging lists across devices (2.10).</strong> Lists live in <code>NSUbiquitousKeyValueStore</code>, which only knows "last write wins", so editing a trip on the iPad and the iPhone used to drop one side. Each list now keeps a small change log next to it; <code>ICloudListMerge</code> replays both logs item by item: the newer edit wins, a removal sticks, and order changes are tracked separately. The storage format didn't change, so 2.9 can still read the lists.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 3 min</span></summary>
+                <div class="tech-details-body">
+                    <p>One <code>ObservableObject</code>, <code>GlobalProgressManager</code>, owns visited IDs and photos. It writes to <code>UserDefaults</code> and <code>NSUbiquitousKeyValueStore</code>, so progress syncs through iCloud with no account. Rank and completion are computed from the visited set, so they can never drift out of sync.</p>
+                    <p>The 3D map is SwiftUI's <code>Map</code> with realistic elevation and a <code>MapCamera</code> pitched 60–65°. Guided and trip tours are one cancellable <code>Task</code> that flies stop to stop; any tap cancels it, so the tour never fights you for the camera.</p>
+                    <p><strong>One codebase, four platforms.</strong> iPhone, iPad and Mac share the SwiftUI views; on the Mac, sheets become windows. A <code>MacPanelWindows</code> scene declares a <code>Window</code> for single panels (World Map, My Journey) and a <code>WindowGroup(for:)</code> for ones that take a value (one quiz window per city). An <code>opensWindow(id:when:)</code> modifier turns the existing <code>showingX = true</code> flags into <code>openWindow</code> calls on macOS, so none of the call sites changed and iOS keeps its sheets. The Vision Pro app is its own target that reuses the models, the bundled JSON and the iCloud key-value store.</p>
+                    <p><strong>Immersive panoramas on visionOS.</strong> A 360° photo is wrapped on the inside of a 1,000 m RealityKit sphere: a sphere's faces point outward, so its x scale is flipped to <code>-1</code> to turn it inside out without mirroring the photo. It opens in a full-immersion <code>ImmersiveSpace</code>, and since visionOS allows one immersive space at a time, opening a panorama first dismisses any open one. The 26 panoramas were found by a Python script (Wikidata, Commons categories, per-city searches), every pick checked by eye, and each licence is credited on screen.</p>
+                    <p><strong>Partner links with tests.</strong> Hotel and tour buttons are built by small link builders (<code>HotelLinks.swift</code>, <code>TourLinks.swift</code>) across three styles of tracking: Partnerize click links for Expedia and Vrbo, CJ deep links for Booking.com, and plain query-parameter IDs for GetYourGuide and Viator. Each button hides itself when its ID isn't set, and unit tests pin down the tracking parameters, place names and trip dates in every link.</p>
+                    <p><strong>Offline cache.</strong> Save for Offline writes a manifest, one JSON file per city and shared photo files to Application Support, excluded from iCloud backup. The Wikipedia service reads memory first, then the saved copy, then the network, so a saved city works without a connection and an unsaved one behaves as before. Removing a city keeps photos another saved city still uses; that rule has its own tests.</p>
+                    <p><strong>Merging lists across devices (2.10).</strong> Lists live in <code>NSUbiquitousKeyValueStore</code>, which only knows "last write wins", so editing a trip on the iPad and the iPhone used to drop one side. Each list now keeps a small change log next to it; <code>ICloudListMerge</code> replays both logs item by item: the newer edit wins, a removal sticks, and order changes are tracked separately. The storage format didn't change, so 2.9 can still read the lists.</p>
+                </div>
+            </details>
         </div>
 
         <div class="case-section" id="hard">
             <h3>What was hard</h3>
             <p><strong>Scope.</strong> A travel app can grow forever. The rule: every feature answers "what do I see?", "how do I get there?", or "what now that I'm here?" Anything else got cut.</p>
-            <p><strong>Camera framing.</strong> Centering on a landmark hid it under the card, so the camera aims slightly south. One far-off pin (JFK in New York) zoomed whole cities out, so city framing now uses the closest 80% of landmarks.</p>
-            <p><strong>Bad data.</strong> Flying to a pin in 3D makes a wrong pin obvious. For 2.4 I audited every landmark: 181 pins moved to their real locations, 200+ photos fixed.</p>
-            <p><strong>App Review.</strong> Apple pushed back on the camera usage string, Ticketmaster links, and the location flow. Getting all three right was the last hurdle to launch.</p>
-            <p><strong>Aiming Look Around.</strong> On Vision Pro, asking Apple for the street view nearest a landmark's pin often faced the wrong thing: a café awning at the Colosseum, a concrete wall at Willis Tower. Now the app first runs an <code>MKLocalSearch</code> for the landmark by name around the pin, keeps the closest match within 300 m, and requests the scene for that map item, so Apple points the camera at the building. With no match it falls back to the old request.</p>
-            <p><strong>Four platforms, one design.</strong> A layout that's right on iPhone can look like a stretched phone on iPad and like an iPad app on a Mac. For 2.8 I did a design pass on each platform and fixed what didn't fit: a solid top bar on iPhone, a wider sidebar and larger sheets on iPad, windows on Mac, and card buttons and translated building styles on Vision Pro.</p>
-            <p><strong>The largest text size.</strong> At the biggest accessibility text size, rows built as an <code>HStack</code> ran out of room and clipped their text. Those rows now switch to a vertical layout with <code>AnyLayout</code> when <code>dynamicTypeSize.isAccessibilitySize</code> is true, and the audit tests run at that size so it can't quietly come back.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 2 min</span></summary>
+                <div class="tech-details-body">
+                    <p><strong>Camera framing.</strong> Centering on a landmark hid it under the card, so the camera aims slightly south. One far-off pin (JFK in New York) zoomed whole cities out, so city framing now uses the closest 80% of landmarks.</p>
+                    <p><strong>Bad data.</strong> Flying to a pin in 3D makes a wrong pin obvious. For 2.4 I audited every landmark: 181 pins moved to their real locations, 200+ photos fixed.</p>
+                    <p><strong>App Review.</strong> Apple pushed back on the camera usage string, Ticketmaster links, and the location flow. Getting all three right was the last hurdle to launch.</p>
+                    <p><strong>Aiming Look Around.</strong> On Vision Pro, asking Apple for the street view nearest a landmark's pin often faced the wrong thing: a café awning at the Colosseum, a concrete wall at Willis Tower. Now the app first runs an <code>MKLocalSearch</code> for the landmark by name around the pin, keeps the closest match within 300 m, and requests the scene for that map item, so Apple points the camera at the building. With no match it falls back to the old request.</p>
+                    <p><strong>Four platforms, one design.</strong> A layout that's right on iPhone can look like a stretched phone on iPad and like an iPad app on a Mac. For 2.8 I did a design pass on each platform and fixed what didn't fit: a solid top bar on iPhone, a wider sidebar and larger sheets on iPad, windows on Mac, and card buttons and translated building styles on Vision Pro.</p>
+                    <p><strong>The largest text size.</strong> At the biggest accessibility text size, rows built as an <code>HStack</code> ran out of room and clipped their text. Those rows now switch to a vertical layout with <code>AnyLayout</code> when <code>dynamicTypeSize.isAccessibilitySize</code> is true, and the audit tests run at that size so it can't quietly come back.</p>
+                </div>
+            </details>
         </div>
 
         <div class="case-section" id="next">

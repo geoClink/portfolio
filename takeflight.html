@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-13b" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-12g" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14g" />
     <style>
         :root { --case-accent: #16a34a; }
 
@@ -245,10 +245,15 @@
         <div class="case-section" id="key-implementations">
             <h3>Key implementations</h3>
             <p>My work covered four areas: Game Center integration, the virtual joystick controller, the tutorial system, and the core game loop.</p>
-            <p><strong>Game Center.</strong> Implemented the full authentication lifecycle: silent sign-in on launch, graceful degradation when the player isn't signed in, native banner notifications for unlocked achievements, and callbacks wired into the game loop so achievements fire at exactly the right moment.</p>
-            <p><strong>Custom joystick controller.</strong> Built a SwiftUI on-screen joystick that normalizes both touch drag and keyboard input into a single <code>CGPoint</code> velocity property. SpriteKit reads one source regardless of platform: no branching in the game logic. The joystick uses radius clamping and drag gesture recognition to stay responsive without oversteering. One clean interface, two very different input sources.</p>
-            <p><strong>Tutorial state machine.</strong> The tutorial tracks three phases (tutorial, active, game-over) and hands off cleanly to the main game loop when the player is ready. The state machine made it easy to iterate on pacing without touching the game logic.</p>
-            <p><strong>Core game loop.</strong> Built the SpriteKit update loop with delta-time clamping to keep physics stable on slow frames, a hunger accumulator that depletes at a consistent rate regardless of frame rate, and position persistence across scene transitions. Five mini-games sharing one game state meant every scene handoff had to be airtight.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+                    <p><strong>Game Center.</strong> Implemented the full authentication lifecycle: silent sign-in on launch, graceful degradation when the player isn't signed in, native banner notifications for unlocked achievements, and callbacks wired into the game loop so achievements fire at exactly the right moment.</p>
+                    <p><strong>Custom joystick controller.</strong> Built a SwiftUI on-screen joystick that normalizes both touch drag and keyboard input into a single <code>CGPoint</code> velocity property. SpriteKit reads one source regardless of platform: no branching in the game logic. The joystick uses radius clamping and drag gesture recognition to stay responsive without oversteering. One clean interface, two very different input sources.</p>
+                    <p><strong>Tutorial state machine.</strong> The tutorial tracks three phases (tutorial, active, game-over) and hands off cleanly to the main game loop when the player is ready. The state machine made it easy to iterate on pacing without touching the game logic.</p>
+                    <p><strong>Core game loop.</strong> Built the SpriteKit update loop with delta-time clamping to keep physics stable on slow frames, a hunger accumulator that depletes at a consistent rate regardless of frame rate, and position persistence across scene transitions. Five mini-games sharing one game state meant every scene handoff had to be airtight.</p>
+                </div>
+            </details>
         </div>
 
         <div class="case-section" id="what-was-hard">

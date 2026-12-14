@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-13b" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-12g" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14g" />
     <style>
         :root { --case-accent: #4361EE; }
         .screenshot-scroll-track { display: flex; gap: 1.8em; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 1em 0 1.5em; scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
@@ -259,8 +259,13 @@
         <div class="case-section" id="problem">
             <h3>The problem</h3>
             <p>Freelancers and small teams lose billable hours when tracking lives in a spreadsheet or someone's memory, and the hours that do get logged rarely make it back to the ticket the client is looking at.</p>
-            <p>A freelancer needs something quick and light; a small team needs roles, shared clients and a record everyone can trust. I wanted one tool for both. Tally works for one person or a whole team, runs on the devices people already use, and meets them in the tools they already work in: a timer starts from the ticket you're on, and the time lands back where your team will see it.</p>
-            <p>The other half of the problem is trust. A client paying by the hour sees a number and has to take it on faith. Tally gives every hour a receipt: the pull requests, commits, meetings and design saves behind it, on a report link the client can open without an account.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+                    <p>A freelancer needs something quick and light; a small team needs roles, shared clients and a record everyone can trust. I wanted one tool for both. Tally works for one person or a whole team, runs on the devices people already use, and meets them in the tools they already work in: a timer starts from the ticket you're on, and the time lands back where your team will see it.</p>
+                    <p>The other half of the problem is trust. A client paying by the hour sees a number and has to take it on faith. Tally gives every hour a receipt: the pull requests, commits, meetings and design saves behind it, on a report link the client can open without an account.</p>
+                </div>
+            </details>
         </div>
 
         <div class="case-section" id="tour">
@@ -556,42 +561,62 @@
                 <figcaption id="tally-arch-caption">Every app reads and writes the same Supabase project. Integrations connect through Edge Functions, so tokens and secrets stay on the server.</figcaption>
             </figure>
             <p><strong>Payments.</strong> Tally is free for up to five clients, with one paid plan, Tally Premium, at $4.99 a month or $39.99 a year. StoreKit, Google Play Billing and Stripe all feed one Supabase subscriptions table, with no third-party billing service. Only the server writes to it (Stripe through a webhook, App Store purchases verified against Apple's signature), so a client can't grant itself Premium. Growth tools sit on top: a referral programme (give a month, get a month) on the web and Android, promo codes, and App Store offers (a free first week, the FREELANCER offer code and win-back offers). App Review took nearly 10 rejections, each for a different guideline, before the first release.</p>
-            <p><strong>Push notifications.</strong> An Edge Function delivers through APNs and Firebase Cloud Messaging, signing a JWT per request and pruning dead tokens. Permission is asked after the first tracked session, not at launch.</p>
-            <p><strong>Automated email.</strong> A weekly summary of each user's hours and a note for users who've gone quiet, sent by scheduled jobs through Resend with signed one-click unsubscribe links.</p>
-            <p><strong>Integrations.</strong> Integration tokens are encrypted before they're stored, and saved sessions post back to the tool they came from: a Jira worklog, a Linear comment, an Asana or ClickUp time entry, a Trello or Todoist comment, a monday.com update or a Basecamp timesheet entry. Inside Tally, a Jira ticket shows its details and comments, and you can reply or change its status without leaving the timer. GitHub is read-only and limited to the repositories you pick. The Claude connector is an MCP server over the same data the apps use.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+                    <p><strong>Push notifications.</strong> An Edge Function delivers through APNs and Firebase Cloud Messaging, signing a JWT per request and pruning dead tokens. Permission is asked after the first tracked session, not at launch.</p>
+                    <p><strong>Automated email.</strong> A weekly summary of each user's hours and a note for users who've gone quiet, sent by scheduled jobs through Resend with signed one-click unsubscribe links.</p>
+                    <p><strong>Integrations.</strong> Integration tokens are encrypted before they're stored, and saved sessions post back to the tool they came from: a Jira worklog, a Linear comment, an Asana or ClickUp time entry, a Trello or Todoist comment, a monday.com update or a Basecamp timesheet entry. Inside Tally, a Jira ticket shows its details and comments, and you can reply or change its status without leaving the timer. GitHub is read-only and limited to the repositories you pick. The Claude connector is an MCP server over the same data the apps use.</p>
+                </div>
+            </details>
         </div>
 
         <div class="case-section">
             <h3>Engineering highlights</h3>
-            <ul>
-                <li><strong>Open-source CLI</strong>: a Python timer for the Mac terminal that syncs to the same account and logs time to Jira. It's MIT licensed, so you can <a href="https://github.com/geoClink/Tally-CLI" target="_blank" rel="noopener noreferrer">read the code on GitHub ↗</a></li>
-                <li><strong>Chrome extension</strong>: a Start Tally button on tasks in Jira, GitHub, Linear, Asana, Trello and ClickUp, <a href="https://chromewebstore.google.com/detail/ajkmkjolilbcfleagbdhccgnpmkdkkdj" target="_blank" rel="noopener noreferrer">live on the Chrome Web Store ↗</a></li>
-                <li><strong>Public API</strong>: a REST API (<a href="https://www.tallytimetracker.com/developers?utm_source=portfolio&amp;utm_campaign=portfolio_tally" target="_blank" rel="noopener noreferrer">docs</a>, <a href="https://www.tallytimetracker.com/openapi.yaml?utm_source=portfolio&amp;utm_campaign=portfolio_tally" target="_blank" rel="noopener noreferrer">OpenAPI spec</a>) with scoped API keys, safe retries and signed webhooks. Version 1 only ever adds, never removes. Zapier, Make and n8n connect through it</li>
-                <li><strong>Switching in</strong>: import your history from Toggl Track, Harvest or Clockify from a CSV export</li>
-                <li><strong>Team billing</strong>: client budgets in hours or money with alerts at 80% and 100%, and weekly timesheets a team admin approves or sends back, after which the week locks</li>
-                <li><strong>Native Mac touches</strong>: a menu bar timer, ⌘K quick search and keyboard keys for the timer, and Apple Watch complications</li>
-                <li><strong>Shared business logic</strong>: contract math (minimums, makeup hours, time off, caps) lives in one JavaScript module used by the web app and the server, mirrored in Swift, with tests that keep the two in step</li>
-                <li><strong>Automated tests</strong>: Deno tests for the server functions, Swift tests for the Mac app, and end-to-end browser tests that sign in, run a timer, and save a session against a local stack</li>
-                <li><strong>Accessibility</strong>: a WCAG 2.2 AA audit on the web, Android and the Apple apps: a skip link and landmarks, announced timer and save states, a Dynamic Type timer, Reduce Motion support, readable status colours, and layouts that work at 320 px</li>
-                <li><strong>SEO</strong>: landing pages are prerendered at build time, so search engines get full HTML without running JavaScript</li>
-                <li><strong>Security</strong>: row-level security on every table, integration tokens encrypted at rest, and client report links with unguessable tokens that can be turned off</li>
-                <li><strong>CI and local backend</strong>: GitHub Actions build the iPhone, Mac, visionOS and web apps, and a full Supabase stack runs in Docker so schema changes are tested as migrations first</li>
-            </ul>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 2 min</span></summary>
+                <div class="tech-details-body">
+                    <ul>
+                        <li><strong>Open-source CLI</strong>: a Python timer for the Mac terminal that syncs to the same account and logs time to Jira. It's MIT licensed, so you can <a href="https://github.com/geoClink/Tally-CLI" target="_blank" rel="noopener noreferrer">read the code on GitHub ↗</a></li>
+                        <li><strong>Chrome extension</strong>: a Start Tally button on tasks in Jira, GitHub, Linear, Asana, Trello and ClickUp, <a href="https://chromewebstore.google.com/detail/ajkmkjolilbcfleagbdhccgnpmkdkkdj" target="_blank" rel="noopener noreferrer">live on the Chrome Web Store ↗</a></li>
+                        <li><strong>Public API</strong>: a REST API (<a href="https://www.tallytimetracker.com/developers?utm_source=portfolio&amp;utm_campaign=portfolio_tally" target="_blank" rel="noopener noreferrer">docs</a>, <a href="https://www.tallytimetracker.com/openapi.yaml?utm_source=portfolio&amp;utm_campaign=portfolio_tally" target="_blank" rel="noopener noreferrer">OpenAPI spec</a>) with scoped API keys, safe retries and signed webhooks. Version 1 only ever adds, never removes. Zapier, Make and n8n connect through it</li>
+                        <li><strong>Switching in</strong>: import your history from Toggl Track, Harvest or Clockify from a CSV export</li>
+                        <li><strong>Team billing</strong>: client budgets in hours or money with alerts at 80% and 100%, and weekly timesheets a team admin approves or sends back, after which the week locks</li>
+                        <li><strong>Native Mac touches</strong>: a menu bar timer, ⌘K quick search and keyboard keys for the timer, and Apple Watch complications</li>
+                        <li><strong>Shared business logic</strong>: contract math (minimums, makeup hours, time off, caps) lives in one JavaScript module used by the web app and the server, mirrored in Swift, with tests that keep the two in step</li>
+                        <li><strong>Automated tests</strong>: Deno tests for the server functions, Swift tests for the Mac app, and end-to-end browser tests that sign in, run a timer, and save a session against a local stack</li>
+                        <li><strong>Accessibility</strong>: a WCAG 2.2 AA audit on the web, Android and the Apple apps: a skip link and landmarks, announced timer and save states, a Dynamic Type timer, Reduce Motion support, readable status colours, and layouts that work at 320 px</li>
+                        <li><strong>SEO</strong>: landing pages are prerendered at build time, so search engines get full HTML without running JavaScript</li>
+                        <li><strong>Security</strong>: row-level security on every table, integration tokens encrypted at rest, and client report links with unguessable tokens that can be turned off</li>
+                        <li><strong>CI and local backend</strong>: GitHub Actions build the iPhone, Mac, visionOS and web apps, and a full Supabase stack runs in Docker so schema changes are tested as migrations first</li>
+                    </ul>
+                </div>
+            </details>
         </div>
 
         <div class="case-section" id="design">
             <h3>One design across platforms</h3>
             <p>Tally is one product on the web, Android, iPhone, iPad, Mac, Apple Watch and Vision Pro. Built feature by feature, the screens had drifted: pages used different text sizes and widths, one toolbar had buttons and fields of three different heights, and the iPhone used the system blue while the website used Tally's.</p>
-            <p><strong>The approach: one brand, a native feel.</strong> Android runs the website with a Material 3 layer on top, so every web fix reaches Android too. The Apple apps stay in SwiftUI, so they behave like Apple apps, but they share the brand colour, most of the wording and the rules for what each colour means.</p>
-            <p><strong>Shared tokens.</strong> I pulled the web styles into design tokens and made the pages use them:</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+                    <p><strong>The approach: one brand, a native feel.</strong> Android runs the website with a Material 3 layer on top, so every web fix reaches Android too. The Apple apps stay in SwiftUI, so they behave like Apple apps, but they share the brand colour, most of the wording and the rules for what each colour means.</p>
+                    <p><strong>Shared tokens.</strong> I pulled the web styles into design tokens and made the pages use them:</p>
+                </div>
+            </details>
             <ul>
                 <li><strong>Type</strong>: six text sizes (12, 14, 16, 20, 24 and 32 px), with 225 CSS rules and 489 inline sizes moved onto the scale</li>
                 <li><strong>Controls</strong>: three heights (32, 36 and 44 px), so buttons, inputs and filters line up, with 44 px kept as the minimum on touch screens</li>
                 <li><strong>Layout</strong>: two page widths (wide for data, narrow for settings and forms) and one card padding</li>
                 <li><strong>Colour</strong>: theme tokens for status pills and charts, so light mode, dark mode and the theme switch all stay in step</li>
             </ul>
-            <p><strong>The same brand on the Apple apps.</strong> The Apple apps got the web's blue as their accent colour (a lighter blue in dark mode, so white text stays readable), and all 151 system-blue uses were switched. Blue now means Start everywhere, and green means running or goal reached.</p>
-            <p><strong>Three review rounds.</strong> In November 2026 the product went through three design-review rounds. Signed-in pages were checked at desktop and phone widths, and in the last round a script flagged sideways overflow, text under 12 px, low contrast and small tap targets. The rounds fixed mixed capitalisation, an overdue invoice shown as "Sent", loading skeletons that didn't match the page, and a selection bar that scrolled away.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+                    <p><strong>The same brand on the Apple apps.</strong> The Apple apps got the web's blue as their accent colour (a lighter blue in dark mode, so white text stays readable), and all 151 system-blue uses were switched. Blue now means Start everywhere, and green means running or goal reached.</p>
+                    <p><strong>Three review rounds.</strong> In November 2026 the product went through three design-review rounds. Signed-in pages were checked at desktop and phone widths, and in the last round a script flagged sideways overflow, text under 12 px, low contrast and small tap targets. The rounds fixed mixed capitalisation, an overdue invoice shown as "Sent", loading skeletons that didn't match the page, and a selection bar that scrolled away.</p>
+                </div>
+            </details>
             <figure class="tally-ba" aria-labelledby="tally-ba-caption">
                 <div class="tally-ba-item">
                     <span class="tally-ba-label">Before</span>
@@ -603,17 +628,27 @@
                 </div>
                 <figcaption id="tally-ba-caption" class="case-caption">Round two: an invoice 47 days late still said "Sent". Now the badge, the summary cards, a new Overdue filter and the sidebar count all agree, and the pills use theme tokens so they work in dark mode.</figcaption>
             </figure>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
 
-            <p><strong>Bringing the iPhone in line.</strong> The third round compared the iPhone app with the web screen by screen and found it had fallen behind. Version 1.21 caught it up: a Sessions tab like the web's, hours and earnings at the top of Reports, hours in each day of the Activity calendar following the account's week-start setting, one-tap chips for recent clients under Start, the same goal wording, and a Premium card in the brand blue. What's left is small: a few secondary iPhone buttons still use Title Case where the web uses sentence case.</p>
+                    <p><strong>Bringing the iPhone in line.</strong> The third round compared the iPhone app with the web screen by screen and found it had fallen behind. Version 1.21 caught it up: a Sessions tab like the web's, hours and earnings at the top of Reports, hours in each day of the Activity calendar following the account's week-start setting, one-tap chips for recent clients under Start, the same goal wording, and a Premium card in the brand blue. What's left is small: a few secondary iPhone buttons still use Title Case where the web uses sentence case.</p>
+                </div>
+            </details>
         </div>
 
         <div class="case-section" id="hard">
             <h3>What was hard</h3>
             <p><strong>Logging time to Jira exactly once.</strong> When you save a session on a Jira or Linear ticket, Tally posts the time back to that ticket. But a save can arrive twice: a double click, or a save that stalls on a bad connection, is kept to retry, and then lands after all. A duplicate worklog shows the client hours that never happened.</p>
-            <p>So I made both steps safe to repeat. The app gives each session its id before the first try, so the database refuses a second copy and the app counts that as saved. Before posting to the ticket, the server function claims the session: a second request while the first is posting gets "already logged", a failed post gives up its claim so it can be tried again, and a claim stuck for two minutes is taken over. The worklog's id is stored on the session once it's posted.</p>
-            <p>Server tests cover the claim, and end-to-end browser tests check that each save on a Jira or Linear ticket logs time exactly once.</p>
-            <p><strong>One timer on every device, even offline.</strong> Start the timer on the website and it should be running on your iPhone, Mac and Watch, and pausing or stopping it anywhere should stop it everywhere. Two things made that hard: device clocks disagree, and a phone can lose signal right as you stop.</p>
-            <p>The running timer is one row per user, pushed to every device over Realtime. The database stamps each change with its own time, so no device's clock decides which change is newer, and each timer gets a fresh id so a device can tell "this timer changed" from "a new timer started". A stop made offline is sent before the device reads the shared timer again, and a session saved offline keeps its id, so it lands once when the connection returns.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 2 min</span></summary>
+                <div class="tech-details-body">
+                    <p>So I made both steps safe to repeat. The app gives each session its id before the first try, so the database refuses a second copy and the app counts that as saved. Before posting to the ticket, the server function claims the session: a second request while the first is posting gets "already logged", a failed post gives up its claim so it can be tried again, and a claim stuck for two minutes is taken over. The worklog's id is stored on the session once it's posted.</p>
+                    <p>Server tests cover the claim, and end-to-end browser tests check that each save on a Jira or Linear ticket logs time exactly once.</p>
+                    <p><strong>One timer on every device, even offline.</strong> Start the timer on the website and it should be running on your iPhone, Mac and Watch, and pausing or stopping it anywhere should stop it everywhere. Two things made that hard: device clocks disagree, and a phone can lose signal right as you stop.</p>
+                    <p>The running timer is one row per user, pushed to every device over Realtime. The database stamps each change with its own time, so no device's clock decides which change is newer, and each timer gets a fresh id so a device can tell "this timer changed" from "a new timer started". A stop made offline is sent before the device reads the shared timer again, and a session saved offline keeps its id, so it lands once when the connection returns.</p>
+                </div>
+            </details>
         </div>
 
         <div class="case-section" id="research">

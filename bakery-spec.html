@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-13b" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-12g" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14g" />
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -144,7 +144,7 @@
                     <div class="browser-url">the-bakery-co-platform.vercel.app</div>
                 </div>
                 <iframe
-                    src="https://the-bakery-co-platform.vercel.app/index.html"
+                    data-src="https://the-bakery-co-platform.vercel.app/index.html" data-poster="assets/images/embed-posters/bakery.jpg"
                     title="The Bakery Co. - Live Site"
                     loading="lazy"
                 ></iframe>
@@ -196,7 +196,7 @@
                     <div class="browser-url">webplatform-api.vercel.app/admin?demo=true&amp;vertical=bakery</div>
                 </div>
                 <iframe
-                    src="https://webplatform-api.vercel.app/admin.html?demo=true&vertical=bakery"
+                    data-src="https://webplatform-api.vercel.app/admin.html?demo=true&vertical=bakery" data-poster="assets/images/embed-posters/bakery-admin.jpg"
                     title="The Bakery Co. - Admin Dashboard Demo"
                     loading="lazy"
                 ></iframe>
@@ -268,7 +268,7 @@
                                 </div>
                             </div>
                             <div class="phone-viewport">
-                                <iframe class="phone-demo" src="https://the-bakery-co-platform.vercel.app/index.html" title="The Bakery Co. - Customer Mobile" loading="lazy"></iframe>
+                                <img class="phone-demo-shot" src="assets/images/embed-posters/bakery-m.jpg?v=2" alt="The Bakery Co. - Customer Mobile (screenshot)" data-site="https://the-bakery-co-platform.vercel.app/index.html" data-qr="assets/images/embed-posters/qr-bakery.svg" width="390" height="832" loading="lazy" decoding="async" />
                             </div>
                         </div>
                     </div>
@@ -287,7 +287,7 @@
                                 </div>
                             </div>
                             <div class="phone-viewport">
-                                <iframe class="phone-demo" src="https://webplatform-api.vercel.app/admin.html?demo=true&vertical=bakery" title="The Bakery Co. - Admin Mobile" loading="lazy"></iframe>
+                                <img class="phone-demo-shot" src="assets/images/embed-posters/bakery-admin-m.jpg?v=2" alt="The Bakery Co. - Admin Mobile (screenshot)" data-site="https://webplatform-api.vercel.app/admin.html?demo=true&amp;vertical=bakery" data-qr="assets/images/embed-posters/qr-bakery-admin.svg" width="390" height="832" loading="lazy" decoding="async" />
                             </div>
                         </div>
                     </div>
@@ -408,6 +408,7 @@
         </div>
     </footer>
 
+    <script src="assets/js/embed-facade.js?v=3" defer></script>
     <script src="assets/js/main.js?v=2026-11-23"></script>
     <script src="assets/js/case-toc.js" defer></script>
     <!-- GoatCounter: cookie-free page counts, no banner needed -->

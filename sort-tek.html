@@ -21,7 +21,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-13b" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-12g" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-14g" />
     <script type="application/ld+json">
     {
        "@context": "https://schema.org",
@@ -135,8 +135,12 @@
             </ul>
         </nav>
 
-        <div class="case-section" id="problem">
+        <div class="case-section cs-wrap" id="problem">
             <h3>The problem</h3>
+            <figure class="cs-wrap-fig is-left">
+                <div class="ss-clickable shot-frame" onclick="openLightbox(this)"><img src="assets/images/sort-tek/facility.webp" alt="Sort-Tek&#x27;s brick facility in Troy, Michigan, seen from above" width="1000" height="359" loading="lazy" decoding="async" /></div>
+                <figcaption>Sort-Tek&#x27;s facility in Troy, Michigan, as shown on the new About page.</figcaption>
+            </figure>
             <p>Sort-Tek Inspection Systems is an ISO 9001:2015-certified fastener inspection company in Troy, Michigan that has been operating since 1997 - nearly 30 years in business. The goal wasn't to fix a failing business; it was to give an already-successful one a professional online presence that reflects the quality of the work they've been doing for decades, and to open new channels for growth beyond their existing network.</p>
             <p>When we connected, their existing site was a placeholder - an "under construction" page with a phone number and nothing else. No content, no SEO footprint, nothing for potential customers to find when searching for fastener inspection or containment services. The client provided a PDF deck and some internal documents. Everything else had to be built from scratch. The project came through a referral - my first solo freelance web build.</p>
         </div>
@@ -153,7 +157,7 @@
                     </div>
                     <div class="browser-url">sort-tek.com</div>
                 </div>
-                <iframe src="https://www.sort-tek.com" title="Sort-Tek Inspection Systems - Live Site" loading="lazy"></iframe>
+                <iframe data-src="https://www.sort-tek.com" data-poster="assets/images/embed-posters/sorttek.jpg" title="Sort-Tek Inspection Systems - Live Site" loading="lazy"></iframe>
             </div>
             <p class="iframe-note">Live embed - scroll inside to explore. <a href="https://www.sort-tek.com" target="_blank" rel="noopener noreferrer">Open in a new tab ↗</a> for the full experience.</p>
         </div>
@@ -174,7 +178,7 @@
                                 </div>
                             </div>
                             <div class="phone-viewport">
-                                <iframe class="phone-demo" src="https://www.sort-tek.com" title="Sort-Tek Inspection Systems - Mobile" loading="lazy"></iframe>
+                                <img class="phone-demo-shot" src="assets/images/embed-posters/sorttek-m.jpg?v=2" alt="Sort-Tek Inspection Systems - Mobile (screenshot)" data-site="https://www.sort-tek.com" data-qr="assets/images/embed-posters/qr-sorttek.svg" width="390" height="832" loading="lazy" decoding="async" />
                             </div>
                         </div>
                     </div>
@@ -184,8 +188,12 @@
             <p class="iframe-note" style="text-align:left;">Scroll inside the phone to explore. <a href="https://www.sort-tek.com" target="_blank" rel="noopener noreferrer">Open in a new tab ↗</a> for the full experience.</p>
         </div>
 
-        <div class="case-section" id="approach">
+        <div class="case-section cs-wrap" id="approach">
             <h3>The approach</h3>
+            <figure class="cs-wrap-fig is-left is-narrow">
+                <div class="ss-clickable shot-frame" onclick="openLightbox(this)"><img src="assets/images/sort-tek/services-list.webp" alt="Sort-Tek Services page listing sorting, containment, assembly and more" width="1000" height="560" loading="lazy" decoding="async" /></div>
+                <figcaption>The Services page names each service, which later fed the search schema.</figcaption>
+            </figure>
             <p>Plain HTML, CSS, and JavaScript - no framework, no build step, no CMS. The client has no developer on staff and the content doesn't change frequently, so a static site is the fastest, most maintainable fit. The design system, animations, and SEO were all built from scratch to meet 99–100/100 Lighthouse scores across the board.</p>
 
             <details class="tech-details">
@@ -233,8 +241,12 @@
             <p>Built and delivered in five days for a real client paying for a real business deliverable.</p>
         </div>
 
-        <div class="case-section">
+        <div class="case-section cs-wrap">
             <h3>Week 1 live - real data</h3>
+            <figure class="cs-wrap-fig">
+                <div class="ss-clickable shot-frame" onclick="openLightbox(this)"><img src="assets/images/sort-tek/quote-form.webp" alt="Sort-Tek Request a Quote form with contact details" width="1200" height="624" loading="lazy" decoding="async" /></div>
+                <figcaption>The quote form. Every submission is tracked as a quote_request event in GA4.</figcaption>
+            </figure>
             <p>One week after launch (July 24–30, 2026), the site was already performing well above typical benchmarks for a brand-new domain:</p>
             <ul>
                 <li><strong>17 active users, 22 sessions</strong> - real visitors, not bots</li>
@@ -290,8 +302,12 @@
             </blockquote>
         </div>
 
-        <div class="case-section">
+        <div class="case-section cs-wrap">
             <h3>Months 2–4: Turning visits into quotes</h3>
+            <figure class="cs-wrap-fig is-narrow">
+                <div class="ss-clickable shot-frame" onclick="openLightbox(this)"><img src="assets/images/sort-tek/capabilities.webp" alt="Sort-Tek Capabilities page listing industries served" width="1000" height="546" loading="lazy" decoding="async" /></div>
+                <figcaption>Capabilities by industry: automotive, OEMs, aerospace, medical, electronics.</figcaption>
+            </figure>
             <p>Once the site was being found, the work shifted from getting traffic to turning it into quote requests. Between September and November 2026:</p>
             <ul>
                 <li><strong>Quote form rebuilt around how sorting jobs are actually quoted</strong> - multi-service selection, part and quantity fields, a "what counts as a defect" question, start timing, an emergency call prompt for line-down situations, an email-a-photo prompt, and an urgency-tagged subject line so hot requests stand out in the inbox</li>
@@ -309,8 +325,13 @@
                 <li><strong>"sorting companies near me" at position 2.3</strong> with a 22% CTR - the local signals from the structured data and directory clean-up are working</li>
                 <li><strong>Brand searches covered</strong> - "sort tek" ranks 1.2 with a 27% CTR, and misspellings like "sorttek", "sortek" and "sort tech" also find the site</li>
             </ul>
-            <p><strong>Most importantly, it's bringing in business.</strong> Rob is getting calls from new customers who found Sort-Tek through the site, and it's helping him grow the business.</p>
-            <p>The next target is clear from the same data: "automotive sorting companies" (121 impressions, position 14.4) and "sorting company" (125 impressions, position 36) are being shown but not yet clicked, so the next round of content work aims to move those onto page one.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+                    <p><strong>Most importantly, it's bringing in business.</strong> Rob is getting calls from new customers who found Sort-Tek through the site, and it's helping him grow the business.</p>
+                    <p>The next target is clear from the same data: "automotive sorting companies" (121 impressions, position 14.4) and "sorting company" (125 impressions, position 36) are being shown but not yet clicked, so the next round of content work aims to move those onto page one.</p>
+                </div>
+            </details>
         </div>
 
         <div class="case-section og-preview-section">
@@ -408,6 +429,7 @@
         </div>
     </footer>
 
+    <script src="assets/js/embed-facade.js?v=3" defer></script>
     <script src="assets/js/main.js?v=2026-11-23"></script>
     <script src="assets/js/case-toc.js" defer></script>
     <!-- GoatCounter: cookie-free page counts, no banner needed -->
