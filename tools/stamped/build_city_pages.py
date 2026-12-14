@@ -382,7 +382,7 @@ def expedia_link(destination, pins):
 # links ("Accommodation Banners - V1"), the same as the app's Compare on Booking.com button.
 # sid labels these clicks "website" in CJ's reports. Checked 2 Nov 2026: lands on the same search
 # with Booking's CJ tracking (aid, utm_source=affnetcj).
-BOOKING_CJ_PID = "101916315"
+BOOKING_CJ_PID = "101916313"
 BOOKING_CJ_AD_ID = "17370148"
 
 
