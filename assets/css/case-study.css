@@ -1216,6 +1216,10 @@ p.ipad-item-label {
 /* ── Visual rhythm: wrapped, side-by-side and cropped shots ─────────── */
 /* Text wraps around a floated screenshot. Alternate .is-left / .is-right. */
 .cs-wrap { overflow: hidden; } /* contains the float, so the next section starts below it */
+/* Boxed toggles start below the float, so their border never runs behind the image or caption */
+.cs-wrap > .tech-details:not(.read-more) { clear: both; }
+/* Beside a left float, an open "Read more" drops its side line for the same reason */
+.cs-wrap-fig.is-left ~ .tech-details.read-more .tech-details-body { border-left: none; padding-left: 0; }
 .cs-wrap-fig {
     float: right;
     width: 42%;
