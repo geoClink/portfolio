@@ -25,6 +25,7 @@ from urllib.parse import quote
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from architect_bios import ALIASES, BIOS
 from architect_index import ArchitectIndex, is_linkable, key as architect_key
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -908,7 +909,7 @@ def state_page(state, info, registry, details, photos):
 ARCHITECTS = {
     "Frank Lloyd Wright": (["frank lloyd wright"], "American architect (1867–1959) who pioneered the Prairie style and \"organic architecture\". He designed Fallingwater and the Guggenheim Museum in New York."),
     "Oscar Niemeyer": (["niemeyer"], "Brazilian modernist (1907–2012) known for sweeping concrete curves. He designed the major civic buildings of Brasília."),
-    "Frank Gehry": (["gehry"], "Canadian-American architect, born in 1929, known for sculptural forms like the Guggenheim Bilbao and Walt Disney Concert Hall."),
+    "Frank Gehry": (["gehry"], "Canadian-American architect (1929–2025) known for sculptural forms like the Guggenheim Bilbao and Walt Disney Concert Hall."),
     "I. M. Pei": (["i. m. pei", "i.m. pei", "im pei", "pei cobb", "pei partnership"], "Chinese-American modernist (1917–2019) behind the Louvre Pyramid and Hong Kong's Bank of China Tower."),
     "Zaha Hadid": (["zaha hadid"], "Iraqi-British architect (1950–2016) known for fluid, futuristic forms. In 2004 she became the first woman to win the Pritzker Prize."),
     "Herzog & de Meuron": (["herzog"], "Swiss firm founded in Basel by Jacques Herzog and Pierre de Meuron, known for Tate Modern in London and the National Stadium in Beijing."),
@@ -950,6 +951,20 @@ def oldest_first(works):
                                            year_sort(work[1]["yearBuilt"]) or 0, work[1]["name"]))
 
 
+def without_repeats(works):
+    """`works` with each building once. The app lists some campus buildings under the city and the
+    campus; they share a name and sit within 300 m of each other. The city's copy wins."""
+    kept = []
+    for place, l in works:
+        twin = next((i for i, (_, other) in enumerate(kept) if fold(other["name"]) == fold(l["name"])
+                     and km_between((other["latitude"], other["longitude"]), (l["latitude"], l["longitude"])) < 0.3), None)
+        if twin is None:
+            kept.append((place, l))
+        elif place in PLACES and kept[twin][0] not in PLACES:
+            kept[twin] = (place, l)
+    return kept
+
+
 class ArchitectLinks:
     """Which architects get a page, and the page each landmark's architect name links to.
 
@@ -964,7 +979,7 @@ class ArchitectLinks:
         for name, (patterns, intro) in ARCHITECTS.items():
             works = [(place, l) for place, items in registry.items() for l in items
                      if any(pattern in fold(l["architect"]) for pattern in patterns)]
-            self.pages[name] = (intro, oldest_first(works))
+            self.pages[name] = (intro, oldest_first(without_repeats(works)))
         featured_slugs = {architect_slug(name) for name in ARCHITECTS}
         for name_key, works in self.index.landmarks.items():
             name = self.index.display_names[name_key]
@@ -972,12 +987,15 @@ class ArchitectLinks:
             if (len(works) < MIN_WORKS or not is_linkable(name) or covered or " / " in name or ";" in name
                     or architect_slug(name) in featured_slugs):
                 continue
-            self.pages[name] = (None, oldest_first(works))
+            for alias in ALIASES.get(name, []):
+                works = works + self.index.landmarks.get(architect_key(alias), [])
+            self.pages[name] = (None, oldest_first(without_repeats(works)))
         # Architect key -> page slug, for linking names on city and campus pages
         self.slugs = {}
         for name_key in self.index.landmarks:
             name = self.index.display_names[name_key]
-            page = curated_architect(name) or (name if name in self.pages else None)
+            page = (curated_architect(name) or (name if name in self.pages else None)
+                    or next((a for a, others in ALIASES.items() if name in others and a in self.pages), None))
             if page:
                 self.slugs[name_key] = architect_slug(page)
 
@@ -1025,49 +1043,113 @@ def work_link(place, landmark):
     return None
 
 
-def architect_page(name, intro, works, photos, featured=()):
-    """Every building by one architect in the app, linking to its city guide or school page."""
+def first_sentence(text, limit=190):
+    """The first sentence of a landmark's description, for its card; "" when it's too long to fit."""
+    m = re.match(r"(.{40,}?[a-z0-9)'’\"”](?<!\bSt)(?<!\bDr)(?<!\bMt)(?<!\bMr)(?<!\bJr)(?<!\bNo)[.!?])(?=\s+[A-Z'‘\"“]|$)", str(text or "").strip())
+    sentence = m.group(1) if m else str(text or "").strip()
+    return sentence if len(sentence) <= limit else ""
+
+
+def join_names(names):
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def related_architects(name, pages, limit=8):
+    """Architects with the most places in common with `name`, then the featured ones."""
+    mine = {place for place, _ in pages[name][1]}
+    shared = sorted(((len(mine & {place for place, _ in works}), other) for other, (_, works) in pages.items()
+                     if other != name), key=lambda pair: (-pair[0], sort_name(pair[1])))
+    names = [other for count, other in shared if count][:limit]
+    return names + [a for a in ARCHITECTS if a != name and a not in names][:max(0, limit - len(names))]
+
+
+def architect_page(name, intro, works, photos, pages):
+    """An architect's introduction and every building of theirs in the app, linking to its guide."""
     url = f"{SITE}/stamped-cities/{architect_slug(name)}.html"
-    places = sorted({place for place, _ in works})
-    intro = intro or generated_intro(name, works)
-    title = f"{name}: {len(works)} Buildings to See | Stamped!"
-    description = f"{len(works)} buildings by {name} in the Stamped! app, in {', '.join(places[:4])}{' and more' if len(places) > 4 else ''}. {intro}"
-    ld = [{"@context": "https://schema.org", "@type": "Person", "name": name, "description": intro, "url": url},
+    kind, years, wiki, bio = BIOS.get(name, ("Organization" if name.startswith("Apple") else "Person", None, None, None))
+    summary = generated_intro(name, works)
+    lead = bio or intro or summary
+    count = len(works)
+    by_place = {}
+    for place, _ in works:
+        by_place[place] = by_place.get(place, 0) + 1
+    places = sorted(by_place, key=lambda p: (-by_place[p], slug(p)))
+    noun = "Building" if count == 1 else "Buildings"
+    title = f"{name} Buildings: {count} to Visit | Stamped!"
+    where = join_names(places) if len(places) <= 3 else ", ".join(places[:3]) + " and more"
+    highlights = [l["name"] for _, l in works if l["id"] in photos][:3]
+    description = f"See {count} {name} {noun.lower()} in {where}" + (f", including {highlights[0]}" if highlights else "") + ". Photos, dates, styles and maps."
+    person = {"@context": "https://schema.org", "@type": kind, "name": name, "description": lead, "url": url}
+    if kind == "Person":
+        person["jobTitle"] = "Engineer" if name == "Gustave Eiffel" else "Architect"
+    if wiki:
+        person["sameAs"] = f"https://en.wikipedia.org/wiki/{wiki}"
+    items = []
+    for i, (place, l) in enumerate(works, 1):
+        href = work_link(place, l)
+        page_url = {"url": href.replace("../", f"{SITE}/") if href.startswith("../") else f"{SITE}/stamped-cities/{href}"} if href else None
+        items.append({"@type": "ListItem", "position": i, "item": landmark_ld(l, page_url)})
+    ld = [person,
+          {"@context": "https://schema.org", "@type": "ItemList", "name": f"{name} buildings", "numberOfItems": count, "itemListElement": items},
           {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
               {"@type": "ListItem", "position": 1, "name": "Stamped!", "item": f"{SITE}/stamped-app.html"},
               {"@type": "ListItem", "position": 2, "name": "Architects", "item": f"{SITE}/stamped-cities/architects.html"},
               {"@type": "ListItem", "position": 3, "name": name, "item": url}]}]
-    out = [HEAD.format(title=e(title), description=e(description[:300]), url=url, site=SITE, jsonld=jsonld(ld), app_store=APP_STORE)]
+    head = HEAD.format(title=e(title), description=e(description), url=url, site=SITE, jsonld=jsonld(ld), app_store=APP_STORE)
+    # Share previews show one of the buildings, as on the city pages
+    cover = next((photos[l["id"]] for _, l in works if l["id"] in photos), None)
+    if cover and str(cover.get("remote", cover["src"])).startswith("http"):
+        head = head.replace(f'content="{SITE}/assets/images/stamped/app/og-image.png"',
+                            f'content="{e(cover.get("remote", cover["src"]))}"')
+    out = [head]
+    years_line = f" · {e(years)}" if years else ""
     out.append(f"""
     <main id="main">
     <section class="hero">
         <div class="container">
             <nav class="crumbs" aria-label="Breadcrumb"><a href="../stamped-app.html">Stamped!</a> <span aria-hidden="true">/</span> <a href="architects.html">Architects</a></nav>
-            <p class="kicker">Architect · {len(works)} buildings in Stamped!</p>
+            <p class="kicker">Architect · {count} {noun.lower()} in Stamped!{years_line}</p>
             <h1>{e(name)}</h1>
-            <p class="lead">{e(intro)}</p>
+            <p class="lead">{e(lead)}</p>
         </div>
     </section>
 
     <section class="landmarks" aria-labelledby="works-title">
         <div class="container">
-            <h2 id="works-title" class="section-title">{len(works)} buildings in the app</h2>
+            <h2 id="works-title" class="section-title">{e(name)} buildings to visit</h2>{f"""
+            <p class="works-intro">{e(summary)}</p>""" if lead != summary else ""}
             <ul class="city-cards">""")
     for place, l in works:
         ph = photos.get(l["id"])
-        img = (f'<img src="{e(ph["src"])}" width="{ph["width"]}" height="{ph["height"]}" alt="{e(l["name"])}" '
+        alt = f'{l["name"]} in {place}, by {name}'
+        img = (f'<img src="{e(ph["src"])}" width="{ph["width"]}" height="{ph["height"]}" alt="{e(alt)}" '
                f'loading="lazy" decoding="async" referrerpolicy="no-referrer" />') if ph else '<span class="no-photo" aria-hidden="true"></span>'
         meta = " · ".join(x for x in [e(place), e(year_label(l["yearBuilt"])), e(l["buildingStyle"]) if known(l.get("buildingStyle")) else ""] if x)
+        about = first_sentence(l.get("description"))
+        about = f'<span class="card-about">{e(about)}</span>' if about else ""
         credit = f'<span class="card-credit">{e(credit_text(ph))}</span>' if ph else ""
-        inner = f'{img}<span class="city-card-text"><strong>{e(l["name"])}</strong><small>{meta}</small>{credit}</span>'
+        inner = f'{img}<span class="city-card-text"><strong>{e(l["name"])}</strong><small>{meta}</small>{about}{credit}</span>'
         href = work_link(place, l)
         out.append(f"""
                 <li>{f'<a href="{href}">{inner}</a>' if href else f'<div class="card-static">{inner}</div>'}</li>""")
-    others = "".join(f'<li><a href="{architect_slug(a)}.html">{e(a)}</a></li>' for a in featured if a != name)
+    guides = []
+    for place in places:
+        href = work_link(place, next(l for p, l in works if p == place))
+        if href:
+            guides.append(f'<li><a href="{href.split("#")[0]}">{e(place)} ({by_place[place]})</a></li>')
+    guides_html = f"""
+
+    <section class="more-cities" aria-labelledby="places-title">
+        <div class="container">
+            <h2 id="places-title" class="section-title">Where to see {e(name)}'s work</h2>
+            <ul class="city-chips">{"".join(guides)}</ul>
+        </div>
+    </section>""" if guides else ""
+    others = "".join(f'<li><a href="{architect_slug(a)}.html">{e(a)}</a></li>' for a in related_architects(name, pages))
     out.append(f"""
             </ul>
         </div>
-    </section>
+    </section>{guides_html}
 
     <section class="more-cities" aria-labelledby="more-title">
         <div class="container">
@@ -1090,7 +1172,7 @@ def architects_index_page(pages):
     """Every architect with a page, A to Z, with how many of their buildings are in the app."""
     url = f"{SITE}/stamped-cities/architects.html"
     title = f"{len(pages)} Architects and Their Buildings | Stamped!"
-    description = (f"Every architect with {MIN_WORKS} or more buildings in the Stamped! app, from "
+    description = (f"{len(pages)} architects and firms with the most buildings in the Stamped! app, from "
                    "Frank Lloyd Wright to Zaha Hadid, with each building's city, build date and style.")
     ld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Architects in Stamped!",
            "url": url, "description": description}]
@@ -1102,7 +1184,7 @@ def architects_index_page(pages):
             <nav class="crumbs" aria-label="Breadcrumb"><a href="../stamped-app.html">Stamped!</a> <span aria-hidden="true">/</span> Architects</nav>
             <p class="kicker">Architects · The people behind the buildings</p>
             <h1>{len(pages)} architects</h1>
-            <p class="lead">Every architect and firm with {MIN_WORKS} or more buildings in Stamped!, with each building's city, build date and style.</p>
+            <p class="lead">The architects and firms with the most buildings in Stamped!, with each building's city, build date and style.</p>
         </div>
     </section>
 
@@ -1242,7 +1324,7 @@ def main():
     campus_photos = json.loads(campus_photos_file.read_text(encoding="utf-8")) if campus_photos_file.exists() else {}
     all_photos = {**local_photos(campus_photos), **photos}
     for name, (intro, works) in links.pages.items():
-        page = architect_page(name, intro, works, all_photos, featured=list(ARCHITECTS))
+        page = architect_page(name, intro, works, all_photos, links.pages)
         (OUT / f"{architect_slug(name)}.html").write_text(versioned(page), encoding="utf-8")
     (OUT / "architects.html").write_text(versioned(architects_index_page(links.pages)), encoding="utf-8")
     stale = {p.stem for p in OUT.glob("architect-*.html")} - {architect_slug(n) for n in links.pages}
