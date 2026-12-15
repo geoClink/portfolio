@@ -705,6 +705,9 @@ p.ipad-item-label {
     margin: -0.5em 0 1.5em;
     font-style: normal;
 }
+/* The pull-up above suits videos, which carry their own bottom margin; a figure's image doesn't */
+figure > .case-caption,
+.u-img-fluid + .case-caption { margin-top: 0.8em; }
 
 @media (max-width: 600px) {
     .phone-mockup {
