@@ -1724,18 +1724,19 @@ body::before {
     -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
             mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
 }
-.clients-track { display: flex; width: max-content; animation: clients-scroll 80s linear infinite; }
+.clients-track { display: flex; width: max-content; animation: clients-scroll 110s linear infinite; }
 .clients-marquee:hover .clients-track, .clients-marquee:focus-within .clients-track { animation-play-state: paused; }
 .clients-list { list-style: none; margin: 0; padding: 0 3.2em 0 0; /* trailing space = the gap, so the join between repeats matches */ display: flex; flex-wrap: nowrap; align-items: center; gap: 3.2em; }
-.client-logo { display: flex; align-items: center; gap: 0.55em; color: var(--color-text); text-decoration: none; font-weight: 600; font-size: var(--text-base); white-space: nowrap; transition: opacity 0.2s; }
+.client-logo { display: flex; align-items: center; gap: 0.55em; color: var(--color-text); text-decoration: none; font-weight: 600; font-size: 1.3rem; white-space: nowrap; transition: opacity 0.2s; }
 .client-logo:hover { opacity: 0.7; }
-.client-logo img { width: 32px; height: 32px; border-radius: 8px; object-fit: contain; }
-.client-logo .client-wordmark { width: auto; height: 32px; border-radius: 0; }
+.client-logo img { width: 56px; height: 56px; border-radius: 12px; object-fit: contain; }
+.client-logo .client-wordmark { width: auto; height: 56px; border-radius: 0; }
 @keyframes clients-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (max-width: 600px) {
-    .clients-track { animation-duration: 60s; }
-    .client-logo img, .client-logo .client-wordmark { height: 28px; }
-    .client-logo img:not(.client-wordmark) { width: 28px; }
+    .clients-track { animation-duration: 85s; }
+    .client-logo { font-size: 1.15rem; }
+    .client-logo img, .client-logo .client-wordmark { height: 46px; }
+    .client-logo img:not(.client-wordmark) { width: 46px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .clients-track { animation: none; width: auto; justify-content: center; }
