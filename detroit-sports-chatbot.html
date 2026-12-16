@@ -6,15 +6,15 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://georgeclinkscalesdev.com/detroit-sports-chatbot.html" />
     <meta property="og:title" content="Detroit Sports Chatbot - Case Study | George Clinkscales Jr." />
-    <meta property="og:description" content="Detroit Sports Chatbot: an AI agent that answers questions about the Lions, Tigers, Red Wings and Pistons with live ESPN data, using 16 tools, Claude and Groq, and an eval pipeline that raised answer scores from 3.2 to 4.1 out of 5." />
+    <meta property="og:description" content="Detroit Sports Chatbot: an AI agent that answers questions about the Lions, Tigers, Red Wings and Pistons with live ESPN data, using 16 tools, Claude and Groq, and an eval with 31 test questions." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://georgeclinkscalesdev.com/detroit-sports-chatbot.html" />
     <meta property="og:image" content="https://georgeclinkscalesdev.com/assets/images/og/detroit-sports-chatbot.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Detroit Sports Chatbot - Case Study | George Clinkscales Jr." />
-    <meta name="twitter:description" content="Detroit Sports Chatbot: an AI agent that answers questions about the Lions, Tigers, Red Wings and Pistons with live ESPN data, using 16 tools, Claude and Groq, and an eval pipeline that raised answer scores from 3.2 to 4.1 out of 5." />
+    <meta name="twitter:description" content="Detroit Sports Chatbot: an AI agent that answers questions about the Lions, Tigers, Red Wings and Pistons with live ESPN data, using 16 tools, Claude and Groq, and an eval with 31 test questions." />
     <meta name="twitter:image" content="https://georgeclinkscalesdev.com/assets/images/og/detroit-sports-chatbot.jpg" />
-    <meta name="description" content="Detroit Sports Chatbot: an AI agent that answers questions about the Lions, Tigers, Red Wings and Pistons with live ESPN data, using 16 tools, Claude and Groq, and an eval pipeline that raised answer scores from 3.2 to 4.1 out of 5." />
+    <meta name="description" content="Detroit Sports Chatbot: an AI agent that answers questions about the Lions, Tigers, Red Wings and Pistons with live ESPN data, using 16 tools, Claude and Groq, and an eval with 31 test questions." />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,6 +30,12 @@
         .dsc-shot { margin: 1.25em 0 0; }
         .dsc-shot img { width: 100%; height: auto; display: block; border: 1px solid var(--color-border); border-radius: 8px; }
         .dsc-shot figcaption { font-size: 0.8em; color: var(--color-text-muted); margin-top: 0.6em; text-align: center; line-height: 1.4; }
+        .dsc-table-wrap { overflow-x: auto; margin: 1.25em 0; }
+        .dsc-table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+        .dsc-table th, .dsc-table td { text-align: left; vertical-align: top; padding: 12px; border-bottom: 1px solid var(--color-border); line-height: 1.5; }
+        .dsc-table th { font-weight: 600; }
+        .dsc-table .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .dsc-video video { width: 100%; height: auto; display: block; border: 1px solid var(--color-border); border-radius: 8px; }
     </style>
     <script type="application/ld+json">
     {
@@ -93,7 +99,7 @@
         <p class="dsc-note">It runs on a free server that sleeps when nobody is using it, so the first visit can take about a minute to wake up.</p>
         </div>
         <figure class="case-lead">
-            <img src="assets/images/detroit-sports-chatbot/chat-800w.webp" alt="The Detroit Sports Chatbot answering a question about the Pistons' last game with a table of the score" width="800" height="500" decoding="async" />
+            <img src="assets/images/detroit-sports-chatbot/chat-2026-12.webp" alt="The Detroit Sports Chatbot saying the Pistons are 5th in the Eastern Conference, next to a Red Wings score card" width="1600" height="1000" decoding="async" />
         </figure>
         </div>
 
@@ -102,8 +108,8 @@
             <div class="case-glance-item"><div class="case-glance-label">Role</div><div class="case-glance-value">Solo: agent, tools, interface, evals</div></div>
             <div class="case-glance-item"><div class="case-glance-label">Tools</div><div class="case-glance-value">16 live ESPN tools for all four Detroit teams</div></div>
             <div class="case-glance-item"><div class="case-glance-label">Models</div><div class="case-glance-value">Claude and Groq, switchable in the sidebar</div></div>
-            <div class="case-glance-item"><div class="case-glance-label">Evals</div><div class="case-glance-value">Answer score raised from 3.2 to 4.1 out of 5</div></div>
-            <div class="case-glance-item"><div class="case-glance-label">Tests</div><div class="case-glance-value">11 pytest tests for the ESPN tools</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Evals</div><div class="case-glance-value">31 test questions, two pass or fail judges</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Tests</div><div class="case-glance-value">16 pytest tests for the ESPN tools and eval</div></div>
             <div class="case-glance-item"><div class="case-glance-label">Status</div><div class="case-glance-value">Live</div></div>
         </div>
 
@@ -112,42 +118,87 @@
             <ul>
                 <li><a href="#problem">The problem</a></li>
                 <li><a href="#what-i-built">What I built</a></li>
+                <li><a href="#how-it-answers">How it answers</a></li>
                 <li><a href="#evals">Measuring answers</a></li>
-                <li><a href="#what-was-hard">What was hard</a></li>
+                <li><a href="#what-testing-caught">What testing caught</a></li>
+                <li><a href="#next">What's next</a></li>
             </ul>
         </nav>
 
         <div class="case-section" id="problem">
             <h3>The problem</h3>
-            <p>A language model on its own doesn't know last night's score, and it will often guess one. I wanted a chatbot for Detroit fans that only answers from live data, and I wanted to learn how to build an agent that decides for itself which data to fetch.</p>
+            <p>A language model on its own doesn't know last night's score, and it will often guess one. I wanted a chatbot for Detroit fans that gets scores and standings from live data, and I wanted to learn how to build an agent that decides for itself which data to fetch.</p>
         </div>
 
         <div class="case-section cs-wrap" id="what-i-built">
             <h3>What I built</h3>
-            <figure class="cs-wrap-fig">
-                <div class="ss-clickable shot-frame" onclick="openLightbox(this)"><img src="assets/images/detroit-sports-chatbot/answer.webp" alt="The chatbot answering how the Pistons did in their last game" width="1000" height="378" loading="lazy" decoding="async" /></div>
-                <figcaption>A real answer from live ESPN data.</figcaption>
+            <figure class="cs-wrap-fig dsc-video">
+                <video src="assets/videos/detroit-sports-chatbot/demo.mp4" poster="assets/videos/detroit-sports-chatbot/demo-poster.jpg" width="720" height="900" controls muted playsinline preload="none" aria-label="Demo: the chatbot answers questions about the Red Wings' last game, the Pistons' place in the standings and the Bad Boys"></video>
+                <figcaption>Real answers from Claude using live ESPN data, with the waiting sped up.</figcaption>
             </figure>
             <ul class="dsc-list">
                 <li><strong>A tool-calling agent.</strong> The model chooses from 16 ESPN tools (scores, standings, schedules, injuries, rosters, depth charts, box scores, play-by-play and more), calls as many as it needs, then answers.</li>
                 <li><strong>Two providers.</strong> Claude and Groq behind the same tool loop, switchable in the sidebar. The live demo uses a key kept on the server, never sent to the browser.</li>
-                <li><strong>Live sidebar.</strong> Any Detroit game happening today, refreshed every 5 minutes.</li>
-                <li><strong>Built to stay up.</strong> Streaming answers, ESPN responses cached for 30 seconds, a limit of 10 questions a minute, and clear messages when a key or model fails.</li>
+                <li><strong>A first screen that helps.</strong> Suggested questions show what the bot can do, and score cards list the latest Detroit games, refreshed every 5 minutes.</li>
+                <li><strong>Built to stay up.</strong> Streaming answers, ESPN responses cached for 30 seconds, a limit of 10 questions a minute, and clear messages when a key or model fails. If the shared key runs out, visitors can paste in their own.</li>
             </ul>
+        </div>
+
+        <div class="case-section" id="how-it-answers">
+            <h3>How it answers</h3>
+            <p>Take "How did the Red Wings do last night?"</p>
+            <ol class="dsc-list">
+                <li>The model gets the question, today's date in Detroit and a list of the 16 tools.</li>
+                <li>It asks for recent Red Wings results. My code makes the ESPN request, not the model.</li>
+                <li>The tool trims ESPN's response to the few fields that matter, such as both teams, the score and the date.</li>
+                <li>The model writes its answer from that result. If it needs more data, it can call another tool first.</li>
+            </ol>
+            <p>A history question such as "Who were the Bad Boys?" can skip the tools.</p>
         </div>
 
         <div class="case-section cs-wrap" id="evals">
             <h3>Measuring answers</h3>
             <figure class="cs-wrap-fig is-left is-narrow">
-                <div class="ss-clickable shot-frame" onclick="openLightbox(this)"><img src="assets/images/detroit-sports-chatbot/sidebar.webp" alt="Sidebar with the AI provider picker, voice responses and clear chat" width="480" height="820" loading="lazy" decoding="async" /></div>
-                <figcaption>Claude or Groq, switchable in the sidebar.</figcaption>
+                <div class="ss-clickable shot-frame" onclick="openLightbox(this)"><img src="assets/images/detroit-sports-chatbot/sidebar-2026-12.webp" alt="Sidebar with a Red Wings score card, the model picker and the eval score" width="600" height="1400" loading="lazy" decoding="async" /></div>
+                <figcaption>Scores, model choice and the latest eval score.</figcaption>
             </figure>
-            <p>I wrote an eval script that asks 8 test questions and has a model grade each answer from 1 to 5. I changed the system prompt one step at a time and kept only the changes that raised the score. The average went from 3.2 to 4.1 out of 5, and the latest score shows in the app's sidebar.</p>
+            <p>My first eval asked 8 test questions and had one model grade each answer from 1 to 5. Over four versions of the prompt, the average went from 3.2 to 4.1.</p>
+            <div class="dsc-table-wrap">
+                <table class="dsc-table">
+                    <thead><tr><th scope="col">Version</th><th scope="col">Score</th><th scope="col">What changed</th></tr></thead>
+                    <tbody>
+                        <tr><td class="num">v1</td><td class="num">3.2</td><td>Basic prompt</td></tr>
+                        <tr><td class="num">v2</td><td class="num">3.6</td><td>Good and bad example answers</td></tr>
+                        <tr><td class="num">v3</td><td class="num">3.9</td><td>Edge cases, and a fix to the grader</td></tr>
+                        <tr><td class="num">v4</td><td class="num">4.1</td><td>Format rules for live scores</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>That number has a flaw. In v3 I changed the prompt and the grader together, so I can't say how much of that gain was real. A score out of 5 also didn't tell me what to fix.</p>
+            <p>So I rebuilt it. The new eval has 31 questions and two judges with one job each: one looks for made-up facts, the other checks accuracy. Each gives a pass or a fail with a reason. It saves after every question and resumes later, because a full run needs more requests than the free plan allows in a day.</p>
         </div>
 
-        <div class="case-section" id="what-was-hard">
-            <h3>What was hard</h3>
-            <p>ESPN's data comes in different shapes for each sport and endpoint, and some fields change between a live game and a finished one. Each tool cleans the data into a small, plain result so the model has less to misread. When the bot once swapped home and away teams, the fix was to name both teams outright in the tool's result instead of leaving the model to work them out.</p>
+        <div class="case-section" id="what-testing-caught">
+            <h3>What testing caught</h3>
+            <p>Checking answers against ESPN turned up mistakes that looked completely believable. Most came from the data I gave the model, not the model itself.</p>
+            <div class="dsc-table-wrap">
+                <table class="dsc-table">
+                    <thead><tr><th scope="col">What went wrong</th><th scope="col">Why</th><th scope="col">Fix</th></tr></thead>
+                    <tbody>
+                        <tr><td>It said last night's Red Wings win was today</td><td>ESPN uses UTC, where a Detroit evening is already tomorrow</td><td>Convert every game date to Detroit time, with a test</td></tr>
+                        <tr><td>It ranked the Pistons 4th, then 5th</td><td>They were tied, and my tool left out the official rank</td><td>Pass along ESPN's own ranking</td></tr>
+                        <tr><td>It said the Red Wings had lost three straight, when it was at least six</td><td>The tool only returns the last five games</td><td>Don't let it claim streaks from partial data</td></tr>
+                        <tr><td>It could mistake a Sunday Lions game for one today</td><td>ESPN's NFL scoreboard covers the whole week</td><td>Compare the game's date with today's before saying yes</td></tr>
+                        <tr><td>It swapped home and away teams</td><td>It had to work out who was home</td><td>Name both teams in the tool's result</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>The lesson I kept: don't make the model work out something the code can just tell it.</p>
+        </div>
+
+        <div class="case-section" id="next">
+            <h3>What's next</h3>
+            <p>The new eval hasn't finished its first full run yet, so the app still shows the older 4.1 score. Once it finishes, I'll publish the pass rate and use the failed questions to decide what to fix next.</p>
         </div>
 
         <nav class="spec-nav" aria-label="Case study navigation">
