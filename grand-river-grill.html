@@ -6,15 +6,15 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="canonical" href="https://georgeclinkscalesdev.com/grand-river-grill.html" />
     <meta property="og:title" content="Grand River Grill - Case Study | George Clinkscales Jr." />
-    <meta property="og:description" content="Grand River Grill: a custom online ordering system for a Detroit restaurant, built solo in Django and Postgres, with a menu of more than 200 dishes and their options, pickup times, a kitchen screen that prints tickets, and card payments through Stripe Connect." />
+    <meta property="og:description" content="Grand River Grill: a custom ordering platform for a Detroit restaurant, built solo: an ordering site, a kitchen screen that prints tickets, delivery by the restaurant's own drivers with a driver app and live maps, a self-order kiosk, customer apps and an owner dashboard, on Django, Postgres and Stripe Connect." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://georgeclinkscalesdev.com/grand-river-grill.html" />
     <meta property="og:image" content="https://georgeclinkscalesdev.com/assets/images/og/grand-river-grill.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Grand River Grill - Case Study | George Clinkscales Jr." />
-    <meta name="twitter:description" content="Grand River Grill: a custom online ordering system for a Detroit restaurant, built solo in Django and Postgres, with a menu of more than 200 dishes and their options, pickup times, a kitchen screen that prints tickets, and card payments through Stripe Connect." />
+    <meta name="twitter:description" content="Grand River Grill: a custom ordering platform for a Detroit restaurant, built solo: an ordering site, a kitchen screen that prints tickets, delivery by the restaurant's own drivers with a driver app and live maps, a self-order kiosk, customer apps and an owner dashboard, on Django, Postgres and Stripe Connect." />
     <meta name="twitter:image" content="https://georgeclinkscalesdev.com/assets/images/og/grand-river-grill.jpg" />
-    <meta name="description" content="Grand River Grill: a custom online ordering system for a Detroit restaurant, built solo in Django and Postgres, with a menu of more than 200 dishes and their options, pickup times, a kitchen screen that prints tickets, and card payments through Stripe Connect." />
+    <meta name="description" content="Grand River Grill: a custom ordering platform for a Detroit restaurant, built solo: an ordering site, a kitchen screen that prints tickets, delivery by the restaurant's own drivers with a driver app and live maps, a self-order kiosk, customer apps and an owner dashboard, on Django, Postgres and Stripe Connect." />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,6 +30,19 @@
         .grg-pair figcaption { font-size: 0.8em; color: var(--color-text-muted); margin-top: 0.6em; text-align: center; line-height: 1.4; }
         .grg-list { margin: 0.75em 0 0; padding-left: 1.2em; }
         .grg-list li { margin-bottom: 0.5em; }
+        .grg-phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25em; margin-top: 1.25em; }
+        .grg-phones figure, .grg-wide { margin: 0; }
+        .grg-wide { margin-top: 1.5em; }
+        .grg-phones img, .grg-wide img { width: 100%; height: auto; display: block; border: 1px solid var(--color-border); border-radius: 8px; }
+        .grg-phones figcaption, .grg-wide figcaption { font-size: 0.8em; color: var(--color-text-muted); margin-top: 0.6em; text-align: center; line-height: 1.4; }
+        .grg-sub { margin-top: 1.75em; font-size: 1em; }
+        .grg-narrow { max-width: 360px; margin-left: auto; margin-right: auto; }
+        .grg-sub:first-of-type { margin-top: 1em; }
+        @media (max-width: 640px) {
+            .grg-phones { display: flex; gap: 1em; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.5em; scrollbar-width: none; }
+            .grg-phones::-webkit-scrollbar { display: none; }
+            .grg-phones figure { flex: 0 0 72%; scroll-snap-align: center; }
+        }
         @media (max-width: 640px) { .grg-pair { grid-template-columns: 1fr; } .grg-pair figure:last-child { max-width: 240px; margin: 0 auto; } }
     </style>
     <script type="application/ld+json">
@@ -84,7 +97,7 @@
         <div class="case-hero">
             <img src="assets/images/grand-river-grill/logo-grg-128.webp" alt="Grand River Grill crest" class="case-hero-icon" style="border-radius:10px;" width="48" height="48" />
             <h1 class="case-title">Grand River Grill</h1>
-            <p class="case-tagline">A custom online ordering system for a Detroit restaurant, so pickup orders come straight to the kitchen instead of through delivery apps. Built solo through my studio, Mitten Made Software. In testing before launch.</p>
+            <p class="case-tagline">A custom ordering platform for a Detroit restaurant, so orders come straight to the kitchen instead of through delivery apps: an ordering site, a kitchen screen, delivery by its own drivers, a counter kiosk and an owner dashboard. Built solo through my studio, Mitten Made Software. In testing before launch.</p>
         </div>
 
         <div class="case-links">
@@ -96,13 +109,15 @@
         </figure>
         </div>
 
-        <div class="case-meta">Django · Python · Postgres · Stripe Connect · Render · 2026 · Client work, in testing</div>
+        <div class="case-meta">Django · Python · Postgres · Stripe Connect · React Native (Expo) · Render · 2026 · Client work, in testing</div>
         <div class="case-glance">
-            <div class="case-glance-item"><div class="case-glance-label">Role</div><div class="case-glance-value">Solo: design, back end, front end, payments</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Role</div><div class="case-glance-value">Solo: design, back end, front end, mobile apps, payments</div></div>
             <div class="case-glance-item"><div class="case-glance-label">Menu</div><div class="case-glance-value">More than 200 dishes with their options, imported from DoorDash</div></div>
             <div class="case-glance-item"><div class="case-glance-label">Payments</div><div class="case-glance-value">Stripe Connect, paid straight to the restaurant</div></div>
             <div class="case-glance-item"><div class="case-glance-label">Kitchen</div><div class="case-glance-value">Orders screen with 80mm printed tickets</div></div>
-            <div class="case-glance-item"><div class="case-glance-label">Tests</div><div class="case-glance-value">More than 200, including accessibility checks</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Delivery</div><div class="case-glance-value">The restaurant's own drivers, with a driver app and live maps</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Apps</div><div class="case-glance-value">Customer app, driver app and an iPad counter kiosk</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Tests</div><div class="case-glance-value">More than 350, including accessibility checks in light and dark mode</div></div>
             <div class="case-glance-item"><div class="case-glance-label">Status</div><div class="case-glance-value">In testing before launch</div></div>
         </div>
 
@@ -111,6 +126,7 @@
             <ul>
                 <li><a href="#problem">The problem</a></li>
                 <li><a href="#screens">Screens</a></li>
+                <li><a href="#design">Design</a></li>
                 <li><a href="#what-i-built">What I built</a></li>
                 <li><a href="#what-was-hard">What was hard</a></li>
                 <li><a href="#what-s-next">What's next</a></li>
@@ -124,39 +140,107 @@
 
         <div class="case-section" id="screens">
             <h3>Screens</h3>
-            <div class="grg-pair">
-                <figure>
-                    <img src="assets/images/grand-river-grill/home-800w.webp" alt="Grand River Grill's home page with photos, the restaurant's hours and address, and popular dishes" width="800" height="500" loading="lazy" decoding="async" />
-                    <figcaption>The home page, laid out like a store page in a delivery app: photos, hours, popular dishes, then the menu</figcaption>
-                </figure>
+            <h4 class="grg-sub">Ordering, on a computer and a phone</h4>
+            <figure class="grg-wide">
+                <img src="assets/images/grand-river-grill/home-800w.webp" alt="Grand River Grill's home page with photos, the restaurant's hours and address, and popular dishes" width="800" height="500" loading="lazy" decoding="async" />
+                <figcaption>The home page, laid out like a store page in a delivery app: photos, hours, popular dishes, then the menu</figcaption>
+            </figure>
+            <div class="grg-phones" tabindex="0" role="region" aria-label="Ordering on a phone">
                 <figure>
                     <img src="assets/images/grand-river-grill/menu-phone.webp" alt="The menu on a phone" width="404" height="874" loading="lazy" decoding="async" />
-                    <figcaption>The menu on a phone</figcaption>
+                    <figcaption>1. The menu</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/images/grand-river-grill/dish-phone.webp" alt="A dish's page with its photo, required choices and an Add to cart button" width="404" height="879" loading="lazy" decoding="async" />
+                    <figcaption>2. A dish and its choices</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/images/grand-river-grill/order-status-phone.webp" alt="The customer's order page showing the order's progress" width="404" height="879" loading="lazy" decoding="async" />
+                    <figcaption>3. The order, updating itself</figcaption>
+                </figure>
+            </div>
+
+            <h4 class="grg-sub">In the kitchen</h4>
+            <figure class="grg-wide">
+                <img src="assets/images/grand-river-grill/orders-screen.webp" alt="The kitchen's orders screen with New, Preparing and Ready columns, pickup, delivery and kiosk orders, and a To make list" width="900" height="957" loading="lazy" decoding="async" />
+                <figcaption>The orders screen: what to make up top, then New, Preparing and Ready, with pickup, delivery and kiosk orders tagged</figcaption>
+            </figure>
+            <figure class="grg-wide grg-narrow">
+                <img src="assets/images/grand-river-grill/ticket.webp" alt="A printed kitchen ticket for a kiosk order paid by card" width="480" height="420" loading="lazy" decoding="async" />
+                <figcaption>The 80mm kitchen ticket</figcaption>
+            </figure>
+
+            <h4 class="grg-sub">For the owner</h4>
+            <figure class="grg-wide">
+                <img src="assets/images/grand-river-grill/dashboard.webp" alt="The owner's dashboard: today's net sales, orders and discounts, suggestions worth a look, and sales by hour" width="1200" height="792" loading="lazy" decoding="async" />
+                <figcaption>The dashboard: today against the day before, and what's worth a look</figcaption>
+            </figure>
+
+            <h4 class="grg-sub">Delivery and the counter</h4>
+            <div class="grg-pair">
+                <figure>
+                    <img src="assets/images/grand-river-grill/kiosk-ipad.webp" alt="The self-order kiosk on an iPad, showing the menu" width="1200" height="828" loading="lazy" decoding="async" />
+                    <figcaption>The self-order kiosk on an iPad at the counter</figcaption>
+                </figure>
+                <figure>
+                    <img src="assets/images/grand-river-grill/driver-on-the-way.webp" alt="The driver app on a delivery, with a map, the customer's address and a Delivered button" width="404" height="879" loading="lazy" decoding="async" />
+                    <figcaption>The driver app on a delivery</figcaption>
                 </figure>
             </div>
         </div>
 
+        <div class="case-section" id="design">
+            <h3>Design</h3>
+            <p>The owner's staff gave clear direction: plain, clean and easy for customers who aren't quick with phones. So the customer pages are a white page under a black header, one step at a time, with one main button. The home page is laid out like a store page in a delivery app, because that's what customers already know: photos, the facts (pickup time, hours, address), popular dishes, then the menu.</p>
+            <ul class="grg-list">
+                <li><strong>One set of design tokens.</strong> Colors, spacing, corners, text sizes and control sizes live in one file, shared by the customer pages, the dashboard, the orders screen and the printed ticket. Anything tappable is at least 44px tall.</li>
+                <li><strong>Colors from the crest.</strong> Black, ink, burgundy and gold, set in Archivo. Burgundy fills only the main button and progress bars; everything else is outlined or underlined, so the next step is always obvious.</li>
+                <li><strong>Light and dark.</strong> Follows the device until the customer taps the sun or moon. The kitchen and dashboard have the same switch; only the printed ticket stays light.</li>
+                <li><strong>Brand color per restaurant.</strong> Each restaurant picks one color, and the site works out its hover and press shades, the text on it and readable link colors for both modes.</li>
+                <li><strong>Small details.</strong> Totals sit on a receipt slip torn along the bottom, a dish flies into the cart, a skipped required choice shakes once, and removing anything offers Undo. All motion is off for people who ask for less.</li>
+                <li><strong>Two styles for two jobs.</strong> Customer pages have rounded corners and pill buttons; the kitchen screen and dashboard are nearly square, with bigger text that staff can make bigger still.</li>
+            </ul>
+        </div>
+
         <div class="case-section" id="what-i-built">
             <h3>What I built</h3>
+            <h4 class="grg-sub">For customers</h4>
             <ul class="grg-list">
-                <li><strong>Menu with options.</strong> Each dish has its own choices, with required picks, limits and free picks, priced on the server so the browser can never set a price.</li>
-                <li><strong>Pickup times.</strong> ASAP or a later time until close, with a limit on orders per 15 minutes so the kitchen isn't swamped.</li>
-                <li><strong>Payments.</strong> Stripe Connect direct charges on the restaurant's own account. Each order gets one payment page, so it can't be paid twice, and refunds work from the dashboard.</li>
-                <li><strong>Kitchen screen.</strong> New orders ring and print an 80mm ticket. With two screens open, only one prints each order.</li>
+                <li><strong>Menu with options.</strong> Each dish has its own choices, with required picks, limits and free picks, priced on the server so the browser can never set a price. Two menu layouts: sections first, or every dish on one page with a bar of sections and search.</li>
+                <li><strong>Pickup and order ahead.</strong> ASAP or a later time today or the next open day, with a limit on orders per 15 minutes, menu sections with their own hours, and an "I'm here" button.</li>
+                <li><strong>Delivery.</strong> By the restaurant's own drivers, only for orders paid online. Addresses are checked with the US Census Bureau's free lookup and the distance measured before checkout. The order page shows the driver on a live map while the food is on the way.</li>
+                <li><strong>Deals and rewards.</strong> Promotion codes and automatic deals, a reward every Nth order, "Order again", and ratings after pickup with a button to leave a Google review.</li>
+                <li><strong>Customer app.</strong> One app per restaurant from the same code, with a push when the order is ready, on the way or delivered.</li>
+            </ul>
+            <h4 class="grg-sub">For the kitchen and drivers</h4>
+            <ul class="grg-list">
+                <li><strong>Orders screen.</strong> New orders ring and print an 80mm ticket. With two screens open, only one prints each order. Orders turn yellow when due soon and red when late; sold-out dishes, pausing orders and extra prep time are one tap away.</li>
+                <li><strong>Paper kitchen mode.</strong> For kitchens that only use tickets: printing moves the order along, and it's marked ready at its pickup time.</li>
                 <li><strong>Alerts.</strong> An email when an order comes in, and another if it's still untouched 5 minutes later.</li>
-                <li><strong>Owner dashboard.</strong> Daily sales, customers, reviews, deals, loyalty rewards, hours and holidays, and the menu editor.</li>
+                <li><strong>Driver app.</strong> Drivers see their deliveries, tap "Got the food, leaving now" and "Delivered", and share their location only while a delivery is out, after agreeing to it once. The orders screen shows every driver on a map and says when one's location stops.</li>
+                <li><strong>Self-order kiosk.</strong> The customer app on an iPad at the counter, paid on a Stripe card reader or in cash at the counter. Staff unlock it with a hidden hold and their login.</li>
+            </ul>
+            <h4 class="grg-sub">For the owner</h4>
+            <ul class="grg-list">
+                <li><strong>Payments.</strong> Stripe Connect direct charges on the restaurant's own account. Each order gets one payment page, so it can't be paid twice. Full and partial refunds work from the dashboard.</li>
+                <li><strong>Dashboard.</strong> A day's numbers compared with last week or last year, "Worth a look" cards for late orders, unhappy reviews and dishes without photos, sales reports, customers, reviews, operations and payouts, plus the menu editor with drag and drop.</li>
+                <li><strong>Sales emails.</strong> Yesterday every morning, last week on Mondays and last month on the 1st, each compared with the one before.</li>
+                <li><strong>Settings.</strong> Hours, holidays, delivery area and fees, brand color, photos, and staff logins for kitchen, drivers and managers, with two-step login for owners and a change history.</li>
+                <li><strong>Search and sharing.</strong> A sitemap, schema.org data for the address, hours and menu, and link previews, all from the database.</li>
             </ul>
         </div>
 
         <div class="case-section" id="what-was-hard">
             <h3>What was hard</h3>
             <p>Menu options. One dish can require a pick, allow several more, and give some of them for free. I modeled option groups once and attached them to many dishes, then made the server re-price every order from the menu and enforce every rule, because a price sent from the browser can't be trusted.</p>
-            <p>Built for more than one restaurant. Every menu, order and setting belongs to a restaurant, and each owner sees only their own in the dashboard, so the same code can run another restaurant later.</p>
+            <p>Built for more than one restaurant. Every menu, order and setting belongs to a restaurant, and each owner sees only their own in the dashboard, so the same code can run another restaurant later. Delivery, drivers and the kiosk are add-ons switched on per restaurant.</p>
+            <p>Keeping drivers and customers safe. Unpaid orders never reach the kitchen and a driver never brings unpaid food. Customer emails and driver pushes never include what a customer typed or their address, and a driver's location is shared only during a delivery, only with that delivery's customer, and deleted when they have none out.</p>
+            <p>Many screens, one set of steps. The web orders screen, the driver web page and the driver app all move an order through the same server code, so an order can't end up in a different state depending on where it was tapped.</p>
         </div>
 
         <div class="case-section" id="what-s-next">
             <h3>What's next</h3>
-            <p>Testing with the owner and staff, then launch on the restaurant's own domain. After that: delivery and sending web orders to the restaurant's point-of-sale printer.</p>
+            <p>Testing with the owner and staff, then launch on the restaurant's own domain, and the apps in the App Store and Google Play. After that: DoorDash's drivers for busy nights, once DoorDash approves it.</p>
         </div>
 
         <nav class="spec-nav" aria-label="Case study navigation">
