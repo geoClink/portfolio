@@ -1062,6 +1062,13 @@ figure > .case-caption,
 /* Three phones on a case-study cover, same shared bezel */
 .case-lead--phones.is-three { gap: 1.25em; }
 .case-lead--phones.is-three .phone-mockup { width: calc(33.333% - 0.9em); max-width: 190px; --ring: 0.4; }
+/* Phones: one big phone at a time in a sideways row (the next one peeks in), so the screens are readable. */
+@media (max-width: 736px) {
+    .case-lead--phones { justify-content: flex-start; gap: var(--space-2); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding: var(--space-2) 6px var(--space-3); scrollbar-width: none; }
+    .case-lead--phones::-webkit-scrollbar { display: none; }
+    .case-lead--phones .phone-mockup,
+    .case-lead--phones.is-three .phone-mockup { flex: 0 0 68%; width: auto; max-width: none; --ring: 1; scroll-snap-align: center; }
+}
 
 /* A photo between case study sections, with a short caption */
 .case-photo { margin: var(--space-4) 0; }
