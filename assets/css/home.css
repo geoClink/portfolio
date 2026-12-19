@@ -1755,25 +1755,19 @@ body::before {
     border-radius: var(--radius-xl);
 }
 
-/* Testimonials: every quote readable in a row that scrolls sideways, no auto-advance, no dots, no italic. */
+/* Testimonials: the first quote leads, large; the rest sit beneath it in three columns,
+   plain text with a hairline above each, all readable at once. No carousel, no italic. */
 .testimonials-slider { max-width: none; }
-.testimonials-container {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(20rem, 32rem);
-    align-items: start;
-    gap: var(--space-2);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding-bottom: var(--space-2);
-    min-height: 0 !important;
-}
+.testimonials-container { display: block; min-height: 0 !important; overflow: visible; columns: 3 16rem; column-gap: var(--space-5); }
 .testimonial-slide,
-.testimonial-slide.active { display: block; opacity: 1; position: static; animation: none; scroll-snap-align: start; }
-.testimonial-card { box-shadow: none; border: 1px solid var(--color-border-subtle); padding: var(--space-3); }
-.testimonial-quote, .testimonial-text { padding: 0; margin-left: 0; }
-.testimonial-text { font-style: normal; }
+.testimonial-slide.active { display: block; opacity: 1; position: static; animation: none; break-inside: avoid; margin-bottom: var(--space-4); }
+.testimonial-card { padding: var(--space-2) 0 0; background: none; box-shadow: none; border: 0; border-top: 1px solid var(--color-border); border-radius: 0; overflow: visible; }
+.testimonial-quote { margin-bottom: var(--space-2); padding-left: 0; }
 .testimonial-quote::before { content: none; }
+.testimonial-text { font-style: normal; font-size: var(--text-base); padding-left: 0; }
+.testimonial-slide:first-child { column-span: all; margin-bottom: var(--space-6); }
+.testimonial-slide:first-child .testimonial-card { border-top: 0; padding: 0; }
+.testimonial-slide:first-child .testimonial-text { font-size: var(--text-2xl); line-height: 1.4; color: var(--color-heading); max-width: 40em; }
 
 /* What I offer teams: a plain list, one row per strength, the figure as a quiet label. */
 .strengths-grid { grid-template-columns: 1fr; gap: 0; }
@@ -1798,7 +1792,9 @@ body::before {
 }
 .strength-card h3 { grid-column: 1; grid-row: 2; font-size: var(--text-lg); font-weight: 600; margin: 0; }
 .strength-card p { grid-column: 2; grid-row: 1 / span 2; }
-@media (max-width: 600px) {
+@media (max-width: 1024px) {
     .strength-card { display: block; padding: var(--space-3) 0; }
-    .strength-card h3 { margin: 0 0 var(--space-1); }
+    .strength-card h3 { margin: 0 0 var(--space-1);
+    }
+    .strength-card p { max-width: 40em; }
 }
