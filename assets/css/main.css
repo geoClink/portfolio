@@ -3646,6 +3646,10 @@ footer#footer .footer-squishy a:hover {
     footer#footer .footer-top {
         grid-template-columns: 1fr;
     }
+    /* Logo above the name, so the name, email and link columns share one left edge. */
+    footer#footer .footer-name {
+        flex-direction: column;
+    }
     footer#footer .footer-cols {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: var(--space-4);
