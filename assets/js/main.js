@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     observer.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+        }, { threshold: 0, rootMargin: '0px 0px 10% 0px' }); // start as soon as an edge is about to enter: tall sections used to need 8% of their height on screen first
 
         revealEls.forEach(function (el) { observer.observe(el); });
     }

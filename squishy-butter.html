@@ -21,10 +21,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-19a" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-19b" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&family=Fraunces:ital,wght@1,700&family=Space+Grotesk:wght@600&family=DM+Mono:wght@500&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&family=Fraunces:ital,wght@1,700&family=Space+Grotesk:wght@600&family=DM+Mono:wght@500&display=swap" /></noscript>
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-19b" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-19e" />
     <style>
         :root { --case-accent: #f0c14b; }
         .sb-live-bar { display: flex; align-items: center; gap: 0.5em; font-size: 0.78em; color: var(--color-text-muted); min-height: 1.2em; }
@@ -147,14 +147,58 @@
         .sb-stat-label { font-size: 0.78em; color: var(--color-text-muted); line-height: 1.45; }
         /* Device tabs */
         .sb-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 1.25em 0 0; }
+        @media (max-width: 736px) { .sb-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; } .sb-tabs::-webkit-scrollbar { display: none; } .sb-tabs [role="tab"] { flex-shrink: 0; } } /* phones: one sideways row of device tabs */
         .sb-tabs [role="tab"] { height: auto; line-height: 1.2; padding: 0.55em 1em; font-size: 0.82em; font-weight: 600; letter-spacing: 0.02em; text-transform: none; border-radius: 99px; border: 1px solid var(--color-border); background: transparent; box-shadow: none; color: var(--color-text-muted) !important; cursor: pointer; }
-        .sb-tabs [role="tab"]:hover { color: var(--color-heading) !important; border-color: var(--color-heading); background: transparent; box-shadow: none; }
+        .sb-tabs [role="tab"]:not([aria-selected="true"]):hover { color: var(--color-heading) !important; border-color: var(--color-heading); background: transparent; box-shadow: none; }
         .sb-tabs [role="tab"][aria-selected="true"] { background: var(--color-heading); border-color: var(--color-heading); color: var(--color-bg) !important; }
         .sb-tabpanel > p:first-child { margin-top: 1em; }
         #main [id] { scroll-margin-top: 90px; }
         /* Closing call to action */
         .sb-hire { border-top: 1px solid var(--color-border); padding-top: 2em; }
         .sb-hire-links { display: flex; gap: 1em; align-items: center; flex-wrap: wrap; }
+        /* Design system, built from the app's own tokens (squishy-butter src/css/style.css) */
+        .sb-ds-grounds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75em; margin-top: 1.25em; }
+        .sb-ground { border-radius: var(--radius-lg); padding: 1.1em; border: 1px solid var(--color-border); }
+        .sb-ground.paper { background: #FBF6EE; color: #1C1007; }
+        .sb-ground.dark { background: #1A1008; color: #F5F0E8; border-color: #2E2720; }
+        .sb-ground h5 { margin: 0 0 0.2em; font-size: var(--text-md); color: inherit; }
+        .sb-ground p { margin: 0 0 0.9em; font-size: var(--text-sm); line-height: 1.45; color: inherit; opacity: 0.8; }
+        .sb-ground h5, .sb-ground .sb-chips span { color: inherit; }
+        .sb-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4em; }
+        .sb-chips span { display: block; font: 500 0.66rem/1.3 "DM Mono", ui-monospace, monospace; }
+        .sb-chips i { display: block; height: 34px; border-radius: var(--radius-sm); margin-bottom: 0.35em; box-shadow: inset 0 0 0 1px rgba(128,128,128,0.25); }
+        .sb-ds-type { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75em; margin-top: 0.75em; }
+        .sb-ds-type div, .sb-ds-box { border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1em; background: var(--color-surface); }
+        .sb-ds-type .sample { display: block; color: var(--color-heading); margin-bottom: 0.35em; line-height: 1.15; }
+        .sb-ds-type .fraunces { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 700; font-size: var(--text-2xl); }
+        .sb-ds-type .grotesk { font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 600; font-size: var(--text-xl); }
+        .sb-ds-type .inter { font-family: "Inter", system-ui, sans-serif; font-size: var(--text-lg); }
+        .sb-ds-type .mono { font-family: "DM Mono", ui-monospace, monospace; font-weight: 500; font-size: var(--text-md); letter-spacing: 0.08em; }
+        .sb-ds-type small, .sb-ds-box small { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.45; display: block; }
+        .sb-ds-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.75em; margin-top: 0.75em; }
+        .sb-ds-box b { display: block; color: var(--color-heading); font-size: var(--text-md); margin-bottom: 0.7em; }
+        .sb-ds-space, .sb-ds-radius { display: flex; align-items: flex-end; gap: 0.9em; flex-wrap: wrap; }
+        .sb-ds-space span, .sb-ds-radius span { display: flex; flex-direction: column; align-items: center; gap: 0.35em; font: 500 0.7em/1 "DM Mono", ui-monospace, monospace; color: var(--color-text-muted); }
+        .sb-ds-space i { display: block; width: calc(var(--s) * 1px); height: calc(var(--s) * 1px); background: #E8B820; border-radius: 2px; }
+        .sb-ds-radius i { display: block; width: 44px; height: 44px; border: 2px solid #E8B820; border-radius: calc(var(--r) * 1px); }
+        .sb-rarity { display: flex; flex-wrap: wrap; gap: 0.45em; background: #F0E8D8; border-radius: var(--radius-lg); padding: 0.9em; margin-top: 0.75em; }
+        .sb-rarity span { font: 500 0.75rem/1 "DM Mono", ui-monospace, monospace; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.5em 0.7em; border: 1.5px solid currentColor; border-radius: var(--radius-pill); background: #FBF6EE; }
+        .case-section p.sb-ds-note { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.5; margin: 0.6em 0 0; }
+        .sb-ds-comps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75em; margin-top: 0.75em; }
+        .sb-ds-comps figure { margin: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); display: flex; flex-direction: column; }
+        .sb-ds-comps .tile { flex: 1; display: grid; place-items: center; padding: 1.4em 1em; min-height: 110px; background: #FBF6EE; }
+        .sb-ds-comps .tile.dark { background: #1A1008; }
+        .sb-ds-comps figcaption { padding: 0.6em 0.75em; font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted); }
+        .sb-ds-comps figcaption b { display: block; color: var(--color-heading); font-size: var(--text-body); }
+        .sb-btn-gold { font: 600 0.95rem/1 "Space Grotesk", system-ui, sans-serif; color: #1C1007; background: #E8B820; padding: 0.8em 1.3em; border-radius: 10px; box-shadow: 0 4px 0 #7E5D00; }
+        .sb-stamp { font: 500 0.7rem/1.4 "DM Mono", ui-monospace, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #846200; border: 1.5px dashed #9A7200; padding: 0.6em 0.9em; transform: rotate(-3deg); text-align: center; }
+        .sb-stamp strong { display: block; font: italic 700 1.1rem/1.2 "Fraunces", Georgia, serif; letter-spacing: 0; text-transform: none; color: #1C1007; }
+        .sb-serial { font: 500 0.8rem/1 "DM Mono", ui-monospace, monospace; letter-spacing: 0.12em; color: #C4A87C; border: 1px solid rgba(255,255,255,0.18); border-radius: var(--radius-pill); padding: 0.55em 0.9em; }
+        @media (max-width: 736px) {
+            .sb-ds-grounds, .sb-ds-row { grid-template-columns: 1fr; }
+            .sb-ds-type { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sb-ds-comps { grid-template-columns: 1fr; }
+        }
     </style>
     <script type="application/ld+json">
     {
@@ -325,7 +369,16 @@
                     </div>
                 </div>
             </div>
-            <h4 class="sb-subhead">The App Store page</h4>
+            <h4 class="sb-subhead">On every screen</h4>
+            <p>One Capacitor and Three.js codebase runs on the web, iPhone, iPad, Android, Mac and Apple Watch, and through WebXR on Vision Pro, Quest and Android XR, with the same account, collection and coins everywhere. These are the current store screenshots, rendered from the running app by a headless-browser pipeline, so every size stays in sync with the real UI.</p>
+            <div class="sb-tabs" role="tablist" aria-label="Store screenshots by device">
+                <button type="button" role="tab" id="sb-tab-iphone" aria-controls="sb-tab-iphone-panel" aria-selected="true" tabindex="0">iPhone</button>
+                <button type="button" role="tab" id="sb-tab-android" aria-controls="sb-tab-android-panel" aria-selected="false" tabindex="-1">Android</button>
+                <button type="button" role="tab" id="sb-tab-ipad" aria-controls="sb-tab-ipad-panel" aria-selected="false" tabindex="-1">iPad</button>
+                <button type="button" role="tab" id="sb-tab-iphone-duo" aria-controls="sb-tab-iphone-duo-panel" aria-selected="false" tabindex="-1">iPhone Duo</button>
+                <button type="button" role="tab" id="sb-tab-mac" aria-controls="sb-tab-mac-panel" aria-selected="false" tabindex="-1">Mac</button>
+            </div>
+            <div class="sb-tabpanel" role="tabpanel" id="sb-tab-iphone-panel" aria-labelledby="sb-tab-iphone">
             <div class="sb-scroll-track">
                 <figure class="sb-scroll-item sb-scroll-item--phone">
                     <img src="assets/images/squishy-butter/store/iphone-2612-01-squish.webp" alt="Squish anything. Butter, snacks and more. Press, poke, squish." width="520" height="1130" loading="lazy" decoding="async">
@@ -352,7 +405,95 @@
                     <figcaption>Daily Spin</figcaption>
                 </figure>
             </div>
-            <p class="case-caption">Current App Store screenshots, rendered from the running app. Every screen, size and language is under Full details below.</p>
+            </div>
+            <div class="sb-tabpanel" role="tabpanel" id="sb-tab-android-panel" aria-labelledby="sb-tab-android" hidden>
+            <div class="sb-scroll-track">
+                <figure class="sb-scroll-item sb-scroll-item--phone">
+                    <img src="assets/images/squishy-butter/store/android-2612-01-squish.webp" alt="Squish anything. Butter, snacks and more. Press, poke, squish." width="480" height="854" loading="lazy" decoding="async">
+                    <figcaption>Squish anything</figcaption>
+                </figure>
+                <figure class="sb-scroll-item sb-scroll-item--phone">
+                    <img src="assets/images/squishy-butter/store/android-2612-02-free-case.webp" alt="Your first case is free. Open it and keep the butter inside." width="480" height="854" loading="lazy" decoding="async">
+                    <figcaption>A free first case, no account needed</figcaption>
+                </figure>
+                <figure class="sb-scroll-item sb-scroll-item--phone">
+                    <img src="assets/images/squishy-butter/store/android-2612-03-legendary.webp" alt="Chase a legendary. Hundreds of butters, each one numbered." width="480" height="854" loading="lazy" decoding="async">
+                    <figcaption>Rare, numbered pulls</figcaption>
+                </figure>
+                <figure class="sb-scroll-item sb-scroll-item--phone">
+                    <img src="assets/images/squishy-butter/store/android-2612-04-kitchen.webp" alt="Your kitchen keeps going. Helpers squish for you, even while you're away." width="480" height="854" loading="lazy" decoding="async">
+                    <figcaption>The Butter Kitchen idle mode</figcaption>
+                </figure>
+                <figure class="sb-scroll-item sb-scroll-item--phone">
+                    <img src="assets/images/squishy-butter/store/android-2612-05-collection.webp" alt="Build your collection. Snacks, desserts, galaxies and more." width="480" height="854" loading="lazy" decoding="async">
+                    <figcaption>Build your collection</figcaption>
+                </figure>
+                <figure class="sb-scroll-item sb-scroll-item--phone">
+                    <img src="assets/images/squishy-butter/store/android-2612-06-spin.webp" alt="Spin for coins. A new spin every day." width="480" height="854" loading="lazy" decoding="async">
+                    <figcaption>Daily Spin</figcaption>
+                </figure>
+            </div>
+            </div>
+            <div class="sb-tabpanel" role="tabpanel" id="sb-tab-ipad-panel" aria-labelledby="sb-tab-ipad" hidden>
+            <p>The butter gets more room to breathe, and the wider canvas makes squishing feel even more tactile.</p>
+            <div class="sb-scroll-track">
+                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:280px;">
+                    <img src="assets/images/squishy-butter/store/ipad-2612-01-squish.webp" alt="Squish anything. Butter, snacks and more. Press, poke, squish." width="600" height="800" loading="lazy" decoding="async">
+                    <figcaption>Squish anything</figcaption>
+                </figure>
+                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:280px;">
+                    <img src="assets/images/squishy-butter/store/ipad-2612-02-free-case.webp" alt="Your first case is free. Open it and keep the butter inside." width="600" height="800" loading="lazy" decoding="async">
+                    <figcaption>A free first case, no account needed</figcaption>
+                </figure>
+                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:280px;">
+                    <img src="assets/images/squishy-butter/store/ipad-2612-03-legendary.webp" alt="Chase a legendary. Hundreds of butters, each one numbered." width="600" height="800" loading="lazy" decoding="async">
+                    <figcaption>Rare, numbered pulls</figcaption>
+                </figure>
+                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:280px;">
+                    <img src="assets/images/squishy-butter/store/ipad-2612-04-kitchen.webp" alt="Your kitchen keeps going. Helpers squish for you, even while you're away." width="600" height="800" loading="lazy" decoding="async">
+                    <figcaption>The Butter Kitchen idle mode</figcaption>
+                </figure>
+                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:280px;">
+                    <img src="assets/images/squishy-butter/store/ipad-2612-05-collection.webp" alt="Build your collection. Snacks, desserts, galaxies and more." width="600" height="800" loading="lazy" decoding="async">
+                    <figcaption>Build your collection</figcaption>
+                </figure>
+                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:280px;">
+                    <img src="assets/images/squishy-butter/store/ipad-2612-06-spin.webp" alt="Spin for coins. A new spin every day." width="600" height="800" loading="lazy" decoding="async">
+                    <figcaption>Daily Spin</figcaption>
+                </figure>
+            </div>
+            </div>
+            <div class="sb-tabpanel" role="tabpanel" id="sb-tab-iphone-duo-panel" aria-labelledby="sb-tab-iphone-duo" hidden>
+            <p>Both displays get their own set: the outer screen shows the phone layout, and the inner screen gets the roomier tablet layout.</p>
+            <div class="sb-scroll-track">
+                <figure class="sb-scroll-item sb-scroll-item--phone">
+                    <img src="assets/images/squishy-butter/store/duo-outer-2611-01-squish-snack.webp" alt="Squish it. Feel it give. A rainbow ice cream sandwich dented mid-press on the iPhone Duo outer display" width="480" height="699" loading="lazy" decoding="async">
+                    <figcaption>Outer display</figcaption>
+                </figure>
+                <figure class="sb-scroll-item sb-scroll-item--phone">
+                    <img src="assets/images/squishy-butter/store/duo-outer-2611-04-reveal.webp" alt="Pull random, numbered butters. A Legendary Stained Glass reveal with its serial number on the iPhone Duo outer display" width="480" height="699" loading="lazy" decoding="async">
+                    <figcaption>The reveal, outer display</figcaption>
+                </figure>
+                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:260px;">
+                    <img src="assets/images/squishy-butter/store/duo-inner-2611-01-squish-snack.webp" alt="Squish it. Feel it give. A rainbow ice cream sandwich dented mid-press on the iPhone Duo inner display" width="600" height="853" loading="lazy" decoding="async">
+                    <figcaption>Inner display</figcaption>
+                </figure>
+                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:260px;">
+                    <img src="assets/images/squishy-butter/store/duo-inner-2611-04-reveal.webp" alt="Pull random, numbered butters. A Legendary Stained Glass reveal with its serial number on the iPhone Duo inner display" width="600" height="853" loading="lazy" decoding="async">
+                    <figcaption>The reveal, inner display</figcaption>
+                </figure>
+            </div>
+            </div>
+            <div class="sb-tabpanel" role="tabpanel" id="sb-tab-mac-panel" aria-labelledby="sb-tab-mac" hidden>
+            <p>A lightweight native window around the web build, with StoreKit purchases, so your collection, coins and squish count match every other device.</p>
+            <video class="lazy-video u-img-fluid" data-src="assets/videos/squishy-butter/app-preview-mac.mp4?v=2026-12-20" poster="assets/videos/squishy-butter/app-preview-mac.webp?v=2026-12-20" width="1280" height="720" muted loop playsinline preload="none" aria-label="Mac App Store preview: squishing the butter, a Dairy Delivery pull and the collection in a Mac window" style="margin-top:1.25em;border-radius:var(--radius-lg);border:1px solid var(--color-border);background:#1A1008;"></video>
+            <div class="sb-mac-grid">
+                <img src="assets/images/squishy-butter/store/mac-2611-01-squish-snack.webp" alt="Squishy Butter on Mac: Squish it. Feel it give. A rainbow ice cream sandwich in a Mac window" width="1600" height="1000" loading="lazy" decoding="async">
+                <img src="assets/images/squishy-butter/store/mac-2611-03-kitchen.webp" alt="Squishy Butter on Mac: Helpers squish while you are away. The Butter Kitchen in a Mac window" width="1600" height="1000" loading="lazy" decoding="async">
+                <img src="assets/images/squishy-butter/store/mac-2611-04-reveal.webp" alt="Squishy Butter on Mac: Pull random, numbered butters. A Legendary reveal in a Mac window" width="1600" height="1000" loading="lazy" decoding="async">
+                <img src="assets/images/squishy-butter/store/mac-2611-05-collection-snacks.webp" alt="Squishy Butter on Mac: Collect them all. The Cold Store collection in a Mac window" width="1600" height="1000" loading="lazy" decoding="async">
+            </div>
+            </div>
         </div>
 
         <div class="case-section" id="engine">
@@ -371,13 +512,13 @@ const affordable = Math.floor((budget * 0.45) / 2.75);
 const cap = isMobile ? 20 : 48;
 return Math.max(6, Math.min(cap, affordable));</div>
             <p class="sb-code-note">The phone cap is 20 because 48 was measurably slower on iOS.</p>
-            <div class="skin-pan-wrap">
-                <img src="assets/images/squishy-butter/butter-skins-grid.webp" alt="Squishy Butter skin lineup: Classic, Aurora, Striped, Wood, and more" width="969" height="1969" loading="lazy" decoding="async">
-            </div>
-            <p style="font-size:0.8em;color:var(--color-text-muted);margin:-1em 0 1.5em;text-align:center;">148 of the skins are also bundled iMessage stickers. Hover to pause the lineup.</p>
             <details class="tech-details read-more">
                 <summary>Read more <span class="read-more-time">· 1 min</span></summary>
                 <div class="tech-details-body">
+                    <div class="skin-pan-wrap">
+                        <img src="assets/images/squishy-butter/butter-skins-grid.webp" alt="Squishy Butter skin lineup: Classic, Aurora, Striped, Wood, and more" width="969" height="1969" loading="lazy" decoding="async">
+                    </div>
+                    <p style="font-size:0.8em;color:var(--color-text-muted);margin:0.6em 0 1.5em;text-align:center;">148 of the skins are also bundled iMessage stickers. Hover to pause the lineup.</p>
                     <p>A collectible is data plus a look: a compressed texture map or a generator that paints one at runtime, plus its own material, physics and sound. The same engine, shaders, sound model and certificate system drive all of them, so adding one means describing it, not building a new feature. That's what let the catalogue grow from 214 stick skins in October to 531 items today: 212 butters, 204 snacks, 46 objects and 69 clickers.</p>
                     <p>Some skins push the engine further. Frozen barely yields until you warm it, and it warms where you touch it, so one end can soften while the rest stays solid. Fur is 16 stacked shell layers, each run through the squish shader so the coat dents with the butter. Gold reflects the actual room instead of painted highlights. Sound is generated live in Web Audio and fed the dent's depth and speed every frame, so it tracks what your hand is doing.</p>
                 </div>
@@ -488,10 +629,70 @@ return Math.max(6, Math.min(cap, affordable));</div>
         <div class="case-section" id="design-system">
             <h3>A design system under a live game</h3>
             <p>Squishy grew one screen at a time, so the same gold was typed dozens of different ways and some labels failed contrast. I pulled it into one system with two grounds: <strong>Paper</strong> for browsing butters, square and stamped like a shop label, and <strong>Dark</strong> for quick panels, the account and money. Then I made the code actually use it. About 800 hard-coded colors and 600 font sizes became named tokens, every text color now reaches 4.5:1 (Paper legendary went from 3.5:1 to 4.6:1), and every size sits on a nine-step scale. Butter skins and drawings stay as art.</p>
-            <figure style="margin:1.5em 0 0;">
-                <img class="u-img-fluid" src="assets/images/squishy-butter/design-system-tokens.webp" alt="Squishy Butter design tokens. Left, the Paper theme: cream, ink, muted brown and accent gold swatches with contrast ratios, the five rarity labels, and the nine-step type scale from 36 to 10 pixels. Right, the Dark theme: surface, text, gold and butter swatches and a sample menu with a gold Pull button." width="1600" height="649" loading="lazy" decoding="async" style="border-radius:var(--radius-lg);border:1px solid var(--color-border);">
-                <figcaption class="case-caption">The two grounds and the type scale, rendered from the same tokens the app uses.</figcaption>
-            </figure>
+<h4 class="cs-subhead">Two grounds, one gold</h4>
+            <div class="sb-ds-grounds">
+                <div class="sb-ground paper">
+                    <h5>Paper</h5>
+                    <p>Browsing butters and the game's world: My Butters, the catalogue, certificates, the Daily Spin.</p>
+                    <div class="sb-chips">
+                        <span><i style="background:#FBF6EE"></i>Ground #FBF6EE</span>
+                        <span><i style="background:#F0E8D8"></i>Surface #F0E8D8</span>
+                        <span><i style="background:#1C1007"></i>Ink #1C1007</span>
+                        <span><i style="background:#846200"></i>Gold text #846200</span>
+                    </div>
+                </div>
+                <div class="sb-ground dark">
+                    <h5>Dark</h5>
+                    <p>Quick panels over the game, the account and money: menu, sign-in, Coin Shop, level-up.</p>
+                    <div class="sb-chips">
+                        <span><i style="background:#1A1008"></i>Ground #1A1008</span>
+                        <span><i style="background:#241E18"></i>Surface #241E18</span>
+                        <span><i style="background:#F5F0E8"></i>Text #F5F0E8</span>
+                        <span><i style="background:#E8B820"></i>Action #E8B820</span>
+                    </div>
+                </div>
+            </div>
+            <p class="sb-ds-note">A new screen picks its ground by that rule, not by taste.</p>
+
+            <h4 class="cs-subhead">Four voices of type</h4>
+            <div class="sb-ds-type">
+                <div><span class="sample fraunces">Salted Butter</span><small>Fraunces: butter names and titles</small></div>
+                <div><span class="sample grotesk">Open a delivery</span><small>Space Grotesk: buttons, labels, navigation</small></div>
+                <div><span class="sample inter">Press, poke, squish.</span><small>Inter: body text and descriptions</small></div>
+                <div><span class="sample mono">No. 308</span><small>DM Mono: serials and registry numbers</small></div>
+            </div>
+
+            <h4 class="cs-subhead">Rarity that passes contrast</h4>
+            <div class="sb-rarity" role="list" aria-label="Rarity labels on the Paper surface">
+                <span role="listitem" style="color:#38743E">Common</span>
+                <span role="listitem" style="color:#2A7362">Uncommon</span>
+                <span role="listitem" style="color:#2A5CB8">Rare</span>
+                <span role="listitem" style="color:#7A36C0">Epic</span>
+                <span role="listitem" style="color:#905D00">Legendary</span>
+            </div>
+            <p class="sb-ds-note">The Paper versions are darker than the Dark-ground ones so each word holds 4.5:1 on cream. Legendary went from 3.5:1 to 4.6:1.</p>
+
+            <div class="sb-ds-row">
+                <div class="sb-ds-box">
+                    <b>Spacing, 8px grid</b>
+                    <div class="sb-ds-space">
+                        <span><i style="--s:8"></i>8</span><span><i style="--s:16"></i>16</span><span><i style="--s:24"></i>24</span><span><i style="--s:32"></i>32</span><span><i style="--s:48"></i>48</span>
+                    </div>
+                </div>
+                <div class="sb-ds-box">
+                    <b>Corner radius</b>
+                    <div class="sb-ds-radius">
+                        <span><i style="--r:6"></i>6</span><span><i style="--r:10"></i>10</span><span><i style="--r:14"></i>14</span><span><i style="--r:22"></i>pill</span>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="cs-subhead">Components</h4>
+            <div class="sb-ds-comps">
+                <figure><div class="tile"><span class="sb-btn-gold">Open delivery</span></div><figcaption><b>Gold action</b>Ink on gold (10:1) with a hard offset shadow, like a pressed key.</figcaption></figure>
+                <figure><div class="tile"><span class="sb-stamp">Certified<strong>Holographic Butter</strong>No. 308</span></div><figcaption><b>Shop stamp</b>Dashed gold border and a slight tilt, square like a shop label.</figcaption></figure>
+                <figure><div class="tile dark"><span class="sb-serial">No. 308 · EPIC</span></div><figcaption><b>Serial pill</b>Mono serials on Dark, where the account and money live.</figcaption></figure>
+            </div>
         </div>
 
         <div class="case-section" id="hard" style="margin-top:3em;">
@@ -620,131 +821,6 @@ return Math.max(6, Math.min(cap, affordable));</div>
                         <figcaption class="case-caption">The VR room in the emulated Quest test, with test data.</figcaption>
                     </figure>
 
-                    <h4>On Every Screen</h4>
-                    <p>One Capacitor and Three.js codebase runs on the web, iPhone, iPad, Android, Mac and Apple Watch, and through WebXR on Vision Pro, Quest and Android XR, with the same account, collection and coins everywhere. These are the current store screenshots, rendered from the running app by a headless-browser pipeline, so every size stays in sync with the real UI.</p>
-                    <div class="sb-tabs" role="tablist" aria-label="Store screenshots by device">
-                        <button type="button" role="tab" id="sb-tab-iphone" aria-controls="sb-tab-iphone-panel" aria-selected="true" tabindex="0">iPhone</button>
-                        <button type="button" role="tab" id="sb-tab-android" aria-controls="sb-tab-android-panel" aria-selected="false" tabindex="-1">Android</button>
-                        <button type="button" role="tab" id="sb-tab-ipad" aria-controls="sb-tab-ipad-panel" aria-selected="false" tabindex="-1">iPad</button>
-                        <button type="button" role="tab" id="sb-tab-iphone-duo" aria-controls="sb-tab-iphone-duo-panel" aria-selected="false" tabindex="-1">iPhone Duo</button>
-                        <button type="button" role="tab" id="sb-tab-mac" aria-controls="sb-tab-mac-panel" aria-selected="false" tabindex="-1">Mac</button>
-                    </div>
-                    <div class="sb-tabpanel" role="tabpanel" id="sb-tab-iphone-panel" aria-labelledby="sb-tab-iphone">
-                    <div class="sb-scroll-track">
-                        <figure class="sb-scroll-item sb-scroll-item--phone">
-                            <img src="assets/images/squishy-butter/store/iphone-2612-01-squish.webp" alt="Squish anything. Butter, snacks and more. Press, poke, squish." width="520" height="1130" loading="lazy" decoding="async">
-                            <figcaption>Squish anything</figcaption>
-                        </figure>
-                        <figure class="sb-scroll-item sb-scroll-item--phone">
-                            <img src="assets/images/squishy-butter/store/iphone-2612-02-free-case.webp" alt="Your first case is free. Open it and keep the butter inside." width="520" height="1130" loading="lazy" decoding="async">
-                            <figcaption>A free first case, no account needed</figcaption>
-                        </figure>
-                        <figure class="sb-scroll-item sb-scroll-item--phone">
-                            <img src="assets/images/squishy-butter/store/iphone-2612-03-legendary.webp" alt="Chase a legendary. Hundreds of butters, each one numbered." width="520" height="1130" loading="lazy" decoding="async">
-                            <figcaption>Rare, numbered pulls</figcaption>
-                        </figure>
-                        <figure class="sb-scroll-item sb-scroll-item--phone">
-                            <img src="assets/images/squishy-butter/store/iphone-2612-04-kitchen.webp" alt="Your kitchen keeps going. Helpers squish for you, even while you're away." width="520" height="1130" loading="lazy" decoding="async">
-                            <figcaption>The Butter Kitchen idle mode</figcaption>
-                        </figure>
-                        <figure class="sb-scroll-item sb-scroll-item--phone">
-                            <img src="assets/images/squishy-butter/store/iphone-2612-05-collection.webp" alt="Build your collection. Snacks, desserts, galaxies and more." width="520" height="1130" loading="lazy" decoding="async">
-                            <figcaption>Build your collection</figcaption>
-                        </figure>
-                        <figure class="sb-scroll-item sb-scroll-item--phone">
-                            <img src="assets/images/squishy-butter/store/iphone-2612-06-spin.webp" alt="Spin for coins. A new spin every day." width="520" height="1130" loading="lazy" decoding="async">
-                            <figcaption>Daily Spin</figcaption>
-                        </figure>
-                    </div>
-                    </div>
-                    <div class="sb-tabpanel" role="tabpanel" id="sb-tab-android-panel" aria-labelledby="sb-tab-android" hidden>
-                    <div class="sb-scroll-track">
-                        <figure class="sb-scroll-item sb-scroll-item--phone">
-                            <img src="assets/images/squishy-butter/store/android-2612-01-squish.webp" alt="Squish anything. Butter, snacks and more. Press, poke, squish." width="480" height="854" loading="lazy" decoding="async">
-                            <figcaption>Squish anything</figcaption>
-                        </figure>
-                        <figure class="sb-scroll-item sb-scroll-item--phone">
-                            <img src="assets/images/squishy-butter/store/android-2612-02-free-case.webp" alt="Your first case is free. Open it and keep the butter inside." width="480" height="854" loading="lazy" decoding="async">
-                            <figcaption>A free first case, no account needed</figcaption>
-                        </figure>
-                        <figure class="sb-scroll-item sb-scroll-item--phone">
-                            <img src="assets/images/squishy-butter/store/android-2612-03-legendary.webp" alt="Chase a legendary. Hundreds of butters, each one numbered." width="480" height="854" loading="lazy" decoding="async">
-                            <figcaption>Rare, numbered pulls</figcaption>
-                        </figure>
-                        <figure class="sb-scroll-item sb-scroll-item--phone">
-                            <img src="assets/images/squishy-butter/store/android-2612-04-kitchen.webp" alt="Your kitchen keeps going. Helpers squish for you, even while you're away." width="480" height="854" loading="lazy" decoding="async">
-                            <figcaption>The Butter Kitchen idle mode</figcaption>
-                        </figure>
-                        <figure class="sb-scroll-item sb-scroll-item--phone">
-                            <img src="assets/images/squishy-butter/store/android-2612-05-collection.webp" alt="Build your collection. Snacks, desserts, galaxies and more." width="480" height="854" loading="lazy" decoding="async">
-                            <figcaption>Build your collection</figcaption>
-                        </figure>
-                        <figure class="sb-scroll-item sb-scroll-item--phone">
-                            <img src="assets/images/squishy-butter/store/android-2612-06-spin.webp" alt="Spin for coins. A new spin every day." width="480" height="854" loading="lazy" decoding="async">
-                            <figcaption>Daily Spin</figcaption>
-                        </figure>
-                    </div>
-                    </div>
-                    <div class="sb-tabpanel" role="tabpanel" id="sb-tab-ipad-panel" aria-labelledby="sb-tab-ipad" hidden>
-                    <p>The butter gets more room to breathe, and the wider canvas makes squishing feel even more tactile.</p>
-                    <div class="sb-scroll-track">
-                        <figure class="sb-scroll-item sb-scroll-item--phone" style="width:280px;">
-                            <img src="assets/images/squishy-butter/store/ipad-2612-01-squish.webp" alt="Squish anything. Butter, snacks and more. Press, poke, squish." width="600" height="800" loading="lazy" decoding="async">
-                            <figcaption>Squish anything</figcaption>
-                        </figure>
-                        <figure class="sb-scroll-item sb-scroll-item--phone" style="width:280px;">
-                            <img src="assets/images/squishy-butter/store/ipad-2612-02-free-case.webp" alt="Your first case is free. Open it and keep the butter inside." width="600" height="800" loading="lazy" decoding="async">
-                            <figcaption>A free first case, no account needed</figcaption>
-                        </figure>
-                        <figure class="sb-scroll-item sb-scroll-item--phone" style="width:280px;">
-                            <img src="assets/images/squishy-butter/store/ipad-2612-03-legendary.webp" alt="Chase a legendary. Hundreds of butters, each one numbered." width="600" height="800" loading="lazy" decoding="async">
-                            <figcaption>Rare, numbered pulls</figcaption>
-                        </figure>
-                        <figure class="sb-scroll-item sb-scroll-item--phone" style="width:280px;">
-                            <img src="assets/images/squishy-butter/store/ipad-2612-04-kitchen.webp" alt="Your kitchen keeps going. Helpers squish for you, even while you're away." width="600" height="800" loading="lazy" decoding="async">
-                            <figcaption>The Butter Kitchen idle mode</figcaption>
-                        </figure>
-                        <figure class="sb-scroll-item sb-scroll-item--phone" style="width:280px;">
-                            <img src="assets/images/squishy-butter/store/ipad-2612-05-collection.webp" alt="Build your collection. Snacks, desserts, galaxies and more." width="600" height="800" loading="lazy" decoding="async">
-                            <figcaption>Build your collection</figcaption>
-                        </figure>
-                        <figure class="sb-scroll-item sb-scroll-item--phone" style="width:280px;">
-                            <img src="assets/images/squishy-butter/store/ipad-2612-06-spin.webp" alt="Spin for coins. A new spin every day." width="600" height="800" loading="lazy" decoding="async">
-                            <figcaption>Daily Spin</figcaption>
-                        </figure>
-                    </div>
-                    </div>
-                    <div class="sb-tabpanel" role="tabpanel" id="sb-tab-iphone-duo-panel" aria-labelledby="sb-tab-iphone-duo" hidden>
-                    <p>Both displays get their own set: the outer screen shows the phone layout, and the inner screen gets the roomier tablet layout.</p>
-                    <div class="sb-scroll-track">
-                        <figure class="sb-scroll-item sb-scroll-item--phone">
-                            <img src="assets/images/squishy-butter/store/duo-outer-2611-01-squish-snack.webp" alt="Squish it. Feel it give. A rainbow ice cream sandwich dented mid-press on the iPhone Duo outer display" width="480" height="699" loading="lazy" decoding="async">
-                            <figcaption>Outer display</figcaption>
-                        </figure>
-                        <figure class="sb-scroll-item sb-scroll-item--phone">
-                            <img src="assets/images/squishy-butter/store/duo-outer-2611-04-reveal.webp" alt="Pull random, numbered butters. A Legendary Stained Glass reveal with its serial number on the iPhone Duo outer display" width="480" height="699" loading="lazy" decoding="async">
-                            <figcaption>The reveal, outer display</figcaption>
-                        </figure>
-                        <figure class="sb-scroll-item sb-scroll-item--phone" style="width:260px;">
-                            <img src="assets/images/squishy-butter/store/duo-inner-2611-01-squish-snack.webp" alt="Squish it. Feel it give. A rainbow ice cream sandwich dented mid-press on the iPhone Duo inner display" width="600" height="853" loading="lazy" decoding="async">
-                            <figcaption>Inner display</figcaption>
-                        </figure>
-                        <figure class="sb-scroll-item sb-scroll-item--phone" style="width:260px;">
-                            <img src="assets/images/squishy-butter/store/duo-inner-2611-04-reveal.webp" alt="Pull random, numbered butters. A Legendary Stained Glass reveal with its serial number on the iPhone Duo inner display" width="600" height="853" loading="lazy" decoding="async">
-                            <figcaption>The reveal, inner display</figcaption>
-                        </figure>
-                    </div>
-                    </div>
-                    <div class="sb-tabpanel" role="tabpanel" id="sb-tab-mac-panel" aria-labelledby="sb-tab-mac" hidden>
-                    <p>A lightweight native window around the web build, with StoreKit purchases, so your collection, coins and squish count match every other device.</p>
-                    <video class="lazy-video u-img-fluid" data-src="assets/videos/squishy-butter/app-preview-mac.mp4?v=2026-12-20" poster="assets/videos/squishy-butter/app-preview-mac.webp?v=2026-12-20" width="1280" height="720" muted loop playsinline preload="none" aria-label="Mac App Store preview: squishing the butter, a Dairy Delivery pull and the collection in a Mac window" style="margin-top:1.25em;border-radius:var(--radius-lg);border:1px solid var(--color-border);background:#1A1008;"></video>
-                    <div class="sb-mac-grid">
-                        <img src="assets/images/squishy-butter/store/mac-2611-01-squish-snack.webp" alt="Squishy Butter on Mac: Squish it. Feel it give. A rainbow ice cream sandwich in a Mac window" width="1600" height="1000" loading="lazy" decoding="async">
-                        <img src="assets/images/squishy-butter/store/mac-2611-03-kitchen.webp" alt="Squishy Butter on Mac: Helpers squish while you are away. The Butter Kitchen in a Mac window" width="1600" height="1000" loading="lazy" decoding="async">
-                        <img src="assets/images/squishy-butter/store/mac-2611-04-reveal.webp" alt="Squishy Butter on Mac: Pull random, numbered butters. A Legendary reveal in a Mac window" width="1600" height="1000" loading="lazy" decoding="async">
-                        <img src="assets/images/squishy-butter/store/mac-2611-05-collection-snacks.webp" alt="Squishy Butter on Mac: Collect them all. The Cold Store collection in a Mac window" width="1600" height="1000" loading="lazy" decoding="async">
-                    </div>
-                    </div>
 
                     <h4>The Landing Page</h4>
                     <p>The full product page - collection, mechanics, rarity tiers, and the coin packs.</p>
@@ -871,7 +947,7 @@ return Math.max(6, Math.min(cap, affordable));</div>
         </div>
     </footer>
 
-    <script src="assets/js/main.js?v=2026-11-23"></script>
+    <script src="assets/js/main.js?v=2026-12-19a"></script>
     <script src="assets/js/case-toc.js" defer></script>
 <script>
 // Load and play recordings only when they scroll into view (keeps the page fast on mobile).

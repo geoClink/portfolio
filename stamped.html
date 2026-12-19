@@ -24,8 +24,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-19a" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-19b" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-19b" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-19e" />
     <style>
         :root { --case-accent: #E8621A; }
         .vp-teaser-store { display: inline-block; margin-top: 1.1em; }
@@ -226,7 +226,9 @@
 
         @media (max-width: 736px) {
             .stamped-wide-shots { grid-template-columns: 1fr; }
-            .stamped-shots { --cols: 2 !important; }
+            /* Phones: one big screen at a time in a sideways row that snaps, instead of two small ones side by side. */
+            .stamped-shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; gap: var(--space-2); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding: var(--space-2) 0 var(--space-3); margin-top: 0; } /* room so the scroll box doesn't clip the frames' top edge and shadow */
+            .stamped-shots > figure { scroll-snap-align: start; }
             .stamped-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .stamped-type { grid-template-columns: 1fr; }
             .stamped-hero-shots { padding: 1.5em 0.5em 2.5em; height: auto; }
@@ -1130,7 +1132,7 @@
         </div>
     </footer>
 
-    <script src="assets/js/main.js?v=2026-11-23"></script>
+    <script src="assets/js/main.js?v=2026-12-19a"></script>
     <script src="assets/js/case-toc.js" defer></script>
     <script>
     // The Mac and Vision Pro App Previews: fetch each video when it scrolls near, so its play

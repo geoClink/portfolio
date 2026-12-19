@@ -807,6 +807,7 @@ figure > .case-caption,
 
 .og-card-img {
     width: 100%;
+    box-sizing: border-box; /* padding (Squishy card) stays inside the card */
     display: block;
     aspect-ratio: 1200 / 630;
     object-fit: cover;
@@ -1193,7 +1194,7 @@ figure > .case-caption,
 .tech-details.read-more {
     border: none;
     border-radius: 0;
-    margin: 0.25em 0 0;
+    margin: var(--space-2) 0 0; /* 16px from cards or images above; after a paragraph the margins collapse, so that gap stays the same */
 }
 /* A small outlined pill, so it reads as one button: an underline broke into three pieces (text, time, +) on phones. */
 .tech-details.read-more summary {
@@ -1213,7 +1214,7 @@ figure > .case-caption,
 .tech-details.read-more summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .tech-details.read-more summary::after { font-size: var(--text-lg); }
 .tech-details.read-more .read-more-time { font-weight: 400; color: var(--color-text-muted); }
-.tech-details.read-more[open] summary { font-size: 0; gap: 0.4rem; }
+.tech-details.read-more[open] summary { font-size: 0; gap: 0.4rem; margin-bottom: var(--space-2); }
 .tech-details.read-more[open] summary::before { content: 'Show less'; font-size: 0.875rem; }
 .tech-details.read-more[open] summary::after { font-size: 1.125rem; }
 .tech-details.read-more .tech-details-body {
