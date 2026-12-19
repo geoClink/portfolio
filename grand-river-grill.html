@@ -35,10 +35,10 @@
         .grg-wide { margin-top: 1.5em; }
         .grg-phones img, .grg-wide img { width: 100%; height: auto; display: block; border: 1px solid var(--color-border); border-radius: 8px; }
         /* Phone shots sit in the site's shared phone frame, like the other case studies; the shots are full screens, so no drawn island */
-        .grg-phones .phone-mockup { width: auto; margin: 0 6px; }
-        .grg-phones .phone-mockup::after { display: none; }
-        .grg-phones .phone-screen-static { overflow: hidden; }
-        .grg-phones .phone-screen-static img { border: none; border-radius: 0; }
+        .grg-phones .phone-mockup, .grg-pair .phone-mockup { width: auto; margin: 0 6px; }
+        .grg-phones .phone-mockup::after, .grg-pair .phone-mockup::after { display: none; }
+        .grg-phones .phone-screen-static, .grg-pair .phone-screen-static { overflow: hidden; }
+        .grg-phones .phone-screen-static img, .grg-pair .phone-screen-static img { border: none; border-radius: 0; }
         .grg-phones figcaption, .grg-wide figcaption { font-size: 0.8em; color: var(--color-text-muted); margin-top: 0.6em; text-align: center; line-height: 1.4; }
         .grg-sub { margin-top: 1.75em; font-size: 1em; }
         .grg-narrow { max-width: 360px; margin-left: auto; margin-right: auto; }
@@ -188,7 +188,7 @@
                     <figcaption>The self-order kiosk on an iPad at the counter</figcaption>
                 </figure>
                 <figure>
-                    <img src="assets/images/grand-river-grill/driver-on-the-way.webp" alt="The driver app on a delivery, with a map, the customer's address and a Delivered button" width="404" height="879" loading="lazy" decoding="async" />
+                    <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/grand-river-grill/driver-on-the-way.webp" alt="The driver app on a delivery, with a map, the customer's address and a Delivered button" width="404" height="879" loading="lazy" decoding="async" /></div></div>
                     <figcaption>The driver app on a delivery</figcaption>
                 </figure>
             </div>
