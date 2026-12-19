@@ -34,12 +34,17 @@
         .grg-phones figure, .grg-wide { margin: 0; }
         .grg-wide { margin-top: 1.5em; }
         .grg-phones img, .grg-wide img { width: 100%; height: auto; display: block; border: 1px solid var(--color-border); border-radius: 8px; }
+        /* Phone shots sit in the site's shared phone frame, like the other case studies; the shots are full screens, so no drawn island */
+        .grg-phones .phone-mockup { width: auto; margin: 0 6px; }
+        .grg-phones .phone-mockup::after { display: none; }
+        .grg-phones .phone-screen-static { overflow: hidden; }
+        .grg-phones .phone-screen-static img { border: none; border-radius: 0; }
         .grg-phones figcaption, .grg-wide figcaption { font-size: 0.8em; color: var(--color-text-muted); margin-top: 0.6em; text-align: center; line-height: 1.4; }
         .grg-sub { margin-top: 1.75em; font-size: 1em; }
         .grg-narrow { max-width: 360px; margin-left: auto; margin-right: auto; }
         .grg-sub:first-of-type { margin-top: 1em; }
         @media (max-width: 640px) {
-            .grg-phones { display: flex; gap: 1em; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.5em; scrollbar-width: none; }
+            .grg-phones { display: flex; gap: 1em; overflow-x: auto; scroll-snap-type: x mandatory; padding: var(--space-2) 0 var(--space-2); scrollbar-width: none; }
             .grg-phones::-webkit-scrollbar { display: none; }
             .grg-phones figure { flex: 0 0 72%; scroll-snap-align: center; }
         }
@@ -147,15 +152,15 @@
             </figure>
             <div class="grg-phones" tabindex="0" role="region" aria-label="Ordering on a phone">
                 <figure>
-                    <img src="assets/images/grand-river-grill/menu-phone.webp" alt="The menu on a phone" width="404" height="874" loading="lazy" decoding="async" />
+                    <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/grand-river-grill/menu-phone.webp" alt="The menu on a phone" width="404" height="874" loading="lazy" decoding="async" /></div></div>
                     <figcaption>1. The menu</figcaption>
                 </figure>
                 <figure>
-                    <img src="assets/images/grand-river-grill/dish-phone.webp" alt="A dish's page with its photo, required choices and an Add to cart button" width="404" height="879" loading="lazy" decoding="async" />
+                    <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/grand-river-grill/dish-phone.webp" alt="A dish's page with its photo, required choices and an Add to cart button" width="404" height="879" loading="lazy" decoding="async" /></div></div>
                     <figcaption>2. A dish and its choices</figcaption>
                 </figure>
                 <figure>
-                    <img src="assets/images/grand-river-grill/order-status-phone.webp" alt="The customer's order page showing the order's progress" width="404" height="879" loading="lazy" decoding="async" />
+                    <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/grand-river-grill/order-status-phone.webp" alt="The customer's order page showing the order's progress" width="404" height="879" loading="lazy" decoding="async" /></div></div>
                     <figcaption>3. The order, updating itself</figcaption>
                 </figure>
             </div>
