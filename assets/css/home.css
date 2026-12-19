@@ -1758,16 +1758,20 @@ body::before {
 /* Testimonials: the first quote leads, large; the rest sit beneath it in three columns,
    plain text with a hairline above each, all readable at once. No carousel, no italic. */
 .testimonials-slider { max-width: none; }
-.testimonials-container { display: block; min-height: 0 !important; overflow: visible; columns: 3 16rem; column-gap: var(--space-5); }
+.testimonials-container { display: block; min-height: 0 !important; overflow: visible; columns: 2 18rem; column-gap: var(--space-5); }
 .testimonial-slide,
 .testimonial-slide.active { display: block; opacity: 1; position: static; animation: none; break-inside: avoid; margin-bottom: var(--space-4); }
 .testimonial-card { padding: var(--space-2) 0 0; background: none; box-shadow: none; border: 0; border-top: 1px solid var(--color-border); border-radius: 0; overflow: visible; }
 .testimonial-quote { margin-bottom: var(--space-2); padding-left: 0; }
 .testimonial-quote::before { content: none; }
 .testimonial-text { font-style: normal; font-size: var(--text-base); padding-left: 0; }
-.testimonial-slide:first-child { column-span: all; margin-bottom: var(--space-6); }
-.testimonial-slide:first-child .testimonial-card { border-top: 0; padding: 0; }
-.testimonial-slide:first-child .testimonial-text { font-size: var(--text-2xl); line-height: 1.4; color: var(--color-heading); max-width: 40em; }
+.testimonials-container:not(.testimonials-more-list) > .testimonial-slide:first-child { column-span: all; margin-bottom: var(--space-6); }
+.testimonials-container:not(.testimonials-more-list) > .testimonial-slide:first-child .testimonial-card { border-top: 0; padding: 0; }
+.testimonials-container:not(.testimonials-more-list) > .testimonial-slide:first-child .testimonial-text { font-size: var(--text-2xl); line-height: 1.4; color: var(--color-heading); max-width: 40em; }
+
+.testimonials-more summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; color: var(--color-heading); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; list-style: none; }
+.testimonials-more summary::-webkit-details-marker { display: none; }
+.testimonials-more[open] summary { margin-bottom: var(--space-3); }
 
 /* What I offer teams: a plain list, one row per strength, the figure as a quiet label. */
 .strengths-grid { grid-template-columns: 1fr; gap: 0; }
