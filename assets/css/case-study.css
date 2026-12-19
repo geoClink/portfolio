@@ -1195,21 +1195,25 @@ figure > .case-caption,
     border-radius: 0;
     margin: 0.25em 0 0;
 }
+/* A small outlined pill, so it reads as one button: an underline broke into three pieces (text, time, +) on phones. */
 .tech-details.read-more summary {
     display: inline-flex;
+    align-items: center;
     justify-content: flex-start;
     gap: 0.45em;
-    padding: 0.35em 0;
+    min-height: 36px;
+    padding: 0 var(--space-2);
     color: var(--color-text);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-    text-decoration-color: var(--color-border);
+    text-decoration: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    transition: border-color 0.15s ease;
 }
-.tech-details.read-more summary:hover { text-decoration-color: currentColor; }
-.tech-details.read-more summary::after { font-size: var(--text-lg); text-decoration: none; }
+.tech-details.read-more summary:hover { border-color: currentColor; }
+.tech-details.read-more summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.tech-details.read-more summary::after { font-size: var(--text-lg); }
 .tech-details.read-more .read-more-time { font-weight: 400; color: var(--color-text-muted); }
-.tech-details.read-more[open] summary { border-bottom: none; }
-.tech-details.read-more[open] summary { font-size: 0; }
+.tech-details.read-more[open] summary { font-size: 0; gap: 0.4rem; }
 .tech-details.read-more[open] summary::before { content: 'Show less'; font-size: 0.875rem; }
 .tech-details.read-more[open] summary::after { font-size: 1.125rem; }
 .tech-details.read-more .tech-details-body {
