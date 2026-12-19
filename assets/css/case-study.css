@@ -109,6 +109,8 @@
 @container (max-width: 340px) { .case-links > .store-badges:has(> :nth-child(3)) { display: grid; grid-template-columns: max-content; } }
 :has(> .case-links.store-2x2) { container-type: inline-size; }
 @container (max-width: 590px) { .case-links.store-2x2 { display: grid; grid-template-columns: repeat(2, max-content); align-items: end; justify-content: start; } }
+/* When the row breaks, the web link gets its own line under the badges, so the badges line up as one block. */
+@container (max-width: 590px) { .case-links.store-2x2 > a.button { grid-column: 1 / -1; order: 1; align-self: start !important; justify-self: start; } }
 @container (max-width: 340px) { .case-links.store-2x2 { grid-template-columns: max-content; } }
 
 .case-links a.button .icon-svg {
