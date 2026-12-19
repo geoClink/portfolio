@@ -1802,3 +1802,6 @@ body::before {
     }
     .strength-card p { max-width: 40em; }
 }
+.testimonials-more .more-open,
+.testimonials-more[open] .more-closed { display: none; }
+.testimonials-more[open] .more-open { display: inline; }
