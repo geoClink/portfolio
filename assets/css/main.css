@@ -4026,6 +4026,28 @@ a:hover { text-decoration-color: currentColor; }
         0 8px 24px rgba(0,0,0,0.18);
 }
 
+/* iPad frame (landscape), in the same titanium and black as .phone-mockup.
+   Bezel and corners are percentages of the frame's width, so it keeps its shape at any size. */
+.tablet-mockup {
+    background: #111113;
+    border-radius: 3.2% / 4.6%;
+    display: flow-root;
+    position: relative;
+    box-shadow:
+        inset 0 0 0 1px rgba(255,255,255,0.1),
+        0 0 0 1.5px #5c5c61,
+        0 0 0 3.5px #111113,
+        0 0 0 5px #3e3e43,
+        0 8px 24px rgba(0,0,0,0.18);
+}
+.tablet-mockup > .tablet-screen { margin: 2.2%; border-radius: 1.4% / 2%; overflow: hidden; }
+.tablet-mockup > .tablet-screen img { display: block; width: 100%; height: auto; border: none; border-radius: 0; }
+/* Front camera, centred on the top bezel */
+.tablet-mockup::before {
+    content: ''; position: absolute; top: 0.75%; left: 50%; transform: translateX(-50%);
+    width: 0.6%; aspect-ratio: 1; border-radius: 50%; background: #2a2a2e;
+}
+
 /* The bezel: percentage margins on the phone's contents are measured from the phone's own width. */
 .phone-mockup > :not(.phone-btns-left) {
     margin-left: 1.4%;

@@ -95,6 +95,8 @@
 /* Text-link rows sit closer to the tagline above and the screenshot below: a 32px tap area (still above the 24px minimum),
    16px under the tagline, and no extra margin below because the page grid already adds 24px. */
 .case-links:not(:has(img)) { margin-bottom: 0; }
+/* Same inside the page header with store badges: the header grid's 24px gap is the space before the screenshot (48px margin + 24px gap left a 72px hole). */
+.case-head .case-links { margin-bottom: 0; }
 .case-links:not(:has(img)) a.button { min-height: 32px !important; }
 .case-head-text:has(> .case-links):not(:has(.case-links img)) .case-hero,
 .case-head-text:has(> .case-links):not(:has(.case-links img)) .case-tagline { margin-bottom: var(--space-2); }
@@ -125,8 +127,10 @@
     letter-spacing: 0;
     text-transform: none;
     color: var(--color-text-muted);
-    margin-bottom: -0.25em;
+    margin-bottom: calc(-1 * var(--space-2));
 }
+/* Social links under the label: text centred in the 44px tap area, so the label sits right above them (it was bottom-aligned, leaving a gap) */
+.case-links-label ~ a.button { align-items: center !important; }
 
 .case-links a.button:hover {
     background: transparent !important;
@@ -257,6 +261,7 @@
 
 .phone-showcase {
     display: flex;
+    flex-wrap: wrap; /* the "Open the mobile site" link (embed-facade.js) goes on its own line under the phone, not beside it */
     justify-content: center;
     margin-top: var(--space-3);
     margin-bottom: var(--space-3);
@@ -1155,6 +1160,7 @@ figure > .case-caption,
     display: block;
 }
 .phone-open {
+    flex-basis: 100%;
     position: relative;
     display: flex;
     justify-content: center;
