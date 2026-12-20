@@ -4520,7 +4520,7 @@ footer#footer a.footer-email::after, footer#footer a.footer-legal::after, .resum
 	margin: 0 auto;
 	display: flex;
 	align-items: center;
-	gap: var(--space-8);
+	gap: var(--space-6);
 	flex-wrap: wrap;
 }
 .vp-teaser-copy { flex: 1; min-width: var(--size-260px); }
@@ -4871,6 +4871,11 @@ body .sb-app-link {
     text-underline-offset: var(--space-0-3em);
 }
 body .sb-app-link:hover { text-decoration-color: var(--color-heading); }
+body .badge-item a {
+    border-bottom: 0;
+    text-decoration: underline var(--line-1px) currentColor;
+    text-underline-offset: var(--space-0-2em);
+}
 /* Links that sit inline in their line: an inline box is only as tall as the font, so they become
    inline-block (as tall as the line) for the padding above to reach 44px. */
 body .text-cta,
