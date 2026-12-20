@@ -18,10 +18,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&family=Newsreader:opsz,wght@6..72,500&family=Atkinson+Hyperlegible+Next:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&family=Newsreader:opsz,wght@6..72,500&family=Atkinson+Hyperlegible+Next:wght@400;500&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-19d" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-19i" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-19j" />
     <style>
         :root { --case-accent: #2B5E63; }
         .qc-figure { margin: 1.25em 0 0; }
@@ -35,10 +35,56 @@
         .qc-phones figure { margin: 0; flex: 0 0 240px; }
         .qc-phones .phone-mockup { width: 230px; margin: 0 auto; }
         .qc-phones .phone-mockup::after { display: none; }
+        @media (max-width: 736px) { .qc-phones { flex-wrap: nowrap; justify-content: safe center; gap: var(--space-2); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding: var(--space-2) 6px var(--space-3); margin-top: 0.5em; } .qc-phones::-webkit-scrollbar { display: none; } .qc-phones figure { flex: 0 0 68%; scroll-snap-align: center; } .qc-phones .phone-mockup { width: 100%; } } /* phones: sideways row like the rest of the site */
         .qc-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: 1em 1.2em; overflow-x: auto; line-height: 1.6; }
         .qc-figure + p, .qc-figure + pre, .qc-code + p { margin-top: 2em; }
         @media (max-width: 640px) { .qc-pair { grid-template-columns: 1fr; } .qc-figure + p, .qc-figure + pre, .qc-code + p { margin-top: 2.5em; } }
-    </style>
+    
+        /* Design system, built from Quiet Corner's tokens.css (the hex values are the tokens being shown) */
+        .qc-ds { --q-paper:#EFEDE6; --q-surface:#FFFFFF; --q-sunk:#ECEBE5; --q-line:#DCDDD6; --q-ink:#1C2423; --q-ink2:#4D5856; --q-ink3:#66706E; --q-accent:#2B5E63; --q-soft:#DFE9E6; --q-off:#D3D6CF; --q-busy:#8A5A1F; --q-danger:#A23B2E;
+                 --q-serif:"Newsreader",Georgia,serif; --q-sans:"Atkinson Hyperlegible Next",system-ui,sans-serif; }
+        .qc-ds-colors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5em; margin-top: 1.25em; padding: 1em; border-radius: var(--radius-lg); background: var(--q-paper); border: 1px solid var(--color-border); }
+        .qc-ds-colors span { display: block; font: 400 0.7rem/1.35 var(--q-sans); color: var(--q-ink2); }
+        .qc-ds-colors b { display: block; font-weight: 500; color: var(--q-ink); }
+        .qc-ds-colors i { display: block; height: 38px; border-radius: 6px; margin-bottom: 0.35em; box-shadow: inset 0 0 0 1px rgba(128,128,128,0.25); }
+        .qc-ds-type { margin-top: 0.75em; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--q-paper); overflow: hidden; }
+        .qc-ds-type div { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; padding: 0.75em 1em; border-top: 1px solid var(--q-line); }
+        .qc-ds-type div:first-child { border-top: 0; }
+        .qc-ds-type .sample { color: var(--q-ink); min-width: 0; }
+        .qc-ds-type .serif { font-family: var(--q-serif); font-weight: 500; }
+        .qc-ds-type .sans { font-family: var(--q-sans); }
+        .qc-ds-type small { flex-shrink: 0; font-size: var(--text-xs, 0.75rem); color: var(--q-ink2); font-family: ui-monospace, monospace; }
+        .qc-ds-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.75em; margin-top: 0.75em; }
+        .qc-ds-box { border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1em; background: var(--color-surface); }
+        .qc-ds-box b { display: block; color: var(--color-heading); font-size: var(--text-md); margin-bottom: 0.7em; }
+        .qc-ds-space, .qc-ds-radius { display: flex; align-items: flex-end; gap: 0.8em; flex-wrap: wrap; }
+        .qc-ds-space span, .qc-ds-radius span { display: flex; flex-direction: column; align-items: center; gap: 0.35em; font: 500 0.7em/1 ui-monospace, monospace; color: var(--color-text-muted); }
+        .qc-ds-space i { display: block; width: calc(var(--s) * 1px); height: calc(var(--s) * 1px); background: var(--q-accent); border-radius: 2px; }
+        .qc-ds-radius i { display: block; width: 44px; height: 44px; border: 2px solid var(--q-accent); border-radius: calc(var(--r) * 1px); }
+        .case-section p.qc-ds-note { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.5; margin: 0.6em 0 0; }
+        .qc-ds-comps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75em; margin-top: 0.75em; }
+        .qc-ds-comps figure { margin: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); display: flex; flex-direction: column; }
+        .qc-ds-comps .tile { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0.6em; padding: 1.2em 1em; min-height: 120px; background: var(--q-paper); font-family: var(--q-sans); color: var(--q-ink); }
+        .qc-ds-comps figcaption { padding: 0.6em 0.75em; font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted); }
+        .qc-ds-comps figcaption b { display: block; color: var(--color-heading); font-size: var(--text-body); }
+        .qc-meter { display: flex; align-items: flex-end; gap: 4px; }
+        .qc-meter i { display: block; width: 10px; border-radius: 2px; background: var(--q-off); }
+        .qc-meter i.on { background: var(--q-accent); }
+        .qc-meter-row { display: flex; align-items: center; gap: 0.6em; font-size: 0.9rem; }
+        .qc-pills { display: flex; flex-wrap: wrap; gap: 0.4em; }
+        .qc-pills span { display: inline-flex; align-items: center; min-height: 36px; padding: 0 0.8em; border-radius: 10px; border: 1px solid var(--q-line); background: var(--q-surface); font-size: 0.88rem; font-weight: 500; }
+        .qc-pills span.on { background: var(--q-soft); border-color: var(--q-accent); color: var(--q-accent); }
+        .qc-place { width: 100%; box-sizing: border-box; background: var(--q-surface); border: 1px solid var(--q-line); border-radius: 14px; padding: 0.85em 1em; }
+        .qc-place strong { display: block; font: 500 1.15rem/1.25 var(--q-serif); color: var(--q-accent); }
+        .qc-place span { display: block; font-size: 0.82rem; color: var(--q-ink2); margin-top: 0.2em; }
+        .qc-place .closed { color: var(--q-busy); font-weight: 500; }
+        .qc-place .closed::before { content: '● '; }
+        @media (max-width: 736px) {
+            .qc-ds-colors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .qc-ds-row, .qc-ds-comps { grid-template-columns: 1fr; }
+            .qc-ds-type div { flex-direction: column; align-items: flex-start; gap: 0.2em; }
+        }
+</style>
     <script type="application/ld+json">
     {
        "@context": "https://schema.org",
@@ -161,10 +207,76 @@
         <div class="case-section" id="design-system">
             <h3>Design system first</h3>
             <p>Before writing any app code I built a small design system: color, type, spacing, radius, motion and layout tokens, a Lucide icon set, and the parts the product needed, like the five-bar quiet meter, map pins, place cards, chips and buttons. Then I designed the screens on a canvas from those parts: the web home and place page, the phone screens, dark versions, the admin tools and every empty state.</p>
-            <figure class="qc-figure qc-sheet">
-                <img loading="lazy" src="assets/images/quiet-corner/tokens.webp" alt="Quiet Corner design tokens: color swatches, the Newsreader and Atkinson Hyperlegible type scale, the five-step quiet meter, open and closed colors, the spacing scale and buttons" width="1520" height="977" />
-                <figcaption>The token sheet, rendered from the same tokens.css file the live site uses.</figcaption>
-            </figure>
+            <div class="qc-ds">
+                <h4 class="cs-subhead">A calm palette</h4>
+                <div class="qc-ds-colors">
+                    <span><i style="background:var(--q-paper)"></i><b>Paper</b>#EFEDE6</span>
+                    <span><i style="background:var(--q-surface)"></i><b>Surface</b>#FFFFFF</span>
+                    <span><i style="background:var(--q-ink)"></i><b>Ink</b>#1C2423</span>
+                    <span><i style="background:var(--q-accent)"></i><b>Accent</b>#2B5E63</span>
+                    <span><i style="background:var(--q-soft)"></i><b>Accent soft</b>#DFE9E6</span>
+                    <span><i style="background:var(--q-busy)"></i><b>Busy / closed</b>#8A5A1F</span>
+                    <span><i style="background:var(--q-danger)"></i><b>Danger</b>#A23B2E</span>
+                    <span><i style="background:var(--q-off)"></i><b>Meter off</b>#D3D6CF</span>
+                </div>
+                <p class="qc-ds-note">One teal accent for "open" and the quiet meter, a warm brown for "closed" or busy, and red only for real problems.</p>
+
+                <h4 class="cs-subhead">Two typefaces</h4>
+                <div class="qc-ds-type">
+                    <div><span class="sample serif" style="font-size:clamp(32px,9vw,40px);line-height:1.1">Find a quiet corner</span><small>Newsreader · title 40/44</small></div>
+                    <div><span class="sample serif" style="font-size:28px;line-height:34px">Baldwin Public Library</span><small>Newsreader · title 28/34</small></div>
+                    <div><span class="sample sans" style="font-size:18px;line-height:28px">Libraries, gardens and trails where you can hear yourself think.</span><small>Atkinson · body 18/28</small></div>
+                    <div><span class="sample sans" style="font-size:14px;line-height:20px;font-weight:500">Library · Birmingham</span><small>Atkinson · label 14/20</small></div>
+                </div>
+                <p class="qc-ds-note">Newsreader, a serif, for place names and headlines; Atkinson Hyperlegible Next for everything you read or tap.</p>
+
+                <div class="qc-ds-row">
+                    <div class="qc-ds-box">
+                        <b>Spacing</b>
+                        <div class="qc-ds-space">
+                            <span><i style="--s:4"></i>4</span>
+                            <span><i style="--s:8"></i>8</span>
+                            <span><i style="--s:12"></i>12</span>
+                            <span><i style="--s:16"></i>16</span>
+                            <span><i style="--s:24"></i>24</span>
+                            <span><i style="--s:32"></i>32</span>
+                        </div>
+                    </div>
+                    <div class="qc-ds-box">
+                        <b>Corners</b>
+                        <div class="qc-ds-radius">
+                            <span><i style="--r:6"></i>6</span>
+                            <span><i style="--r:10"></i>10</span>
+                            <span><i style="--r:14"></i>14</span>
+                            <span><i style="--r:20"></i>20</span>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="cs-subhead">Components</h4>
+                <div class="qc-ds-comps">
+                    <figure>
+                        <div class="tile">
+                            <span class="qc-meter-row"><span class="qc-meter"><i class="on" style="height:6px"></i><i class="on" style="height:9px"></i><i class="on" style="height:12px"></i><i class="on" style="height:15px"></i><i class="on" style="height:18px"></i></span> Very quiet</span>
+                            <span class="qc-meter-row"><span class="qc-meter"><i class="on" style="height:6px"></i><i class="on" style="height:9px"></i><i class="on" style="height:12px"></i><i class="" style="height:15px"></i><i class="" style="height:18px"></i></span> Usually calm</span>
+                            <span class="qc-meter-row"><span class="qc-meter"><i class="on" style="height:6px"></i><i class="" style="height:9px"></i><i class="" style="height:12px"></i><i class="" style="height:15px"></i><i class="" style="height:18px"></i></span> Busy</span>
+                        </div>
+                        <figcaption><b>Quiet meter</b>Five bars, plus words, so it never relies on colour alone.</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="tile">
+                            <div class="qc-pills"><span>Near me</span><span class="on">Open now</span><span>Work-friendly</span></div>
+                        </div>
+                        <figcaption><b>Filter chips</b>44px tall, with the selected one in accent soft.</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="tile">
+                            <div class="qc-place"><strong>Baldwin Public Library</strong><span>Library · Birmingham</span><span class="closed">Closed · opens 9:30 am tomorrow</span></div>
+                        </div>
+                        <figcaption><b>Place card</b>Serif name, sans details, and the open or closed status in words.</figcaption>
+                    </figure>
+                </div>
+            </div>
             <details class="tech-details read-more">
                 <summary>Read more <span class="read-more-time">· 1 min</span></summary>
                 <div class="tech-details-body">

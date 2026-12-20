@@ -567,12 +567,19 @@ p.ipad-item-label {
 }
 
 @media (max-width: 600px) {
+    /* Phones: a sideways row (next phone peeks in), the same as every other multi-phone group on the site, instead of a stack. */
     .device-showcase-grid {
-        flex-direction: column;
-        align-items: center;
-        gap: var(--space-4);
+        justify-content: safe center;
+        gap: var(--space-2);
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        padding: var(--space-2) 6px var(--space-3);
     }
-    /* Live iframe phones at 240px stacked on mobile — same size as desktop */
+    .device-showcase-grid::-webkit-scrollbar { display: none; }
+    .device-showcase-grid > * { flex: 0 0 auto; scroll-snap-align: center; }
+    /* Live iframe phones at 240px on mobile — same size as desktop */
     .device-showcase-grid .phone-screen { height: 520px; border-radius: 30px; }
     .device-showcase-grid .phone-demo { transform: scale(0.595); }
 

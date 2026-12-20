@@ -18,10 +18,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&family=Atkinson+Hyperlegible+Next:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&family=Atkinson+Hyperlegible+Next:wght@400;500;600&display=swap" /></noscript>
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-19d" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-19i" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-19j" />
     <style>
         :root { --case-accent: #1f5c46; }
         .screenshot-scroll-track { display: flex; gap: 1.8em; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 1em 0.5em 1.5em; margin: 0 -0.5em 1.5em; scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
@@ -54,7 +54,53 @@
            inset them a little on the app's own background colour. */
         .phone-screen-static:has(> img), .phone-screen-static:has(> video) { background: #f3f4ef; padding: 3% 3% 0; }
         .sa-demo video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    </style>
+    
+        /* Design system, built from ShopAlong's tokens.json (the hex values are the tokens being shown) */
+        .sa-ds { --sa-paper:#F7F6F3; --sa-surface:#FFFFFF; --sa-sunk:#EEECE7; --sa-line:#DDD9D1; --sa-ink:#1D1C1A; --sa-ink2:#55514B; --sa-pine:#1F5F4A; --sa-pine-tint:#E4EEE8; --sa-brick:#A8501A; --sa-brick-text:#8A3F12; --sa-brick-tint:#F6E6DC; --sa-waiting:#8C877F; --sa-moving:#B87411;
+                 --sa-d-paper:#161514; --sa-d-surface:#201F1D; --sa-d-ink:#F2F0EC; --sa-d-pine:#7FC4A6; --sa-d-brick:#F0A27A; --sa-font:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,sans-serif; }
+        .sa-ds-grounds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75em; margin-top: 1.25em; }
+        .sa-ground { border-radius: var(--radius-lg); padding: 1.1em; border: 1px solid var(--color-border); font-family: var(--sa-font); }
+        .sa-ground.light { background: var(--sa-paper); color: var(--sa-ink); }
+        .sa-ground.dark { background: var(--sa-d-paper); color: var(--sa-d-ink); border-color: #3A3734; }
+        .sa-ground h5 { margin: 0 0 0.2em; font-size: var(--text-md); color: inherit; font-family: inherit; }
+        .case-section .sa-ground p { margin: 0 0 0.9em; font-size: var(--text-sm); line-height: 1.45; color: inherit; opacity: 0.8; }
+        .sa-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4em; }
+        .sa-chips span { display: block; font-size: 0.68rem; line-height: 1.3; color: inherit; }
+        .sa-chips i { display: block; height: 34px; border-radius: 8px; margin-bottom: 0.35em; box-shadow: inset 0 0 0 1px rgba(128,128,128,0.25); }
+        .sa-ds-type { margin-top: 0.75em; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--sa-paper); overflow: hidden; }
+        .sa-ds-type div { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; padding: 0.75em 1em; border-top: 1px solid var(--sa-line); }
+        .sa-ds-type div:first-child { border-top: 0; }
+        .sa-ds-type .sample { font-family: var(--sa-font); color: var(--sa-ink); min-width: 0; }
+        .sa-ds-type small { flex-shrink: 0; font-size: var(--text-xs, 0.75rem); color: var(--sa-ink2); font-family: ui-monospace, monospace; }
+        .sa-ds-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.75em; margin-top: 0.75em; }
+        .sa-ds-box { border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1em; background: var(--color-surface); }
+        .sa-ds-box b { display: block; color: var(--color-heading); font-size: var(--text-md); margin-bottom: 0.7em; }
+        .sa-ds-space, .sa-ds-radius { display: flex; align-items: flex-end; gap: 0.8em; flex-wrap: wrap; }
+        .sa-ds-space span, .sa-ds-radius span { display: flex; flex-direction: column; align-items: center; gap: 0.35em; font: 500 0.7em/1 ui-monospace, monospace; color: var(--color-text-muted); }
+        .sa-ds-space i { display: block; width: calc(var(--s) * 1px); height: calc(var(--s) * 1px); background: var(--sa-pine); border-radius: 2px; }
+        .sa-ds-radius i { display: block; width: 44px; height: 44px; border: 2px solid var(--sa-pine); border-radius: calc(var(--r) * 1px); }
+        .case-section p.sa-ds-note { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.5; margin: 0.6em 0 0; }
+        .sa-ds-comps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75em; margin-top: 0.75em; }
+        .sa-ds-comps figure { margin: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); display: flex; flex-direction: column; }
+        .sa-ds-comps .tile { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.6em; padding: 1.2em 1em; min-height: 120px; background: var(--sa-paper); font-family: var(--sa-font); }
+        .sa-ds-comps figcaption { padding: 0.6em 0.75em; font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted); }
+        .sa-ds-comps figcaption b { display: block; color: var(--color-heading); font-size: var(--text-body); }
+        .sa-btn { display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 12px; font: 600 0.95rem/1.2 var(--sa-font); border: 2px solid transparent; }
+        .sa-btn.primary { background: var(--sa-pine); color: #FFFFFF; }
+        .sa-btn.outline { border-color: var(--sa-ink); color: var(--sa-ink); background: var(--sa-surface); }
+        .sa-btn.problem { border-color: var(--sa-brick); color: var(--sa-brick-text); background: var(--sa-surface); }
+        .sa-status { display: flex; flex-wrap: wrap; gap: 0.45em; }
+        .sa-status span { display: inline-flex; align-items: center; gap: 0.4em; min-height: 32px; padding: 0 0.75em; border-radius: 8px; background: var(--sa-sunk); color: var(--sa-ink); font: 500 0.88rem/1 var(--sa-font); }
+        .sa-status span::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--dot); }
+        .sa-status span.problem { background: var(--sa-brick-tint); color: var(--sa-brick-text); }
+        .sa-card { background: var(--sa-surface); border: 1px solid var(--sa-line); border-radius: 16px; padding: 1em; color: var(--sa-ink); box-shadow: 0 1px 2px rgba(29,28,26,0.06); }
+        .sa-card strong { display: block; font-size: 1.35rem; line-height: 1.2; font-weight: 600; }
+        .sa-card span { display: block; font-size: 0.95rem; color: var(--sa-ink2); margin-top: 0.2em; }
+        @media (max-width: 736px) {
+            .sa-ds-grounds, .sa-ds-row, .sa-ds-comps { grid-template-columns: 1fr; }
+            .sa-ds-type div { flex-direction: column; align-items: flex-start; gap: 0.2em; }
+        }
+</style>
     <script type="application/ld+json">
     {
        "@context": "https://schema.org",
@@ -193,10 +239,96 @@
         <div class="case-section" id="design-system">
             <h3>Design system first</h3>
             <p>Before building screens I made a design system for ShopAlong: a warm, calm palette in light and dark, one very readable typeface (Atkinson Hyperlegible Next, at larger sizes than usual because many shoppers are older), a spacing and corner scale, 20 custom icons and a brand book that maps each color to a Material 3 role. The screens were designed from those parts before any Kotlin was written.</p>
-            <figure style="margin:1.25em 0 2.25em">
-                <img loading="lazy" src="assets/images/shopalong/tokens.webp" alt="ShopAlong design tokens: 16 colors shown in light and dark, the Atkinson Hyperlegible Next type scale, the spacing scale and corner sizes" width="1520" height="975" style="width:100%;height:auto;display:block;border:1px solid var(--color-border);border-radius:12px" />
-                <figcaption style="font-size:0.8em;color:var(--color-text-muted);margin-top:0.6em;text-align:center;font-style:normal">Rendered straight from the app's tokens.json file.</figcaption>
-            </figure>
+            <div class="sa-ds">
+                <h4 class="cs-subhead">Light and dark, one accent</h4>
+                <div class="sa-ds-grounds">
+                    <div class="sa-ground light">
+                        <h5>Light</h5>
+                        <p>A warm grey like a paper bag in shade, with near-black ink.</p>
+                        <div class="sa-chips">
+                            <span><i style="background:var(--sa-paper)"></i>Paper<br>#F7F6F3</span>
+                            <span><i style="background:var(--sa-ink)"></i>Ink<br>#1D1C1A</span>
+                            <span><i style="background:var(--sa-pine)"></i>Pine<br>#1F5F4A</span>
+                            <span><i style="background:var(--sa-brick)"></i>Brick<br>#A8501A</span>
+                        </div>
+                    </div>
+                    <div class="sa-ground dark">
+                        <h5>Dark</h5>
+                        <p>The same roles, re-tuned so every pair still passes contrast.</p>
+                        <div class="sa-chips">
+                            <span><i style="background:var(--sa-d-paper)"></i>Paper<br>#161514</span>
+                            <span><i style="background:var(--sa-d-ink)"></i>Ink<br>#F2F0EC</span>
+                            <span><i style="background:var(--sa-d-pine)"></i>Pine<br>#7FC4A6</span>
+                            <span><i style="background:var(--sa-d-brick)"></i>Brick<br>#F0A27A</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="sa-ds-note">Pine is the one accent, used once or twice a screen. Brick is only for problems: reporting or cancelling.</p>
+
+                <h4 class="cs-subhead">One typeface, set large</h4>
+                <div class="sa-ds-type">
+                    <div><span class="sample" style="font-size:34px;line-height:40px;font-weight:600">Thursday, 10 am</span><small>display 34/40</small></div>
+                    <div><span class="sample" style="font-size:26px;line-height:32px;font-weight:600">Your trips</span><small>title 26/32</small></div>
+                    <div><span class="sample" style="font-size:22px;line-height:28px;font-weight:500">Next week</span><small>heading 22/28</small></div>
+                    <div><span class="sample" style="font-size:20px;line-height:28px">Jordan will meet you at the front door.</span><small>body 20/28</small></div>
+                    <div><span class="sample" style="font-size:18px;line-height:24px;font-weight:500">Which store</span><small>label 18/24</small></div>
+                    <div><span class="sample" style="font-size:16px;line-height:22px">0.8 miles away</span><small>small 16/22</small></div>
+                </div>
+                <p class="sa-ds-note">Atkinson Hyperlegible Next, at its real sizes. Body text is 20px and nothing is smaller than 16px, because many shoppers are older.</p>
+
+                <div class="sa-ds-row">
+                    <div class="sa-ds-box">
+                        <b>Spacing</b>
+                        <div class="sa-ds-space">
+                            <span><i style="--s:4"></i>4</span>
+                            <span><i style="--s:8"></i>8</span>
+                            <span><i style="--s:12"></i>12</span>
+                            <span><i style="--s:16"></i>16</span>
+                            <span><i style="--s:24"></i>24</span>
+                            <span><i style="--s:32"></i>32</span>
+                        </div>
+                    </div>
+                    <div class="sa-ds-box">
+                        <b>Corners</b>
+                        <div class="sa-ds-radius">
+                            <span><i style="--r:8"></i>field 8</span>
+                            <span><i style="--r:12"></i>button 12</span>
+                            <span><i style="--r:16"></i>card 16</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="sa-ds-note">Anything you tap is at least 56px tall, above Android's 48dp minimum on purpose.</p>
+
+                <h4 class="cs-subhead">Components</h4>
+                <div class="sa-ds-comps">
+                    <figure>
+                        <div class="tile">
+                            <span class="sa-btn primary">We're done shopping</span>
+                            <span class="sa-btn outline">Call Jordan P.</span>
+                            <span class="sa-btn problem">Report a problem</span>
+                        </div>
+                        <figcaption><b>Buttons</b>One pine action per screen, outlines for the rest, brick only for problems.</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="tile">
+                            <div class="sa-status">
+                                <span style="--dot:var(--sa-waiting)">Requested</span>
+                                <span style="--dot:var(--sa-pine)">Confirmed</span>
+                                <span style="--dot:var(--sa-moving)">Shopping now</span>
+                                <span class="problem" style="--dot:var(--sa-brick)">Problem</span>
+                            </div>
+                        </div>
+                        <figcaption><b>Status chips</b>A coloured dot plus a word, so the status never relies on colour alone.</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="tile">
+                            <div class="sa-card"><strong>Thursday</strong><span>10 am to 11 am</span><span>Rivertown Market on East Jefferson</span></div>
+                        </div>
+                        <figcaption><b>Trip card</b>White on paper with a hairline border and a barely-there shadow.</figcaption>
+                    </figure>
+                </div>
+            </div>
+
             <details class="tech-details read-more">
                 <summary>Read more <span class="read-more-time">· 1 min</span></summary>
                 <div class="tech-details-body">
@@ -326,6 +458,7 @@
     document.querySelectorAll('.sa-demo').forEach((demo) => {
         const video = demo.querySelector('video');
         const chapters = Array.from(demo.querySelectorAll('.sa-demo-chapters button'));
+        let lastChapter = null;
         // Safari ignores a jump before the video has loaded its metadata, so wait for it.
         const seek = (t) => {
             const go = () => { video.currentTime = t; video.play().catch(() => {}); };
@@ -339,6 +472,12 @@
         video.addEventListener('timeupdate', () => {
             const current = chapters.filter((b) => Number(b.dataset.time) <= video.currentTime).pop();
             chapters.forEach((b) => b.setAttribute('aria-current', b === current ? 'true' : 'false'));
+            // On phones the chapters are a sideways row: slide it so the playing chapter stays in view.
+            if (current && current !== lastChapter) {
+                lastChapter = current;
+                const row = current.parentElement;
+                if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: row.scrollLeft + current.getBoundingClientRect().left - row.getBoundingClientRect().left - 8, behavior: 'smooth' });
+            }
         });
     });
     </script>

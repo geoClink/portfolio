@@ -492,6 +492,11 @@
         }
         .cs-group--lead .cs-group-label,
         .cs-group--lead .cs-cards { position: relative; }
+        /* Explicit layers: Safari could paint the band over the flagship card's background while it faded in */
+        .cs-group--lead { isolation: isolate; }
+        .cs-lead-bg { z-index: 0; }
+        .cs-group--lead .cs-group-label,
+        .cs-group--lead .cs-cards { z-index: 1; }
         .cs-group--lead .cs-group-label {
             color: var(--color-on-dark);
             border-bottom-color: rgba(255, 255, 255, 0.14);
@@ -771,7 +776,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="cs-card-shot cs-card-phones" aria-hidden="true"><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/squishy-butter/profile-view.webp" alt="" width="520" height="1128" loading="lazy" decoding="async" /></div></div><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/videos/squishy-butter/app-preview-iphone.jpg" alt="" width="444" height="962" loading="lazy" decoding="async" /></div></div><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/squishy-butter/squish-golden.webp" alt="" width="480" height="979" loading="lazy" decoding="async" /></div></div></div>
+                    <div class="cs-card-shot cs-card-phones" aria-hidden="true"><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/squishy-butter/app/reveal.webp" alt="" width="600" height="1223" loading="lazy" decoding="async" /></div></div><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/squishy-butter/app/squish-snack.webp" alt="" width="600" height="1223" loading="lazy" decoding="async" /></div></div><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/squishy-butter/app/collection-snacks.webp" alt="" width="600" height="1223" loading="lazy" decoding="async" /></div></div></div>
                 </div>
                 <div class="cs-card cs-card--stamped">
                     <img src="assets/images/stamped/stamped-city-passport-light.webp" alt="Stamped! A City Passport app icon" class="cs-card-icon" width="1200" height="1200" />
@@ -786,7 +791,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="cs-card-shot cs-card-phones" aria-hidden="true"><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/v218-06-then-now-map.webp" alt="" width="600" height="1303" loading="lazy" decoding="async" /></div></div><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/v218-05-then-viewer.webp" alt="" width="600" height="1303" loading="lazy" decoding="async" /></div></div><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/v218-07-time-walk.webp" alt="" width="600" height="1303" loading="lazy" decoding="async" /></div></div></div>
+                    <div class="cs-card-shot cs-card-phones" aria-hidden="true"><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/ba-218-passport.webp" alt="" width="600" height="1303" loading="lazy" decoding="async" /></div></div><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/city-3d.webp" alt="" width="600" height="1304" loading="lazy" decoding="async" /></div></div><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/city-trip.webp" alt="" width="600" height="1304" loading="lazy" decoding="async" /></div></div></div>
                 </div>
                 <div class="cs-card">
                     <img src="assets/images/mitten-made/icon.svg" alt="Mitten Made Software" class="cs-card-icon" style="border-radius:8px;" width="48" height="48" />
