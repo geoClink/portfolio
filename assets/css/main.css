@@ -4907,3 +4907,16 @@ body input[type="submit"] { min-height: var(--tap-min); }
     transition: opacity 0.2s ease;
 }
 .text-cta:hover { opacity: 0.65; }
+
+/* ===== Interaction states (tally-web docs/TOKENS_PASS_CHECKLIST.md section 7). Guarded by scripts/check-states.mjs. ===== */
+:root { --press-opacity: .7; --hover-opacity: .85; }
+/* Pressed: every control dims a touch. !important because many page styles pin opacity on hover. */
+:is(a, button, summary, input[type="submit"], input[type="button"], [role="button"]):not(:disabled):active { opacity: var(--press-opacity) !important; }
+#header .site-title a:hover, .u-zoom-in:hover, #gc-consent button:hover { opacity: var(--hover-opacity); }
+.testimonials-more summary:hover { text-decoration: underline; text-decoration-color: currentColor; }
+/* Page styles strip the outline on these; put the site's focus ring back. */
+.contact-form input[type="submit"]:focus-visible, .resume-accordion-header:focus-visible {
+	outline: var(--line-3px) solid var(--color-butter) !important;
+	outline-offset: var(--line-2px) !important;
+}
+form.contact-form input[type="submit"]:active { opacity: var(--press-opacity) !important; } /* beats the page's own hover opacity */

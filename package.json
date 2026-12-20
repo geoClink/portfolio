@@ -5,12 +5,13 @@
   "scripts": {
     "serve": "node scripts/serve.mjs 8765",
     "test": "npm run test:static && npm run test:e2e",
-    "test:static": "npm run test:versions && npm run test:tokens && npm run test:html && npm run test:links",
+    "test:static": "npm run test:versions && npm run test:tokens && npm run test:states && npm run test:html && npm run test:links",
     "test:versions": "node scripts/check-asset-versions.mjs",
     "test:html": "node scripts/check-html.mjs",
     "test:links": "node scripts/check-links.mjs",
     "test:e2e": "playwright test",
-    "test:tokens": "node scripts/check-tokens.mjs"
+    "test:tokens": "node scripts/check-tokens.mjs",
+    "test:states": "node scripts/check-states.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

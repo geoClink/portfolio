@@ -1607,11 +1607,18 @@ a { color: inherit; }
     padding-block: var(--tap-pad);
     margin-block: calc(-1 * var(--tap-pad));
 }
+
+/* Interaction states (tally-web docs/TOKENS_PASS_CHECKLIST.md section 7): hover, press, focus on every control. */
+:root { --press-opacity: .7; --hover-opacity: .85; }
+:is(a, button, summary, [role="button"]):not(:disabled):active { opacity: var(--press-opacity); }
+.brand:hover, .short-play:hover, #gc-consent button:hover { opacity: var(--hover-opacity); }
+.coming-note a:hover { text-decoration-thickness: var(--line-2px); }
+#gc-consent button:active { opacity: var(--press-opacity); }
     </style>
     <!-- /inline -->
     <!-- Styles for the "Try it" demo further down: loaded without holding up the first paint -->
-    <link rel="preload" href="assets/css/stamped-try.css?v=5" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="assets/css/stamped-try.css?v=5" /></noscript>
+    <link rel="preload" href="assets/css/stamped-try.css?v=7" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="assets/css/stamped-try.css?v=7" /></noscript>
     <script src="assets/js/consent.js?v=6" defer></script>
 </head>
 <body>

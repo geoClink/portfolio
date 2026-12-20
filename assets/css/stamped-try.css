@@ -371,3 +371,9 @@
 
 /* Touch target: city buttons are at least --tap-min tall */
 .try-cities button { min-height: var(--tap-min); }
+
+/* Interaction states (tally-web docs/TOKENS_PASS_CHECKLIST.md section 7) */
+:root { --try-hover-opacity: .85; }
+.try-stamp-btn:hover { opacity: var(--try-hover-opacity); }
+.try-actions a:hover { border-color: var(--color-ink); }
+.try-cities button:hover:not([aria-pressed="true"]) { border-color: var(--color-ink); }

@@ -1107,3 +1107,10 @@ dd > a {
 .card-link a,
 .crumbs a,
 dd > a { display: inline-block; }
+
+/* Interaction states (tally-web docs/TOKENS_PASS_CHECKLIST.md section 7): every control answers hover, press and focus. */
+:root { --press-opacity: .7; --hover-opacity: .85; }
+:is(a, button, summary, [role="button"]):not(:disabled):active { opacity: var(--press-opacity); }
+.brand:hover, .header-button:hover, .app-store-button:hover, .quiz-button:hover, #gc-consent button:hover { opacity: var(--hover-opacity); }
+.fact-grid .hotel-link:hover, .back-link:hover { text-decoration-thickness: var(--line-2px); }
+#gc-consent button:active { opacity: var(--press-opacity); }

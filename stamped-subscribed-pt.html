@@ -1560,6 +1560,13 @@ a { color: inherit; }
     padding-block: var(--tap-pad);
     margin-block: calc(-1 * var(--tap-pad));
 }
+
+/* Interaction states (tally-web docs/TOKENS_PASS_CHECKLIST.md section 7): hover, press, focus on every control. */
+:root { --press-opacity: .7; --hover-opacity: .85; }
+:is(a, button, summary, [role="button"]):not(:disabled):active { opacity: var(--press-opacity); }
+.brand:hover, .short-play:hover, #gc-consent button:hover { opacity: var(--hover-opacity); }
+.coming-note a:hover { text-decoration-thickness: var(--line-2px); }
+#gc-consent button:active { opacity: var(--press-opacity); }
     </style>
     <!-- /inline -->
 </head>
