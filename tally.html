@@ -57,6 +57,10 @@
         .tally-watch-frame { width: var(--size-170px); margin: 0 auto; padding: var(--space-12px); background: var(--gray-11-b); border-radius: var(--radius-44px); box-shadow: inset 0 0 0 var(--shadow-1-5px) var(--gray-23-b), 0 var(--shadow-18px) var(--shadow-40px) calc(-1 * var(--shadow-18px)) var(--gray-0-a45); position: relative; }
         .tally-watch-frame::after { content: ""; position: absolute; right: calc(-1 * var(--space-4px)); top: 30%; width: var(--size-5px); height: var(--size-34px); background: var(--gray-23-b); border-radius: 0 var(--radius-xs) var(--radius-xs) 0; }
         .tally-watch-frame img { display: block; width: 100%; height: auto; border-radius: var(--radius-34px); }
+        /* Wear OS: real round-screen captures in a drawn round case */
+        .wear-frame { width: var(--size-170px); margin: 0 auto; padding: var(--space-12px); background: var(--gray-11-b); border-radius: var(--radius-round); box-shadow: inset 0 0 0 var(--shadow-1-5px) var(--gray-23-b), 0 var(--shadow-18px) var(--shadow-40px) calc(-1 * var(--shadow-18px)) var(--gray-0-a45); position: relative; }
+        .wear-frame::after { content: ""; position: absolute; right: calc(-1 * var(--space-4px)); top: 42%; width: var(--size-5px); height: var(--size-34px); background: var(--gray-23-b); border-radius: 0 var(--radius-xs) var(--radius-xs) 0; }
+        .wear-frame img { display: block; width: 100%; height: auto; border-radius: var(--radius-round); }
         /* iPad pair: side by side, stacked on phones where two-up is too small to read */
         .tally-ipad-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-20px); margin-top: var(--text-xl); }
         @media (max-width: 600px) { .tally-ipad-grid { grid-template-columns: 1fr; gap: var(--space-24px); } }
@@ -195,7 +199,7 @@
         <div class="case-hero">
             <img src="assets/images/tallyios/appicon.webp" alt="Tally app icon" class="case-hero-icon" width="1024" height="1024" />
             <h1 class="case-title">Tally - Time Tracker</h1>
-            <p class="case-tagline">A time tracker for freelancers and small teams on seven platforms and one backend: native iPhone, iPad, Apple Watch, Mac and Vision Pro apps, a web app and an Android beta. It logs time back to tools like Jira and GitHub and turns hours into invoices. Designed, built and shipped solo.</p>
+            <p class="case-tagline">A time tracker for freelancers and small teams on seven platforms and one backend: native iPhone, iPad, Apple Watch, Mac and Vision Pro apps, a web app and an Android beta, with a Wear OS watch app in Google Play review. It logs time back to tools like Jira and GitHub and turns hours into invoices. Designed, built and shipped solo.</p>
         </div>
 
         <div class="case-links store-2x2">
@@ -221,7 +225,7 @@
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Platforms</div>
-                <div class="case-glance-value">iPhone · iPad · Watch · Mac · Vision Pro · Web · Android</div>
+                <div class="case-glance-value">iPhone · iPad · Watch · Mac · Vision Pro · Web · Android · Wear OS (in review)</div>
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Integrations</div>
@@ -229,7 +233,7 @@
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Status</div>
-                <div class="case-glance-value">Live on iPhone, iPad, Watch, Mac &amp; Vision Pro · Android in closed testing (Nov 2026)</div>
+                <div class="case-glance-value">Live on iPhone, iPad, Watch, Mac &amp; Vision Pro · Android in closed testing · Wear OS in Google Play review</div>
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Traction</div>
@@ -495,6 +499,29 @@
                 <div class="screenshot-scroll-item" style="width:var(--size-220px);">
                     <div class="tally-watch-frame"><img src="assets/images/tallyios/tally-watch-paused.webp" alt="Tally on Apple Watch: timer paused with resume and stop buttons" width="422" height="514" loading="lazy"></div>
                     <p>Pause &amp; resume</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="case-section">
+            <h3>New: Wear OS</h3>
+            <p>A native Wear OS app in Kotlin and Compose for Wear OS: pick a client, then start, pause, resume and stop the timer from your wrist. A Tile shows the running timer and a watch face complication keeps it one glance away. The watch and the Android phone app stay in sync, so a timer started on one shows on the other. It's in Google Play review now, so it can't be installed yet.</p>
+            <div class="screenshot-scroll-track">
+                <div class="screenshot-scroll-item" style="width:var(--size-220px);">
+                    <div class="wear-frame"><img src="assets/images/tallyios/wear-clients.webp" alt="Tally on Wear OS: Start a timer, with a list of clients: Blue Sky Studio, Acme Corp and River North Group" width="454" height="454" loading="lazy"></div>
+                    <p>Pick a client</p>
+                </div>
+                <div class="screenshot-scroll-item" style="width:var(--size-220px);">
+                    <div class="wear-frame"><img src="assets/images/tallyios/wear-running.webp" alt="Tally on Wear OS: Blue Sky Studio running at 1 hour 24 minutes, with pause and stop buttons" width="454" height="454" loading="lazy"></div>
+                    <p>Timer running</p>
+                </div>
+                <div class="screenshot-scroll-item" style="width:var(--size-220px);">
+                    <div class="wear-frame"><img src="assets/images/tallyios/wear-paused.webp" alt="Tally on Wear OS: the timer paused, with resume and stop buttons" width="454" height="454" loading="lazy"></div>
+                    <p>Pause &amp; resume</p>
+                </div>
+                <div class="screenshot-scroll-item" style="width:var(--size-220px);">
+                    <div class="wear-frame"><img src="assets/images/tallyios/wear-tile.webp" alt="The Tally Tile on Wear OS: Blue Sky Studio running at 1 hour 24 minutes, with an Open button" width="454" height="454" loading="lazy"></div>
+                    <p>Tile</p>
                 </div>
             </div>
         </div>

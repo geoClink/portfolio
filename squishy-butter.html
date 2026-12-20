@@ -27,6 +27,13 @@
     <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-20e" />
     <style>
         :root { --case-accent: #f0c14b; }
+        /* Wear OS: real round-screen captures in a drawn round case */
+        .wear-row { display: flex; gap: var(--text-xl); flex-wrap: wrap; justify-content: center; margin-top: var(--text-xl); }
+        .wear-row figure { margin: 0; width: min(var(--size-170px), calc((100% - var(--text-xl)) / 2)); text-align: center; }
+        .wear-row figcaption { margin-top: var(--space-12px); font-size: var(--text-0-78em); color: var(--color-text-muted); }
+        .wear-frame { padding: var(--space-12px); background: var(--gray-11-b); border-radius: var(--radius-round); box-shadow: inset 0 0 0 var(--shadow-1-5px) var(--gray-23-b), 0 var(--shadow-18px) var(--shadow-40px) calc(-1 * var(--shadow-18px)) var(--gray-0-a45); position: relative; }
+        .wear-frame::after { content: ""; position: absolute; right: calc(-1 * var(--space-4px)); top: 42%; width: var(--size-5px); height: var(--size-34px); background: var(--gray-23-b); border-radius: 0 var(--radius-xs) var(--radius-xs) 0; }
+        .wear-frame img { display: block; width: 100%; height: auto; border-radius: var(--radius-round); }
         .sb-live-bar { display: flex; align-items: center; gap: var(--space-0-5em); font-size: var(--text-0-78em); color: var(--color-text-muted); min-height: var(--size-1-2em); }
         .sb-live-dot { width: var(--size-7px); height: var(--size-7px); border-radius: 50%; background: var(--green-58); flex-shrink: 0; animation: sb-pulse 2s ease-in-out infinite; }
         @keyframes sb-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
@@ -297,7 +304,7 @@
             <a class="sb-app-link" href="https://www.facebook.com/squishybutterco" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
         </div>
 
-        <div class="case-meta">Three.js · GLSL · WebGL2 · Blender · Vite · Vitest · Capacitor · Supabase · Postgres · Web Audio · StoreKit · RevenueCat · Stripe · iOS · Android · macOS · watchOS · iMessage · 2026 · Live</div>
+        <div class="case-meta">Three.js · GLSL · WebGL2 · Blender · Vite · Vitest · Capacitor · Supabase · Postgres · Web Audio · StoreKit · RevenueCat · Stripe · Kotlin · Compose for Wear OS · iOS · Android · macOS · watchOS · Wear OS · iMessage · 2026 · Live</div>
         <div class="case-glance">
             <div class="case-glance-item">
                 <div class="case-glance-label">Role</div>
@@ -309,7 +316,7 @@
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Platforms</div>
-                <div class="case-glance-value">Web · iPhone · iPad · Android · Mac · Windows · Apple Watch · VR on Vision Pro, Quest and Android XR (WebXR)</div>
+                <div class="case-glance-value">Web · iPhone · iPad · Android · Mac · Windows · Apple Watch · Wear OS (in review) · VR on Vision Pro, Quest and Android XR (WebXR)</div>
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Languages</div>
@@ -336,7 +343,7 @@
                 <li><strong>4,700+ downloads, zero ad spend.</strong> 1,129 Android device acquisitions in the 28 days to Dec 5, and the first real in-app purchase on Nov 16. 4.7 stars on the App Store (10 ratings) and 4.5 on Google Play.</li>
                 <li><strong>More than 1,600 automated tests</strong> on pulls, payments, permissions and the game itself: 1,053 Vitest, 219 Deno function tests and 400+ database checks. They caught four real money bugs, each fixed and deployed the same day.</li>
                 <li><strong>The catalogue grew from 214 to 531 collectibles since late October</strong> without new engine code per item: snacks, objects and mechanical clickers are data plus a procedurally built Blender model.</li>
-                <li><strong>Seven languages</strong> for the 69% of players who don't use English. Shipped solo to web, iPhone, iPad, Android, Mac and Apple Watch, plus VR in the headset browser.</li>
+                <li><strong>Seven languages</strong> for the 69% of players who don't use English. Shipped solo to web, iPhone, iPad, Android, Mac and Apple Watch, plus VR in the headset browser. A Wear OS app is in Google Play review.</li>
                 <li><strong>Honest gap:</strong> about 4% of signed-in players come back the next day, and the first round of retention features hasn't moved it yet (3.8% before November 3, 4.2% since). Retention is the current focus, measured by cohort.</li>
             </ul>
         </div>
@@ -755,7 +762,7 @@ return Math.max(6, Math.min(cap, affordable));</div>
                     <ul>
                         <li><strong>Auth.</strong> Sign in with Apple, Google or an eight-digit email code, chosen over a magic link so you stay in the same app whichever email client opens. Profiles track coins, squishes and time squished, with 38 colours, 59 expressions and unlockable titles.</li>
                         <li><strong>Five languages.</strong> About 69% of players don't use English, so in October I translated everything into Indonesian, Spanish and Portuguese, including about 5,000 lines of skin lore per language, then added Vietnamese, Turkish and Japanese. A screen smoke test checks every screen in each language at phone and desktop size.</li>
-                        <li><strong>Beyond the phone.</strong> Three home-screen widget sizes plus Lock Screen widgets, an Apple Watch app that keeps your count on your wrist, 148 butters as iMessage stickers, and an App Clip that lets someone squish before installing.</li>
+                        <li><strong>Beyond the phone.</strong> Three home-screen widget sizes plus Lock Screen widgets, an Apple Watch app that keeps your count on your wrist (a Wear OS app is in Google Play review), 148 butters as iMessage stickers, and an App Clip that lets someone squish before installing.</li>
                         <li><strong>Reminders and privacy.</strong> Push reminders arrive in the player's own language. Email opt-in keeps a consent record, EU and UK visitors get a cookie choice, and the app ships an Apple privacy manifest.</li>
                         <li><strong>VR on Vision Pro, Quest and Android XR.</strong> Open squishybutter.app in the headset browser and pinch to squish across five themed rooms. Small items are fitted to a reachable size on entry and both hands resize them. A VR room with your collection shelf, cases, the daily spin and the leaderboard is built for the next release. It's WebXR, so there's no native port, and an automated test drives the flow in an emulated Quest headset.</li>
                         <li><strong>On every screen.</strong> One Capacitor and Three.js codebase for web, iPhone, iPad, Android, Mac and Apple Watch, with store screenshots in five languages rendered from the running app by a headless-browser pipeline.</li>
@@ -820,10 +827,20 @@ return Math.max(6, Math.min(cap, affordable));</div>
                     </div>
 
                     <h4>Beyond the Phone</h4>
-                    <p>The same account follows you off the main screen: home-screen and Lock Screen widgets show your squish stats, the Apple Watch app keeps your count on your wrist, and 148 butters ship as iMessage stickers bundled with the app.</p>
+                    <p>The same account follows you off the main screen: home-screen and Lock Screen widgets show your squish stats, the Apple Watch app keeps your count on your wrist (with a Wear OS app on the way), and 148 butters ship as iMessage stickers bundled with the app.</p>
                     <div style="display:flex;gap:var(--text-2xl);align-items:center;flex-wrap:wrap;margin-top:var(--text-xl);">
                         <img class="u-img-fluid" src="assets/images/squishy-butter/widget-background-and-widgets.webp" alt="All three Squishy Butter widgets - large, medium, and small" width="1538" height="759" loading="lazy" decoding="async" style="flex:1 1 var(--size-360px);min-width:0;border-radius:var(--radius-lg);">
                         <img src="assets/images/squishy-butter/squishy-watch.webp" alt="Squishy Butter Apple Watch app with the butter to tap and 12,847 squishes" width="275" height="450" loading="lazy" decoding="async" style="height:auto;flex:0 0 var(--size-140px);width:var(--size-140px);margin:0 auto;filter:drop-shadow(0 var(--radius-lg) var(--shadow-24px) var(--gray-0-a22));">
+                    </div>
+
+
+                    <h4>New: Squishy Butter on Wear OS</h4>
+                    <p>A native Wear OS app in Kotlin and Compose for Wear OS. Tap the butter or turn the crown to squish, with a buzz on every squish. The watch shows your squish total, Squisher Level, day streak and the countdown to your next case, and gives its own awards for squishes from the wrist. A Tile and a watch face complication keep the count one glance away. Squishes made on the watch reach the phone app and your account, and your own mascot comes back to the watch. It's in all seven languages. The watch app is in Google Play review, so it can't be installed yet.</p>
+                    <div class="wear-row">
+                        <figure><div class="wear-frame"><img src="assets/images/squishy-butter/wear/en-level.webp" alt="Squishy Butter on Wear OS: the mascot, 12,480 squishes, Level 12 and a 5-day streak" width="454" height="454" loading="lazy" decoding="async"></div><figcaption>Squish, level, streak</figcaption></figure>
+                        <figure><div class="wear-frame"><img src="assets/images/squishy-butter/wear/ja-case.webp" alt="Squishy Butter on Wear OS in Japanese: 12,480 squishes and the countdown to the next case" width="454" height="454" loading="lazy" decoding="async"></div><figcaption>Case countdown (Japanese)</figcaption></figure>
+                        <figure><div class="wear-frame"><img src="assets/images/squishy-butter/wear/en-award.webp" alt="A Wear OS award: Wrist Warm-Up, 100 squishes from your wrist" width="454" height="454" loading="lazy" decoding="async"></div><figcaption>Wrist awards</figcaption></figure>
+                        <figure><div class="wear-frame"><img src="assets/images/squishy-butter/wear/en-face.webp" alt="A Wear OS watch face with the Squishy Butter complication showing 12K squishes" width="454" height="454" loading="lazy" decoding="async"></div><figcaption>Watch face complication</figcaption></figure>
                     </div>
 
 
