@@ -23,111 +23,111 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&family=Fraunces:ital,wght@1,700&family=Space+Grotesk:wght@600&family=DM+Mono:wght@500&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&family=Fraunces:ital,wght@1,700&family=Space+Grotesk:wght@600&family=DM+Mono:wght@500&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20a" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-19j" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20b" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-20b" />
     <style>
         :root { --case-accent: #f0c14b; }
-        .sb-live-bar { display: flex; align-items: center; gap: 0.5em; font-size: 0.78em; color: var(--color-text-muted); min-height: 1.2em; }
-        .sb-live-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; flex-shrink: 0; animation: sb-pulse 2s ease-in-out infinite; }
+        .sb-live-bar { display: flex; align-items: center; gap: var(--space-0-5em); font-size: var(--text-0-78em); color: var(--color-text-muted); min-height: var(--size-1-2em); }
+        .sb-live-dot { width: var(--size-7px); height: var(--size-7px); border-radius: 50%; background: var(--green-58); flex-shrink: 0; animation: sb-pulse 2s ease-in-out infinite; }
         @keyframes sb-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
-        .sb-hook { font-size: 1.15em; line-height: 1.65; font-weight: 500; color: var(--color-heading); margin-bottom: 1em; }
+        .sb-hook { font-size: var(--text-1-15em); line-height: 1.65; font-weight: 500; color: var(--color-heading); margin-bottom: var(--text-body); }
         /* App store links - match the Try It link; margin-bottom keeps the
            .case-meta separator line from colliding with the button underlines */
         .sb-app-links { display: flex; gap: var(--space-2); flex-wrap: wrap; align-items: center; margin-top: var(--space-1); margin-bottom: var(--space-4); }
-        .sb-app-link { display: inline-flex; align-items: center; height: auto; line-height: normal; font-size: 0.85em; font-weight: 600; text-transform: none; letter-spacing: 0.02em; padding: 0; border-radius: 0; box-shadow: none; background: transparent; color: var(--color-text-muted) !important; border: none; border-bottom: 1px solid var(--color-border); cursor: pointer; font-family: inherit; white-space: nowrap; text-decoration: none; transition: color 0.2s ease, border-bottom-color 0.2s ease; }
+        .sb-app-link { display: inline-flex; align-items: center; height: auto; line-height: normal; font-size: var(--text-md); font-weight: 600; text-transform: none; letter-spacing: var(--track-0-02em); padding: 0; border-radius: 0; box-shadow: none; background: transparent; color: var(--color-text-muted) !important; border: none; border-bottom: var(--line-1px) solid var(--color-border); cursor: pointer; font-family: inherit; white-space: nowrap; text-decoration: none; transition: color 0.2s ease, border-bottom-color 0.2s ease; }
         .sb-app-link:hover { color: var(--color-heading) !important; background: transparent; box-shadow: none; border-bottom-color: var(--color-heading); }
         .sb-socials-group { display: contents; }
-        .sb-socials-label { display: block; width: 100%; font-size: 0.7em; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: -0.25em; }
+        .sb-socials-label { display: block; width: 100%; font-size: var(--text-xs); font-weight: 600; letter-spacing: var(--track-0-08em); text-transform: uppercase; color: var(--color-text-muted); margin-bottom: calc(-1 * var(--space-0-25em)); }
         /* Store badge buttons - strip global button chrome so only the badge shows */
         .sb-badge-btn { padding: 0; height: auto; line-height: 0; background: transparent; border: none; border-radius: 0; box-shadow: none; cursor: pointer; transition: opacity 0.2s ease; }
         .sb-badge-btn:hover { background: transparent; box-shadow: none; opacity: 0.8; }
         /* Coming Soon modal - portfolio style (white card, thin border, soft shadow) */
-        .sb-cs-overlay { position: fixed; inset: 0; z-index: 99999; background: rgba(17, 17, 17, 0.55); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 20px; }
-        .sb-cs-card { background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 10px; box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18); padding: 40px 44px 44px; width: 340px; max-width: 100%; position: relative; text-align: center; }
-        .sb-cs-close { position: absolute; top: 14px; right: 18px; height: auto; line-height: 1; padding: 0.25em; background: none; border: none; box-shadow: none; cursor: pointer; font-size: 15px; color: var(--color-text-muted) !important; }
+        .sb-cs-overlay { position: fixed; inset: 0; z-index: 99999; background: var(--gray-7-a55); backdrop-filter: blur(var(--radius-xs)); display: flex; align-items: center; justify-content: center; padding: var(--space-20px); }
+        .sb-cs-card { background: var(--color-bg); border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-10px); box-shadow: 0 var(--radius-xl) var(--shadow-48px) var(--gray-0-a18); padding: var(--space-40px) var(--space-44px) var(--space-44px); width: var(--size-340px); max-width: 100%; position: relative; text-align: center; }
+        .sb-cs-close { position: absolute; top: var(--space-14px); right: var(--space-18px); height: auto; line-height: 1; padding: var(--space-0-25em); background: none; border: none; box-shadow: none; cursor: pointer; font-size: var(--text-15px); color: var(--color-text-muted) !important; }
         .sb-cs-close:hover { color: var(--color-heading) !important; background: none; box-shadow: none; }
-        .sb-cs-eyebrow { font-size: 0.72em; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 10px; }
-        .sb-cs-title { font-size: 1.5em; font-weight: 700; color: var(--color-heading); margin-bottom: 10px; line-height: 1.2; }
-        .sb-cs-text { font-size: 0.85em; color: var(--color-text-muted); line-height: 1.6; margin: 0; }
-        .sb-code { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: 1em 1.15em; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; line-height: 1.6; margin: 1.2em 0 0.6em; white-space: pre; }
+        .sb-cs-eyebrow { font-size: var(--text-0-72em); letter-spacing: var(--track-0-14em); text-transform: uppercase; color: var(--color-text-muted); margin-bottom: var(--space-10px); }
+        .sb-cs-title { font-size: var(--text-2xl); font-weight: 700; color: var(--color-heading); margin-bottom: var(--space-10px); line-height: 1.2; }
+        .sb-cs-text { font-size: var(--text-md); color: var(--color-text-muted); line-height: 1.6; margin: 0; }
+        .sb-code { background: var(--color-surface); border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-md); padding: var(--text-body) var(--space-1-15em); overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--text-0-78rem); line-height: 1.6; margin: var(--space-1-2em) 0 var(--space-0-6em); white-space: pre; }
         .tech-details-body code { overflow-wrap: anywhere; }
-        .sb-code-note { font-size: 0.78rem; color: var(--color-text-muted); font-style: italic; margin: 0 0 0.5em; }
-        .sb-scroll-track { display: flex; gap: 1.25em; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 0.75em 0 1.5em; margin: 1.25em 0 0; scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
-        .sb-scroll-track::-webkit-scrollbar { height: 6px; }
-        .sb-scroll-track::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
-        .sb-scroll-item { flex: 0 0 auto; width: 340px; scroll-snap-align: start; margin: 0; }
-        .sb-scroll-item img, .sb-scroll-item video { display: block; width: 100%; height: 220px; object-fit: cover; border-radius: 8px; border: 1px solid var(--color-border); }
-        .sb-scroll-item figcaption { font-size: 0.75em; color: var(--color-text-muted); margin: 0.5em 0 0; font-style: italic; line-height: 1.4; }
-        .sb-scroll-item--phone { width: 200px; }
-        .sb-scroll-item--phone img { height: auto; border-radius: 16px; border: none; box-shadow: 0 8px 28px rgba(0,0,0,0.18); }
-        .sb-pull-up { margin-top: -160px; }
+        .sb-code-note { font-size: var(--text-0-78rem); color: var(--color-text-muted); font-style: italic; margin: 0 0 var(--space-0-5em); }
+        .sb-scroll-track { display: flex; gap: var(--text-xl); overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: var(--text-sm) 0 var(--text-2xl); margin: var(--text-xl) 0 0; scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
+        .sb-scroll-track::-webkit-scrollbar { height: var(--radius-sm); }
+        .sb-scroll-track::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: var(--radius-3px); }
+        .sb-scroll-item { flex: 0 0 auto; width: var(--size-340px); scroll-snap-align: start; margin: 0; }
+        .sb-scroll-item img, .sb-scroll-item video { display: block; width: 100%; height: var(--size-220px); object-fit: cover; border-radius: var(--radius-md); border: var(--line-1px) solid var(--color-border); }
+        .sb-scroll-item figcaption { font-size: var(--text-sm); color: var(--color-text-muted); margin: var(--space-0-5em) 0 0; font-style: italic; line-height: 1.4; }
+        .sb-scroll-item--phone { width: var(--size-200px); }
+        .sb-scroll-item--phone img { height: auto; border-radius: var(--radius-xl); border: none; box-shadow: 0 var(--radius-md) var(--shadow-28px) var(--gray-0-a18); }
+        .sb-pull-up { margin-top: calc(-1 * var(--space-160px)); }
         @media (max-width: 680px) { .sb-pull-up { margin-top: 0; } }
         .phone-mockup.no-island::after { display: none; }
         .phone-screen-static img { height: auto; }
-        .sb-preview { display: flex; justify-content: center; margin: 1.25em 0 0; padding: 1.5em; border-radius: 20px; border: 1px solid var(--color-border);
-            background: radial-gradient(70% 70% at 50% 30%, rgba(240, 193, 75, 0.18), transparent 70%), var(--color-surface); }
-        .sb-phone { width: 280px; max-width: 100%; }
+        .sb-preview { display: flex; justify-content: center; margin: var(--text-xl) 0 0; padding: var(--text-2xl); border-radius: var(--radius-20px); border: var(--line-1px) solid var(--color-border);
+            background: radial-gradient(70% 70% at 50% 30%, var(--amber-62-a18), transparent 70%), var(--color-surface); }
+        .sb-phone { width: var(--size-280px); max-width: 100%; }
         .sb-phone::after { display: none; } /* the clip fills the screen edge to edge, so a drawn island would sit on its top bar */
-        .sb-phone .phone-screen-static { overflow: hidden; background: #1A1008; }
+        .sb-phone .phone-screen-static { overflow: hidden; background: var(--orange-7-b); }
         .sb-preview .sb-phone video { max-width: none; border-radius: 0; box-shadow: none; }
-        .sb-preview video { width: 100%; max-width: 300px; height: auto; aspect-ratio: 444 / 962; display: block; border-radius: 18px; background: #1A1008; box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.45); }
-        .sb-vr { padding: 4rem 2.5rem; border-radius: 16px; }
-        @media (max-width: 680px) { .sb-vr { padding: 2.5rem 1rem; margin: 0 -24px; border-radius: 0; } }
-        .sb-vr-rooms { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 2rem; }
+        .sb-preview video { width: 100%; max-width: var(--size-300px); height: auto; aspect-ratio: 444 / 962; display: block; border-radius: var(--radius-18px); background: var(--orange-7-b); box-shadow: 0 var(--shadow-24px) var(--shadow-48px) calc(-1 * var(--shadow-24px)) var(--gray-0-a45); }
+        .sb-vr { padding: var(--space-8) var(--space-5); border-radius: var(--radius-xl); }
+        @media (max-width: 680px) { .sb-vr { padding: var(--space-5) var(--space-2); margin: 0 calc(-1 * var(--space-24px)); border-radius: 0; } }
+        .sb-vr-rooms { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-14px); margin-top: var(--space-4); }
         .sb-vr-rooms figure:first-child { grid-column: 1 / -1; }
         @media (max-width: 680px) { .sb-vr-rooms { grid-template-columns: 1fr; } }
         .sb-vr-rooms figure { margin: 0; }
-        .sb-vr-rooms img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: 12px; border: 1px solid rgba(255,255,255,0.15); }
-        .sb-vr-rooms figcaption { font-size: 0.8rem; color: rgba(255,255,255,0.75); margin-top: 0.5em; letter-spacing: 0.04em; }
-        .sb-subhead { font-size: 0.95rem; font-weight: 600; color: var(--color-heading); margin: 2em 0 0; }
-        .sb-mac-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 1.25em; }
-        .sb-mac-grid img { flex: 1 1 300px; min-width: 0; width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid var(--color-border); }
-        .sb-auth-split { display: flex; gap: 2.5em; align-items: flex-start; margin-top: 0.75em; }
+        .sb-vr-rooms img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; border-radius: var(--radius-lg); border: var(--line-1px) solid var(--gray-100-a15); }
+        .sb-vr-rooms figcaption { font-size: var(--text-0-8rem); color: var(--gray-100-a75); margin-top: var(--space-0-5em); letter-spacing: var(--track-0-04em); }
+        .sb-subhead { font-size: var(--text-0-95rem); font-weight: 600; color: var(--color-heading); margin: var(--space-2em) 0 0; }
+        .sb-mac-grid { display: flex; flex-wrap: wrap; gap: var(--radius-lg); margin-top: var(--text-xl); }
+        .sb-mac-grid img { flex: 1 1 var(--size-300px); min-width: 0; width: 100%; height: auto; display: block; border-radius: var(--radius-lg); border: var(--line-1px) solid var(--color-border); }
+        .sb-auth-split { display: flex; gap: var(--space-2-5em); align-items: flex-start; margin-top: var(--text-sm); }
         .sb-auth-split-text { flex: 1; min-width: 0; }
         .sb-auth-split-phone { flex-shrink: 0; }
         @media (max-width: 680px) { .sb-auth-split { flex-direction: column; align-items: center; } }
-        @keyframes sb-float { 0%, 100% { transform: rotate(4deg) translateY(0); } 50% { transform: rotate(4deg) translateY(-10px); } }
+        @keyframes sb-float { 0%, 100% { transform: rotate(4deg) translateY(0); } 50% { transform: rotate(4deg) translateY(calc(-1 * var(--nudge-10px))); } }
         .sb-phone-float { animation: sb-float 3.5s ease-in-out infinite; }
 
-        .sb-fade { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+        .sb-fade { opacity: 0; transform: translateY(var(--nudge-18px)); transition: opacity 0.55s ease, transform 0.55s ease; }
         .sb-fade.visible { opacity: 1; transform: translateY(0); }
 
         /* ── Skin marquee ── */
-        .sb-marquee-wrap { overflow: hidden; margin: 1.5em 0 0; -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); }
+        .sb-marquee-wrap { overflow: hidden; margin: var(--text-2xl) 0 0; -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent); }
         .sb-marquee-track { display: flex; white-space: nowrap; width: max-content; }
         .sb-marquee-track--ltr { animation: sb-ltr 55s linear infinite; }
-        .sb-marquee-track--rtl { animation: sb-rtl 60s linear infinite; margin-top: 0.45em; }
+        .sb-marquee-track--rtl { animation: sb-rtl 60s linear infinite; margin-top: var(--space-0-45em); }
         @keyframes sb-ltr { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
         @keyframes sb-rtl { 0% { transform: translateX(-50%); } 100% { transform: translateX(0); } }
         @keyframes skin-pan { 0% { object-position: center top; } 100% { object-position: center bottom; } }
-        .skin-pan-wrap { width: 100%; height: 300px; overflow: hidden; border-radius: 12px; margin-bottom: 1.75em; }
+        .skin-pan-wrap { width: 100%; height: var(--size-300px); overflow: hidden; border-radius: var(--radius-lg); margin-bottom: var(--space-1-75em); }
         .skin-pan-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; animation: skin-pan 12s ease-in-out infinite alternate; }
         .skin-pan-wrap:hover img { animation-play-state: paused; }
-        .sb-chip { display: inline-block; padding: 0.2em 0.65em; margin: 0 0.15em; border-radius: 4px; font-size: 0.7em; font-weight: 600; letter-spacing: 0.03em; flex-shrink: 0; }
-        .sb-chip--common   { background: rgba(240,193,75,0.07);  color: var(--color-text-muted); }
-        .sb-chip--rare     { background: rgba(240,193,75,0.14);  color: rgba(240,193,75,0.75); }
-        .sb-chip--epic     { background: rgba(240,193,75,0.22);  color: #d4a829; }
-        .sb-chip--legendary{ background: rgba(240,193,75,0.32);  color: #f0c14b; }
+        .sb-chip { display: inline-block; padding: var(--space-0-2em) var(--text-2xs); margin: 0 var(--space-0-15em); border-radius: var(--radius-xs); font-size: var(--text-xs); font-weight: 600; letter-spacing: var(--track-0-03em); flex-shrink: 0; }
+        .sb-chip--common   { background: var(--amber-62-a7);  color: var(--color-text-muted); }
+        .sb-chip--rare     { background: var(--amber-62-a14);  color: var(--amber-62-a75); }
+        .sb-chip--epic     { background: var(--amber-62-a22);  color: var(--amber-50); }
+        .sb-chip--legendary{ background: var(--amber-62-a32);  color: var(--amber-62); }
 
         /* ── Rarity odds bar ── */
-        .sb-odds { margin: 1.75em 0 0.25em; }
-        .sb-odds-row { margin-bottom: 1em; }
-        .sb-odds-label-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.35em; }
-        .sb-odds-name { font-size: 0.7em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-        .sb-odds-name--common   { color: #3A7840; }
-        .sb-odds-name--uncommon { color: #2E7D6B; }
-        .sb-odds-name--rare     { color: #2A5CB8; }
-        .sb-odds-name--epic     { color: #7A36C0; }
-        .sb-odds-name--legendary{ color: #B87600; }
-        .sb-odds-pct { font-size: 0.72em; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
-        .sb-odds-track { height: 5px; background: rgba(128,128,128,0.12); border-radius: 3px; overflow: hidden; }
-        .sb-odds-bar { height: 100%; border-radius: 3px; width: 0; transition: width 1.3s cubic-bezier(0.22, 1, 0.36, 1); }
-        .sb-odds-bar--common   { background: #3A7840; }
-        .sb-odds-bar--uncommon { background: #2E7D6B; transition-delay: 0.06s; }
-        .sb-odds-bar--rare     { background: #2A5CB8; transition-delay: 0.12s; }
-        .sb-odds-bar--epic     { background: #7A36C0; transition-delay: 0.24s; }
-        .sb-odds-bar--legendary{ background: #B87600; transition-delay: 0.36s; }
-        .sb-odds-event { font-size: 0.7em; color: #B87600; letter-spacing: 0.02em; font-style: italic; opacity: 0.8; }
+        .sb-odds { margin: var(--space-1-75em) 0 var(--space-0-25em); }
+        .sb-odds-row { margin-bottom: var(--text-body); }
+        .sb-odds-label-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--space-0-35em); }
+        .sb-odds-name { font-size: var(--text-xs); font-weight: 700; letter-spacing: var(--track-0-08em); text-transform: uppercase; }
+        .sb-odds-name--common   { color: var(--green-35); }
+        .sb-odds-name--uncommon { color: var(--teal-34); }
+        .sb-odds-name--rare     { color: var(--blue-44); }
+        .sb-odds-name--epic     { color: var(--purple-48); }
+        .sb-odds-name--legendary{ color: var(--orange-36); }
+        .sb-odds-pct { font-size: var(--text-0-72em); color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+        .sb-odds-track { height: var(--size-5px); background: var(--gray-50-a12); border-radius: var(--radius-3px); overflow: hidden; }
+        .sb-odds-bar { height: 100%; border-radius: var(--radius-3px); width: 0; transition: width 1.3s cubic-bezier(0.22, 1, 0.36, 1); }
+        .sb-odds-bar--common   { background: var(--green-35); }
+        .sb-odds-bar--uncommon { background: var(--teal-34); transition-delay: 0.06s; }
+        .sb-odds-bar--rare     { background: var(--blue-44); transition-delay: 0.12s; }
+        .sb-odds-bar--epic     { background: var(--purple-48); transition-delay: 0.24s; }
+        .sb-odds-bar--legendary{ background: var(--orange-36); transition-delay: 0.36s; }
+        .sb-odds-event { font-size: var(--text-xs); color: var(--orange-36); letter-spacing: var(--track-0-02em); font-style: italic; opacity: 0.8; }
         .sb-odds.sb-odds--animate .sb-odds-bar--common   { width: 54.3%; }
         .sb-odds.sb-odds--animate .sb-odds-bar--uncommon { width: 6.3%;  }
         .sb-odds.sb-odds--animate .sb-odds-bar--rare     { width: 32.5%; }
@@ -135,76 +135,76 @@
         .sb-odds.sb-odds--animate .sb-odds-bar--legendary{ width: 1.1%;  }
 
         /* Results box under the hero */
-        .sb-results { border: 1px solid var(--color-border); border-radius: 10px; padding: 1.1em 1.4em; margin: var(--space-4) 0 var(--space-2); background: var(--color-surface); }
-        .sb-results-label { font-size: 0.7em; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-text-muted); margin-bottom: 0.5em; }
-        .sb-results ul { margin: 0; padding-left: 1.1em; }
-        .sb-results li { margin: 0.35em 0; line-height: 1.55; }
+        .sb-results { border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-10px); padding: var(--text-lg) var(--space-1-4em); margin: var(--space-4) 0 var(--space-2); background: var(--color-surface); }
+        .sb-results-label { font-size: var(--text-xs); font-weight: 700; letter-spacing: var(--track-0-12em); text-transform: uppercase; color: var(--color-text-muted); margin-bottom: var(--space-0-5em); }
+        .sb-results ul { margin: 0; padding-left: var(--text-lg); }
+        .sb-results li { margin: var(--space-0-35em) 0; line-height: 1.55; }
         /* Stat cards */
-        .sb-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 1em 0 1.5em; }
+        .sb-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-10px); margin: var(--text-body) 0 var(--text-2xl); }
         @media (max-width: 860px) { .sb-stats { grid-template-columns: 1fr 1fr; } }
-        .sb-stat { display: flex; flex-direction: column; gap: 0.35em; padding: 1em; border: 1px solid var(--color-border); border-radius: 10px; min-width: 0; }
-        .sb-stat-num { font-size: 1.45em; font-weight: 700; color: var(--color-heading); letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
-        .sb-stat-label { font-size: 0.78em; color: var(--color-text-muted); line-height: 1.45; }
+        .sb-stat { display: flex; flex-direction: column; gap: var(--space-0-35em); padding: var(--text-body); border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-10px); min-width: 0; }
+        .sb-stat-num { font-size: var(--text-1-45em); font-weight: 700; color: var(--color-heading); letter-spacing: calc(-1 * var(--track-0-02em)); line-height: 1.1; font-variant-numeric: tabular-nums; }
+        .sb-stat-label { font-size: var(--text-0-78em); color: var(--color-text-muted); line-height: 1.45; }
         /* Device tabs */
-        .sb-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 1.25em 0 0; }
-        @media (max-width: 736px) { .sb-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; } .sb-tabs::-webkit-scrollbar { display: none; } .sb-tabs [role="tab"] { flex-shrink: 0; } } /* phones: one sideways row of device tabs */
-        .sb-tabs [role="tab"] { height: auto; line-height: 1.2; padding: 0.55em 1em; font-size: 0.82em; font-weight: 600; letter-spacing: 0.02em; text-transform: none; border-radius: 99px; border: 1px solid var(--color-border); background: transparent; box-shadow: none; color: var(--color-text-muted) !important; cursor: pointer; }
+        .sb-tabs { display: flex; flex-wrap: wrap; gap: var(--radius-sm); margin: var(--text-xl) 0 0; }
+        @media (max-width: 736px) { .sb-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: var(--space-2px); } .sb-tabs::-webkit-scrollbar { display: none; } .sb-tabs [role="tab"] { flex-shrink: 0; } } /* phones: one sideways row of device tabs */
+        .sb-tabs [role="tab"] { height: auto; line-height: 1.2; padding: var(--space-0-55em) var(--text-body); font-size: var(--text-0-82em); font-weight: 600; letter-spacing: var(--track-0-02em); text-transform: none; border-radius: var(--radius-99px); border: var(--line-1px) solid var(--color-border); background: transparent; box-shadow: none; color: var(--color-text-muted) !important; cursor: pointer; }
         .sb-tabs [role="tab"]:not([aria-selected="true"]):hover { color: var(--color-heading) !important; border-color: var(--color-heading); background: transparent; box-shadow: none; }
         .sb-tabs [role="tab"][aria-selected="true"] { background: var(--color-heading); border-color: var(--color-heading); color: var(--color-bg) !important; }
-        .sb-tabpanel > p:first-child { margin-top: 1em; }
-        #main [id] { scroll-margin-top: 90px; }
+        .sb-tabpanel > p:first-child { margin-top: var(--text-body); }
+        #main [id] { scroll-margin-top: var(--space-90px); }
         /* Closing call to action */
-        .sb-hire { border-top: 1px solid var(--color-border); padding-top: 2em; }
-        .sb-hire-links { display: flex; gap: 1em; align-items: center; flex-wrap: wrap; }
+        .sb-hire { border-top: var(--line-1px) solid var(--color-border); padding-top: var(--space-2em); }
+        .sb-hire-links { display: flex; gap: var(--text-body); align-items: center; flex-wrap: wrap; }
         /* Design system, built from the app's own tokens (squishy-butter src/css/style.css) */
-        .sb-ds-grounds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75em; margin-top: 1.25em; }
-        .sb-ground { border-radius: var(--radius-lg); padding: 1.1em; border: 1px solid var(--color-border); }
-        .sb-ground.paper { background: #FBF6EE; color: #1C1007; }
-        .sb-ground.dark { background: #1A1008; color: #F5F0E8; border-color: #2E2720; }
-        .sb-ground h5 { margin: 0 0 0.2em; font-size: var(--text-md); color: inherit; }
-        .sb-ground p { margin: 0 0 0.9em; font-size: var(--text-sm); line-height: 1.45; color: inherit; opacity: 0.8; }
+        .sb-ds-grounds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--text-sm); margin-top: var(--text-xl); }
+        .sb-ground { border-radius: var(--radius-lg); padding: var(--text-lg); border: var(--line-1px) solid var(--color-border); }
+        .sb-ground.paper { background: var(--orange-96-b); color: var(--orange-7); }
+        .sb-ground.dark { background: var(--orange-7-b); color: var(--orange-94-b); border-color: var(--orange-15); }
+        .sb-ground h5 { margin: 0 0 var(--space-0-2em); font-size: var(--text-md); color: inherit; }
+        .sb-ground p { margin: 0 0 var(--space-0-9em); font-size: var(--text-sm); line-height: 1.45; color: inherit; opacity: 0.8; }
         .sb-ground h5, .sb-ground .sb-chips span { color: inherit; }
-        .sb-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.4em; }
-        .sb-chips span { display: block; font: 500 0.66rem/1.3 "DM Mono", ui-monospace, monospace; }
-        .sb-chips i { display: block; height: 34px; border-radius: var(--radius-sm); margin-bottom: 0.35em; box-shadow: inset 0 0 0 1px rgba(128,128,128,0.25); }
-        .sb-ds-type { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75em; margin-top: 0.75em; }
-        .sb-ds-type div, .sb-ds-box { border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1em; background: var(--color-surface); }
-        .sb-ds-type .sample { display: block; color: var(--color-heading); margin-bottom: 0.35em; line-height: 1.15; }
+        .sb-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-0-4em); }
+        .sb-chips span { display: block; font: 500 var(--text-0-66rem)/1.3 "DM Mono", ui-monospace, monospace; }
+        .sb-chips i { display: block; height: var(--size-34px); border-radius: var(--radius-sm); margin-bottom: var(--space-0-35em); box-shadow: inset 0 0 0 var(--shadow-1px) var(--gray-50-a25); }
+        .sb-ds-type { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--text-sm); margin-top: var(--text-sm); }
+        .sb-ds-type div, .sb-ds-box { border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-lg); padding: var(--text-body); background: var(--color-surface); }
+        .sb-ds-type .sample { display: block; color: var(--color-heading); margin-bottom: var(--space-0-35em); line-height: 1.15; }
         .sb-ds-type .fraunces { font-family: "Fraunces", Georgia, serif; font-style: italic; font-weight: 700; font-size: var(--text-2xl); }
         .sb-ds-type .grotesk { font-family: "Space Grotesk", system-ui, sans-serif; font-weight: 600; font-size: var(--text-xl); }
         .sb-ds-type .inter { font-family: "Inter", system-ui, sans-serif; font-size: var(--text-lg); }
-        .sb-ds-type .mono { font-family: "DM Mono", ui-monospace, monospace; font-weight: 500; font-size: var(--text-md); letter-spacing: 0.08em; }
+        .sb-ds-type .mono { font-family: "DM Mono", ui-monospace, monospace; font-weight: 500; font-size: var(--text-md); letter-spacing: var(--track-0-08em); }
         .sb-ds-type small, .sb-ds-box small { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.45; display: block; }
-        .sb-ds-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.75em; margin-top: 0.75em; }
-        .sb-ds-box b { display: block; color: var(--color-heading); font-size: var(--text-md); margin-bottom: 0.7em; }
-        .sb-ds-space, .sb-ds-radius { display: flex; align-items: flex-end; gap: 0.9em; flex-wrap: wrap; }
-        .sb-ds-space span, .sb-ds-radius span { display: flex; flex-direction: column; align-items: center; gap: 0.35em; font: 500 0.7em/1 "DM Mono", ui-monospace, monospace; color: var(--color-text-muted); }
-        .sb-ds-space i { display: block; width: calc(var(--s) * 1px); height: calc(var(--s) * 1px); background: #E8B820; border-radius: 2px; }
-        .sb-ds-radius i { display: block; width: 44px; height: 44px; border: 2px solid #E8B820; border-radius: calc(var(--r) * 1px); }
-        .sb-rarity { display: flex; flex-wrap: wrap; gap: 0.45em; background: #F0E8D8; border-radius: var(--radius-lg); padding: 0.9em; margin-top: 0.75em; }
-        .sb-rarity span { font: 500 0.75rem/1 "DM Mono", ui-monospace, monospace; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.5em 0.7em; border: 1.5px solid currentColor; border-radius: var(--radius-pill); background: #FBF6EE; }
-        .case-section p.sb-ds-note { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.5; margin: 0.6em 0 0; }
-        .sb-ds-comps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75em; margin-top: 0.75em; }
-        .sb-ds-comps figure { margin: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); display: flex; flex-direction: column; }
-        .sb-ds-comps .tile { flex: 1; display: grid; place-items: center; padding: 1.4em 1em; min-height: 110px; background: #FBF6EE; }
-        .sb-ds-comps .tile.dark { background: #1A1008; }
-        .sb-ds-comps figcaption { padding: 0.6em 0.75em; font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted); }
+        .sb-ds-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--text-sm); margin-top: var(--text-sm); }
+        .sb-ds-box b { display: block; color: var(--color-heading); font-size: var(--text-md); margin-bottom: var(--text-xs); }
+        .sb-ds-space, .sb-ds-radius { display: flex; align-items: flex-end; gap: var(--space-0-9em); flex-wrap: wrap; }
+        .sb-ds-space span, .sb-ds-radius span { display: flex; flex-direction: column; align-items: center; gap: var(--space-0-35em); font: 500 var(--text-xs)/1 "DM Mono", ui-monospace, monospace; color: var(--color-text-muted); }
+        .sb-ds-space i { display: block; width: calc(var(--s) * var(--size-1px)); height: calc(var(--s) * var(--size-1px)); background: var(--amber-52); border-radius: var(--radius-2px); }
+        .sb-ds-radius i { display: block; width: var(--size-44px); height: var(--size-44px); border: var(--line-2px) solid var(--amber-52); border-radius: calc(var(--r) * var(--radius-1px)); }
+        .sb-rarity { display: flex; flex-wrap: wrap; gap: var(--space-0-45em); background: var(--amber-89); border-radius: var(--radius-lg); padding: var(--space-0-9em); margin-top: var(--text-sm); }
+        .sb-rarity span { font: 500 var(--text-0-75rem)/1 "DM Mono", ui-monospace, monospace; letter-spacing: var(--track-0-1em); text-transform: uppercase; padding: var(--space-0-5em) var(--text-xs); border: var(--line-1-5px) solid currentColor; border-radius: var(--radius-pill); background: var(--orange-96-b); }
+        .case-section p.sb-ds-note { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.5; margin: var(--space-0-6em) 0 0; }
+        .sb-ds-comps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--text-sm); margin-top: var(--text-sm); }
+        .sb-ds-comps figure { margin: 0; border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); display: flex; flex-direction: column; }
+        .sb-ds-comps .tile { flex: 1; display: grid; place-items: center; padding: var(--space-1-4em) var(--text-body); min-height: var(--size-110px); background: var(--orange-96-b); }
+        .sb-ds-comps .tile.dark { background: var(--orange-7-b); }
+        .sb-ds-comps figcaption { padding: var(--space-0-6em) var(--text-sm); font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted); }
         .sb-ds-comps figcaption b { display: block; color: var(--color-heading); font-size: var(--text-body); }
-        .sb-btn-gold { font: 600 0.95rem/1 "Space Grotesk", system-ui, sans-serif; color: #1C1007; background: #E8B820; padding: 0.8em 1.3em; border-radius: 10px; box-shadow: 0 4px 0 #7E5D00; }
-        .sb-stamp { font: 500 0.7rem/1.4 "DM Mono", ui-monospace, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: #846200; border: 1.5px dashed #9A7200; padding: 0.6em 0.9em; transform: rotate(-3deg); text-align: center; }
-        .sb-stamp strong { display: block; font: italic 700 1.1rem/1.2 "Fraunces", Georgia, serif; letter-spacing: 0; text-transform: none; color: #1C1007; }
-        .sb-serial { font: 500 0.8rem/1 "DM Mono", ui-monospace, monospace; letter-spacing: 0.12em; color: #C4A87C; border: 1px solid rgba(255,255,255,0.18); border-radius: var(--radius-pill); padding: 0.55em 0.9em; }
+        .sb-btn-gold { font: 600 var(--text-0-95rem)/1 "Space Grotesk", system-ui, sans-serif; color: var(--orange-7); background: var(--amber-52); padding: var(--space-0-8em) var(--space-1-3em); border-radius: var(--radius-10px); box-shadow: 0 var(--radius-xs) 0 var(--amber-25); }
+        .sb-stamp { font: 500 var(--text-0-7rem)/1.4 "DM Mono", ui-monospace, monospace; letter-spacing: var(--track-0-14em); text-transform: uppercase; color: var(--amber-26); border: var(--line-1-5px) dashed var(--amber-30); padding: var(--space-0-6em) var(--space-0-9em); transform: rotate(-3deg); text-align: center; }
+        .sb-stamp strong { display: block; font: italic 700 var(--text-1-1rem)/1.2 "Fraunces", Georgia, serif; letter-spacing: 0; text-transform: none; color: var(--orange-7); }
+        .sb-serial { font: 500 var(--text-0-8rem)/1 "DM Mono", ui-monospace, monospace; letter-spacing: var(--track-0-12em); color: var(--orange-63); border: var(--line-1px) solid var(--gray-100-a18); border-radius: var(--radius-pill); padding: var(--space-0-55em) var(--space-0-9em); }
         @media (max-width: 736px) {
             .sb-ds-grounds, .sb-ds-row { grid-template-columns: 1fr; }
             .sb-ds-type { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .sb-ds-comps { grid-template-columns: 1fr; }
         }
-            .yt-tour { position: relative; aspect-ratio: 16 / 9; margin-top: 1em; border-radius: 12px; overflow: hidden; background: #111; }
+            .yt-tour { position: relative; aspect-ratio: 16 / 9; margin-top: var(--text-body); border-radius: var(--radius-lg); overflow: hidden; background: var(--gray-7); }
         .yt-tour iframe, .yt-tour button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
         .yt-tour button { all: unset; position: absolute; inset: 0; cursor: pointer; }
-        .yt-tour button:focus-visible { outline: 3px solid var(--case-accent, currentColor); outline-offset: -3px; }
+        .yt-tour button:focus-visible { outline: var(--line-3px) solid var(--case-accent, currentColor); outline-offset: calc(-1 * var(--line-3px)); }
         .yt-tour img { display: block; width: 100%; height: 100%; object-fit: cover; }
-        .yt-tour-icon { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; background: var(--case-accent, #111); color: #fff; display: grid; place-items: center; }
+        .yt-tour-icon { position: absolute; left: 50%; top: 50%; width: var(--size-72px); height: var(--size-72px); margin: calc(-1 * var(--space-36px)) 0 0 calc(-1 * var(--space-36px)); border-radius: 50%; background: var(--case-accent, var(--gray-7)); color: var(--gray-100); display: grid; place-items: center; }
     </style>
     <script type="application/ld+json">
     {
@@ -230,7 +230,7 @@
         ]
     }
     </script>
-<script src="assets/js/consent.js?v=4" defer></script>
+<script src="assets/js/consent.js?v=5" defer></script>
 </head>
 <body class="is-preload">
 
@@ -270,7 +270,7 @@
             <img src="assets/images/squishy-butter/squishylogo.svg" alt="Squishy Butter logo" class="case-hero-icon" />
             <h1 class="case-title">Squishy Butter</h1>
             <p class="case-tagline">Press and hold a stick of butter and watch it sink. Real soft-body physics, no install required. 531 collectibles (butters, snacks, objects and mechanical clickers), each with its own feel, sound and certificate of authenticity, in English, Indonesian, Spanish, Portuguese, Vietnamese, Turkish and Japanese.</p>
-            <p class="case-tagline" style="margin-top:0.6em;font-weight:600;">Solo-built and shipped on web, iOS, Android and Mac: 4,700+ downloads with zero ad spend.</p>
+            <p class="case-tagline" style="margin-top:var(--space-0-6em);font-weight:600;">Solo-built and shipped on web, iOS, Android and Mac: 4,700+ downloads with zero ad spend.</p>
         </div>
 
         <div class="case-links">
@@ -279,11 +279,11 @@
                 <a href="https://play.google.com/store/apps/details?id=com.squishybutter.app" target="_blank" rel="noopener noreferrer"><img class="u-block" src="assets/images/site/google-play-badge.svg" alt="Get it on Google Play" width="122" height="36"></a>
                 <a href="https://apps.apple.com/us/app/squishy-butter/id6801368552" target="_blank" rel="noopener noreferrer"><img class="u-block" src="assets/images/site/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" width="108" height="36"></a>
                 <a href="https://apps.apple.com/us/app/squishy-butter/id6801368552?platform=mac" target="_blank" rel="noopener noreferrer"><img class="u-block" src="assets/images/site/Download_on_the_Mac_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the Mac App Store" width="140" height="36"></a>
-                <a href="https://apps.microsoft.com/detail/9PKHJKVG15R0?mode=direct" target="_blank" rel="noopener noreferrer"><img class="u-block" src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" height="36" style="width:auto;height:36px;"></a>
+                <a href="https://apps.microsoft.com/detail/9PKHJKVG15R0?mode=direct" target="_blank" rel="noopener noreferrer"><img class="u-block" src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" height="36" style="width:auto;height:var(--size-36px);"></a>
             </div>
         </div>
         <figure style="margin:0 0 var(--space-2);">
-            <video class="u-block-full" autoplay muted loop playsinline poster="assets/images/squishy-butter/squish-hero-poster.jpg" aria-label="The 3D butter being pressed, leaving dents that slowly recover, then switching to Galaxy, Kintsugi and Stained Glass skins" style="border-radius:var(--radius-lg);border:1px solid var(--color-border);background:#1A1008;">
+            <video class="u-block-full" autoplay muted loop playsinline poster="assets/images/squishy-butter/squish-hero-poster.jpg" aria-label="The 3D butter being pressed, leaving dents that slowly recover, then switching to Galaxy, Kintsugi and Stained Glass skins" style="border-radius:var(--radius-lg);border:var(--line-1px) solid var(--color-border);background:var(--orange-7-b);">
                 <source src="assets/videos/squishy-butter/squish-hero.mp4?v=2026-12-09" type="video/mp4">
             </video>
         </figure>
@@ -476,23 +476,23 @@
             <div class="sb-tabpanel" role="tabpanel" id="sb-tab-ipad-panel" aria-labelledby="sb-tab-ipad" hidden>
             <p>The butter gets more room to breathe, and the wider canvas makes squishing feel even more tactile.</p>
             <div class="sb-scroll-track">
-                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:280px;">
+                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:var(--size-280px);">
                     <img src="assets/images/squishy-butter/store/ipad-1220-01-squish.webp" alt="Squish anything. Butter, snacks and more. Press, poke, squish." width="600" height="800" loading="lazy" decoding="async">
                     <figcaption>Squish anything</figcaption>
                 </figure>
-                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:280px;">
+                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:var(--size-280px);">
                     <img src="assets/images/squishy-butter/store/ipad-1220-02-friends.webp" alt="Squish with friends. Compare levels and squishes. No chat, just butter." width="600" height="800" loading="lazy" decoding="async">
                     <figcaption>Squish with friends</figcaption>
                 </figure>
-                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:280px;">
+                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:var(--size-280px);">
                     <img src="assets/images/squishy-butter/store/ipad-1220-03-legendary.webp" alt="Chase a legendary. Hundreds of butters, each one numbered." width="600" height="800" loading="lazy" decoding="async">
                     <figcaption>Rare, numbered pulls</figcaption>
                 </figure>
-                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:280px;">
+                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:var(--size-280px);">
                     <img src="assets/images/squishy-butter/store/ipad-1220-04-kitchen.webp" alt="Your kitchen keeps going. Helpers squish for you, even while you're away." width="600" height="800" loading="lazy" decoding="async">
                     <figcaption>The Butter Kitchen idle mode</figcaption>
                 </figure>
-                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:280px;">
+                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:var(--size-280px);">
                     <img src="assets/images/squishy-butter/store/ipad-1220-05-collection.webp" alt="Build your collection. Snacks, desserts, galaxies and more." width="600" height="800" loading="lazy" decoding="async">
                     <figcaption>Build your collection</figcaption>
                 </figure>
@@ -509,11 +509,11 @@
                     <img src="assets/images/squishy-butter/store/duo-outer-2611-04-reveal.webp" alt="Pull random, numbered butters. A Legendary Stained Glass reveal with its serial number on the iPhone Duo outer display" width="480" height="699" loading="lazy" decoding="async">
                     <figcaption>The reveal, outer display</figcaption>
                 </figure>
-                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:260px;">
+                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:var(--size-260px);">
                     <img src="assets/images/squishy-butter/store/duo-inner-2611-01-squish-snack.webp" alt="Squish it. Feel it give. A rainbow ice cream sandwich dented mid-press on the iPhone Duo inner display" width="600" height="853" loading="lazy" decoding="async">
                     <figcaption>Inner display</figcaption>
                 </figure>
-                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:260px;">
+                <figure class="sb-scroll-item sb-scroll-item--phone" style="width:var(--size-260px);">
                     <img src="assets/images/squishy-butter/store/duo-inner-2611-04-reveal.webp" alt="Pull random, numbered butters. A Legendary Stained Glass reveal with its serial number on the iPhone Duo inner display" width="600" height="853" loading="lazy" decoding="async">
                     <figcaption>The reveal, inner display</figcaption>
                 </figure>
@@ -521,7 +521,7 @@
             </div>
             <div class="sb-tabpanel" role="tabpanel" id="sb-tab-mac-panel" aria-labelledby="sb-tab-mac" hidden>
             <p>A lightweight native window around the web build, with StoreKit purchases, so your collection, coins and squish count match every other device.</p>
-            <video class="lazy-video u-img-fluid" data-src="assets/videos/squishy-butter/app-preview-mac.mp4?v=2026-12-20" poster="assets/videos/squishy-butter/app-preview-mac.webp?v=2026-12-20" width="1280" height="720" muted loop playsinline preload="none" aria-label="Mac App Store preview: squishing the butter, a Dairy Delivery pull and the collection in a Mac window" style="margin-top:1.25em;border-radius:var(--radius-lg);border:1px solid var(--color-border);background:#1A1008;"></video>
+            <video class="lazy-video u-img-fluid" data-src="assets/videos/squishy-butter/app-preview-mac.mp4?v=2026-12-20" poster="assets/videos/squishy-butter/app-preview-mac.webp?v=2026-12-20" width="1280" height="720" muted loop playsinline preload="none" aria-label="Mac App Store preview: squishing the butter, a Dairy Delivery pull and the collection in a Mac window" style="margin-top:var(--text-xl);border-radius:var(--radius-lg);border:var(--line-1px) solid var(--color-border);background:var(--orange-7-b);"></video>
             <div class="sb-mac-grid">
                 <img src="assets/images/squishy-butter/store/mac-2611-01-squish-snack.webp" alt="Squishy Butter on Mac: Squish it. Feel it give. A rainbow ice cream sandwich in a Mac window" width="1600" height="1000" loading="lazy" decoding="async">
                 <img src="assets/images/squishy-butter/store/mac-2611-03-kitchen.webp" alt="Squishy Butter on Mac: Helpers squish while you are away. The Butter Kitchen in a Mac window" width="1600" height="1000" loading="lazy" decoding="async">
@@ -554,7 +554,7 @@ return Math.max(6, Math.min(cap, affordable));</div>
                     <div class="skin-pan-wrap">
                         <img src="assets/images/squishy-butter/butter-skins-grid.webp" alt="Squishy Butter skin lineup: Classic, Aurora, Striped, Wood, and more" width="969" height="1969" loading="lazy" decoding="async">
                     </div>
-                    <p style="font-size:0.8em;color:var(--color-text-muted);margin:0.6em 0 1.5em;text-align:center;">148 of the skins are also bundled iMessage stickers. Hover to pause the lineup.</p>
+                    <p style="font-size:var(--text-0-8em);color:var(--color-text-muted);margin:var(--space-0-6em) 0 var(--text-2xl);text-align:center;">148 of the skins are also bundled iMessage stickers. Hover to pause the lineup.</p>
                     <p>A collectible is data plus a look: a compressed texture map or a generator that paints one at runtime, plus its own material, physics and sound. The same engine, shaders, sound model and certificate system drive all of them, so adding one means describing it, not building a new feature. That's what let the catalogue grow from 214 stick skins in October to 531 items today: 212 butters, 204 snacks, 46 objects and 69 clickers.</p>
                     <p>Some skins push the engine further. Frozen barely yields until you warm it, and it warms where you touch it, so one end can soften while the rest stays solid. Fur is 16 stacked shell layers, each run through the squish shader so the coat dents with the butter. Gold reflects the actual room instead of painted highlights. Sound is generated live in Web Audio and fed the dent's depth and speed every frame, so it tracks what your hand is doing.</p>
                 
@@ -577,12 +577,12 @@ return Math.max(6, Math.min(cap, affordable));</div>
 
                     <p>The models are built by headless Blender scripts rather than sculpted by hand, so a new shape or colourway is a code change that can be reviewed and rebuilt. When the 61 models reached 93 MB and pushed the Android bundle to 116 MB, I added Draco compression to the pipeline: <strong>93 MB down to 8.1 MB</strong>, with part names and transforms identical so every press and pop still worked. The decoder runs as plain JavaScript because the site's content security policy doesn't allow WebAssembly.</p>
                 
-<figure style="margin:1.5em 0 0;">
-                <img class="u-img-fluid" src="assets/images/squishy-butter/thanksgiving-feast.webp" alt="Eight 3D Thanksgiving squishies: turkey leg, pumpkin pie slice, cornbread, a ridged cranberry sauce log with a slice, mashed potatoes in a rigid bowl, a sweet potato with a pat of butter, a dinner roll and corn on the cob" width="1600" height="800" loading="lazy" decoding="async" style="border-radius:var(--radius-lg);border:1px solid var(--color-border);">
+<figure style="margin:var(--text-2xl) 0 0;">
+                <img class="u-img-fluid" src="assets/images/squishy-butter/thanksgiving-feast.webp" alt="Eight 3D Thanksgiving squishies: turkey leg, pumpkin pie slice, cornbread, a ridged cranberry sauce log with a slice, mashed potatoes in a rigid bowl, a sweet potato with a pat of butter, a dinner roll and corn on the cob" width="1600" height="800" loading="lazy" decoding="async" style="border-radius:var(--radius-lg);border:var(--line-1px) solid var(--color-border);">
                 <figcaption class="case-caption">The Thanksgiving Feast bundle, eight new models built by script and rendered in the game engine. Went on sale November 20.</figcaption>
             </figure>
-<figure style="margin:1.25em auto 0;max-width:520px;">
-                <img class="u-img-fluid" src="assets/images/squishy-butter/christmas-bundle.webp" alt="Nine 3D Christmas squishies in a grid: a wrapped gift box closed and with its lid popped open, a snowman, a Christmas tree with a gold star, a blue glass ornament, a stocking, a yule log, an eggnog mug and a Santa hat" width="1000" height="1000" loading="lazy" decoding="async" style="border-radius:var(--radius-lg);border:1px solid var(--color-border);">
+<figure style="margin:var(--text-xl) auto 0;max-width:var(--size-520px);">
+                <img class="u-img-fluid" src="assets/images/squishy-butter/christmas-bundle.webp" alt="Nine 3D Christmas squishies in a grid: a wrapped gift box closed and with its lid popped open, a snowman, a Christmas tree with a gold star, a blue glass ornament, a stocking, a yule log, an eggnog mug and a Santa hat" width="1000" height="1000" loading="lazy" decoding="async" style="border-radius:var(--radius-lg);border:var(--line-1px) solid var(--color-border);">
                 <figcaption class="case-caption">The Christmas bundle in progress. The gift box lid pops open on a press, and the tree's star and the ornament's cap are rigid parts.</figcaption>
             </figure>
                 </div>
@@ -591,8 +591,8 @@ return Math.max(6, Math.min(cap, affordable));</div>
 
         <div class="case-section" id="pulls">
             <h3>The pull system and its economy</h3>
-            <div style="margin-top:0.75em;">
-                <img src="assets/images/squishy-butter/coa-trading-card.webp" alt="Tie-Dye Butter trading card and certificate of authenticity" loading="lazy" style="float:left;width:260px;max-width:45%;border-radius:var(--radius-lg);box-shadow:0 6px 28px rgba(0,0,0,0.14);margin:0 1.75em 1em 0;" width="1468" height="1382">
+            <div style="margin-top:var(--text-sm);">
+                <img src="assets/images/squishy-butter/coa-trading-card.webp" alt="Tie-Dye Butter trading card and certificate of authenticity" loading="lazy" style="float:left;width:var(--size-260px);max-width:45%;border-radius:var(--radius-lg);box-shadow:0 var(--radius-sm) var(--shadow-28px) var(--gray-0-a14);margin:0 var(--space-1-75em) var(--text-body) 0;" width="1468" height="1382">
                 <p>Blind bags and mystery boxes were already dominating toy retail (Stanley cups, Sonny Angels, Pop Mart figures), and the same mechanic was proven in mobile games. Nobody had applied it to a browser-based tactile toy, and a butter you <em>discover</em> through a pull feels different from one you pick off a shelf.</p>
                 <p>You buy coins, then spend them on pulls that draw from the full rarity pool with published odds. Pulls skip butters you already own. An Epic or better is guaranteed within 30 pulls and a Legendary within 90. New accounts start with 300 coins, enough for three pulls, and each pull ends in a card reveal keyed to the rarity you got. Every skin carries a serial number, a provenance story, a certificate and a trading card.</p>
                 <div style="clear:both;"></div>
@@ -619,7 +619,7 @@ return Math.max(6, Math.min(cap, affordable));</div>
                     <div class="sb-odds-track"><div class="sb-odds-bar sb-odds-bar--legendary"></div></div>
                 </div>
             </div>
-            <p style="font-size:0.75em;color:var(--color-text-muted);margin:0.5em 0 1.5em;">Base rates across the 394-item pull pool as of November 2026. The game loads them live from the database, and each drop of new items is weighted so these shares stay the same. A script compares the app catalogue with the live pool before every release.</p>
+            <p style="font-size:var(--text-sm);color:var(--color-text-muted);margin:var(--space-0-5em) 0 var(--text-2xl);">Base rates across the 394-item pull pool as of November 2026. The game loads them live from the database, and each drop of new items is weighted so these shares stay the same. A script compares the app catalogue with the live pool before every release.</p>
             <details class="tech-details read-more">
                 <summary>Read more <span class="read-more-time">· 2 min</span></summary>
                 <div class="tech-details-body">
@@ -627,12 +627,12 @@ return Math.max(6, Math.min(cap, affordable));</div>
 
                     <p>Before a release I audited the economy end to end and found real holes. A server-only function that credits purchases had never had its default public access revoked, so in principle anyone with the public API key could grant themselves coins. And because players could edit their own profile row, they could reset the last daily claim and collect the same reward again. One migration locked every coin-granting function to the server and turned the profile guard from a block-list into an allow-list. Purchases are now capped by what the store actually reports, so a fabricated transaction ID can't mint coins.</p>
                 
-<div role="img" aria-label="Purchase flow: the app sends a purchase to a server function, which verifies it with the store, then a locked database function credits coins exactly once." style="display:flex;flex-wrap:wrap;gap:0.75em;margin:1.25em 0 1.5em;">
-                <div class="cs-stat-card"><span class="cs-eyebrow">Client</span><strong style="font-size:0.95em;">iOS · Android · Mac · Web</strong><span class="cs-note">Sign in before checkout. Doesn't decide coins or pulls.</span></div>
-                <div aria-hidden="true" style="align-self:center;color:var(--color-text-muted);font-size:1.2em;"></div>
-                <div class="cs-stat-card"><span class="cs-eyebrow">Edge functions</span><strong style="font-size:0.95em;">Verify the purchase</strong><span class="cs-note">RevenueCat purchase count, Apple-signed StoreKit transactions, Stripe signatures. Fails closed.</span></div>
-                <div aria-hidden="true" style="align-self:center;color:var(--color-text-muted);font-size:1.2em;"></div>
-                <div class="cs-stat-card"><span class="cs-eyebrow">Postgres</span><strong style="font-size:0.95em;">Credit exactly once</strong><span class="cs-note">Server-only functions, per-user lock, idempotent transaction IDs. Profile changes allow-listed.</span></div>
+<div role="img" aria-label="Purchase flow: the app sends a purchase to a server function, which verifies it with the store, then a locked database function credits coins exactly once." style="display:flex;flex-wrap:wrap;gap:var(--text-sm);margin:var(--text-xl) 0 var(--text-2xl);">
+                <div class="cs-stat-card"><span class="cs-eyebrow">Client</span><strong style="font-size:var(--text-0-95em);">iOS · Android · Mac · Web</strong><span class="cs-note">Sign in before checkout. Doesn't decide coins or pulls.</span></div>
+                <div aria-hidden="true" style="align-self:center;color:var(--color-text-muted);font-size:var(--text-1-2em);"></div>
+                <div class="cs-stat-card"><span class="cs-eyebrow">Edge functions</span><strong style="font-size:var(--text-0-95em);">Verify the purchase</strong><span class="cs-note">RevenueCat purchase count, Apple-signed StoreKit transactions, Stripe signatures. Fails closed.</span></div>
+                <div aria-hidden="true" style="align-self:center;color:var(--color-text-muted);font-size:var(--text-1-2em);"></div>
+                <div class="cs-stat-card"><span class="cs-eyebrow">Postgres</span><strong style="font-size:var(--text-0-95em);">Credit exactly once</strong><span class="cs-note">Server-only functions, per-user lock, idempotent transaction IDs. Profile changes allow-listed.</span></div>
             </div>
 
                     <p>The same pattern now covers more ways to pay. Every purchase, whether a Stripe checkout, a StoreKit transaction or a RevenueCat receipt, is verified on the server and credited inside one database transaction keyed by the store's transaction ID, so a retried webhook or a replayed receipt credits nothing twice. Limited holiday bundles grant their butters and coins in that same transaction and skip butters you already own. Refund take-backs are written and tested for the next payments release. Coin packs cost about half the US price in Indonesia, Brazil and the Philippines on both stores, where a large share of players live.</p>
@@ -676,20 +676,20 @@ return Math.max(6, Math.min(cap, affordable));</div>
                     <h5>Paper</h5>
                     <p>Browsing butters and the game's world: My Butters, the catalogue, certificates, the Daily Spin.</p>
                     <div class="sb-chips">
-                        <span><i style="background:#FBF6EE"></i>Ground #FBF6EE</span>
-                        <span><i style="background:#F0E8D8"></i>Surface #F0E8D8</span>
-                        <span><i style="background:#1C1007"></i>Ink #1C1007</span>
-                        <span><i style="background:#846200"></i>Gold text #846200</span>
+                        <span><i style="background:var(--orange-96-b)"></i>Ground #FBF6EE</span>
+                        <span><i style="background:var(--amber-89)"></i>Surface #F0E8D8</span>
+                        <span><i style="background:var(--orange-7)"></i>Ink #1C1007</span>
+                        <span><i style="background:var(--amber-26)"></i>Gold text #846200</span>
                     </div>
                 </div>
                 <div class="sb-ground dark">
                     <h5>Dark</h5>
                     <p>Quick panels over the game, the account and money: menu, sign-in, Coin Shop, level-up.</p>
                     <div class="sb-chips">
-                        <span><i style="background:#1A1008"></i>Ground #1A1008</span>
-                        <span><i style="background:#241E18"></i>Surface #241E18</span>
-                        <span><i style="background:#F5F0E8"></i>Text #F5F0E8</span>
-                        <span><i style="background:#E8B820"></i>Action #E8B820</span>
+                        <span><i style="background:var(--orange-7-b)"></i>Ground #1A1008</span>
+                        <span><i style="background:var(--orange-12)"></i>Surface #241E18</span>
+                        <span><i style="background:var(--orange-94-b)"></i>Text #F5F0E8</span>
+                        <span><i style="background:var(--amber-52)"></i>Action #E8B820</span>
                     </div>
                 </div>
             </div>
@@ -703,11 +703,11 @@ return Math.max(6, Math.min(cap, affordable));</div>
             </div>
 <h4 class="cs-subhead">Rarity that passes contrast</h4>
 <div class="sb-rarity" role="list" aria-label="Rarity labels on the Paper surface">
-                <span role="listitem" style="color:#38743E">Common</span>
-                <span role="listitem" style="color:#2A7362">Uncommon</span>
-                <span role="listitem" style="color:#2A5CB8">Rare</span>
-                <span role="listitem" style="color:#7A36C0">Epic</span>
-                <span role="listitem" style="color:#905D00">Legendary</span>
+                <span role="listitem" style="color:var(--green-34-b)">Common</span>
+                <span role="listitem" style="color:var(--teal-31)">Uncommon</span>
+                <span role="listitem" style="color:var(--blue-44)">Rare</span>
+                <span role="listitem" style="color:var(--purple-48)">Epic</span>
+                <span role="listitem" style="color:var(--orange-28)">Legendary</span>
             </div>
 <p class="sb-ds-note">The Paper versions are darker than the Dark-ground ones so each word holds 4.5:1 on cream. Legendary went from 3.5:1 to 4.6:1.</p>
 <div class="sb-ds-row">
@@ -734,7 +734,7 @@ return Math.max(6, Math.min(cap, affordable));</div>
             </details>
         </div>
 
-        <div class="case-section" id="hard" style="margin-top:3em;">
+        <div class="case-section" id="hard" style="margin-top:var(--space-3em);">
             <h3>What was hard</h3>
             <p>Getting the feel right was mostly deleting things that were subtly wrong: a spring on release, a dent that never deepened, a drag that slid one divot around instead of leaving a trail. Each was defensible on its own, and each made the butter feel like a different material.</p>
             <details class="tech-details read-more">
@@ -764,7 +764,7 @@ return Math.max(6, Math.min(cap, affordable));</div>
                     </ul>
                 </div>
             </details>
-            <details class="tech-details" style="margin-top:1.5em;">
+            <details class="tech-details" style="margin-top:var(--text-2xl);">
                 <summary>Full details: sign-in, languages, VR, every screen and the landing page</summary>
                 <div class="tech-details-body">
                     <h4>Auth</h4>
@@ -774,7 +774,7 @@ return Math.max(6, Math.min(cap, affordable));</div>
                             <p>Once you're in, your profile tracks coins, squish count, and total time squished. You can set a username, pick your butter's color from 38 options, choose from 59 expressions, and claim a title - starting with Fresh Out the Fridge and unlocking through Squish Enthusiast, Butter Baron, and beyond as your squish count, time, and collection grow.</p>
                         </div>
                         <div class="sb-auth-split-phone">
-                            <div class="phone-mockup no-island sb-phone-float" style="width:240px;">
+                            <div class="phone-mockup no-island sb-phone-float" style="width:var(--size-240px);">
                                 <div class="phone-btns-left"></div>
                                 <div class="phone-screen-static">
                                     <img src="assets/images/squishy-butter/profile-view.webp" alt="Profile editor - butter color picker, expression selector, and title options" width="520" height="1127" loading="lazy" decoding="async">
@@ -821,9 +821,9 @@ return Math.max(6, Math.min(cap, affordable));</div>
 
                     <h4>Beyond the Phone</h4>
                     <p>The same account follows you off the main screen: home-screen and Lock Screen widgets show your squish stats, the Apple Watch app keeps your count on your wrist, and 148 butters ship as iMessage stickers bundled with the app.</p>
-                    <div style="display:flex;gap:1.5em;align-items:center;flex-wrap:wrap;margin-top:1.25em;">
-                        <img class="u-img-fluid" src="assets/images/squishy-butter/widget-background-and-widgets.webp" alt="All three Squishy Butter widgets - large, medium, and small" width="1538" height="759" loading="lazy" decoding="async" style="flex:1 1 360px;min-width:0;border-radius:var(--radius-lg);">
-                        <img src="assets/images/squishy-butter/squishy-watch.webp" alt="Squishy Butter Apple Watch app with the butter to tap and 12,847 squishes" width="275" height="450" loading="lazy" decoding="async" style="height:auto;flex:0 0 140px;width:140px;margin:0 auto;filter:drop-shadow(0 12px 24px rgba(0,0,0,0.22));">
+                    <div style="display:flex;gap:var(--text-2xl);align-items:center;flex-wrap:wrap;margin-top:var(--text-xl);">
+                        <img class="u-img-fluid" src="assets/images/squishy-butter/widget-background-and-widgets.webp" alt="All three Squishy Butter widgets - large, medium, and small" width="1538" height="759" loading="lazy" decoding="async" style="flex:1 1 var(--size-360px);min-width:0;border-radius:var(--radius-lg);">
+                        <img src="assets/images/squishy-butter/squishy-watch.webp" alt="Squishy Butter Apple Watch app with the butter to tap and 12,847 squishes" width="275" height="450" loading="lazy" decoding="async" style="height:auto;flex:0 0 var(--size-140px);width:var(--size-140px);margin:0 auto;filter:drop-shadow(0 var(--radius-lg) var(--shadow-24px) var(--gray-0-a22));">
                     </div>
 
 
@@ -839,8 +839,8 @@ return Math.max(6, Math.min(cap, affordable));</div>
                     </div>
                     <p>Headset view of each room, captured from the automated test running an emulated Quest 3.</p>
                     <p>The next step turns the room into the game. A shelf shows your collection 12 at a time and equips with a pinch, a Dairy Delivery box on the counter opens a real server pull, the daily spin wheel and the leaderboard (everyone or friends) stand beside the counter, and moving parts work by hand: pinch a joystick to tilt it, turn a lock dial or kitchen timer by the angle of your hand, flick the mouse wheel. All of it is a separate 38 kB chunk that loads only when you enter VR, so the flat game pays nothing for it. The emulated-headset test grew to 58 checks.</p>
-                    <figure style="margin:1.25em 0 0;">
-                        <img class="u-img-fluid" src="assets/images/squishy-butter/vr/vr-room-features.webp" alt="Six headset views of the VR diner room: a My Butters shelf, floating squish, coin and level stats, a Dairy Delivery box revealing a Legendary, a daily spin wheel, and a leaderboard with Everyone and Friends tabs" width="1800" height="750" loading="lazy" decoding="async" style="border-radius:var(--radius-lg);border:1px solid var(--color-border);">
+                    <figure style="margin:var(--text-xl) 0 0;">
+                        <img class="u-img-fluid" src="assets/images/squishy-butter/vr/vr-room-features.webp" alt="Six headset views of the VR diner room: a My Butters shelf, floating squish, coin and level stats, a Dairy Delivery box revealing a Legendary, a daily spin wheel, and a leaderboard with Everyone and Friends tabs" width="1800" height="750" loading="lazy" decoding="async" style="border-radius:var(--radius-lg);border:var(--line-1px) solid var(--color-border);">
                         <figcaption class="case-caption">The VR room in the emulated Quest test, with test data.</figcaption>
                     </figure>
 
@@ -857,7 +857,7 @@ return Math.max(6, Math.min(cap, affordable));</div>
                             <div class="browser-url">squishybutter.app/landing.html</div>
                         </div>
                         <div style="position:relative;">
-                            <video class="lazy-video u-block-full" data-src="assets/videos/squishy-butter/landing-desktop.mp4?v=2026-12-20" muted loop playsinline preload="none" poster="assets/images/squishy-butter/landing-desktop-poster.jpg?v=2026-12-20" aria-label="Recording of the Squishy Butter landing page scrolling through the hero, skin catalogue, drop rates and coin packs" style="aspect-ratio:5/4;object-fit:cover;object-position:top;background:#F6EEDF;">
+                            <video class="lazy-video u-block-full" data-src="assets/videos/squishy-butter/landing-desktop.mp4?v=2026-12-20" muted loop playsinline preload="none" poster="assets/images/squishy-butter/landing-desktop-poster.jpg?v=2026-12-20" aria-label="Recording of the Squishy Butter landing page scrolling through the hero, skin catalogue, drop rates and coin packs" style="aspect-ratio:5/4;object-fit:cover;object-position:top;background:var(--orange-92);">
                             </video>
                         </div>
                     </div>
@@ -878,7 +878,7 @@ return Math.max(6, Math.min(cap, affordable));</div>
                                     </div>
                                 </div>
                                 <div class="phone-viewport">
-                                    <video class="lazy-video" data-src="assets/videos/squishy-butter/landing-phone.mp4?v=2026-12-20" muted loop playsinline preload="none" poster="assets/images/squishy-butter/landing-phone-poster.jpg?v=2026-12-20" aria-label="Recording of the Squishy Butter landing page on a phone, scrolling through the catalogue, drop rates and coin packs" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;background:#F6EEDF;">
+                                    <video class="lazy-video" data-src="assets/videos/squishy-butter/landing-phone.mp4?v=2026-12-20" muted loop playsinline preload="none" poster="assets/images/squishy-butter/landing-phone-poster.jpg?v=2026-12-20" aria-label="Recording of the Squishy Butter landing page on a phone, scrolling through the catalogue, drop rates and coin packs" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;background:var(--orange-92);">
                                     </video>
                                 </div>
                             </div>
@@ -890,7 +890,7 @@ return Math.max(6, Math.min(cap, affordable));</div>
                     <h4>Lighthouse &amp; Link Preview</h4>
                     <p>The landing page scores 93 Performance on mobile in PageSpeed Insights (Nov 22), up from 30 before a November speed pass, with 97 Accessibility and 100 for Best Practices and SEO. Shared links unfurl with a custom preview card:</p>
                     <a href="https://squishybutter.app/" class="og-card" target="_blank" rel="noopener noreferrer">
-                        <img class="og-card-img" src="assets/images/squishy-butter/og.png" alt="Squishy Butter link preview image" loading="lazy" style="object-fit:contain;padding:2rem;" width="1680" height="886">
+                        <img class="og-card-img" src="assets/images/squishy-butter/og.png" alt="Squishy Butter link preview image" loading="lazy" style="object-fit:contain;padding:var(--space-4);" width="1680" height="886">
                         <div class="og-card-meta">
                             <div class="og-card-domain">
                                 squishybutter.app

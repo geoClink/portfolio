@@ -20,54 +20,54 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20a" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20b" />
     <style>
         .cs-title {
             font-size: var(--text-5xl);
             font-weight: 700;
             color: var(--color-heading);
-            margin: 0 0 0.3em;
-            letter-spacing: -0.02em;
+            margin: 0 0 var(--space-0-3em);
+            letter-spacing: calc(-1 * var(--track-0-02em));
             line-height: 1.15;
         }
 
         .cs-tagline {
             font-size: var(--text-body);
             color: var(--color-text-muted);
-            margin: 0 0 0.75em;
+            margin: 0 0 var(--text-sm);
             line-height: 1.6;
         }
 
         .cs-github-note {
             font-size: var(--text-md);
             color: var(--color-text-muted);
-            margin: 0 0 2.5em;
+            margin: 0 0 var(--space-2-5em);
         }
 
         .cs-group {
-            margin-bottom: 3em;
+            margin-bottom: var(--space-3em);
         }
 
         .cs-group-label {
             font-size: var(--text-xl);
             font-weight: 700;
-            letter-spacing: -0.01em;
+            letter-spacing: calc(-1 * var(--track-0-01em));
             color: var(--color-text);
-            margin: 0 0 1.25em;
-            padding-bottom: 0.75em;
-            border-bottom: 1px solid var(--color-border);
+            margin: 0 0 var(--text-xl);
+            padding-bottom: var(--text-sm);
+            border-bottom: var(--line-1px) solid var(--color-border);
         }
 
         .cs-group-intro {
-            font-size: 0.95em;
+            font-size: var(--text-0-95em);
             color: var(--color-text-muted);
-            margin: -0.5em 0 1.25em;
+            margin: calc(-1 * var(--space-0-5em)) 0 var(--text-xl);
         }
 
         .cs-cards {
             display: flex;
             flex-direction: column;
-            gap: 0.85em;
+            gap: var(--text-md);
         }
 
         .cs-card {
@@ -75,11 +75,11 @@
             flex-direction: row;
             align-items: flex-start;
             flex-wrap: wrap;
-            gap: 1.1em;
+            gap: var(--text-lg);
             background: var(--color-bg);
-            border: 1px solid var(--color-border);
+            border: var(--line-1px) solid var(--color-border);
             border-radius: var(--radius-lg);
-            padding: 1.25em;
+            padding: var(--text-xl);
             text-decoration: none;
             color: inherit;
             transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -89,19 +89,19 @@
 
         .cs-card-shot {
             flex: none;
-            width: 190px;
+            width: var(--size-190px);
             aspect-ratio: 16 / 10;
             object-fit: cover;
             object-position: top;
             border-radius: var(--radius-md);
-            border: 1px solid var(--color-border);
+            border: var(--line-1px) solid var(--color-border);
         }
 
-        .cs-card-phones { display: flex; justify-content: center; align-items: flex-start; overflow: hidden; padding: 12px 8px 0; box-sizing: border-box;
+        .cs-card-phones { display: flex; justify-content: center; align-items: flex-start; overflow: hidden; padding: var(--radius-lg) var(--radius-md) 0; box-sizing: border-box;
             background: var(--color-surface); object-fit: initial; }
         .cs-card-phones .phone-mockup { flex: none; width: 40%; --ring: 0.35; } /* ~80-110px phones: thin the shared frame rings to scale */
         .cs-card-phones .phone-mockup::after { display: none; }
-        .cs-card-status { display: inline-block; margin-left: 0.4em; padding: 0.1em 0.55em; font-size: 0.62em; font-weight: 600; letter-spacing: 0.01em; vertical-align: middle; border: 1px solid currentColor; border-radius: 999px; opacity: 0.75; }
+        .cs-card-status { display: inline-block; margin-left: var(--space-0-4em); padding: var(--space-0-1em) var(--space-0-55em); font-size: var(--text-0-62em); font-weight: 600; letter-spacing: var(--track-0-01em); vertical-align: middle; border: var(--line-1px) solid currentColor; border-radius: var(--radius-pill); opacity: 0.75; }
         .cs-card-phones .phone-mockup:nth-child(1) { transform: translate(22%, 10%) rotate(-6deg); }
         .cs-card-phones .phone-mockup:nth-child(2) { z-index: 1; }
         .cs-card-phones .phone-mockup:nth-child(3) { transform: translate(-22%, 10%) rotate(6deg); }
@@ -114,19 +114,19 @@
 
         .cs-card-featured-chip {
             position: absolute;
-            top: calc(1.25rem + 8px);
-            right: calc(1.25rem + 8px);
+            top: calc(var(--space-1-25rem) + var(--radius-md));
+            right: calc(var(--space-1-25rem) + var(--radius-md));
             z-index: 1;
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+            box-shadow: 0 var(--shadow-1px) var(--radius-xs) var(--gray-0-a18);
             font-size: var(--text-xs);
             font-weight: 600;
             letter-spacing: 0;
             text-transform: none;
             color: var(--color-heading);
             background: var(--color-surface);
-            border: 1px solid var(--color-border);
+            border: var(--line-1px) solid var(--color-border);
             border-radius: var(--radius-xs);
-            padding: 0.25em 0.6em;
+            padding: var(--space-0-25em) var(--space-0-6em);
             overflow: hidden;
         }
 
@@ -138,7 +138,7 @@
             bottom: 0;
             left: -75%;
             width: 50%;
-            background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            background: linear-gradient(105deg, transparent, var(--gray-100-a55), transparent);
             transform: skewX(-20deg);
             
         }
@@ -158,25 +158,25 @@
         }
 
         .cs-card-icon {
-            width: 64px;
-            height: 64px;
+            width: var(--size-64px);
+            height: var(--size-64px);
             border-radius: var(--radius-lg);
             object-fit: cover;
             flex-shrink: 0;
         }
 
         .calc-mini-wrap {
-            width: 80px;
-            height: 132px;
+            width: var(--size-80px);
+            height: var(--size-132px);
             overflow: hidden;
             border-radius: var(--radius-md);
             flex-shrink: 0;
-            border: 1px solid var(--color-border);
+            border: var(--line-1px) solid var(--color-border);
             position: relative;
         }
         .calc-mini-wrap iframe {
-            width: 340px;
-            height: 560px;
+            width: var(--size-340px);
+            height: var(--size-560px);
             border: none;
             transform: scale(0.235);
             transform-origin: top left;
@@ -184,17 +184,17 @@
         }
 
         .cs-card-icon-placeholder {
-            width: 48px;
-            height: 48px;
+            width: var(--size-48px);
+            height: var(--size-48px);
             border-radius: var(--radius-lg);
             display: flex;
             align-items: center;
             justify-content: center;
             font-family: 'Courier New', monospace;
-            font-size: 0.5em;
+            font-size: var(--text-0-5em);
             font-weight: 700;
             color: var(--color-on-dark);
-            letter-spacing: 0.04em;
+            letter-spacing: var(--track-0-04em);
             text-align: center;
             line-height: 1.4;
             flex-shrink: 0;
@@ -211,12 +211,12 @@
             font-size: var(--text-body);
             font-weight: 700;
             color: var(--color-heading);
-            margin: 0 0 0.3em;
+            margin: 0 0 var(--space-0-3em);
             line-height: 1.3;
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 0.4em;
+            gap: var(--space-0-4em);
         }
 
         .cs-card-badge {
@@ -231,44 +231,44 @@
         .cs-card-badge.review {
             background: var(--color-surface);
             color: var(--color-text-muted);
-            border: 1px solid var(--color-border);
+            border: var(--line-1px) solid var(--color-border);
         }
 
         .cs-card-desc {
             font-size: var(--text-base);
             line-height: 1.65;
             color: var(--color-text-muted);
-            margin: 0 0 0.85em;
+            margin: 0 0 var(--text-md);
         }
 
         .cs-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.4em;
-            margin-bottom: 0.85em;
+            gap: var(--space-0-4em);
+            margin-bottom: var(--text-md);
         }
 
         .cs-tag {
             font-size: var(--text-xs);
             font-weight: 600;
-            letter-spacing: 0.06em;
-            padding: 0.25em 0.6em;
+            letter-spacing: var(--track-0-06em);
+            padding: var(--space-0-25em) var(--space-0-6em);
             border-radius: var(--radius-xs);
             background: var(--color-surface);
             color: var(--color-text-muted);
-            border: 1px solid var(--color-border);
+            border: var(--line-1px) solid var(--color-border);
         }
 
         .cs-cta {
             display: inline-block;
             font-size: var(--text-xs);
             font-weight: 700;
-            letter-spacing: 0.04em;
-            padding: 0.4em 0.85em;
+            letter-spacing: var(--track-0-04em);
+            padding: var(--space-0-4em) var(--text-md);
             border-radius: var(--radius-xs);
             text-decoration: none;
             color: var(--color-heading);
-            box-shadow: inset 0 0 0 1.5px var(--color-border);
+            box-shadow: inset 0 0 0 var(--shadow-1-5px) var(--color-border);
             transition: background 0.2s ease, color 0.2s ease;
             white-space: nowrap;
             align-self: flex-start;
@@ -281,7 +281,7 @@
 
         .cs-cta-secondary {
             color: var(--color-text-muted);
-            box-shadow: inset 0 0 0 1.5px var(--color-border);
+            box-shadow: inset 0 0 0 var(--shadow-1-5px) var(--color-border);
         }
 
         .cs-cta-secondary:hover {
@@ -293,9 +293,9 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 0.5em;
+            gap: var(--space-0-5em);
             margin-top: auto;
-            padding-top: 0.85em;
+            padding-top: var(--text-md);
         }
 
         .cs-card-btns .cs-cta {
@@ -305,23 +305,23 @@
         .cs-card-badges {
             display: flex;
             flex-wrap: nowrap;
-            gap: 0.5em;
+            gap: var(--space-0-5em);
             align-items: center;
             overflow: visible;
-            padding-top: 0.25em;
+            padding-top: var(--space-0-25em);
         }
 
         @media (max-width: 600px) {
             .cs-title { font-size: var(--text-3xl); }
             .cs-card { flex-direction: column; }
-            .cs-card-btns { padding-top: 0.6em; flex-wrap: wrap; }
+            .cs-card-btns { padding-top: var(--space-0-6em); flex-wrap: wrap; }
         }
 
         .knot-deploy-group {
             width: 100%;
             margin-top: 0;
             /* 64px icon + 1.1em card gap, so the block lines up with the text column */
-            padding-left: calc(64px + 1.1em);
+            padding-left: calc(var(--space-64px) + var(--text-lg));
         }
         @media (max-width: 600px) {
             .knot-deploy-group { padding-left: 0; }
@@ -332,20 +332,20 @@
             letter-spacing: 0;
             text-transform: none;
             color: var(--color-text-muted);
-            margin-bottom: 0.75em;
+            margin-bottom: var(--text-sm);
         }
         .knot-spec-note {
             font-size: var(--text-md);
             color: var(--color-text-muted);
-            margin: 0.75em 0 0;
+            margin: var(--text-sm) 0 0;
             line-height: 1.5;
         }
-        .knot-spec-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+        .knot-spec-note a { color: inherit; text-decoration: underline; text-underline-offset: var(--line-2px); }
         .knot-spec-note a:hover { color: var(--color-heading); }
         .knot-chips {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 0.75em;
+            gap: var(--text-sm);
         }
         @media (max-width: 600px) {
             .knot-chips { grid-template-columns: 1fr; }
@@ -353,22 +353,22 @@
         .knot-chip {
             display: flex;
             flex-direction: column;
-            gap: 0.6em;
+            gap: var(--space-0-6em);
             text-decoration: none;
             color: var(--color-heading);
             font-size: var(--text-base);
             font-weight: 500;
             background: var(--color-surface);
-            border: 1px solid var(--color-border);
+            border: var(--line-1px) solid var(--color-border);
             border-radius: var(--radius-sm);
-            padding: 0.5em 0.5em 0.6em;
+            padding: var(--space-0-5em) var(--space-0-5em) var(--space-0-6em);
             transition: border-color 0.15s, background 0.15s;
         }
         .knot-chip-row {
             display: flex;
             align-items: center;
-            gap: 0.6em;
-            padding: 0 0.25em;
+            gap: var(--space-0-6em);
+            padding: 0 var(--space-0-25em);
         }
         .knot-chip-text {
             display: flex;
@@ -381,8 +381,8 @@
             aspect-ratio: 16 / 10;
             object-fit: cover;
             object-position: top;
-            border-radius: 5px;
-            border: 1px solid var(--color-border);
+            border-radius: var(--radius-5px);
+            border: var(--line-1px) solid var(--color-border);
         }
         .knot-chip:hover {
             border-color: var(--color-accent);
@@ -394,27 +394,27 @@
             font-size: var(--text-base);
         }
         .knot-chip img {
-            width: 20px;
-            height: 20px;
+            width: var(--size-20px);
+            height: var(--size-20px);
             border-radius: var(--radius-xs);
             object-fit: cover;
             flex-shrink: 0;
         }
         .knot-chip-tag {
-            font-size: 0.8rem;
+            font-size: var(--text-0-8rem);
             font-weight: 600;
             letter-spacing: 0;
             text-transform: none;
             color: var(--color-text-muted);
         }
         .knot-chip-tag.real-client {
-            color: #15803d;
+            color: var(--green-29);
         }
 
         /* ── Header band: same dark as the home hero, with jump links ── */
         .cs-head {
             margin-top: calc(-1 * var(--space-3));
-            padding: 3.25em 0 2.5em;
+            padding: var(--space-3-25em) 0 var(--space-2-5em);
             background: var(--color-nav-mobile-bg);
             box-shadow: 0 0 0 100vmax var(--color-nav-mobile-bg);
             clip-path: inset(0 -100vmax);
@@ -422,13 +422,13 @@
         .cs-head .cs-title {
             color: var(--color-on-dark);
             font-weight: 700;
-            letter-spacing: -0.035em;
+            letter-spacing: calc(-1 * var(--track-0-035em));
             line-height: 1.05;
         }
         .cs-head .cs-tagline {
-            color: rgba(255, 255, 255, 0.72);
+            color: var(--gray-100-a72);
             max-width: 62ch;
-            margin: 0 0 1.75em;
+            margin: 0 0 var(--space-1-75em);
         }
         /* Jump links: a plain underlined index line, not pill chips */
         .cs-jump {
@@ -437,17 +437,17 @@
             padding: 0;
             display: flex;
             flex-wrap: wrap;
-            gap: 0.4em 1.6em;
+            gap: var(--space-0-4em) var(--space-1-6em);
         }
         .cs-jump li { margin: 0; padding: 0; }
         /* Section links as chips at every size (they scroll sideways on phones, below) */
-        .cs-jump { gap: 0.5em; }
+        .cs-jump { gap: var(--space-0-5em); }
         .cs-jump a {
             display: inline-flex;
             align-items: center;
-            min-height: 36px;
-            padding: 0 1em;
-            border: 1px solid rgba(255, 255, 255, 0.28);
+            min-height: var(--size-36px);
+            padding: 0 var(--text-body);
+            border: var(--line-1px) solid var(--gray-100-a28);
             border-radius: var(--radius-pill);
             font-size: var(--text-sm);
             font-weight: 600;
@@ -456,24 +456,24 @@
             white-space: nowrap;
             transition: border-color 0.2s ease, background 0.2s ease;
         }
-        .cs-jump a:hover, .cs-jump a:active { border-color: rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.06); }
-        .cs-jump a:focus-visible, .cs-store:focus-visible { outline: 2px solid #7aa7ff; outline-offset: 2px; }
-        .cs-group { scroll-margin-top: 5em; }
+        .cs-jump a:hover, .cs-jump a:active { border-color: var(--gray-100-a70); background: var(--gray-100-a6); }
+        .cs-jump a:focus-visible, .cs-store:focus-visible { outline: var(--line-2px) solid var(--blue-74); outline-offset: var(--line-2px); }
+        .cs-group { scroll-margin-top: var(--space-5em); }
 
         /* ── Group labels ── */
         .cs-group-label {
             display: flex;
             align-items: baseline;
-            gap: 0.6em;
-            font-size: 1.3em;
+            gap: var(--space-0-6em);
+            font-size: var(--text-1-3em);
             font-weight: 700;
-            letter-spacing: -0.02em;
+            letter-spacing: calc(-1 * var(--track-0-02em));
             line-height: 1.2;
         }
         .cs-group-count {
             font-family: var(--font-sans);
             font-stretch: normal;
-            font-size: 0.62em;
+            font-size: var(--text-0-62em);
             font-weight: 500;
             letter-spacing: 0;
             color: var(--color-text-light);
@@ -484,8 +484,8 @@
         .cs-group--lead { position: relative; }
         .cs-lead-bg {
             position: absolute;
-            top: -2px; left: 0; right: 0;
-            height: 9.5em;
+            top: calc(-1 * var(--space-2px)); left: 0; right: 0;
+            height: var(--size-9-5em);
             background: var(--color-nav-mobile-bg);
             box-shadow: 0 0 0 100vmax var(--color-nav-mobile-bg);
             clip-path: inset(0 -100vmax);
@@ -499,100 +499,100 @@
         .cs-group--lead .cs-cards { z-index: 1; }
         .cs-group--lead .cs-group-label {
             color: var(--color-on-dark);
-            border-bottom-color: rgba(255, 255, 255, 0.14);
+            border-bottom-color: var(--gray-100-a14);
         }
-        .cs-group--lead .cs-group-count { color: rgba(255, 255, 255, 0.55); }
+        .cs-group--lead .cs-group-count { color: var(--gray-100-a55); }
 
         /* ── Flagship card ── */
         .cs-card--flagship {
-            padding: 1.75em;
-            gap: 1.5em;
+            padding: var(--space-1-75em);
+            gap: var(--text-2xl);
             align-items: center;
-            border-color: rgba(47, 107, 255, 0.2);
-            background: linear-gradient(160deg, #F4F8FF 0%, #ECF2FF 60%, #F6F3FF 100%);
-            box-shadow: 0 24px 48px -28px rgba(23, 55, 140, 0.35);
+            border-color: var(--blue-59-a20);
+            background: linear-gradient(160deg, var(--gray-98-b) 0%, var(--blue-96) 60%, var(--gray-98-c) 100%);
+            box-shadow: 0 var(--shadow-24px) var(--shadow-48px) calc(-1 * var(--shadow-28px)) var(--blue-32-a35);
         }
         /* My apps: each in a light wash of its own colour, lighter than Tally's so the flagship still leads */
-        .cs-card--squishy { border-color: rgba(214, 160, 20, 0.22); background: linear-gradient(160deg, #FFFBEC 0%, #FFF6DA 100%); }
-        .cs-card--stamped { border-color: rgba(232, 89, 12, 0.16); background: linear-gradient(160deg, #FFF8F1 0%, #FFF1E4 100%); }
-        .cs-card--shopalong { border-color: rgba(31, 92, 70, 0.16); background: linear-gradient(160deg, #F5FAF6 0%, #EBF4EE 100%); }
-        .cs-card--flagship .cs-card-icon { width: 72px; height: 72px; align-self: flex-start; }
+        .cs-card--squishy { border-color: var(--amber-46-a22); background: linear-gradient(160deg, var(--amber-96) 0%, var(--amber-93) 100%); }
+        .cs-card--stamped { border-color: var(--orange-48-a16); background: linear-gradient(160deg, var(--gray-97-d) 0%, var(--orange-95) 100%); }
+        .cs-card--shopalong { border-color: var(--teal-24-a16); background: linear-gradient(160deg, var(--gray-97-e) 0%, var(--green-94) 100%); }
+        .cs-card--flagship .cs-card-icon { width: var(--size-72px); height: var(--size-72px); align-self: flex-start; }
         .cs-card--flagship .cs-card-name {
             font-family: var(--font-display);
             font-stretch: 120%;
-            font-size: 1.45em;
+            font-size: var(--text-1-45em);
             font-weight: 700;
-            letter-spacing: -0.03em;
+            letter-spacing: calc(-1 * var(--track-0-03em));
             line-height: 1.15;
-            color: #0B1B3F;
+            color: var(--blue-15);
         }
-        .cs-card--flagship .cs-card-desc { color: #2A3550; font-size: var(--text-body); }
-        .cs-card--flagship .cs-card-shot { width: 320px; border-color: rgba(47, 107, 255, 0.18); }
+        .cs-card--flagship .cs-card-desc { color: var(--blue-24); font-size: var(--text-body); }
+        .cs-card--flagship .cs-card-shot { width: var(--size-320px); border-color: var(--blue-59-a18); }
 
         /* ── Cards: slightly larger names and screenshots ── */
-        .cs-card { padding: 1.4em; }
-        .cs-card-name { font-size: 1.08em; }
-        .cs-card-shot { width: 220px; }
+        .cs-card { padding: var(--space-1-4em); }
+        .cs-card-name { font-size: var(--text-1-08em); }
+        .cs-card-shot { width: var(--size-220px); }
 
         /* ── Actions: one filled button, one outline, then quiet store links ── */
-        .cs-card-btns { gap: 0.5em 0.6em; }
+        .cs-card-btns { gap: var(--space-0-5em) var(--space-0-6em); }
         #main .cs-cta {
             font-size: var(--text-sm);
             letter-spacing: 0;
-            padding: 0.55em 1em;
+            padding: var(--space-0-55em) var(--text-body);
             border-radius: var(--radius-sm);
             background: var(--color-heading);
             color: var(--color-on-dark);
             box-shadow: none;
         }
-        #main .cs-cta:hover { background: #333; color: var(--color-on-dark); }
+        #main .cs-cta:hover { background: var(--gray-20); color: var(--color-on-dark); }
         /* Website links: dark text with an accent underline, the same look as every other site link */
         #main .cs-cta-secondary {
             background: transparent;
             color: var(--color-heading);
             box-shadow: none;
-            padding-left: 0.3em;
-            padding-right: 0.3em;
+            padding-left: var(--space-0-3em);
+            padding-right: var(--space-0-3em);
             text-decoration: underline;
-            text-decoration-color: color-mix(in srgb, #2F6BFF 55%, transparent);
-            text-underline-offset: 0.2em;
+            text-decoration-color: color-mix(in srgb, var(--blue-59) 55%, transparent);
+            text-underline-offset: var(--line-0-2em);
             transition: text-decoration-color 0.2s ease;
         }
-        #main .cs-cta-secondary:hover { background: transparent; color: var(--color-heading); text-decoration-color: #2F6BFF; }
+        #main .cs-cta-secondary:hover { background: transparent; color: var(--color-heading); text-decoration-color: var(--blue-59); }
         /* Text sits on the button's bottom edge, like the case study pages */
         #main .cs-card-btns .cs-cta-secondary { align-self: flex-end; padding-top: 0; padding-bottom: 0; line-height: 1.2; }
         #main .cs-card-btns > .cs-store, #main .cs-card-btns > .cs-card-badges { align-self: flex-end; }
         #main .cs-card-badges { align-items: flex-end; }
         #main .cs-store { line-height: 1.2; padding-bottom: 0; align-items: flex-end; }
-        .cs-card-badges { flex-wrap: wrap; gap: 0.25em 1.1em; padding-top: 0; margin-left: 0.4em; }
-        .cs-card-btns > .cs-store { margin-left: 0.4em; }
+        .cs-card-badges { flex-wrap: wrap; gap: var(--space-0-25em) var(--text-lg); padding-top: 0; margin-left: var(--space-0-4em); }
+        .cs-card-btns > .cs-store { margin-left: var(--space-0-4em); }
         .cs-store {
             display: inline-flex;
             align-items: center;
-            gap: 0.4em;
+            gap: var(--space-0-4em);
             font-size: var(--text-sm);
             font-weight: 600;
             color: var(--color-text-muted);
             text-decoration: none;
             border-bottom: 0;
-            padding: 0.35em 0;
+            padding: var(--space-0-35em) 0;
             white-space: nowrap;
         }
-        .cs-store i { font-size: 1.1em; color: var(--color-heading); }
-        .cs-store:hover { color: var(--color-heading); text-decoration: underline; text-underline-offset: 3px; }
+        .cs-store i { font-size: var(--text-lg); color: var(--color-heading); }
+        .cs-store:hover { color: var(--color-heading); text-decoration: underline; text-underline-offset: var(--line-3px); }
         .cs-store-beta {
-            font-size: 0.82em;
+            font-size: var(--text-0-82em);
             font-weight: 700;
-            color: #2F4FD8;
-            background: rgba(67, 97, 238, 0.12);
+            color: var(--blue-52);
+            background: var(--blue-60-a12);
             border-radius: var(--radius-xs);
-            padding: 0.05em 0.4em;
+            padding: var(--space-0-05em) var(--space-0-4em);
         }
         /* Store links as chips on their own row under the card buttons, at every size (stacked on phones, below) */
         #main .cs-card-btns { align-items: center; }
         #main .cs-card-btns > .cs-store, #main .cs-card-btns > .cs-card-badges { align-self: auto; } /* the secondary link keeps its bottom alignment with the button */
-        #main .cs-card-badges { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: 0.5em; align-items: center; margin: 0.35em 0 0; }
-        #main .cs-store { min-height: 34px; padding: 0 0.85em; align-items: center; border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.55); }
+        #main .cs-card-badges { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: var(--space-0-5em); align-items: center; margin: var(--space-0-35em) 0 0; }
+        #main .cs-store { min-height: var(--size-34px); padding: 0 var(--text-md); align-items: center; border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-pill); background: var(--gray-100-a55); }
         #main .cs-store:hover { text-decoration: none; border-color: var(--color-heading); color: var(--color-heading); }
         /* Four store chips: when they no longer fit in one row, a 2 x 2 grid instead of 3 + 1 (phones stack them, below) */
         #main .cs-card-btns { container-type: inline-size; }
@@ -605,49 +605,49 @@
         /* Desktop and tablet: centre the screenshot against the text and size it up, so no blank band sits under it */
         @media (min-width: 641px) {
             .cs-card { align-items: center; }
-            .cs-card:not(.cs-card--flagship) .cs-card-shot { width: 280px; }
+            .cs-card:not(.cs-card--flagship) .cs-card-shot { width: var(--size-280px); }
         }
         @media (min-width: 641px) and (max-width: 900px) {
             /* Tablet: the screenshot already identifies the project, so drop the logo column and give the text the room */
             .cs-card:has(.cs-card-shot) > .cs-card-icon { display: none; }
-            .cs-card:not(.cs-card--flagship) .cs-card-shot { width: 240px; }
+            .cs-card:not(.cs-card--flagship) .cs-card-shot { width: var(--size-240px); }
         }
 
         @media (max-width: 900px) {
-            .cs-card--flagship .cs-card-shot { width: 240px; }
+            .cs-card--flagship .cs-card-shot { width: var(--size-240px); }
             /* Store links get their own row under the buttons, two per line, instead of
                wrapping in the leftover space and stranding one link on its own line */
             .cs-card-badges {
                 flex-basis: 100%;
                 display: grid;
                 grid-template-columns: repeat(2, max-content);
-                gap: 0.1em 1.5em;
+                gap: var(--space-0-1em) var(--text-2xl);
                 margin-left: 0;
-                padding-top: 0.2em;
+                padding-top: var(--space-0-2em);
             }
         }
         @media (max-width: 640px) {
-            .cs-head { padding: 2.25em 0 1.5em; }
+            .cs-head { padding: var(--space-2-25em) 0 var(--text-2xl); }
             /* Jump links: one row of chips that scrolls sideways; a chip cut off at the edge shows there is more */
             .cs-jump {
                 flex-wrap: nowrap;
-                gap: 0.5em;
+                gap: var(--space-0-5em);
                 overflow-x: auto;
-                margin: 0 -1rem;
-                padding: 0 1rem 0.5em;
+                margin: 0 calc(-1 * var(--space-2));
+                padding: 0 var(--space-2) var(--space-0-5em);
                 scrollbar-width: none;
                 -webkit-overflow-scrolling: touch;
             }
             .cs-jump::-webkit-scrollbar { display: none; }
             .cs-jump li { flex: none; }
-            .cs-lead-bg { height: 8em; }
-            .cs-card--flagship { padding: 1.25em; }
+            .cs-lead-bg { height: var(--size-8em); }
+            .cs-card--flagship { padding: var(--text-xl); }
             .cs-card--flagship .cs-card-shot, .cs-card-shot { width: 100%; }
             .cs-card-badges, .cs-card-btns > .cs-store { margin-left: 0; }
             .cs-card-badges { flex-basis: 100%; }
             /* Phones: stack the store chips under the buttons, one per line, all the same width */
             #main .cs-card-badges { flex-direction: column; align-items: flex-start; }
-            #main .cs-card-badges .cs-store { width: 220px; max-width: 100%; min-height: 36px; }
+            #main .cs-card-badges .cs-store { width: var(--size-220px); max-width: 100%; min-height: var(--size-36px); }
             /* The screenshot already identifies the project; drop the icon under it on phones */
             .cs-card:has(.cs-card-shot) > .cs-card-icon { display: none; }
         }
@@ -655,21 +655,21 @@
             .cs-jump a, .cs-card { transition: none; }
         }
         /* ShopAlong's Android captures crop the clock to the edge: inset them so the screen corner doesn't clip it (as on shopalong.html) */
-        .cs-card-phones .phone-screen-static:has(img[src*="shopalong/"]) { background: #f3f4ef; padding: 3% 3% 0; }
+        .cs-card-phones .phone-screen-static:has(img[src*="shopalong/"]) { background: var(--lime-95); padding: 3% 3% 0; }
         /* More projects: compact two-column list under the featured cards */
-        .cs-more-label { scroll-margin-top: 5em; margin: 1.6em 0 0.7em; font-size: var(--text-base); font-weight: 600; color: var(--color-text-muted); letter-spacing: 0; text-transform: none; }
-        .cs-more-label:first-of-type { margin-top: 0.4em; }
-        #more .org-logos { margin: 0 0 0.8em; }
-        .cs-more { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6em; }
+        .cs-more-label { scroll-margin-top: var(--space-5em); margin: var(--space-1-6em) 0 var(--text-xs); font-size: var(--text-base); font-weight: 600; color: var(--color-text-muted); letter-spacing: 0; text-transform: none; }
+        .cs-more-label:first-of-type { margin-top: var(--space-0-4em); }
+        #more .org-logos { margin: 0 0 var(--space-0-8em); }
+        .cs-more { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-0-6em); }
         .cs-more li { margin: 0; padding: 0; }
-        .cs-more-item { display: flex; align-items: center; gap: 0.85em; height: 100%; box-sizing: border-box; padding: 0.85em 1em; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-heading); text-decoration: none; border-bottom: 1px solid var(--color-border); transition: border-color 0.15s; }
+        .cs-more-item { display: flex; align-items: center; gap: var(--text-md); height: 100%; box-sizing: border-box; padding: var(--text-md) var(--text-body); border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-heading); text-decoration: none; border-bottom: var(--line-1px) solid var(--color-border); transition: border-color 0.15s; }
         a.cs-more-item:hover { border-color: var(--color-accent); color: var(--color-heading); }
-        a.cs-more-item:focus-visible { outline: 2px solid #7aa7ff; outline-offset: 2px; }
-        .cs-more-icon { width: 40px; height: 40px; flex: none; border-radius: 9px; object-fit: cover; }
-        .cs-more-text { display: flex; flex-direction: column; gap: 0.2em; min-width: 0; line-height: 1.35; }
+        a.cs-more-item:focus-visible { outline: var(--line-2px) solid var(--blue-74); outline-offset: var(--line-2px); }
+        .cs-more-icon { width: var(--size-40px); height: var(--size-40px); flex: none; border-radius: var(--radius-9px); object-fit: cover; }
+        .cs-more-text { display: flex; flex-direction: column; gap: var(--space-0-2em); min-width: 0; line-height: 1.35; }
         .cs-more-name { font-weight: 600; font-size: var(--text-base); }
         .cs-more-desc { font-size: var(--text-sm); color: var(--color-text-muted); }
-        .cs-more-arrow { margin-left: auto; padding-left: 0.4em; color: var(--color-text-muted); }
+        .cs-more-arrow { margin-left: auto; padding-left: var(--space-0-4em); color: var(--color-text-muted); }
         @media (max-width: 700px) { .cs-more { grid-template-columns: 1fr; } }
         @media (prefers-reduced-motion: reduce) { .cs-more-item { transition: none; } }
     </style>
@@ -687,7 +687,7 @@
         }
     }
     </script>
-<script src="assets/js/consent.js?v=4" defer></script>
+<script src="assets/js/consent.js?v=5" defer></script>
 </head>
 <body class="is-preload">
 
@@ -761,7 +761,7 @@
                     <div class="cs-card-shot cs-card-phones" aria-hidden="true"><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/tallyios/app/iphone-reports-126.webp" alt="" width="520" height="1130" loading="lazy" decoding="async" /></div></div><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/tallyios/app/iphone-timer-126.webp" alt="" width="520" height="1130" loading="lazy" decoding="async" /></div></div><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/tallyios/app/iphone-running-126.webp" alt="" width="520" height="1130" loading="lazy" decoding="async" /></div></div></div>
                 </div>
                 <div class="cs-card cs-card--squishy">
-                    <img src="assets/images/squishy-butter/squishylogo.svg" alt="Squishy Butter" class="cs-card-icon" style="border-radius:6px;object-fit:contain;background:var(--color-surface);" />
+                    <img src="assets/images/squishy-butter/squishylogo.svg" alt="Squishy Butter" class="cs-card-icon" style="border-radius:var(--radius-sm);object-fit:contain;background:var(--color-surface);" />
                     <div class="cs-card-body">
                         <div class="cs-card-name">Squishy Butter</div>
                         <p class="cs-card-desc">Soft-body butter in a custom GLSL vertex shader, with 531 collectibles, each with its own physics and sound, on iOS, Android, web, Mac, Windows, Apple Watch and VR. 4,700+ downloads.</p>
@@ -794,7 +794,7 @@
                     <div class="cs-card-shot cs-card-phones" aria-hidden="true"><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/ba-218-passport.webp" alt="" width="600" height="1303" loading="lazy" decoding="async" /></div></div><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/city-3d.webp" alt="" width="600" height="1304" loading="lazy" decoding="async" /></div></div><div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/city-trip.webp" alt="" width="600" height="1304" loading="lazy" decoding="async" /></div></div></div>
                 </div>
                 <div class="cs-card">
-                    <img src="assets/images/mitten-made/icon.svg" alt="Mitten Made Software" class="cs-card-icon" style="border-radius:8px;" width="48" height="48" />
+                    <img src="assets/images/mitten-made/icon.svg" alt="Mitten Made Software" class="cs-card-icon" style="border-radius:var(--radius-md);" width="48" height="48" />
                     <div class="cs-card-body">
                         <div class="cs-card-name">Mitten Made Software</div>
                         <p class="cs-card-desc">The website for my own Detroit software business, built from scratch: a live ordering demo on the homepage, a clickable map of clients across Michigan and a showcase of my three apps, with accessibility and Lighthouse checks before every deploy.</p>
@@ -818,7 +818,7 @@
                     <img src="assets/images/crystal-lake/card-hero-640w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="640" height="400" />
                 </div>
                 <div class="cs-card">
-                    <img src="assets/images/grand-river-grill/logo-grg-128.webp" alt="Grand River Grill crest" class="cs-card-icon" style="border-radius:8px;" width="48" height="48" />
+                    <img src="assets/images/grand-river-grill/logo-grg-128.webp" alt="Grand River Grill crest" class="cs-card-icon" style="border-radius:var(--radius-md);" width="48" height="48" />
                     <div class="cs-card-body">
                         <div class="cs-card-name">Grand River Grill <span class="cs-card-status">In testing</span></div>
                         <p class="cs-card-desc">Custom ordering platform for a Detroit restaurant, built solo: an ordering site with more than 200 dishes and their options, a kitchen screen that prints tickets, delivery with a driver app and live maps, a self-order kiosk, customer apps and an owner dashboard, on Django, Postgres and Stripe Connect.</p>
@@ -829,7 +829,7 @@
                     <img src="assets/images/grand-river-grill/menu-800w.webp" alt="" class="cs-card-shot" loading="lazy" decoding="async" width="800" height="500" />
                 </div>
                 <div class="cs-card">
-                    <img src="assets/images/sort-tek/sort-tek-logo.webp" alt="Sort-Tek Inspection Systems" class="cs-card-icon" style="border-radius:6px;object-fit:contain;background:var(--color-surface);" width="763" height="151" />
+                    <img src="assets/images/sort-tek/sort-tek-logo.webp" alt="Sort-Tek Inspection Systems" class="cs-card-icon" style="border-radius:var(--radius-sm);object-fit:contain;background:var(--color-surface);" width="763" height="151" />
                     <div class="cs-card-body">
                         <div class="cs-card-name">Sort-Tek Inspection Systems</div>
                         <p class="cs-card-desc">6-page marketing site for a Troy, MI fastener inspection company. Launched with 100/100 Lighthouse across all four categories, no framework, delivered in five days, and now bringing in new customer calls.</p>
@@ -848,10 +848,10 @@
             <h2 class="cs-group-label">More projects <span class="cs-group-count">12</span></h2>
             <h3 class="cs-more-label" id="client-work">More client work</h3>
             <ul class="cs-more">
-                    <li><a class="cs-more-item" href="wellness-co.html"><img src="assets/images/thewellnessco/whitebear-logo-tight.webp" alt="" class="cs-more-icon" style="border-radius:6px;object-fit:contain;background:var(--color-surface);" loading="lazy" decoding="async" width="40" height="40" /><span class="cs-more-text"><span class="cs-more-name">White Bear Harmonics</span><span class="cs-more-desc">Booking site for a healing practice: Stripe checkout, gift cards, tiered refunds.</span></span><span class="cs-more-arrow" aria-hidden="true">→</span></a></li>
+                    <li><a class="cs-more-item" href="wellness-co.html"><img src="assets/images/thewellnessco/whitebear-logo-tight.webp" alt="" class="cs-more-icon" style="border-radius:var(--radius-sm);object-fit:contain;background:var(--color-surface);" loading="lazy" decoding="async" width="40" height="40" /><span class="cs-more-text"><span class="cs-more-name">White Bear Harmonics</span><span class="cs-more-desc">Booking site for a healing practice: Stripe checkout, gift cards, tiered refunds.</span></span><span class="cs-more-arrow" aria-hidden="true">→</span></a></li>
                     <li><a class="cs-more-item" href="knot.html"><img src="assets/images/knot/favicon.svg" alt="" class="cs-more-icon" loading="lazy" decoding="async" width="40" height="40" /><span class="cs-more-text"><span class="cs-more-name">Small Business Suite</span><span class="cs-more-desc">The one Node/Express API and Supabase database behind White Bear Harmonics and Crystal Lake Resort, plus four spec demos.</span></span><span class="cs-more-arrow" aria-hidden="true">→</span></a></li>
                     <li><a class="cs-more-item" href="tripsetta.html"><img src="assets/images/tripsetta/appicon.webp" alt="" class="cs-more-icon" loading="lazy" decoding="async" width="40" height="40" /><span class="cs-more-text"><span class="cs-more-name">Tripsetta</span><span class="cs-more-desc">Currently shipping iOS, Android and web features for a live travel platform.</span></span><span class="cs-more-arrow" aria-hidden="true">→</span></a></li>
-                    <li><a class="cs-more-item" href="beverage-co.html"><img src="assets/images/beverageco/favicon-128.webp" alt="" class="cs-more-icon" style="border-radius:6px;object-fit:contain;background:var(--color-surface);" loading="lazy" decoding="async" width="40" height="40" /><span class="cs-more-text"><span class="cs-more-name">Botanical Archive <span class="cs-card-status">Pitch</span></span><span class="cs-more-desc">Brand site pitched to a craft hemp drink company, with a Three.js 3D product viewer. Built in 5 days.</span></span><span class="cs-more-arrow" aria-hidden="true">→</span></a></li>
+                    <li><a class="cs-more-item" href="beverage-co.html"><img src="assets/images/beverageco/favicon-128.webp" alt="" class="cs-more-icon" style="border-radius:var(--radius-sm);object-fit:contain;background:var(--color-surface);" loading="lazy" decoding="async" width="40" height="40" /><span class="cs-more-text"><span class="cs-more-name">Botanical Archive <span class="cs-card-status">Pitch</span></span><span class="cs-more-desc">Brand site pitched to a craft hemp drink company, with a Three.js 3D product viewer. Built in 5 days.</span></span><span class="cs-more-arrow" aria-hidden="true">→</span></a></li>
             </ul>
             <h3 class="cs-more-label" id="academy">Apple Developer Academy</h3>
             <div class="org-logos"><img class="org-academy" src="assets/images/about/logo-msu-apple-developer-academy.webp" alt="Michigan State University and Apple Developer Academy" width="360" height="132" loading="lazy" decoding="async" /><span class="org-logos-note">Student projects, 2026. I'm not employed by Apple, MSU or Henry Ford Health, and the logo doesn't imply endorsement.</span></div>

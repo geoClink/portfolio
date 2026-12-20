@@ -20,8 +20,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20a" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-19j" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20b" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-20b" />
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -46,27 +46,27 @@
         :root { --case-accent: #2563eb; }
         .knot-vertical-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 1em;
-            margin-top: 1.25em;
+            grid-template-columns: repeat(auto-fill, minmax(var(--size-220px), 1fr));
+            gap: var(--text-body);
+            margin-top: var(--text-xl);
         }
         .knot-vertical-card {
             background: var(--color-surface);
-            border-radius: 10px;
-            padding: 1.25em;
+            border-radius: var(--radius-10px);
+            padding: var(--text-xl);
             display: flex;
             align-items: stretch;
-            gap: 0.85em;
+            gap: var(--text-md);
             text-decoration: none;
             color: inherit;
-            border: 1px solid var(--color-border);
+            border: var(--line-1px) solid var(--color-border);
             transition: border-color 0.15s;
         }
         .knot-vertical-card:hover { border-color: var(--case-accent); }
         .knot-vertical-card-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 8px;
+            width: var(--size-40px);
+            height: var(--size-40px);
+            border-radius: var(--radius-md);
             object-fit: contain;
             flex-shrink: 0;
             align-self: flex-start;
@@ -75,67 +75,67 @@
         .knot-vertical-card-body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
         .knot-vertical-card-name {
             font-weight: 600;
-            font-size: 0.9em;
-            margin-bottom: 0.2em;
+            font-size: var(--text-0-9em);
+            margin-bottom: var(--space-0-2em);
         }
         .knot-vertical-card-sub {
-            font-size: 0.78em;
+            font-size: var(--text-0-78em);
             color: var(--color-text-muted);
-            margin-bottom: 0.35em;
+            margin-bottom: var(--space-0-35em);
         }
         .knot-vertical-tag {
             display: inline-block;
-            font-size: 0.7em;
+            font-size: var(--text-xs);
             font-weight: 600;
-            padding: 0.15em 0.55em;
-            border-radius: 4px;
+            padding: var(--space-0-15em) var(--space-0-55em);
+            border-radius: var(--radius-xs);
             background: var(--color-border);
             color: var(--color-text-muted);
             margin-top: auto;
             align-self: flex-start;
         }
         .knot-vertical-tag.live {
-            background: #d1fae5;
-            color: #065f46;
+            background: var(--green-90);
+            color: var(--teal-20);
         }
         .knot-feature-row {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 0.85em;
-            margin-top: 1.25em;
+            grid-template-columns: repeat(auto-fill, minmax(var(--size-200px), 1fr));
+            gap: var(--text-md);
+            margin-top: var(--text-xl);
         }
         /* Plain list with hairlines, not boxed cards */
         .knot-feature-item {
-            border-top: 1px solid var(--color-border);
-            padding: 0.9em 0 0;
+            border-top: var(--line-1px) solid var(--color-border);
+            padding: var(--space-0-9em) 0 0;
         }
         .knot-feature-item strong {
             display: block;
-            font-size: 0.88em;
-            margin-bottom: 0.3em;
+            font-size: var(--text-base);
+            margin-bottom: var(--space-0-3em);
         }
         .knot-feature-item p {
-            font-size: 0.8em;
+            font-size: var(--text-0-8em);
             color: var(--color-text-muted);
             margin: 0;
             line-height: 1.5;
         }
         @media (prefers-color-scheme: dark) {
             .knot-vertical-tag.live {
-                background: #064e3b;
-                color: #6ee7b7;
+                background: var(--teal-16);
+                color: var(--teal-67);
             }
         }
         :root[data-theme="dark"] .knot-vertical-tag.live {
-            background: #064e3b;
-            color: #6ee7b7;
+            background: var(--teal-16);
+            color: var(--teal-67);
         }
         :root[data-theme="light"] .knot-vertical-tag.live {
-            background: #d1fae5;
-            color: #065f46;
+            background: var(--green-90);
+            color: var(--teal-20);
         }
     </style>
-<script src="assets/js/consent.js?v=4" defer></script>
+<script src="assets/js/consent.js?v=5" defer></script>
 </head>
 <body class="is-preload">
 
@@ -338,8 +338,8 @@
             <p><strong>Multi-tenancy from the start.</strong> Adding tenant resolution as middleware on day one meant every feature was automatically multi-tenant as I built it. It cost a day upfront and saved many hours later: a single booking fix, SEO update, or email template change applies to every deployment immediately.</p>
         </div>
 
-        <div class="case-section" style="background:var(--color-surface);border-radius:8px;padding:var(--space-5);margin-top:var(--space-5);text-align:center;">
-            <p style="font-size:1em;color:var(--color-text);font-weight:500;margin:0 0 1em;">Need a website for your business? I take on select freelance web projects.</p>
+        <div class="case-section" style="background:var(--color-surface);border-radius:var(--radius-md);padding:var(--space-5);margin-top:var(--space-5);text-align:center;">
+            <p style="font-size:var(--text-body);color:var(--color-text);font-weight:500;margin:0 0 var(--text-body);">Need a website for your business? I take on select freelance web projects.</p>
             <a href="contact.html" class="cta-btn">Let's talk</a>
         </div>
 

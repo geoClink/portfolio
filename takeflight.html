@@ -20,35 +20,35 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20a" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-19j" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20b" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-20b" />
     <style>
         :root { --case-accent: #16a34a; }
 
         .tf-feature {
             display: flex;
             align-items: center;
-            gap: 2.5em;
-            margin-bottom: 2em;
+            gap: var(--space-2-5em);
+            margin-bottom: var(--space-2em);
         }
         .tf-feature.reverse { flex-direction: row-reverse; }
         .tf-feature-phone {
-            flex: 0 0 200px;
+            flex: 0 0 var(--size-200px);
         }
         .tf-feature-phone .phone-mockup { width: 100%; }
         .tf-feature-phone .phone-mockup::after { display: none; }
         .tf-feature-text { flex: 1; }
         .tf-feature-text h4 {
-            font-size: 1em;
+            font-size: var(--text-body);
             font-weight: 700;
-            margin: 0 0 0.5em;
+            margin: 0 0 var(--space-0-5em);
             color: var(--color-heading);
         }
-        .tf-feature-text p { margin: 0; font-size: 0.92em; line-height: 1.7; }
+        .tf-feature-text p { margin: 0; font-size: var(--text-0-92em); line-height: 1.7; }
 
         @media (max-width: 600px) {
             .tf-feature, .tf-feature.reverse { flex-direction: column; }
-            .tf-feature-phone { flex: 0 0 auto; width: 180px; align-self: center; }
+            .tf-feature-phone { flex: 0 0 auto; width: var(--size-180px); align-self: center; }
         }
     </style>
     <script type="application/ld+json">
@@ -74,7 +74,7 @@
         ]
     }
     </script>
-<script src="assets/js/consent.js?v=4" defer></script>
+<script src="assets/js/consent.js?v=5" defer></script>
 </head>
 <body class="is-preload">
 
@@ -179,7 +179,7 @@
                 controls
                 playsinline
                 preload="metadata"
-                style="border-radius:var(--radius-lg);background:#000;"
+                style="border-radius:var(--radius-lg);background:var(--gray-0);"
                 poster="assets/images/takeflight/TakeFlight.webp"
             >
                 <source src="assets/videos/takeflight/TakeFlightDemoCompressed.mov" type='video/mp4; codecs="hvc1"' />
@@ -190,7 +190,7 @@
 
         <div class="case-section" id="the-core-loop">
             <h3>The core loop</h3>
-            <img class="u-block-full" src="assets/images/takeflight/StartARun.webp" alt="TakeFlight: start a run on Belle Isle" style="border-radius:var(--radius-lg);margin-bottom:1.25em;" loading="lazy" width="1600" height="1222" />
+            <img class="u-block-full" src="assets/images/takeflight/StartARun.webp" alt="TakeFlight: start a run on Belle Isle" style="border-radius:var(--radius-lg);margin-bottom:var(--text-xl);" loading="lazy" width="1600" height="1222" />
             <p>TakeFlight puts you in control of a bird surviving on Detroit's Belle Isle. Start a run, rotate through four quick challenges (memory, coordination, speed, and reflexes) while managing a hunger bar and building nests. Each mechanic feeds into the others. Let your hunger drop and the run ends. Build nests and it extends. Every session is short by design, every run a chance to improve.</p>
         </div>
 
@@ -201,7 +201,7 @@
 
         <div class="case-section" id="the-mini-games">
             <h3>The mini-games</h3>
-            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1em;margin-bottom:1em;">
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:var(--text-body);margin-bottom:var(--text-body);">
                 <div>
                     <div class="cs-thumb">
                         <img class="u-cover" src="assets/images/takeflight/GettingHungry.webp" alt="Getting Hungry mini-game" loading="lazy" width="1600" height="1210" />
@@ -231,11 +231,11 @@
 
         <div class="case-section" id="score-rest-replay">
             <h3>Score, rest, replay</h3>
-            <div style="display:flex;justify-content:center;margin-bottom:1.25em;">
-                <div class="phone-mockup" style="max-width:280px;width:100%;">
+            <div style="display:flex;justify-content:center;margin-bottom:var(--text-xl);">
+                <div class="phone-mockup" style="max-width:var(--size-280px);width:100%;">
                     <div class="phone-btns-left"></div>
                     <div class="phone-screen-static">
-                        <img class="u-block-full" src="assets/images/takeflight/FinishRestReplay.jpg" alt="TakeFlight: Game Center achievements screen" style="border-radius:30px;" loading="lazy" width="789" height="1668" />
+                        <img class="u-block-full" src="assets/images/takeflight/FinishRestReplay.jpg" alt="TakeFlight: Game Center achievements screen" style="border-radius:var(--radius-30px);" loading="lazy" width="789" height="1668" />
                     </div>
                 </div>
             </div>
@@ -271,7 +271,7 @@
         <div class="case-section" id="the-team">
             <h3>The team</h3>
             <p>TakeFlight was a 5-person team at the Apple Developer Academy: concept to App Store in 6 weeks.</p>
-            <div style="display:flex;flex-wrap:wrap;gap:0.5em;margin-top:1em;">
+            <div style="display:flex;flex-wrap:wrap;gap:var(--space-0-5em);margin-top:var(--text-body);">
                 <div class="cs-chip">
                     <span style="font-weight:600;">George Clinkscales Jr.</span>
                     <span style="color:var(--color-text-muted);">iOS Developer</span>

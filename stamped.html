@@ -24,47 +24,47 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20a" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-19j" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20b" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-20b" />
     <style>
         :root { --case-accent: #E8621A; }
-        .vp-teaser-store { display: inline-block; margin-top: 1.1em; }
-        .vp-teaser-store img { display: block; height: 44px; width: auto; }
+        .vp-teaser-store { display: inline-block; margin-top: var(--text-lg); }
+        .vp-teaser-store img { display: block; height: var(--size-44px); width: auto; }
 
         /* Screenshot scroll gallery */
         .screenshot-scroll-track {
             display: flex;
-            gap: 1.4em;
+            gap: var(--space-1-4em);
             overflow-x: auto;
             scroll-snap-type: x mandatory;
             -webkit-overflow-scrolling: touch;
-            padding: 1em 0 1.5em;
+            padding: var(--text-body) 0 var(--text-2xl);
             scrollbar-width: thin;
             scrollbar-color: var(--color-border) transparent;
         }
         .screenshot-scroll-track::before,
         .screenshot-scroll-track::after {
             content: '';
-            flex: 0 0 0.5rem;
+            flex: 0 0 var(--space-1);
         }
-        .screenshot-scroll-track::-webkit-scrollbar { height: 6px; }
+        .screenshot-scroll-track::-webkit-scrollbar { height: var(--radius-sm); }
         .screenshot-scroll-track::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: var(--radius-xs); }
         .screenshot-scroll-item {
             flex: 0 0 auto;
-            width: 220px;
+            width: var(--size-220px);
             scroll-snap-align: start;
         }
         .screenshot-scroll-item img {
             width: 100%;
             border-radius: var(--radius-xl);
             display: block;
-            border: 1px solid var(--color-border);
-            box-shadow: 0 2px 12px rgba(0,0,0,0.10);
+            border: var(--line-1px) solid var(--color-border);
+            box-shadow: 0 var(--shadow-2px) var(--radius-lg) var(--gray-0-a10);
         }
         .screenshot-scroll-item p {
-            font-size: 0.73em;
+            font-size: var(--text-0-73em);
             color: var(--color-text-muted);
-            margin-top: 0.6em;
+            margin-top: var(--space-0-6em);
             text-align: center;
             font-style: italic;
             line-height: 1.4;
@@ -73,22 +73,22 @@
         /* Feature grid */
         .feature-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.1em;
-            margin-top: 1em;
+            grid-template-columns: repeat(auto-fit, minmax(var(--size-200px), 1fr));
+            gap: var(--text-lg);
+            margin-top: var(--text-body);
         }
         .feature-card {
-            background: var(--color-bg-alt, #f9f9f9);
-            border: 1px solid var(--color-border);
+            background: var(--color-bg-alt, var(--gray-98));
+            border: var(--line-1px) solid var(--color-border);
             border-radius: var(--radius-lg);
-            padding: 1em 1.1em;
+            padding: var(--text-body) var(--text-lg);
         }
         .feature-card strong {
             display: block;
             font-size: var(--text-md);
             font-weight: 600;
             color: var(--case-accent);
-            margin-bottom: 0.3em;
+            margin-bottom: var(--space-0-3em);
             letter-spacing: 0;
             text-transform: none;
         }
@@ -103,126 +103,126 @@
         .data-sources {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.6em;
-            margin-top: 0.9em;
+            gap: var(--space-0-6em);
+            margin-top: var(--space-0-9em);
         }
         .data-source-chip {
             font-size: var(--text-sm);
             font-weight: 600;
-            padding: 0.3em 0.75em;
-            border-radius: 20px;
+            padding: var(--space-0-3em) var(--text-sm);
+            border-radius: var(--radius-20px);
             background: var(--color-surface);
-            border: 1px solid var(--color-border);
+            border: var(--line-1px) solid var(--color-border);
             color: var(--color-text-muted);
         }
 
         /* What's New grid */
-        .stamped-timeline { list-style: none; margin: 1em 0 0; padding: 0; border-left: 2px solid var(--case-accent); }
-        .stamped-timeline li { margin: 0 0 0.6em; padding-left: 1em; }
-        .stamped-timeline a, .stamped-timeline .tl-version { text-decoration: none; display: inline-block; min-width: 7.5em; }
+        .stamped-timeline { list-style: none; margin: var(--text-body) 0 0; padding: 0; border-left: var(--line-2px) solid var(--case-accent); }
+        .stamped-timeline li { margin: 0 0 var(--space-0-6em); padding-left: var(--text-body); }
+        .stamped-timeline a, .stamped-timeline .tl-version { text-decoration: none; display: inline-block; min-width: var(--size-7-5em); }
         /* Release notes: a plain two-column list with hairlines, not boxed cards */
-        .stamped-new-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4em 2.25em; margin-top: 1.25em; }
-        .stamped-new-item { border-top: 1px solid var(--color-border); padding-top: 0.9em; }
-        .case-section .stamped-new-item h4 { font-size: var(--text-base); margin: 0 0 0.35em; }
+        .stamped-new-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1-4em) var(--space-2-25em); margin-top: var(--text-xl); }
+        .stamped-new-item { border-top: var(--line-1px) solid var(--color-border); padding-top: var(--space-0-9em); }
+        .case-section .stamped-new-item h4 { font-size: var(--text-base); margin: 0 0 var(--space-0-35em); }
         .case-section .stamped-new-item p { font-size: var(--text-base); line-height: 1.65; color: var(--color-text-muted); margin: 0; }
         /* "Coming in 2.9" label on a section for a version that isn't out yet */
         .case-coming { display: inline-block; font-size: var(--text-sm); font-weight: 600; letter-spacing: 0; text-transform: none;
-            color: var(--case-accent); border: 1px solid var(--case-accent); border-radius: 99px; padding: 0.25em 0.75em; margin-bottom: 0.75em; }
+            color: var(--case-accent); border: var(--line-1px) solid var(--case-accent); border-radius: var(--radius-99px); padding: var(--space-0-25em) var(--text-sm); margin-bottom: var(--text-sm); }
 
         /* 3D map demo: the video, with chapter buttons beside it */
-        .stamped-demo { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 1.5em; align-items: center; margin-top: 1.25em;
-            padding: 1.5em; border-radius: 20px; border: 1px solid var(--color-border);
-            background: radial-gradient(70% 70% at 80% 30%, rgba(232, 98, 26, 0.14), transparent 70%), var(--color-surface); }
+        .stamped-demo { display: grid; grid-template-columns: minmax(0, 1fr) var(--size-300px); gap: var(--text-2xl); align-items: center; margin-top: var(--text-xl);
+            padding: var(--text-2xl); border-radius: var(--radius-20px); border: var(--line-1px) solid var(--color-border);
+            background: radial-gradient(70% 70% at 80% 30%, var(--orange-51-a14), transparent 70%), var(--color-surface); }
         .stamped-demo-stage { order: -1; display: flex; justify-content: center; }
         /* The video is a screen recording, so it sits in the shared .phone-mockup bezel from case-study.css.
            The recording already shows the Dynamic Island, so the mockup's CSS island is hidden. */
-        .stamped-demo-stage .phone-mockup { width: 280px; max-width: 100%; }
+        .stamped-demo-stage .phone-mockup { width: var(--size-280px); max-width: 100%; }
         .stamped-demo-stage .phone-mockup.no-island::after { display: none; }
-        .stamped-demo-stage .phone-screen-static { background: #000; }
-        .stamped-demo-video { width: 100%; height: auto; aspect-ratio: 492 / 1078; display: block; background: #000; }
-        .stamped-demo-chapters { display: flex; flex-direction: column; gap: 0.4em; }
+        .stamped-demo-stage .phone-screen-static { background: var(--gray-0); }
+        .stamped-demo-video { width: 100%; height: auto; aspect-ratio: 492 / 1078; display: block; background: var(--gray-0); }
+        .stamped-demo-chapters { display: flex; flex-direction: column; gap: var(--space-0-4em); }
         .stamped-demo-chapters button { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; text-align: left; font: inherit; color: inherit;
-            padding: 0.8em 1em; border-radius: var(--radius-lg); border: 1px solid transparent; transition: background 0.2s ease, border-color 0.2s ease; }
-        .stamped-demo-chapters button:hover { background: rgba(255, 255, 255, 0.6); }
-        .stamped-demo-chapters button:focus-visible { outline: 2px solid var(--case-accent); outline-offset: 2px; }
-        .stamped-demo-chapters button[aria-current="true"] { background: var(--color-bg); border-color: var(--color-border); box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.25); }
-        .stamped-demo-chapters strong { display: block; font-size: 0.92em; color: var(--color-heading); }
-        .stamped-demo-chapters span { display: block; font-size: var(--text-sm); line-height: 1.45; color: var(--color-text-muted); margin-top: 0.2em; }
-        .stamped-demo-chapters .stamped-demo-time { display: inline; font-size: var(--text-sm); font-weight: 600; color: var(--case-accent); margin: 0 0 0 0.4em; }
+            padding: var(--space-0-8em) var(--text-body); border-radius: var(--radius-lg); border: var(--line-1px) solid transparent; transition: background 0.2s ease, border-color 0.2s ease; }
+        .stamped-demo-chapters button:hover { background: var(--gray-100-a60); }
+        .stamped-demo-chapters button:focus-visible { outline: var(--line-2px) solid var(--case-accent); outline-offset: var(--line-2px); }
+        .stamped-demo-chapters button[aria-current="true"] { background: var(--color-bg); border-color: var(--color-border); box-shadow: 0 var(--radius-sm) var(--shadow-18px) calc(-1 * var(--shadow-10px)) var(--gray-0-a25); }
+        .stamped-demo-chapters strong { display: block; font-size: var(--text-0-92em); color: var(--color-heading); }
+        .stamped-demo-chapters span { display: block; font-size: var(--text-sm); line-height: 1.45; color: var(--color-text-muted); margin-top: var(--space-0-2em); }
+        .stamped-demo-chapters .stamped-demo-time { display: inline; font-size: var(--text-sm); font-weight: 600; color: var(--case-accent); margin: 0 0 0 var(--space-0-4em); }
 
         /* App Store screenshots are taller marketing images, so give them more room */
-        .screenshot-scroll-track.appstore .screenshot-scroll-item { width: 240px; }
-        .screenshot-scroll-track.appstore .screenshot-scroll-item img { height: auto; border: none; border-radius: 18px; }
-        .screenshot-scroll-track.appstore.wide .screenshot-scroll-item { width: 460px; }
-        .screenshot-scroll-track.appstore.wide .screenshot-scroll-item img { border-radius: 12px; }
-        .appstore-platform { margin: 28px 0 10px; font-size: 15px; }
-        .appstore-previews { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 8px; }
+        .screenshot-scroll-track.appstore .screenshot-scroll-item { width: var(--size-240px); }
+        .screenshot-scroll-track.appstore .screenshot-scroll-item img { height: auto; border: none; border-radius: var(--radius-18px); }
+        .screenshot-scroll-track.appstore.wide .screenshot-scroll-item { width: var(--size-460px); }
+        .screenshot-scroll-track.appstore.wide .screenshot-scroll-item img { border-radius: var(--radius-lg); }
+        .appstore-platform { margin: var(--space-28px) 0 var(--space-10px); font-size: var(--text-15px); }
+        .appstore-previews { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-20px); margin-top: var(--radius-md); }
         .appstore-previews figure { margin: 0; }
-        .appstore-previews video { width: 100%; height: auto; border-radius: 12px; display: block; background: #000; }
-        .appstore-previews figcaption { margin-top: 8px; font-size: 14px; color: var(--color-muted); text-align: center; }
+        .appstore-previews video { width: 100%; height: auto; border-radius: var(--radius-lg); display: block; background: var(--gray-0); }
+        .appstore-previews figcaption { margin-top: var(--radius-md); font-size: var(--text-14px); color: var(--color-muted); text-align: center; }
 
         /* Hero: three real screens in phone bezels, rising out of a warm passport-paper stage */
-        .stamped-hero-shots { position: relative; display: flex; justify-content: center; align-items: flex-end; margin: 0 0 var(--space-5, 2.5em);
-            padding: 2.5em 1em 0; height: 26em; border-radius: 24px; overflow: hidden; border: 1px solid var(--color-border);
-            background: radial-gradient(60% 80% at 50% 100%, rgba(242, 116, 63, 0.28), transparent 70%), linear-gradient(180deg, #fff7f1 0%, #fde9dc 100%); }
-        .stamped-hero-shots .phone-mockup { flex: 0 0 auto; width: 30%; max-width: 230px; align-self: flex-start; }
-        .stamped-hero-shots .phone-mockup:nth-child(1) { transform: translate(8%, 2.2em) rotate(-5deg); }
-        .stamped-hero-shots .phone-mockup:nth-child(2) { z-index: 1; width: 33%; max-width: 250px; }
-        .stamped-hero-shots .phone-mockup:nth-child(3) { transform: translate(-8%, 2.2em) rotate(5deg); }
-        .stamped-hero-shots + .case-caption { margin-top: -1.5em; margin-bottom: 2em; }
+        .stamped-hero-shots { position: relative; display: flex; justify-content: center; align-items: flex-end; margin: 0 0 var(--space-5, var(--space-2-5em));
+            padding: var(--space-2-5em) var(--text-body) 0; height: var(--size-26em); border-radius: var(--radius-24px); overflow: hidden; border: var(--line-1px) solid var(--color-border);
+            background: radial-gradient(60% 80% at 50% 100%, var(--orange-60-a28), transparent 70%), linear-gradient(180deg, var(--gray-97-c) 0%, var(--orange-93-b) 100%); }
+        .stamped-hero-shots .phone-mockup { flex: 0 0 auto; width: 30%; max-width: var(--size-230px); align-self: flex-start; }
+        .stamped-hero-shots .phone-mockup:nth-child(1) { transform: translate(8%, var(--nudge-2-2em)) rotate(-5deg); }
+        .stamped-hero-shots .phone-mockup:nth-child(2) { z-index: 1; width: 33%; max-width: var(--size-250px); }
+        .stamped-hero-shots .phone-mockup:nth-child(3) { transform: translate(-8%, var(--nudge-2-2em)) rotate(5deg); }
+        .stamped-hero-shots + .case-caption { margin-top: calc(-1 * var(--text-2xl)); margin-bottom: var(--space-2em); }
 
         /* Shot rows: real app screens in the shared .phone-mockup bezel (no CSS island: the full-screen captures draw their own) */
-        .stamped-shots { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 1.6em; margin-top: 1.25em; }
+        .stamped-shots { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--space-1-6em); margin-top: var(--text-xl); }
         .stamped-shots figure { margin: 0; }
-        .stamped-shots .phone-mockup { width: auto; margin: 0 6px; }
+        .stamped-shots .phone-mockup { width: auto; margin: 0 var(--radius-sm); }
         .stamped-hero-shots .phone-mockup::after, .stamped-shots .phone-mockup::after { display: none; }
         .stamped-hero-shots .phone-screen-static, .stamped-shots .phone-screen-static { overflow: hidden; }
         .stamped-hero-shots img, .stamped-shots img { display: block; width: 100%; height: auto; }
-        .stamped-shots figcaption { font-size: var(--text-md); color: var(--color-text-muted); margin-top: 0.9em; line-height: 1.45; }
-        .stamped-shots figcaption strong { display: block; color: var(--color-heading); font-size: var(--text-body); margin-bottom: 0.1em; }
+        .stamped-shots figcaption { font-size: var(--text-md); color: var(--color-text-muted); margin-top: var(--space-0-9em); line-height: 1.45; }
+        .stamped-shots figcaption strong { display: block; color: var(--color-heading); font-size: var(--text-body); margin-bottom: var(--space-0-1em); }
 
         /* Design system: palette swatches and type roles */
-        .stamped-swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75em; margin-top: 1.25em; }
-        .stamped-swatch { border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); }
-        .stamped-swatch i { display: block; height: 56px; }
-        .stamped-swatch div { padding: 0.6em 0.75em; font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted); }
+        .stamped-swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--text-sm); margin-top: var(--text-xl); }
+        .stamped-swatch { border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); }
+        .stamped-swatch i { display: block; height: var(--size-56px); }
+        .stamped-swatch div { padding: var(--space-0-6em) var(--text-sm); font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted); }
         .stamped-swatch b { display: block; color: var(--color-heading); font-size: var(--text-body); }
-        .stamped-type { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75em; margin-top: 0.75em; }
-        .stamped-type div { border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1em; background: var(--color-surface); }
-        .stamped-type .sample { display: block; color: var(--color-heading); margin-bottom: 0.35em; line-height: 1.2; }
+        .stamped-type { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--text-sm); margin-top: var(--text-sm); }
+        .stamped-type div { border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-lg); padding: var(--text-body); background: var(--color-surface); }
+        .stamped-type .sample { display: block; color: var(--color-heading); margin-bottom: var(--space-0-35em); line-height: 1.2; }
         .stamped-type .serif { font-family: "New York", Georgia, "Times New Roman", serif; font-size: var(--text-2xl); font-weight: 700; }
-        .stamped-type .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--text-md); font-weight: 800; letter-spacing: 0.14em; color: #E8621A; text-transform: uppercase; padding-top: 0.55em; }
+        .stamped-type .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: var(--text-md); font-weight: 800; letter-spacing: var(--track-0-14em); color: var(--orange-51); text-transform: uppercase; padding-top: var(--space-0-55em); }
         .stamped-type .rounded { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-size: var(--text-xl); font-weight: 700; }
         .stamped-type small { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.45; display: block; }
         /* Design system: spacing and radius tokens, real components cut from the app */
-        .stamped-tokens { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.75em; margin-top: 0.75em; }
-        .stamped-tokens > div { border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1em; background: var(--color-surface); }
-        .stamped-tokens b { display: block; color: var(--color-heading); font-size: var(--text-md); margin-bottom: 0.7em; }
-        .stamped-space { display: flex; align-items: flex-end; gap: 0.9em; }
-        .stamped-space span { display: flex; flex-direction: column; align-items: center; gap: 0.35em; font: 600 0.7em/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--color-text-muted); }
-        .stamped-space i { display: block; width: calc(var(--s) * 1px); height: calc(var(--s) * 1px); background: var(--case-accent); border-radius: 2px; }
-        .stamped-radius { display: flex; gap: 0.9em; }
-        .stamped-radius span { display: flex; flex-direction: column; align-items: center; gap: 0.35em; font: 600 0.7em/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--color-text-muted); }
-        .stamped-radius i { display: block; width: 44px; height: 44px; border: 2px solid var(--case-accent); border-radius: calc(var(--r) * 1px); }
-        .stamped-components { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75em; margin-top: 0.75em; }
-        .stamped-components figure { margin: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); display: flex; flex-direction: column; }
-        .stamped-components .tile { flex: 1; display: grid; place-items: center; padding: 1em; background: #F2F2F7; min-height: 120px; }
-        .stamped-components .tile.dark { background: #1C1C1E; }
-        .stamped-components img { display: block; width: auto; max-width: 100%; height: auto; max-height: 190px; }
+        .stamped-tokens { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--text-sm); margin-top: var(--text-sm); }
+        .stamped-tokens > div { border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-lg); padding: var(--text-body); background: var(--color-surface); }
+        .stamped-tokens b { display: block; color: var(--color-heading); font-size: var(--text-md); margin-bottom: var(--text-xs); }
+        .stamped-space { display: flex; align-items: flex-end; gap: var(--space-0-9em); }
+        .stamped-space span { display: flex; flex-direction: column; align-items: center; gap: var(--space-0-35em); font: 600 var(--text-xs)/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--color-text-muted); }
+        .stamped-space i { display: block; width: calc(var(--s) * var(--size-1px)); height: calc(var(--s) * var(--size-1px)); background: var(--case-accent); border-radius: var(--radius-2px); }
+        .stamped-radius { display: flex; gap: var(--space-0-9em); }
+        .stamped-radius span { display: flex; flex-direction: column; align-items: center; gap: var(--space-0-35em); font: 600 var(--text-xs)/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--color-text-muted); }
+        .stamped-radius i { display: block; width: var(--size-44px); height: var(--size-44px); border: var(--line-2px) solid var(--case-accent); border-radius: calc(var(--r) * var(--radius-1px)); }
+        .stamped-components { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--text-sm); margin-top: var(--text-sm); }
+        .stamped-components figure { margin: 0; border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); display: flex; flex-direction: column; }
+        .stamped-components .tile { flex: 1; display: grid; place-items: center; padding: var(--text-body); background: var(--indigo-96); min-height: var(--size-120px); }
+        .stamped-components .tile.dark { background: var(--gray-11-b); }
+        .stamped-components img { display: block; width: auto; max-width: 100%; height: auto; max-height: var(--size-190px); }
         .stamped-components .wide { grid-column: span 2; }
-        .stamped-components figcaption { padding: 0.6em 0.75em; font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted); }
+        .stamped-components figcaption { padding: var(--space-0-6em) var(--text-sm); font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted); }
         .stamped-components figcaption b { display: block; color: var(--color-heading); font-size: var(--text-body); }
         @media (max-width: 736px) { .stamped-tokens { grid-template-columns: 1fr; } .stamped-components { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-        .stamped-principles { margin: 1.25em 0 0; padding: 0; list-style: none; display: grid; gap: 0.6em; }
-        .stamped-principles li { padding-left: 1.6em; position: relative; font-size: 0.95em; line-height: 1.6; }
-        .stamped-principles li::before { content: ''; position: absolute; left: 0; top: 0.45em; width: 0.8em; height: 0.8em; border-radius: var(--radius-round); border: 2px dashed var(--case-accent); }
+        .stamped-principles { margin: var(--text-xl) 0 0; padding: 0; list-style: none; display: grid; gap: var(--space-0-6em); }
+        .stamped-principles li { padding-left: var(--space-1-6em); position: relative; font-size: var(--text-0-95em); line-height: 1.6; }
+        .stamped-principles li::before { content: ''; position: absolute; left: 0; top: var(--space-0-45em); width: var(--size-0-8em); height: var(--size-0-8em); border-radius: var(--radius-round); border: var(--line-2px) dashed var(--case-accent); }
 
         /* Wide shots: Mac and Vision Pro screens are landscape, so they sit in a plain rounded frame, not a phone bezel */
-        .stamped-wide-shots { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 1.4em; margin-top: 1.25em; }
+        .stamped-wide-shots { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: var(--space-1-4em); margin-top: var(--text-xl); }
         .stamped-wide-shots figure { margin: 0; }
-        .stamped-wide-shots img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--color-border); box-shadow: 0 2px 12px rgba(0,0,0,0.10); }
-        .stamped-wide-shots figcaption { font-size: var(--text-md); color: var(--color-text-muted); margin-top: 0.9em; line-height: 1.45; }
-        .stamped-wide-shots figcaption strong { display: block; color: var(--color-heading); font-size: var(--text-body); margin-bottom: 0.1em; }
+        .stamped-wide-shots img { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); border: var(--line-1px) solid var(--color-border); box-shadow: 0 var(--shadow-2px) var(--radius-lg) var(--gray-0-a10); }
+        .stamped-wide-shots figcaption { font-size: var(--text-md); color: var(--color-text-muted); margin-top: var(--space-0-9em); line-height: 1.45; }
+        .stamped-wide-shots figcaption strong { display: block; color: var(--color-heading); font-size: var(--text-body); margin-bottom: var(--space-0-1em); }
 
         @media (max-width: 736px) {
             .stamped-wide-shots { grid-template-columns: 1fr; }
@@ -231,25 +231,25 @@
             .stamped-shots > figure { scroll-snap-align: start; }
             .stamped-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .stamped-type { grid-template-columns: 1fr; }
-            .stamped-hero-shots { padding: 1.5em 0.5em 2.5em; height: auto; }
-            .stamped-demo { grid-template-columns: minmax(0, 1fr); padding: 1em; gap: 1em; }
+            .stamped-hero-shots { padding: var(--text-2xl) var(--space-0-5em) var(--space-2-5em); height: auto; }
+            .stamped-demo { grid-template-columns: minmax(0, 1fr); padding: var(--text-body); gap: var(--text-body); }
             .stamped-demo-stage { order: 0; }
-            .stamped-demo-chapters { flex-direction: row; overflow-x: auto; scrollbar-width: none; gap: 0.35em; }
-            .stamped-demo-chapters button { flex: 0 0 auto; width: auto; padding: 0.55em 0.9em; border-radius: var(--radius-pill); }
+            .stamped-demo-chapters { flex-direction: row; overflow-x: auto; scrollbar-width: none; gap: var(--space-0-35em); }
+            .stamped-demo-chapters button { flex: 0 0 auto; width: auto; padding: var(--space-0-55em) var(--space-0-9em); border-radius: var(--radius-pill); }
             .stamped-demo-chapters span:not(.stamped-demo-time) { display: none; }
         }
         @media (max-width: 600px) {
             .stamped-new-grid { grid-template-columns: 1fr; }
-            .screenshot-scroll-track.appstore .screenshot-scroll-item { width: 200px; }
-            .screenshot-scroll-track.appstore.wide .screenshot-scroll-item { width: 300px; }
+            .screenshot-scroll-track.appstore .screenshot-scroll-item { width: var(--size-200px); }
+            .screenshot-scroll-track.appstore.wide .screenshot-scroll-item { width: var(--size-300px); }
             .appstore-previews { grid-template-columns: 1fr; }
         }
-            .yt-tour { position: relative; aspect-ratio: 16 / 9; margin-top: 1em; border-radius: 12px; overflow: hidden; background: #111; }
+            .yt-tour { position: relative; aspect-ratio: 16 / 9; margin-top: var(--text-body); border-radius: var(--radius-lg); overflow: hidden; background: var(--gray-7); }
         .yt-tour iframe, .yt-tour button { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
         .yt-tour button { all: unset; position: absolute; inset: 0; cursor: pointer; }
-        .yt-tour button:focus-visible { outline: 3px solid var(--case-accent, currentColor); outline-offset: -3px; }
+        .yt-tour button:focus-visible { outline: var(--line-3px) solid var(--case-accent, currentColor); outline-offset: calc(-1 * var(--line-3px)); }
         .yt-tour img { display: block; width: 100%; height: 100%; object-fit: cover; }
-        .yt-tour-icon { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; background: var(--case-accent, #111); color: #fff; display: grid; place-items: center; }
+        .yt-tour-icon { position: absolute; left: 50%; top: 50%; width: var(--size-72px); height: var(--size-72px); margin: calc(-1 * var(--space-36px)) 0 0 calc(-1 * var(--space-36px)); border-radius: 50%; background: var(--case-accent, var(--gray-7)); color: var(--gray-100); display: grid; place-items: center; }
     </style>
     <script type="application/ld+json">
     {
@@ -275,7 +275,7 @@
         ]
     }
     </script>
-<script src="assets/js/consent.js?v=4" defer></script>
+<script src="assets/js/consent.js?v=5" defer></script>
 </head>
 <body class="is-preload">
 
@@ -490,10 +490,10 @@
             </div>
 <h4 class="cs-subhead">One accent, three voices of type</h4>
 <div class="stamped-swatches">
-                <div class="stamped-swatch"><i style="background:#F2743F;"></i><div><b>Adventure Orange</b>#F2743F · actions, progress, stamps</div></div>
-                <div class="stamped-swatch"><i style="background:linear-gradient(135deg,#F2743F,#FF8A57);"></i><div><b>Warm gradient</b>#FF8A57 · celebrations</div></div>
-                <div class="stamped-swatch"><i style="background:#D9A621;"></i><div><b>Reward Gold</b>#D9A621 · mastery only</div></div>
-                <div class="stamped-swatch"><i style="background:#F2F2F7;border-bottom:1px solid var(--color-border);"></i><div><b>System surfaces</b>Dark mode for free</div></div>
+                <div class="stamped-swatch"><i style="background:var(--orange-60);"></i><div><b>Adventure Orange</b>#F2743F · actions, progress, stamps</div></div>
+                <div class="stamped-swatch"><i style="background:linear-gradient(135deg,var(--orange-60),var(--orange-67));"></i><div><b>Warm gradient</b>#FF8A57 · celebrations</div></div>
+                <div class="stamped-swatch"><i style="background:var(--amber-49);"></i><div><b>Reward Gold</b>#D9A621 · mastery only</div></div>
+                <div class="stamped-swatch"><i style="background:var(--indigo-96);border-bottom:var(--line-1px) solid var(--color-border);"></i><div><b>System surfaces</b>Dark mode for free</div></div>
             </div>
 <div class="stamped-type">
                 <div><span class="sample serif">Paris</span><small>Serif for destinations and stamps.</small></div>
@@ -508,13 +508,13 @@
             </div>
 <div class="stamped-components">
                 <figure class="wide"><div class="tile"><img src="assets/images/stamped/app/ds-hero-card.webp" alt="An orange Exploration Progress card: 6 Cities Stamped, 4 of 122 campuses, with a progress bar" width="1240" height="424" loading="lazy"></div><figcaption><b>Progress card</b>The one bold orange surface on a screen.</figcaption></figure>
-                <figure><div class="tile"><img src="assets/images/stamped/app/ds-card.webp" alt="A white Plan a Trip card with an orange suitcase icon and the line Day by day" width="411" height="413" loading="lazy" style="max-height:150px"></div><figcaption><b>Card</b>Every tappable tile, one radius.</figcaption></figure>
-                <figure><div class="tile"><img src="assets/images/stamped/app/ds-chip.webp" alt="A Big Ten conference chip" width="225" height="95" loading="lazy" style="max-height:48px"></div><figcaption><b>Chip</b>Tags like a college's conference.</figcaption></figure>
+                <figure><div class="tile"><img src="assets/images/stamped/app/ds-card.webp" alt="A white Plan a Trip card with an orange suitcase icon and the line Day by day" width="411" height="413" loading="lazy" style="max-height:var(--size-150px)"></div><figcaption><b>Card</b>Every tappable tile, one radius.</figcaption></figure>
+                <figure><div class="tile"><img src="assets/images/stamped/app/ds-chip.webp" alt="A Big Ten conference chip" width="225" height="95" loading="lazy" style="max-height:var(--size-48px)"></div><figcaption><b>Chip</b>Tags like a college's conference.</figcaption></figure>
                 <figure class="wide"><div class="tile"><img src="assets/images/stamped/app/ds-section-header.webp" alt="A Campuses section header with a graduation cap icon and the count 4 of 122" width="1240" height="80" loading="lazy"></div><figcaption><b>Section header</b>Icon, title and a running count.</figcaption></figure>
                 <figure class="wide"><div class="tile"><img src="assets/images/stamped/app/ds-progress.webp" alt="A 100 percent progress ring next to the rank Master Collector, 19 of 19 landmarks stamped" width="725" height="185" loading="lazy"></div><figcaption><b>Progress ring</b>Rank under every city.</figcaption></figure>
                 <figure class="wide"><div class="tile dark"><img src="assets/images/stamped/app/ds-button.webp" alt="An orange Add to Passport button" width="1155" height="165" loading="lazy" style="max-width:80%"></div><figcaption><b>Primary button</b>The main action, in Adventure Orange.</figcaption></figure>
-                <figure class="wide"><div class="tile" style="text-align:left;place-items:center start;"><p style="margin:0;font-size:0.92em;line-height:1.55;color:#3a3a3c;"><strong style="color:#1c1c1e;">One system, three platforms.</strong> The same parts run the iPhone app, the native Mac app and Apple Vision Pro, where cards turn to glass on their own. See <a href="#vision-pro">2.6</a> and <a href="#offline-mac">2.8</a>.</p></div><figcaption><b>Shared code</b>No separate design per device.</figcaption></figure>
-                <figure style="grid-column:1 / -1;"><div class="tile"><img src="assets/images/stamped/app/ds-stamp.webp" alt="A Paris passport stamp with a dashed orange border, a typewriter completion date and a fact about the Eiffel Tower" width="673" height="700" loading="lazy" style="max-height:260px"></div><figcaption><b>Passport stamp</b>The reward, built from the same tokens.</figcaption></figure>
+                <figure class="wide"><div class="tile" style="text-align:left;place-items:center start;"><p style="margin:0;font-size:var(--text-0-92em);line-height:1.55;color:var(--gray-23-b);"><strong style="color:var(--gray-11-b);">One system, three platforms.</strong> The same parts run the iPhone app, the native Mac app and Apple Vision Pro, where cards turn to glass on their own. See <a href="#vision-pro">2.6</a> and <a href="#offline-mac">2.8</a>.</p></div><figcaption><b>Shared code</b>No separate design per device.</figcaption></figure>
+                <figure style="grid-column:1 / -1;"><div class="tile"><img src="assets/images/stamped/app/ds-stamp.webp" alt="A Paris passport stamp with a dashed orange border, a typewriter completion date and a fact about the Eiffel Tower" width="673" height="700" loading="lazy" style="max-height:var(--size-260px)"></div><figcaption><b>Passport stamp</b>The reward, built from the same tokens.</figcaption></figure>
             </div>
 <h4 class="cs-subhead">Before and after the design pass</h4>
 <p>The same two screens in 2.11 and in 2.18. The pass put progress first on the home screen, swapped the long continent list for one filter, gave the passport search and running counts, and moved shadows and animation timings into the shared file too: three shadow heights, four motion timings.</p>

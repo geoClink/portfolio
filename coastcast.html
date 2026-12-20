@@ -20,15 +20,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20a" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-19j" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20b" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-20b" />
     <style>
         :root { --case-accent: #0891b2; }
-        .screenshot-scroll-track { display: flex; gap: 1.8em; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: 1em 0.5em 1.5em; margin: 0 -0.5em 1.5em; scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
-        .screenshot-scroll-track::-webkit-scrollbar { height: 6px; }
-        .screenshot-scroll-track::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
-        .screenshot-scroll-item { flex: 0 0 auto; width: 260px; scroll-snap-align: start; }
-        .screenshot-scroll-item p { font-size: 0.75em; color: var(--color-text-muted); margin-top: 0.65em; text-align: center; font-style: italic; line-height: 1.4; }
+        .screenshot-scroll-track { display: flex; gap: var(--text-3xl); overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: var(--text-body) var(--space-0-5em) var(--text-2xl); margin: 0 calc(-1 * var(--space-0-5em)) var(--text-2xl); scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
+        .screenshot-scroll-track::-webkit-scrollbar { height: var(--radius-sm); }
+        .screenshot-scroll-track::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: var(--radius-3px); }
+        .screenshot-scroll-item { flex: 0 0 auto; width: var(--size-260px); scroll-snap-align: start; }
+        .screenshot-scroll-item p { font-size: var(--text-sm); color: var(--color-text-muted); margin-top: var(--text-2xs); text-align: center; font-style: italic; line-height: 1.4; }
         .screenshot-bezel { max-width: 100% !important; }
     </style>
     <script type="application/ld+json">
@@ -54,7 +54,7 @@
         ]
     }
     </script>
-<script src="assets/js/consent.js?v=4" defer></script>
+<script src="assets/js/consent.js?v=5" defer></script>
 </head>
 <body class="is-preload">
 
@@ -167,7 +167,7 @@
                     <div class="phone-mockup">
                         <div class="phone-btns-left"></div>
                         <div class="phone-screen-static">
-                            <img loading="lazy" src="assets/images/coastcast/CoastcastScreenShots6.webp" alt="CoastCast home screen" style="width:100%;display:block;border-radius:30px;" width="1206" height="2622" />
+                            <img loading="lazy" src="assets/images/coastcast/CoastcastScreenShots6.webp" alt="CoastCast home screen" style="width:100%;display:block;border-radius:var(--radius-30px);" width="1206" height="2622" />
                         </div>
                     </div>
                     <p>Home screen - discovery feed with activity filters and personalized suggestions.</p>
@@ -176,7 +176,7 @@
                     <div class="phone-mockup">
                         <div class="phone-btns-left"></div>
                         <div class="phone-screen-static">
-                            <img loading="lazy" src="assets/images/coastcast/CoastcastScreenShots1.webp" alt="CoastCast map view" style="width:100%;display:block;border-radius:30px;" width="1206" height="2622" />
+                            <img loading="lazy" src="assets/images/coastcast/CoastcastScreenShots1.webp" alt="CoastCast map view" style="width:100%;display:block;border-radius:var(--radius-30px);" width="1206" height="2622" />
                         </div>
                     </div>
                     <p>Map view - custom clustering algorithm, no third-party library.</p>
@@ -185,7 +185,7 @@
                     <div class="phone-mockup">
                         <div class="phone-btns-left"></div>
                         <div class="phone-screen-static">
-                            <img loading="lazy" src="assets/images/coastcast/CoastcastScreenShots5.webp" alt="CoastCast browse list" style="width:100%;display:block;border-radius:30px;" width="1206" height="2622" />
+                            <img loading="lazy" src="assets/images/coastcast/CoastcastScreenShots5.webp" alt="CoastCast browse list" style="width:100%;display:block;border-radius:var(--radius-30px);" width="1206" height="2622" />
                         </div>
                     </div>
                     <p>Browse list - searchable beach directory with lake type and favorites.</p>
@@ -194,7 +194,7 @@
                     <div class="phone-mockup">
                         <div class="phone-btns-left"></div>
                         <div class="phone-screen-static">
-                            <img loading="lazy" src="assets/images/coastcast/CoastcastScreenShots8.webp" alt="CoastCast beach detail" style="width:100%;display:block;border-radius:30px;" width="1206" height="2622" />
+                            <img loading="lazy" src="assets/images/coastcast/CoastcastScreenShots8.webp" alt="CoastCast beach detail" style="width:100%;display:block;border-radius:var(--radius-30px);" width="1206" height="2622" />
                         </div>
                     </div>
                     <p>Beach detail - E. coli safety alert, air and water temp, UV, hourly forecast.</p>
@@ -203,7 +203,7 @@
                     <div class="phone-mockup">
                         <div class="phone-btns-left"></div>
                         <div class="phone-screen-static">
-                            <img loading="lazy" src="assets/images/coastcast/CoastcastScreenShots2.webp" alt="CoastCast crowd meter" style="width:100%;display:block;border-radius:30px;" width="1206" height="2622" />
+                            <img loading="lazy" src="assets/images/coastcast/CoastcastScreenShots2.webp" alt="CoastCast crowd meter" style="width:100%;display:block;border-radius:var(--radius-30px);" width="1206" height="2622" />
                         </div>
                     </div>
                     <p>Crowd Meter - on-device XGBoost CoreML model trained on 40 years of data.</p>
@@ -212,7 +212,7 @@
                     <div class="phone-mockup">
                         <div class="phone-btns-left"></div>
                         <div class="phone-screen-static">
-                            <img loading="lazy" src="assets/images/coastcast/CoastcastScreenShots3.webp" alt="CoastCast 7-day forecast" style="width:100%;display:block;border-radius:30px;" width="1206" height="2622" />
+                            <img loading="lazy" src="assets/images/coastcast/CoastcastScreenShots3.webp" alt="CoastCast 7-day forecast" style="width:100%;display:block;border-radius:var(--radius-30px);" width="1206" height="2622" />
                         </div>
                     </div>
                     <p>7-day forecast - full weekly outlook with WeatherKit conditions.</p>
@@ -221,7 +221,7 @@
                     <div class="phone-mockup">
                         <div class="phone-btns-left"></div>
                         <div class="phone-screen-static">
-                            <img loading="lazy" src="assets/images/coastcast/CoastcastScreenShots7.webp" alt="CoastCast favorites" style="width:100%;display:block;border-radius:30px;" width="1206" height="2622" />
+                            <img loading="lazy" src="assets/images/coastcast/CoastcastScreenShots7.webp" alt="CoastCast favorites" style="width:100%;display:block;border-radius:var(--radius-30px);" width="1206" height="2622" />
                         </div>
                     </div>
                     <p>Favorites - saved beaches backed by SwiftData persistence.</p>
@@ -266,7 +266,7 @@
         <div class="case-section" id="the-team">
             <h3>The team</h3>
             <p>CoastCast was a 5-person team at the Apple Developer Academy, and one of two teams chosen to present to faculty from the MSU College of Business.</p>
-            <div style="display:flex;flex-wrap:wrap;gap:0.5em;margin-top:1em;">
+            <div style="display:flex;flex-wrap:wrap;gap:var(--space-0-5em);margin-top:var(--text-body);">
                 <div class="cs-chip">
                     <span style="font-weight:600;">George Clinkscales Jr.</span>
                     <span style="color:var(--color-text-muted);">iOS Developer</span>
@@ -305,11 +305,11 @@
             </a>
         </div>
 
-        <div class="case-section" style="border-top:1px solid var(--color-border);padding-top:var(--space-5);margin-top:var(--space-2);" id="designer-feedback">
+        <div class="case-section" style="border-top:var(--line-1px) solid var(--color-border);padding-top:var(--space-5);margin-top:var(--space-2);" id="designer-feedback">
             <h3>Designer feedback</h3>
-            <blockquote style="margin:0;padding:1.25em 1.5em;background:var(--color-surface);border-left:3px solid var(--color-heading);border-radius:4px;font-style:italic;color:var(--color-text);">
-                <p style="margin:0 0 0.75em;">"As I further develop my discipline as a UI/UX designer, the shared vision between the developers and the designers is imperative to create an amazing final product. After working with George, I can testify that he understands the importance of proper communication, research, and hard work. He would easily take any feedback I gave him and either implement it or offer me a new perspective on it. Working with him was a smooth process and I would definitely work with him again."</p>
-                <footer style="font-style:normal;font-size:0.9em;color:var(--color-text-muted);">- <a href="https://www.linkedin.com/in/tamiabrezzell/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Tamia Brezzell</a>, UI/UX Designer, CoastCast</footer>
+            <blockquote style="margin:0;padding:var(--text-xl) var(--text-2xl);background:var(--color-surface);border-left:var(--line-3px) solid var(--color-heading);border-radius:var(--radius-xs);font-style:italic;color:var(--color-text);">
+                <p style="margin:0 0 var(--text-sm);">"As I further develop my discipline as a UI/UX designer, the shared vision between the developers and the designers is imperative to create an amazing final product. After working with George, I can testify that he understands the importance of proper communication, research, and hard work. He would easily take any feedback I gave him and either implement it or offer me a new perspective on it. Working with him was a smooth process and I would definitely work with him again."</p>
+                <footer style="font-style:normal;font-size:var(--text-0-9em);color:var(--color-text-muted);">- <a href="https://www.linkedin.com/in/tamiabrezzell/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Tamia Brezzell</a>, UI/UX Designer, CoastCast</footer>
             </blockquote>
         </div>
 

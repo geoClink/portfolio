@@ -9,33 +9,33 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" />
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20a" />
-    <link rel="stylesheet" href="assets/css/home.css?v=2026-12-20a" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-19j" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20b" />
+    <link rel="stylesheet" href="assets/css/home.css?v=2026-12-20b" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-20b" />
     <style>
         body { background: var(--color-bg); }
-        .sg { max-width: 960px; margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-8); font-family: var(--font-sans); color: var(--color-text); }
+        .sg { max-width: var(--size-960px); margin: 0 auto; padding: var(--space-6) var(--space-4) var(--space-8); font-family: var(--font-sans); color: var(--color-text); }
         .sg h1 { font-family: var(--font-display); font-stretch: 120%; font-size: var(--text-5xl); margin: 0 0 var(--space-1); color: var(--color-heading); }
         .sg h2 { font-family: var(--font-display); font-stretch: 120%; font-size: var(--text-2xl); margin: var(--space-8) 0 var(--space-1); color: var(--color-heading); }
         .sg-lead { color: var(--color-text-muted); max-width: 60ch; margin: 0 0 var(--space-2); }
         .sg-note { color: var(--color-text-muted); font-size: var(--text-md); max-width: 64ch; margin: 0 0 var(--space-3); }
-        .sg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-2); }
-        .sg-swatch { border: 1px solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; font-size: var(--text-sm); }
-        .sg-swatch-chip { height: 64px; }
-        .sg-swatch p { margin: 0; padding: 0.6em 0.75em; line-height: 1.4; }
-        .sg-swatch code, .sg code { font-size: 0.95em; color: var(--color-text-muted); }
-        .sg-row { display: flex; align-items: baseline; gap: var(--space-3); padding: 0.7em 0; border-top: 1px solid var(--color-border-subtle); }
-        .sg-row > code { flex: 0 0 9.5em; font-size: var(--text-sm); }
+        .sg-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--size-150px), 1fr)); gap: var(--space-2); }
+        .sg-swatch { border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-md); overflow: hidden; font-size: var(--text-sm); }
+        .sg-swatch-chip { height: var(--size-64px); }
+        .sg-swatch p { margin: 0; padding: var(--space-0-6em) var(--text-sm); line-height: 1.4; }
+        .sg-swatch code, .sg code { font-size: var(--text-0-95em); color: var(--color-text-muted); }
+        .sg-row { display: flex; align-items: baseline; gap: var(--space-3); padding: var(--text-xs) 0; border-top: var(--line-1px) solid var(--color-border-subtle); }
+        .sg-row > code { flex: 0 0 var(--size-9-5em); font-size: var(--text-sm); }
         .sg-dark { background: var(--color-nav-mobile-bg); color: var(--color-on-dark); border-radius: var(--radius-lg); padding: var(--space-4); }
-        .sg-space { display: flex; align-items: center; gap: var(--space-2); padding: 0.35em 0; font-size: var(--text-sm); }
-        .sg-space span:first-child { flex: 0 0 7em; }
-        .sg-space i { display: block; height: 12px; background: var(--color-butter); border-radius: 2px; }
+        .sg-space { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-0-35em) 0; font-size: var(--text-sm); }
+        .sg-space span:first-child { flex: 0 0 var(--size-7em); }
+        .sg-space i { display: block; height: var(--radius-lg); background: var(--color-butter); border-radius: var(--radius-2px); }
         .sg-radius { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-        .sg-radius div { width: 88px; height: 64px; border: 2px solid var(--color-heading); display: grid; place-items: center; font-size: var(--text-xs); }
-        .sg-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: var(--space-1); font-size: var(--text-sm); }
-        .sg-icons div { display: flex; align-items: center; gap: 0.6em; padding: 0.5em 0.6em; border: 1px solid var(--color-border-subtle); border-radius: var(--radius-sm); }
-        .sg-icons .icon-svg { font-size: 1.2em; }
-        .sg-dl { display: grid; grid-template-columns: 9em 1fr; gap: 0.5em var(--space-3); font-size: var(--text-md); }
+        .sg-radius div { width: var(--size-88px); height: var(--size-64px); border: var(--line-2px) solid var(--color-heading); display: grid; place-items: center; font-size: var(--text-xs); }
+        .sg-icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--size-120px), 1fr)); gap: var(--space-1); font-size: var(--text-sm); }
+        .sg-icons div { display: flex; align-items: center; gap: var(--space-0-6em); padding: var(--space-0-5em) var(--space-0-6em); border: var(--line-1px) solid var(--color-border-subtle); border-radius: var(--radius-sm); }
+        .sg-icons .icon-svg { font-size: var(--text-1-2em); }
+        .sg-dl { display: grid; grid-template-columns: var(--size-9em) 1fr; gap: var(--space-0-5em) var(--space-3); font-size: var(--text-md); }
         .sg-dl dt { font-weight: 600; }
         .sg-dl dd { margin: 0; color: var(--color-text-muted); }
     </style>
@@ -85,7 +85,7 @@
             <a href="#" class="hero-btn-secondary">Download resume ↗</a>
             <a href="#" class="hero-btn-link">Get in touch</a>
         </div>
-        <p style="margin:1.4em 0 0;font-size:var(--text-sm);color:var(--color-on-dark-subtle)">On dark: <code style="color:inherit">.hero-btn-primary</code>, <code style="color:inherit">.hero-btn-secondary</code>, <code style="color:inherit">.hero-btn-link</code></p>
+        <p style="margin:var(--space-1-4em) 0 0;font-size:var(--text-sm);color:var(--color-on-dark-subtle)">On dark: <code style="color:inherit">.hero-btn-primary</code>, <code style="color:inherit">.hero-btn-secondary</code>, <code style="color:inherit">.hero-btn-link</code></p>
     </div>
     <p style="margin-top:var(--space-3)"><a href="#" class="cta-btn">Get in touch</a> <a href="#" class="cta-btn-secondary">Resume</a></p>
     <p class="sg-note">On light: <code>.cta-btn</code>, <code>.cta-btn-secondary</code>. Tab through this page to see the focus ring: butter outline with a dark inner edge.</p>

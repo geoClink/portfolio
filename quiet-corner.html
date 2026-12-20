@@ -20,69 +20,69 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&family=Newsreader:opsz,wght@6..72,500&family=Atkinson+Hyperlegible+Next:wght@400;500&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&family=Newsreader:opsz,wght@6..72,500&family=Atkinson+Hyperlegible+Next:wght@400;500&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20a" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-19j" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20b" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-20b" />
     <style>
         :root { --case-accent: #2B5E63; }
-        .qc-figure { margin: 1.25em 0 0; }
+        .qc-figure { margin: var(--text-xl) 0 0; }
         .qc-figure img, .qc-figure video { width: 100%; height: auto; display: block; }
-        .qc-figure figcaption, .qc-pair figcaption { font-size: 0.8em; color: var(--color-text-muted); margin-top: 0.6em; text-align: center; font-style: normal; line-height: 1.4; }
-        .qc-sheet img { border: 1px solid var(--color-border); border-radius: 12px; }
-        .qc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25em; margin-top: 1.25em; }
+        .qc-figure figcaption, .qc-pair figcaption { font-size: var(--text-0-8em); color: var(--color-text-muted); margin-top: var(--space-0-6em); text-align: center; font-style: normal; line-height: 1.4; }
+        .qc-sheet img { border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-lg); }
+        .qc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--text-xl); margin-top: var(--text-xl); }
         .qc-pair figure { margin: 0; }
-        .qc-pair img { width: 100%; height: auto; display: block; border: 1px solid var(--color-border); border-radius: 8px; }
-        .qc-phones { display: flex; gap: 2em; justify-content: center; flex-wrap: wrap; margin-top: 1.5em; }
-        .qc-phones figure { margin: 0; flex: 0 0 240px; }
-        .qc-phones .phone-mockup { width: 230px; margin: 0 auto; }
+        .qc-pair img { width: 100%; height: auto; display: block; border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-md); }
+        .qc-phones { display: flex; gap: var(--space-2em); justify-content: center; flex-wrap: wrap; margin-top: var(--text-2xl); }
+        .qc-phones figure { margin: 0; flex: 0 0 var(--size-240px); }
+        .qc-phones .phone-mockup { width: var(--size-230px); margin: 0 auto; }
         .qc-phones .phone-mockup::after { display: none; }
-        @media (max-width: 736px) { .qc-phones { flex-wrap: nowrap; justify-content: safe center; gap: var(--space-2); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding: var(--space-2) 6px var(--space-3); margin-top: 0.5em; } .qc-phones::-webkit-scrollbar { display: none; } .qc-phones figure { flex: 0 0 68%; scroll-snap-align: center; } .qc-phones .phone-mockup { width: 100%; } } /* phones: sideways row like the rest of the site */
-        .qc-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 8px; padding: 1em 1.2em; overflow-x: auto; line-height: 1.6; }
-        .qc-figure + p, .qc-figure + pre, .qc-code + p { margin-top: 2em; }
-        @media (max-width: 640px) { .qc-pair { grid-template-columns: 1fr; } .qc-figure + p, .qc-figure + pre, .qc-code + p { margin-top: 2.5em; } }
+        @media (max-width: 736px) { .qc-phones { flex-wrap: nowrap; justify-content: safe center; gap: var(--space-2); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; padding: var(--space-2) var(--radius-sm) var(--space-3); margin-top: var(--space-0-5em); } .qc-phones::-webkit-scrollbar { display: none; } .qc-phones figure { flex: 0 0 68%; scroll-snap-align: center; } .qc-phones .phone-mockup { width: 100%; } } /* phones: sideways row like the rest of the site */
+        .qc-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--text-md); background: var(--color-surface); border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-md); padding: var(--text-body) var(--space-1-2em); overflow-x: auto; line-height: 1.6; }
+        .qc-figure + p, .qc-figure + pre, .qc-code + p { margin-top: var(--space-2em); }
+        @media (max-width: 640px) { .qc-pair { grid-template-columns: 1fr; } .qc-figure + p, .qc-figure + pre, .qc-code + p { margin-top: var(--space-2-5em); } }
     
         /* Design system, built from Quiet Corner's tokens.css (the hex values are the tokens being shown) */
-        .qc-ds { --q-paper:#EFEDE6; --q-surface:#FFFFFF; --q-sunk:#ECEBE5; --q-line:#DCDDD6; --q-ink:#1C2423; --q-ink2:#4D5856; --q-ink3:#66706E; --q-accent:#2B5E63; --q-soft:#DFE9E6; --q-off:#D3D6CF; --q-busy:#8A5A1F; --q-danger:#A23B2E;
+        .qc-ds { --q-paper:var(--amber-92-b); --q-surface:var(--gray-100); --q-sunk:var(--amber-91); --q-line:var(--gray-85); --q-ink:var(--teal-13); --q-ink2:var(--gray-32); --q-ink3:var(--gray-42); --q-accent:var(--cyan-28); --q-soft:var(--teal-89); --q-off:var(--gray-83); --q-busy:var(--orange-33); --q-danger:var(--red-41);
                  --q-serif:"Newsreader",Georgia,serif; --q-sans:"Atkinson Hyperlegible Next",system-ui,sans-serif; }
-        .qc-ds-colors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5em; margin-top: 1.25em; padding: 1em; border-radius: var(--radius-lg); background: var(--q-paper); border: 1px solid var(--color-border); }
-        .qc-ds-colors span { display: block; font: 400 0.7rem/1.35 var(--q-sans); color: var(--q-ink2); }
+        .qc-ds-colors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-0-5em); margin-top: var(--text-xl); padding: var(--text-body); border-radius: var(--radius-lg); background: var(--q-paper); border: var(--line-1px) solid var(--color-border); }
+        .qc-ds-colors span { display: block; font: 400 var(--text-0-7rem)/1.35 var(--q-sans); color: var(--q-ink2); }
         .qc-ds-colors b { display: block; font-weight: 500; color: var(--q-ink); }
-        .qc-ds-colors i { display: block; height: 38px; border-radius: 6px; margin-bottom: 0.35em; box-shadow: inset 0 0 0 1px rgba(128,128,128,0.25); }
-        .qc-ds-type { margin-top: 0.75em; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--q-paper); overflow: hidden; }
-        .qc-ds-type div { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; padding: 0.75em 1em; border-top: 1px solid var(--q-line); }
+        .qc-ds-colors i { display: block; height: var(--size-38px); border-radius: var(--radius-sm); margin-bottom: var(--space-0-35em); box-shadow: inset 0 0 0 var(--shadow-1px) var(--gray-50-a25); }
+        .qc-ds-type { margin-top: var(--text-sm); border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-lg); background: var(--q-paper); overflow: hidden; }
+        .qc-ds-type div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--text-body); padding: var(--text-sm) var(--text-body); border-top: var(--line-1px) solid var(--q-line); }
         .qc-ds-type div:first-child { border-top: 0; }
         .qc-ds-type .sample { color: var(--q-ink); min-width: 0; }
         .qc-ds-type .serif { font-family: var(--q-serif); font-weight: 500; }
         .qc-ds-type .sans { font-family: var(--q-sans); }
-        .qc-ds-type small { flex-shrink: 0; font-size: var(--text-xs, 0.75rem); color: var(--q-ink2); font-family: ui-monospace, monospace; }
-        .qc-ds-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.75em; margin-top: 0.75em; }
-        .qc-ds-box { border: 1px solid var(--color-border); border-radius: var(--radius-lg); padding: 1em; background: var(--color-surface); }
-        .qc-ds-box b { display: block; color: var(--color-heading); font-size: var(--text-md); margin-bottom: 0.7em; }
-        .qc-ds-space, .qc-ds-radius { display: flex; align-items: flex-end; gap: 0.8em; flex-wrap: wrap; }
-        .qc-ds-space span, .qc-ds-radius span { display: flex; flex-direction: column; align-items: center; gap: 0.35em; font: 500 0.7em/1 ui-monospace, monospace; color: var(--color-text-muted); }
-        .qc-ds-space i { display: block; width: calc(var(--s) * 1px); height: calc(var(--s) * 1px); background: var(--q-accent); border-radius: 2px; }
-        .qc-ds-radius i { display: block; width: 44px; height: 44px; border: 2px solid var(--q-accent); border-radius: calc(var(--r) * 1px); }
-        .case-section p.qc-ds-note { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.5; margin: 0.6em 0 0; }
-        .qc-ds-comps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75em; margin-top: 0.75em; }
-        .qc-ds-comps figure { margin: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); display: flex; flex-direction: column; }
-        .qc-ds-comps .tile { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0.6em; padding: 1.2em 1em; min-height: 120px; background: var(--q-paper); font-family: var(--q-sans); color: var(--q-ink); }
-        .qc-ds-comps figcaption { padding: 0.6em 0.75em; font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted); }
+        .qc-ds-type small { flex-shrink: 0; font-size: var(--text-xs, var(--text-0-75rem)); color: var(--q-ink2); font-family: ui-monospace, monospace; }
+        .qc-ds-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--text-sm); margin-top: var(--text-sm); }
+        .qc-ds-box { border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-lg); padding: var(--text-body); background: var(--color-surface); }
+        .qc-ds-box b { display: block; color: var(--color-heading); font-size: var(--text-md); margin-bottom: var(--text-xs); }
+        .qc-ds-space, .qc-ds-radius { display: flex; align-items: flex-end; gap: var(--space-0-8em); flex-wrap: wrap; }
+        .qc-ds-space span, .qc-ds-radius span { display: flex; flex-direction: column; align-items: center; gap: var(--space-0-35em); font: 500 var(--text-xs)/1 ui-monospace, monospace; color: var(--color-text-muted); }
+        .qc-ds-space i { display: block; width: calc(var(--s) * var(--size-1px)); height: calc(var(--s) * var(--size-1px)); background: var(--q-accent); border-radius: var(--radius-2px); }
+        .qc-ds-radius i { display: block; width: var(--size-44px); height: var(--size-44px); border: var(--line-2px) solid var(--q-accent); border-radius: calc(var(--r) * var(--radius-1px)); }
+        .case-section p.qc-ds-note { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.5; margin: var(--space-0-6em) 0 0; }
+        .qc-ds-comps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--text-sm); margin-top: var(--text-sm); }
+        .qc-ds-comps figure { margin: 0; border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); display: flex; flex-direction: column; }
+        .qc-ds-comps .tile { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--space-0-6em); padding: var(--space-1-2em) var(--text-body); min-height: var(--size-120px); background: var(--q-paper); font-family: var(--q-sans); color: var(--q-ink); }
+        .qc-ds-comps figcaption { padding: var(--space-0-6em) var(--text-sm); font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted); }
         .qc-ds-comps figcaption b { display: block; color: var(--color-heading); font-size: var(--text-body); }
-        .qc-meter { display: flex; align-items: flex-end; gap: 4px; }
-        .qc-meter i { display: block; width: 10px; border-radius: 2px; background: var(--q-off); }
+        .qc-meter { display: flex; align-items: flex-end; gap: var(--radius-xs); }
+        .qc-meter i { display: block; width: var(--size-10px); border-radius: var(--radius-2px); background: var(--q-off); }
         .qc-meter i.on { background: var(--q-accent); }
-        .qc-meter-row { display: flex; align-items: center; gap: 0.6em; font-size: 0.9rem; }
-        .qc-pills { display: flex; flex-wrap: wrap; gap: 0.4em; }
-        .qc-pills span { display: inline-flex; align-items: center; min-height: 36px; padding: 0 0.8em; border-radius: 10px; border: 1px solid var(--q-line); background: var(--q-surface); font-size: 0.88rem; font-weight: 500; }
+        .qc-meter-row { display: flex; align-items: center; gap: var(--space-0-6em); font-size: var(--text-0-9rem); }
+        .qc-pills { display: flex; flex-wrap: wrap; gap: var(--space-0-4em); }
+        .qc-pills span { display: inline-flex; align-items: center; min-height: var(--size-36px); padding: 0 var(--space-0-8em); border-radius: var(--radius-10px); border: var(--line-1px) solid var(--q-line); background: var(--q-surface); font-size: var(--text-0-88rem); font-weight: 500; }
         .qc-pills span.on { background: var(--q-soft); border-color: var(--q-accent); color: var(--q-accent); }
-        .qc-place { width: 100%; box-sizing: border-box; background: var(--q-surface); border: 1px solid var(--q-line); border-radius: 14px; padding: 0.85em 1em; }
-        .qc-place strong { display: block; font: 500 1.15rem/1.25 var(--q-serif); color: var(--q-accent); }
-        .qc-place span { display: block; font-size: 0.82rem; color: var(--q-ink2); margin-top: 0.2em; }
+        .qc-place { width: 100%; box-sizing: border-box; background: var(--q-surface); border: var(--line-1px) solid var(--q-line); border-radius: var(--radius-14px); padding: var(--text-md) var(--text-body); }
+        .qc-place strong { display: block; font: 500 var(--text-1-15rem)/1.25 var(--q-serif); color: var(--q-accent); }
+        .qc-place span { display: block; font-size: var(--text-0-82rem); color: var(--q-ink2); margin-top: var(--space-0-2em); }
         .qc-place .closed { color: var(--q-busy); font-weight: 500; }
         .qc-place .closed::before { content: '● '; }
         @media (max-width: 736px) {
             .qc-ds-colors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
             .qc-ds-row, .qc-ds-comps { grid-template-columns: 1fr; }
-            .qc-ds-type div { flex-direction: column; align-items: flex-start; gap: 0.2em; }
+            .qc-ds-type div { flex-direction: column; align-items: flex-start; gap: var(--space-0-2em); }
         }
 </style>
     <script type="application/ld+json">
@@ -108,7 +108,7 @@
         ]
     }
     </script>
-<script src="assets/js/consent.js?v=4" defer></script>
+<script src="assets/js/consent.js?v=5" defer></script>
 </head>
 <body class="is-preload">
 
@@ -223,10 +223,10 @@
 
                 <h4 class="cs-subhead">Two typefaces</h4>
                 <div class="qc-ds-type">
-                    <div><span class="sample serif" style="font-size:clamp(32px,9vw,40px);line-height:1.1">Find a quiet corner</span><small>Newsreader · title 40/44</small></div>
-                    <div><span class="sample serif" style="font-size:28px;line-height:34px">Baldwin Public Library</span><small>Newsreader · title 28/34</small></div>
-                    <div><span class="sample sans" style="font-size:18px;line-height:28px">Libraries, gardens and trails where you can hear yourself think.</span><small>Atkinson · body 18/28</small></div>
-                    <div><span class="sample sans" style="font-size:14px;line-height:20px;font-weight:500">Library · Birmingham</span><small>Atkinson · label 14/20</small></div>
+                    <div><span class="sample serif" style="font-size:clamp(var(--text-32px),9vw,var(--text-40px));line-height:1.1">Find a quiet corner</span><small>Newsreader · title 40/44</small></div>
+                    <div><span class="sample serif" style="font-size:var(--text-28px);line-height:var(--leading-34px)">Baldwin Public Library</span><small>Newsreader · title 28/34</small></div>
+                    <div><span class="sample sans" style="font-size:var(--text-18px);line-height:var(--leading-28px)">Libraries, gardens and trails where you can hear yourself think.</span><small>Atkinson · body 18/28</small></div>
+                    <div><span class="sample sans" style="font-size:var(--text-14px);line-height:var(--leading-20px);font-weight:500">Library · Birmingham</span><small>Atkinson · label 14/20</small></div>
                 </div>
                 <p class="qc-ds-note">Newsreader, a serif, for place names and headlines; Atkinson Hyperlegible Next for everything you read or tap.</p>
 
@@ -257,9 +257,9 @@
                 <div class="qc-ds-comps">
                     <figure>
                         <div class="tile">
-                            <span class="qc-meter-row"><span class="qc-meter"><i class="on" style="height:6px"></i><i class="on" style="height:9px"></i><i class="on" style="height:12px"></i><i class="on" style="height:15px"></i><i class="on" style="height:18px"></i></span> Very quiet</span>
-                            <span class="qc-meter-row"><span class="qc-meter"><i class="on" style="height:6px"></i><i class="on" style="height:9px"></i><i class="on" style="height:12px"></i><i class="" style="height:15px"></i><i class="" style="height:18px"></i></span> Usually calm</span>
-                            <span class="qc-meter-row"><span class="qc-meter"><i class="on" style="height:6px"></i><i class="" style="height:9px"></i><i class="" style="height:12px"></i><i class="" style="height:15px"></i><i class="" style="height:18px"></i></span> Busy</span>
+                            <span class="qc-meter-row"><span class="qc-meter"><i class="on" style="height:var(--radius-sm)"></i><i class="on" style="height:var(--size-9px)"></i><i class="on" style="height:var(--radius-lg)"></i><i class="on" style="height:var(--size-15px)"></i><i class="on" style="height:var(--size-18px)"></i></span> Very quiet</span>
+                            <span class="qc-meter-row"><span class="qc-meter"><i class="on" style="height:var(--radius-sm)"></i><i class="on" style="height:var(--size-9px)"></i><i class="on" style="height:var(--radius-lg)"></i><i class="" style="height:var(--size-15px)"></i><i class="" style="height:var(--size-18px)"></i></span> Usually calm</span>
+                            <span class="qc-meter-row"><span class="qc-meter"><i class="on" style="height:var(--radius-sm)"></i><i class="" style="height:var(--size-9px)"></i><i class="" style="height:var(--radius-lg)"></i><i class="" style="height:var(--size-15px)"></i><i class="" style="height:var(--size-18px)"></i></span> Busy</span>
                         </div>
                         <figcaption><b>Quiet meter</b>Five bars, plus words, so it never relies on colour alone.</figcaption>
                     </figure>

@@ -20,30 +20,30 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20a" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20b" />
     <style>
         .resume-title {
             font-size: var(--text-5xl);
             font-weight: 700;
             color: var(--color-heading);
-            margin: 0 0 0.3em;
-            letter-spacing: -0.02em;
+            margin: 0 0 var(--space-0-3em);
+            letter-spacing: calc(-1 * var(--track-0-02em));
             line-height: 1.15;
         }
 
         .resume-tagline {
             font-size: var(--text-body);
             color: var(--color-text-muted);
-            margin: 0 0 1.75em;
+            margin: 0 0 var(--space-1-75em);
             line-height: 1.6;
         }
 
         .resume-actions {
             display: flex;
-            gap: 0.75em;
+            gap: var(--text-sm);
             flex-wrap: wrap;
             align-items: center;
-            margin-bottom: 3em;
+            margin-bottom: var(--space-3em);
         }
         /* "View my work" is the filled main button, matching the home page hero */
         .resume-actions a.button.is-primary,
@@ -62,39 +62,39 @@
             font-size: var(--text-base) !important;
             font-weight: 600 !important;
             text-transform: none !important;
-            letter-spacing: 0.04em !important;
-            padding: 0.7em 1.2em !important;
+            letter-spacing: var(--track-0-04em) !important;
+            padding: var(--text-xs) var(--space-1-2em) !important;
             border-radius: var(--radius-xs) !important;
-            gap: 0.45em;
+            gap: var(--space-0-45em);
             transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important;
         }
         /* Same 44px height as the site's other buttons */
-        .resume-actions a.button { box-sizing: border-box; height: 44px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+        .resume-actions a.button { box-sizing: border-box; height: var(--size-44px) !important; padding-top: 0 !important; padding-bottom: 0 !important; }
 
         .resume-actions a.button:hover {
             background: var(--color-heading) !important;
             color: var(--color-on-dark) !important;
-            box-shadow: inset 0 0 0 1.5px var(--color-heading) !important;
+            box-shadow: inset 0 0 0 var(--shadow-1-5px) var(--color-heading) !important;
         }
 
         .resume-section {
-            margin-bottom: 3em;
+            margin-bottom: var(--space-3em);
         }
 
         .resume-section h3 {
             font-size: var(--text-sm);
             font-weight: 700;
-            letter-spacing: 0.13em;
+            letter-spacing: var(--track-0-13em);
             text-transform: uppercase;
             color: var(--color-text);
-            margin: 0 0 1.25em;
-            padding-bottom: 0.75em;
-            border-bottom: 1px solid var(--color-border);
+            margin: 0 0 var(--text-xl);
+            padding-bottom: var(--text-sm);
+            border-bottom: var(--line-1px) solid var(--color-border);
         }
 
         .resume-section p,
         .resume-section li {
-            font-size: 0.95em;
+            font-size: var(--text-0-95em);
             line-height: 1.8;
             color: var(--color-text);
         }
@@ -106,7 +106,7 @@
         }
 
         .resume-section li {
-            margin-bottom: 1.75em;
+            margin-bottom: var(--space-1-75em);
         }
 
         .resume-section li:last-child {
@@ -124,7 +124,7 @@
         .resume-item-title a {
             color: var(--color-heading);
             text-decoration: none;
-            border-bottom: 1.5px solid var(--color-heading);
+            border-bottom: var(--line-1-5px) solid var(--color-heading);
             transition: opacity 0.2s ease;
         }
 .resume-item-title a:hover {
@@ -134,7 +134,7 @@
         .resume-item-meta {
             font-size: var(--text-md);
             color: var(--color-text-muted);
-            margin-bottom: 0.35em;
+            margin-bottom: var(--space-0-35em);
             overflow-wrap: break-word;
             word-break: break-word;
         }
@@ -143,21 +143,21 @@
             font-size: var(--text-md);
             color: var(--color-text-muted);
             font-style: italic;
-            margin-bottom: 0.35em;
+            margin-bottom: var(--space-0-35em);
         }
 
         .resume-item-links {
             display: flex;
             flex-wrap: wrap;
-            gap: 1em;
-            margin: 0.4em 0 0.6em;
+            gap: var(--text-body);
+            margin: var(--space-0-4em) 0 var(--space-0-6em);
         }
 
         .resume-item-links a {
             font-size: var(--text-md);
             color: var(--color-heading);
             text-decoration: none;
-            border-bottom: 1.5px solid var(--color-heading);
+            border-bottom: var(--line-1-5px) solid var(--color-heading);
             transition: opacity 0.2s ease;
         }
         .resume-item-links a:hover {
@@ -167,14 +167,14 @@
         .resume-contact-links {
             display: flex;
             flex-direction: column;
-            gap: 0.75em;
+            gap: var(--text-sm);
             align-items: flex-start;
         }
 
         .resume-contact-btns {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.75em;
+            gap: var(--text-sm);
             align-items: center;
         }
 
@@ -186,11 +186,11 @@
             font-size: var(--text-base) !important;
             font-weight: 600 !important;
             text-transform: none !important;
-            letter-spacing: 0.04em !important;
-            padding: 0.7em 1.2em !important;
+            letter-spacing: var(--track-0-04em) !important;
+            padding: var(--text-xs) var(--space-1-2em) !important;
             border-radius: var(--radius-xs) !important;
-            box-shadow: inset 0 0 0 1.5px var(--color-border) !important;
-            gap: 0.45em;
+            box-shadow: inset 0 0 0 var(--shadow-1-5px) var(--color-border) !important;
+            gap: var(--space-0-45em);
             transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important;
         }
 
@@ -209,7 +209,7 @@
         .resume-contact-links a[href*="github"]:hover {
             background: var(--color-heading) !important;
             color: var(--color-on-dark) !important;
-            box-shadow: inset 0 0 0 1.5px var(--color-heading) !important;
+            box-shadow: inset 0 0 0 var(--shadow-1-5px) var(--color-heading) !important;
         }
 
         .resume-contact-links a[href*="linkedin"] .icon,
@@ -223,7 +223,7 @@
             font-size: var(--text-base);
             color: var(--color-text-muted);
             text-decoration: none;
-            border-bottom: 1px solid var(--color-border);
+            border-bottom: var(--line-1px) solid var(--color-border);
         }
 
         .resume-contact-email:hover {
@@ -236,7 +236,7 @@
             align-items: flex-start;
             width: 100%;
             min-width: 0;
-            gap: 1em;
+            gap: var(--text-body);
             padding: 0;
             height: auto !important;
             line-height: inherit !important;
@@ -266,16 +266,16 @@
         .skill-groups {
             display: flex;
             flex-direction: column;
-            gap: 1.25em;
+            gap: var(--text-xl);
         }
 
         .skill-group-label {
             font-size: var(--text-sm);
             font-weight: 700;
-            letter-spacing: 0.1em;
+            letter-spacing: var(--track-0-1em);
             text-transform: uppercase;
             color: var(--color-text);
-            margin-bottom: 0.5em;
+            margin-bottom: var(--space-0-5em);
         }
 
         .skill-tags {
@@ -298,18 +298,18 @@
         }
 
         .cert-group {
-            margin-bottom: 1.5em;
+            margin-bottom: var(--text-2xl);
         }
         .cert-group:last-child {
             margin-bottom: 0;
         }
         .cert-group ul {
             list-style: disc !important;
-            padding-left: 1.2em !important;
-            margin-top: 0.5em;
+            padding-left: var(--space-1-2em) !important;
+            margin-top: var(--space-0-5em);
         }
         .cert-group li {
-            margin-bottom: 0.35em !important;
+            margin-bottom: var(--space-0-35em) !important;
         }
 
         .resume-accordion-header > div {
@@ -325,18 +325,18 @@
 
         .resume-bullets {
             list-style: disc !important;
-            padding-left: 1.2em !important;
-            margin: 0.5em 0 0 !important;
+            padding-left: var(--space-1-2em) !important;
+            margin: var(--space-0-5em) 0 0 !important;
         }
         .resume-section .resume-bullets li {
-            margin: 0 0 0.3em;
+            margin: 0 0 var(--space-0-3em);
             line-height: 1.7;
         }
         .resume-section .resume-bullets li:last-child { margin-bottom: 0; }
 
         .resume-accordion-body p {
-            margin: 0.5em 0 0;
-            font-size: 0.95em;
+            margin: var(--space-0-5em) 0 0;
+            font-size: var(--text-0-95em);
             line-height: 1.75;
             color: var(--color-text);
         }
@@ -362,7 +362,7 @@
                 float: none !important;
                 clear: both !important;
                 padding: 0 !important;
-                margin: 0 0 0.25em !important;
+                margin: 0 0 var(--space-0-25em) !important;
                 border: none !important;
                 box-sizing: border-box !important;
             }
@@ -372,7 +372,7 @@
                 display: flex !important;
                 width: 100% !important;
                 cursor: pointer;
-                padding: 1.1em 0;
+                padding: var(--text-lg) 0;
                 box-sizing: border-box;
             }
 
@@ -382,11 +382,11 @@
 
             .resume-accordion-icon {
                 display: inline-block;
-                font-size: 1.3rem;
+                font-size: var(--text-1-3rem);
                 font-weight: 400;
                 color: var(--color-text-muted);
                 flex-shrink: 0;
-                margin-top: 0.05em;
+                margin-top: var(--space-0-05em);
                 transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s ease;
                 transform-origin: center;
                 user-select: none;
@@ -408,16 +408,16 @@
             /* Expanded body */
             .resume-accordion-header.open + .resume-accordion-body {
                 padding-left: 0;
-                padding-top: 0.25em;
-                padding-bottom: 1em;
-                margin-top: 0.25em;
-                margin-bottom: 0.25em;
+                padding-top: var(--space-0-25em);
+                padding-bottom: var(--text-body);
+                margin-top: var(--space-0-25em);
+                margin-bottom: var(--space-0-25em);
             }
 
             .resume-accordion-body p,
             .resume-accordion-body .resume-item-links,
             .resume-accordion-body .resume-item-note {
-                margin-bottom: 0.75em;
+                margin-bottom: var(--text-sm);
             }
 
             .resume-accordion-body p:last-child,
@@ -431,8 +431,8 @@
         .print-only-text { display: none; }
     
         @media screen {
-            .resume-section h3 { font-size: var(--text-md); letter-spacing: 0.08em; }
-            .skill-group-label { letter-spacing: 0.06em; }
+            .resume-section h3 { font-size: var(--text-md); letter-spacing: var(--track-0-08em); }
+            .skill-group-label { letter-spacing: var(--track-0-06em); }
         }
     </style>
     <style>
@@ -448,7 +448,7 @@
             .resume-section:has(h3:first-child) { }
             .resume-section-contact { display: none !important; }
 
-            body { background: #fff !important; margin: 0; font-size: 9pt; color: #111; }
+            body { background: var(--gray-100) !important; margin: 0; font-size: 9pt; color: var(--gray-7); }
             /* ATS: a standard system font prints with full font metrics, so resume parsers
                keep line breaks and word spacing (the Inter web font's embedded subset lacks them). */
             body, body * { font-family: Helvetica, Arial, sans-serif !important; }
@@ -473,8 +473,8 @@
             .print-name {
                 font-size: 20pt;
                 font-weight: 700;
-                letter-spacing: -0.02em;
-                color: #111;
+                letter-spacing: calc(-1 * var(--track-0-02em));
+                color: var(--gray-7);
                 line-height: 1.1;
                 margin-bottom: 0.05in;
             }
@@ -482,12 +482,12 @@
                 font-size: 9pt;
                 font-weight: 400;
                 letter-spacing: 0;
-                color: #666;
+                color: var(--gray-40);
                 margin-left: 0.08in;
             }
             .print-contact {
                 font-size: 7.5pt;
-                color: #444;
+                color: var(--gray-27);
                 line-height: 1.3;
                 white-space: nowrap;
             }
@@ -505,17 +505,17 @@
             .resume-section h3 {
                 font-size: 7pt !important;
                 letter-spacing: 0 !important; /* spaced letters parse as "S U M M A R Y" */
-                color: #111 !important;
+                color: var(--gray-7) !important;
                 margin: 0 0 0.04in !important;
                 padding-bottom: 0.02in !important;
-                border-bottom: 0.5pt solid #ccc !important;
+                border-bottom: 0.5pt solid var(--gray-80) !important;
                 break-after: avoid;
                 page-break-after: avoid;
             }
 
             /* ── Entry typography ── */
             .resume-item-title { font-size: 9pt; font-weight: 700; margin-bottom: 0; line-height: 1.25; }
-            .resume-item-meta  { font-size: 7.5pt; color: #555; margin-bottom: 0.01in; line-height: 1.25; }
+            .resume-item-meta  { font-size: 7.5pt; color: var(--gray-33); margin-bottom: 0.01in; line-height: 1.25; }
             p { font-size: 8pt; line-height: 1.25; margin: 0 0 0.01in; }
 
             /* ── Expand all accordions ── */
@@ -543,31 +543,31 @@
             .skill-groups { display: block; }
             .skill-groups > div { display: flex; align-items: baseline; gap: 0.1in; margin-bottom: 0.03in; }
             .skill-groups > div > .skill-group-label { flex: none; width: 1.2in; margin: 0 !important; }
-            .skill-group-label { font-size: 7pt !important; color: #111 !important; margin-bottom: 0.02in; letter-spacing: 0.08em; }
+            .skill-group-label { font-size: 7pt !important; color: var(--gray-7) !important; margin-bottom: 0.02in; letter-spacing: var(--track-0-08em); }
             .skill-tags { display: block; line-height: 1.6; }
             .skill-tag {
                 font-size: 8pt;
-                color: #333 !important;
+                color: var(--gray-20) !important;
                 background: none !important;
                 border-radius: 0 !important;
                 padding: 0 !important;
                 border: none !important;
                 box-shadow: none !important;
             }
-            .skill-tag::after { content: " · "; color: #999; }
+            .skill-tag::after { content: " · "; color: var(--gray-60); }
             .skill-tag:last-child::after { content: ""; }
 
             /* ── Certs ── */
             .cert-group { margin-bottom: 0.07in; }
-            .cert-group ul { margin: 0.02in 0 0 1em; padding: 0; columns: 1; }
+            .cert-group ul { margin: 0.02in 0 0 var(--text-body); padding: 0; columns: 1; }
             .cert-group li { font-size: 7.5pt; line-height: 1.2; }
 
             /* ── Page breaks — avoid splitting individual entries ── */
             .resume-accordion-list li { break-inside: avoid; page-break-inside: avoid; }
-            .resume-bullets { margin: 0.01in 0 0 !important; padding-left: 1.1em !important; }
+            .resume-bullets { margin: 0.01in 0 0 !important; padding-left: var(--text-lg) !important; }
             .resume-section .resume-bullets li { font-size: 8pt; line-height: 1.25; margin: 0 0 0.01in; }
 
-            a { color: #111 !important; text-decoration: none !important; }
+            a { color: var(--gray-7) !important; text-decoration: none !important; }
 
             /* PDF-only visibility controls */
             .cert-print-hide { display: none !important; }
@@ -602,7 +602,7 @@
         ]
     }
     </script>
-<script src="assets/js/consent.js?v=4" defer></script>
+<script src="assets/js/consent.js?v=5" defer></script>
 </head>
 <body class="is-preload">
 

@@ -20,8 +20,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20a" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-19j" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20b" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-20b" />
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -34,7 +34,7 @@
     }
     </script>
 <style>:root { --case-accent: #65a30d; }</style>
-<script src="assets/js/consent.js?v=4" defer></script>
+<script src="assets/js/consent.js?v=5" defer></script>
 </head>
 <body class="is-preload">
 
@@ -158,7 +158,7 @@
                     <div class="phone-mockup">
                         <div class="phone-btns-left"></div>
                         <div class="phone-screen">
-                            <div class="status-bar" style="background: #1a2318;">
+                            <div class="status-bar" style="background: var(--green-12);">
                                 <span class="status-time">9:41</span>
                                 <div class="status-icons">
                                     <svg width="14" height="9" viewBox="0 0 18 12" fill="#fff" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
@@ -179,7 +179,7 @@
         <div class="case-section" id="interactive-3d-model-viewer">
             <h3>Interactive 3D model viewer</h3>
             <p>The brand is pre-launch - no professional photography yet, no product shots. Rather than use placeholders, I built interactive Three.js 3D models for all three distribution formats: glass bottle, 12oz can, and draft keg. The goal was to be different. Most beverage sites show a flat hero image. This one lets you spin the product. Visitors can turn the can over before a single product photo exists.</p>
-            <video src="assets/videos/beverageco/3d-viewer-demo.mp4" autoplay muted loop playsinline style="width:100%;border-radius:8px;border:1px solid var(--color-border);box-shadow:0 4px 20px rgba(0,0,0,0.07);display:block;margin-top:1.25em;"></video>
+            <video src="assets/videos/beverageco/3d-viewer-demo.mp4" autoplay muted loop playsinline style="width:100%;border-radius:var(--radius-md);border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);display:block;margin-top:var(--text-xl);"></video>
         </div>
 
         <div class="case-section" id="animated-parallax-background">
@@ -190,13 +190,13 @@
         <div class="case-section" id="scroll-shake-reveal">
             <h3>Scroll shake &amp; reveal</h3>
             <p>The page is dense - creator story, product formats, methodology, FAQ, licensing, two forms. On a page with that much content, a customer clicking a nav link needs to know exactly where they landed. The shake animation on each section answers that: when you click "Product Formats," the section rattles for half a second so your eye goes straight to it. No confusion, no hunting. Sections also fade and slide in on scroll via <code>IntersectionObserver</code>, so the page feels alive as you move through it rather than dumping everything at once.</p>
-            <video src="assets/videos/beverageco/section-shake-demo.mp4" autoplay muted loop playsinline style="width:100%;border-radius:8px;border:1px solid var(--color-border);box-shadow:0 4px 20px rgba(0,0,0,0.07);display:block;margin-top:1.25em;"></video>
+            <video src="assets/videos/beverageco/section-shake-demo.mp4" autoplay muted loop playsinline style="width:100%;border-radius:var(--radius-md);border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);display:block;margin-top:var(--text-xl);"></video>
         </div>
 
         <div class="case-section" id="zine-style-editorial-design">
             <h3>Zine-style editorial design</h3>
             <p>The visual language borrows from editorial print design - cards sit at slight rotations (<code>rotate(-0.8deg)</code>, <code>rotate(0.6deg)</code>), borders are heavy and dark, box-shadows are offset rather than diffused. The type pairing is DM Serif Display for headings and Space Mono for body text, both at home in a zine or magazine. The goal was to signal craft and intention without looking like a Shopify template.</p>
-            <div class="ss-clickable" onclick="openLightbox(this)" style="border-radius:8px;overflow:hidden;border:1px solid var(--color-border);box-shadow:0 4px 20px rgba(0,0,0,0.07);margin-top:1.25em;">
+            <div class="ss-clickable" onclick="openLightbox(this)" style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);margin-top:var(--text-xl);">
                 <img src="assets/images/beverageco/crooked-card.png" alt="Zine-style rotated card layout with offset box-shadow and heavy border" style="width:100%;display:block;" width="2540" height="1258" />
             </div>
         </div>
@@ -204,13 +204,13 @@
         <div class="case-section" id="ticker-bar-logo-animation">
             <h3>Ticker bar &amp; logo animation</h3>
             <p>A continuous-scroll marquee at the top of the page surfaces key brand signals - solvent-free extraction, the upcoming launch, local availability - as the user loads the page. It uses a pure CSS <code>@keyframes</code> animation on a doubled element so the loop never visibly restarts, with no JavaScript. On mobile, the nav logo plays a roll-in animation on load - a separate keyframe path tuned for the smaller breakpoint.</p>
-            <video src="assets/videos/beverageco/ticker-demo.mp4" autoplay muted loop playsinline style="width:100%;border-radius:8px;border:1px solid var(--color-border);box-shadow:0 4px 20px rgba(0,0,0,0.07);display:block;margin-top:1.25em;"></video>
+            <video src="assets/videos/beverageco/ticker-demo.mp4" autoplay muted loop playsinline style="width:100%;border-radius:var(--radius-md);border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);display:block;margin-top:var(--text-xl);"></video>
         </div>
 
         <div class="case-section" id="email-capture-allocation-form">
             <h3>Email capture &amp; allocation form</h3>
             <p>Two forms serve different audiences: a newsletter form for early customers building anticipation for the launch, and an allocation/reservation form for wholesale partners and distributors to signal interest before inventory is committed. Both forms are positioned to convert the two main visitor types the client cared about most.</p>
-            <div class="ss-clickable" onclick="openLightbox(this)" style="border-radius:8px;overflow:hidden;border:1px solid var(--color-border);box-shadow:0 4px 20px rgba(0,0,0,0.07);margin-top:1.25em;">
+            <div class="ss-clickable" onclick="openLightbox(this)" style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);margin-top:var(--text-xl);">
                 <img src="assets/images/beverageco/dual-form.webp" alt="Dual form layout - newsletter and wholesale allocation side by side, with branded watermark background" style="width:100%;display:block;" width="1600" height="780" />
             </div>
         </div>
@@ -254,8 +254,8 @@
             </a>
         </div>
 
-        <div class="case-section" style="background:var(--color-surface);border-radius:8px;padding:var(--space-5);margin-top:var(--space-5);text-align:center;">
-            <p style="font-size:1em;color:var(--color-text);font-weight:500;margin:0 0 1em;">Need a website for your business? I take on select freelance web projects.</p>
+        <div class="case-section" style="background:var(--color-surface);border-radius:var(--radius-md);padding:var(--space-5);margin-top:var(--space-5);text-align:center;">
+            <p style="font-size:var(--text-body);color:var(--color-text);font-weight:500;margin:0 0 var(--text-body);">Need a website for your business? I take on select freelance web projects.</p>
             <a href="contact.html" class="cta-btn">Let's talk</a>
         </div>
 

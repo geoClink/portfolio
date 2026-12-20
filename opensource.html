@@ -21,71 +21,71 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20a" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20b" />
     <style>
         .os-title {
-            font-size: 2.4em;
+            font-size: var(--text-5xl);
             font-weight: 700;
             color: var(--color-heading);
-            margin: 0 0 0.3em;
-            letter-spacing: -0.02em;
+            margin: 0 0 var(--space-0-3em);
+            letter-spacing: calc(-1 * var(--track-0-02em));
             line-height: 1.15;
         }
 
         .os-tagline {
-            font-size: 1.05em;
+            font-size: var(--text-1-05em);
             color: var(--color-text-muted);
-            margin: 0 0 2.5em;
+            margin: 0 0 var(--space-2-5em);
             line-height: 1.6;
         }
 
         .os-group-label {
-            font-size: 0.8em;
+            font-size: var(--text-0-8em);
             font-weight: 600;
             letter-spacing: 0;
             text-transform: none;
             color: var(--color-text-muted);
-            margin: 0 0 1.25em;
-            padding-bottom: 0.75em;
-            border-bottom: 1px solid var(--color-border);
+            margin: 0 0 var(--text-xl);
+            padding-bottom: var(--text-sm);
+            border-bottom: var(--line-1px) solid var(--color-border);
         }
 
         .contrib-list {
             display: flex;
             flex-direction: column;
-            gap: 0.85em;
-            margin-bottom: 3em;
+            gap: var(--text-md);
+            margin-bottom: var(--space-3em);
         }
 
         .contrib-card {
             display: flex;
             flex-direction: column;
-            gap: 0.5em;
+            gap: var(--space-0-5em);
             background: var(--color-bg);
-            border: 1px solid var(--color-border);
-            border-radius: 8px;
-            padding: 1.15em 1.25em;
-            box-shadow: 0 2px 6px var(--color-shadow);
+            border: var(--line-1px) solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: var(--space-1-15em) var(--text-xl);
+            box-shadow: 0 var(--shadow-2px) var(--radius-sm) var(--color-shadow);
         }
 
         .contrib-card-top {
             display: flex;
             align-items: center;
-            gap: 0.6em;
+            gap: var(--space-0-6em);
             flex-wrap: wrap;
         }
 
         .contrib-repo {
-            font-size: 0.82em;
+            font-size: var(--text-0-82em);
             font-weight: 700;
             color: var(--color-heading);
             font-family: 'Courier New', monospace;
-            letter-spacing: 0.02em;
+            letter-spacing: var(--track-0-02em);
         }
 
         .contrib-badge {
             display: inline-block;
-            font-size: 0.72em;
+            font-size: var(--text-0-72em);
             font-weight: 500;
             color: var(--color-text-muted);
             white-space: nowrap;
@@ -93,14 +93,14 @@
 
         .contrib-badge + .contrib-badge::before {
             content: '·';
-            margin: 0 0.35em;
+            margin: 0 var(--space-0-35em);
         }
 
         .type-bug, .type-feature, .type-docs, .type-refactor,
         .status-merged, .status-open, .status-closed { background: none; border: none; padding: 0; }
 
         .contrib-desc {
-            font-size: 0.9em;
+            font-size: var(--text-0-9em);
             line-height: 1.65;
             color: var(--color-text-muted);
             margin: 0;
@@ -108,11 +108,11 @@
 
         .contrib-desc code {
             font-family: 'Courier New', monospace;
-            font-size: 0.92em;
+            font-size: var(--text-0-92em);
             background: var(--color-surface);
-            border: 1px solid var(--color-border);
-            border-radius: 3px;
-            padding: 0.1em 0.35em;
+            border: var(--line-1px) solid var(--color-border);
+            border-radius: var(--radius-3px);
+            padding: var(--space-0-1em) var(--space-0-35em);
             color: var(--color-heading);
         }
 
@@ -121,22 +121,22 @@
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 0.5em;
-            margin-top: 0.2em;
+            gap: var(--space-0-5em);
+            margin-top: var(--space-0-2em);
         }
 
         .contrib-date {
-            font-size: 0.8em;
+            font-size: var(--text-0-8em);
             color: var(--color-text-muted);
         }
 
         .contrib-pr-link {
-            font-size: 0.82em;
+            font-size: var(--text-0-82em);
             font-weight: 700;
             color: var(--color-heading);
             text-decoration: none;
-            letter-spacing: 0.02em;
-            border-bottom: 1.5px solid transparent;
+            letter-spacing: var(--track-0-02em);
+            border-bottom: var(--line-1-5px) solid transparent;
             transition: border-bottom-color 0.15s ease, opacity 0.15s ease;
         }
 
@@ -146,7 +146,7 @@
         }
 
         @media (max-width: 600px) {
-            .os-title { font-size: 1.8em; }
+            .os-title { font-size: var(--text-3xl); }
         }
     </style>
     <script type="application/ld+json">
@@ -162,7 +162,7 @@
         ]
     }
     </script>
-<script src="assets/js/consent.js?v=4" defer></script>
+<script src="assets/js/consent.js?v=5" defer></script>
 </head>
 <body class="is-preload">
 

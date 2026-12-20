@@ -20,36 +20,36 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20a" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-19j" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20b" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-20b" />
     <style>
         :root { --case-accent: #7d1a22; }
-        .grg-pair { display: grid; grid-template-columns: 2fr 1fr; gap: 1.25em; align-items: end; margin-top: 1.25em; }
-        .grg-pair .tablet-mockup { margin: 0 6px; }
+        .grg-pair { display: grid; grid-template-columns: 2fr 1fr; gap: var(--text-xl); align-items: end; margin-top: var(--text-xl); }
+        .grg-pair .tablet-mockup { margin: 0 var(--radius-sm); }
         .grg-pair figure { margin: 0; }
-        .grg-pair img { width: 100%; height: auto; display: block; border: 1px solid var(--color-border); border-radius: 8px; }
-        .grg-pair figcaption { font-size: 0.8em; color: var(--color-text-muted); margin-top: 0.6em; text-align: center; line-height: 1.4; }
-        .grg-list { margin: 0.75em 0 0; padding-left: 1.2em; }
-        .grg-list li { margin-bottom: 0.5em; }
-        .grg-phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25em; margin-top: 1.25em; }
+        .grg-pair img { width: 100%; height: auto; display: block; border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-md); }
+        .grg-pair figcaption { font-size: var(--text-0-8em); color: var(--color-text-muted); margin-top: var(--space-0-6em); text-align: center; line-height: 1.4; }
+        .grg-list { margin: var(--text-sm) 0 0; padding-left: var(--space-1-2em); }
+        .grg-list li { margin-bottom: var(--space-0-5em); }
+        .grg-phones { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--text-xl); margin-top: var(--text-xl); }
         .grg-phones figure, .grg-wide { margin: 0; }
-        .grg-wide { margin-top: 1.5em; }
-        .grg-phones img, .grg-wide img { width: 100%; height: auto; display: block; border: 1px solid var(--color-border); border-radius: 8px; }
+        .grg-wide { margin-top: var(--text-2xl); }
+        .grg-phones img, .grg-wide img { width: 100%; height: auto; display: block; border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-md); }
         /* Phone shots sit in the site's shared phone frame, like the other case studies; the shots are full screens, so no drawn island */
-        .grg-phones .phone-mockup, .grg-pair .phone-mockup { width: auto; margin: 0 6px; }
+        .grg-phones .phone-mockup, .grg-pair .phone-mockup { width: auto; margin: 0 var(--radius-sm); }
         .grg-phones .phone-mockup::after, .grg-pair .phone-mockup::after { display: none; }
         .grg-phones .phone-screen-static, .grg-pair .phone-screen-static { overflow: hidden; }
         .grg-phones .phone-screen-static img, .grg-pair .phone-screen-static img { border: none; border-radius: 0; }
-        .grg-phones figcaption, .grg-wide figcaption { font-size: 0.8em; color: var(--color-text-muted); margin-top: 0.6em; text-align: center; line-height: 1.4; }
-        .grg-sub { margin-top: 1.75em; font-size: 1em; }
-        .grg-narrow { max-width: 360px; margin-left: auto; margin-right: auto; }
-        .grg-sub:first-of-type { margin-top: 1em; }
+        .grg-phones figcaption, .grg-wide figcaption { font-size: var(--text-0-8em); color: var(--color-text-muted); margin-top: var(--space-0-6em); text-align: center; line-height: 1.4; }
+        .grg-sub { margin-top: var(--space-1-75em); font-size: var(--text-body); }
+        .grg-narrow { max-width: var(--size-360px); margin-left: auto; margin-right: auto; }
+        .grg-sub:first-of-type { margin-top: var(--text-body); }
         @media (max-width: 640px) {
-            .grg-phones { display: flex; gap: 1em; overflow-x: auto; scroll-snap-type: x mandatory; padding: var(--space-2) 0 var(--space-2); scrollbar-width: none; }
+            .grg-phones { display: flex; gap: var(--text-body); overflow-x: auto; scroll-snap-type: x mandatory; padding: var(--space-2) 0 var(--space-2); scrollbar-width: none; }
             .grg-phones::-webkit-scrollbar { display: none; }
             .grg-phones figure { flex: 0 0 72%; scroll-snap-align: center; }
         }
-        @media (max-width: 640px) { .grg-pair { grid-template-columns: 1fr; } .grg-pair figure:last-child { max-width: 240px; margin: 0 auto; } }
+        @media (max-width: 640px) { .grg-pair { grid-template-columns: 1fr; } .grg-pair figure:last-child { max-width: var(--size-240px); margin: 0 auto; } }
     </style>
     <script type="application/ld+json">
     {
@@ -62,7 +62,7 @@
         ]
     }
     </script>
-<script src="assets/js/consent.js?v=4" defer></script>
+<script src="assets/js/consent.js?v=5" defer></script>
 </head>
 <body class="is-preload">
 
@@ -101,7 +101,7 @@
         <div class="case-head">
         <div class="case-head-text">
         <div class="case-hero">
-            <img src="assets/images/grand-river-grill/logo-grg-128.webp" alt="Grand River Grill crest" class="case-hero-icon" style="border-radius:10px;" width="48" height="48" />
+            <img src="assets/images/grand-river-grill/logo-grg-128.webp" alt="Grand River Grill crest" class="case-hero-icon" style="border-radius:var(--radius-10px);" width="48" height="48" />
             <h1 class="case-title">Grand River Grill</h1>
             <p class="case-tagline">A custom ordering platform for a Detroit restaurant, so orders come straight to the kitchen instead of through delivery apps: an ordering site, a kitchen screen, delivery by its own drivers, a counter kiosk and an owner dashboard. Built solo through my studio, Mitten Made Software. In testing before launch.</p>
         </div>

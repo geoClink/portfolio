@@ -1,12 +1,189 @@
+/* Step tokens from the tokens pass (2026-12-20): every colour and size this stylesheet and its
+ pages use, named by value. Merging nearby steps is the layout-grid pass. */
+:root {
+  --blue-25: #24375e;
+  --gray-0: #000000;
+  --gray-0-a35: rgb(0 0 0 / 0.35);
+  --gray-0-a55: rgb(0 0 0 / 0.55);
+  --gray-0-a60: rgb(0 0 0 / 0.6);
+  --gray-0-a70: rgb(0 0 0 / 0.7);
+  --gray-100: #ffffff;
+  --gray-12: #1c1c1f;
+  --gray-17-b: #2a2a2d;
+  --gray-2: #050505;
+  --gray-24: #3a3a3e;
+  --gray-34: #55555a;
+  --gray-44: #6e6e73;
+  --gray-55: #8a8a90;
+  --gray-62: #9a9aa0;
+  --orange-10-c-a35: rgb(31 27 22 / 0.35);
+  --orange-10-c-a45: rgb(31 27 22 / 0.45);
+  --orange-43-a8: rgb(127 110 90 / 0.08);
+  --orange-60-a6: rgb(242 116 63 / 0.06);
+  --orange-93: #f5efe4;
+  --orange-93-a18: rgb(245 239 228 / 0.18);
+  --orange-93-a25: rgb(245 239 228 / 0.25);
+  --orange-93-a6: rgb(245 239 228 / 0.06);
+  --space-0-15em: 0.15em;
+  --space-0-35em: 0.35em;
+  --space-0-4em: 0.4em;
+  --space-0-45em: 0.45em;
+  --space-0-6rem: 0.6rem;
+  --space-1-1rem: 1.1rem;
+  --space-1-2rem: 1.2rem;
+  --space-1-25rem: 1.25rem;
+  --space-2px: 2px;
+  --space-2-25rem: 2.25rem;
+  --space-4px: 4px;
+  --space-5px: 5px;
+  --space-6px: 6px;
+  --space-7px: 7px;
+  --space-8px: 8px;
+  --space-9px: 9px;
+  --space-10px: 10px;
+  --space-11px: 11px;
+  --space-12px: 12px;
+  --space-14px: 14px;
+  --space-16px: 16px;
+  --space-18px: 18px;
+  --space-20px: 20px;
+  --space-22px: 22px;
+  --space-24px: 24px;
+  --space-28px: 28px;
+  --space-30px: 30px;
+  --space-32px: 32px;
+  --space-36px: 36px;
+  --space-40px: 40px;
+  --space-44px: 44px;
+  --space-48px: 48px;
+  --space-50px: 50px;
+  --space-56px: 56px;
+  --space-64px: 64px;
+  --space-72px: 72px;
+  --space-88px: 88px;
+  --space-96px: 96px;
+  --space-104px: 104px;
+  --space-110px: 110px;
+  --space-120px: 120px;
+  --space-9999px: 9999px;
+  --text-0-7em: 0.7em;
+  --text-0-85em: 0.85em;
+  --text-0-9rem: 0.9rem;
+  --text-1-05rem: 1.05rem;
+  --text-7-5px: 7.5px;
+  --text-8px: 8px;
+  --text-9px: 9px;
+  --text-10px: 10px;
+  --text-11px: 11px;
+  --text-12px: 12px;
+  --text-13px: 13px;
+  --text-14px: 14px;
+  --text-15px: 15px;
+  --text-16px: 16px;
+  --text-17px: 17px;
+  --text-18px: 18px;
+  --text-19px: 19px;
+  --text-20px: 20px;
+  --text-21px: 21px;
+  --text-22px: 22px;
+  --text-24px: 24px;
+  --text-26px: 26px;
+  --text-34px: 34px;
+  --text-40px: 40px;
+  --text-44px: 44px;
+  --text-46px: 46px;
+  --text-56px: 56px;
+  --text-64px: 64px;
+  --text-66px: 66px;
+  --track-0-01em: 0.01em;
+  --track-0-02em: 0.02em;
+  --track-0-04em: 0.04em;
+  --track-0-06em: 0.06em;
+  --track-0-08em: 0.08em;
+  --track-0-1em: 0.1em;
+  --track-0-12em: 0.12em;
+  --track-0-14em: 0.14em;
+  --track-0-16em: 0.16em;
+  --track-0-2em: 0.2em;
+  --radius-2px: 2px;
+  --radius-6px: 6px;
+  --radius-8px: 8px;
+  --radius-10px: 10px;
+  --radius-12px: 12px;
+  --radius-14px: 14px;
+  --radius-16px: 16px;
+  --radius-18px: 18px;
+  --radius-20px: 20px;
+  --radius-99px: 99px;
+  --radius-999px: 999px;
+  --line-1px: 1px;
+  --line-1-5px: 1.5px;
+  --line-2px: 2px;
+  --line-3px: 3px;
+  --size-1em: 1em;
+  --size-8px: 8px;
+  --size-16px: 16px;
+  --size-22px: 22px;
+  --size-32em: 32em;
+  --size-34px: 34px;
+  --size-36px: 36px;
+  --size-38em: 38em;
+  --size-38px: 38px;
+  --size-40px: 40px;
+  --size-40em: 40em;
+  --size-44px: 44px;
+  --size-48px: 48px;
+  --size-54px: 54px;
+  --size-64px: 64px;
+  --size-84px: 84px;
+  --size-88px: 88px;
+  --size-104px: 104px;
+  --size-108px: 108px;
+  --size-118px: 118px;
+  --size-128px: 128px;
+  --size-132px: 132px;
+  --size-150px: 150px;
+  --size-160px: 160px;
+  --size-170px: 170px;
+  --size-220px: 220px;
+  --size-240px: 240px;
+  --size-260px: 260px;
+  --size-280px: 280px;
+  --size-300px: 300px;
+  --size-320px: 320px;
+  --size-420px: 420px;
+  --size-460px: 460px;
+  --size-520px: 520px;
+  --size-560px: 560px;
+  --size-600px: 600px;
+  --size-640px: 640px;
+  --nudge-1px: 1px;
+  --nudge-2px: 2px;
+  --nudge-24px: 24px;
+  --shadow-1px: 1px;
+  --shadow-12px: 12px;
+  --shadow-14px: 14px;
+  --shadow-16px: 16px;
+  --shadow-18px: 18px;
+  --shadow-28px: 28px;
+  --shadow-32px: 32px;
+  --len-0-125em: 0.125em;
+  --len-1px: 1px;
+  --len-3px: 3px;
+  --len-3-5px: 3.5px;
+  --len-10px: 10px;
+  --len-20px: 20px;
+}
+
 /* "Try it" on the Stamped! landing pages: live Apple Map, Look Around and a stamp. Uses the page's tokens. */
-.try { padding-top: 72px; padding-bottom: 72px; }
+.try { padding-top: var(--space-72px); padding-bottom: var(--space-72px); }
 .try[hidden] { display: none; }
 
 .try-cities {
     display: flex;
-    gap: 8px;
-    margin: 0 0 16px;
-    padding: 0 0 4px;
+    gap: var(--space-8px);
+    margin: 0 0 var(--space-16px);
+    padding: 0 0 var(--space-4px);
     list-style: none;
     overflow-x: auto;
     scrollbar-width: none;
@@ -15,13 +192,13 @@
 .try-cities li { flex: 0 0 auto; }
 .try-cities button {
     flex: 0 0 auto;
-    min-height: 40px;
-    padding: 0 16px;
-    border: 1px solid var(--color-line);
-    border-radius: 999px;
+    min-height: var(--size-40px);
+    padding: 0 var(--space-16px);
+    border: var(--line-1px) solid var(--color-line);
+    border-radius: var(--radius-999px);
     background: var(--color-card);
     color: var(--color-ink);
-    font: 600 15px var(--font-sans);
+    font: 600 var(--text-15px) var(--font-sans);
     white-space: nowrap;
     cursor: pointer;
 }
@@ -33,36 +210,36 @@
 .try-cities button:focus-visible,
 .try-list button:focus-visible,
 .try-actions a:focus-visible,
-.try-stamp-btn:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+.try-stamp-btn:focus-visible { outline: var(--line-3px) solid var(--color-accent); outline-offset: var(--line-2px); }
 
 .try-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+    gap: var(--space-16px);
 }
 .try-map {
-    height: 420px;
-    border-radius: 20px;
+    height: var(--size-420px);
+    border-radius: var(--radius-20px);
     overflow: hidden;
-    border: 1px solid var(--color-line);
+    border: var(--line-1px) solid var(--color-line);
     background: var(--color-paper-deep);
 }
 
 .try-card {
     position: relative;
     background: var(--color-card);
-    border: 1px solid var(--color-line);
-    border-radius: 20px;
-    padding: 16px;
+    border: var(--line-1px) solid var(--color-line);
+    border-radius: var(--radius-20px);
+    padding: var(--space-16px);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: var(--space-12px);
     overflow: hidden;
 }
 .try-look {
     position: relative;
-    height: 220px;
-    border-radius: 14px;
+    height: var(--size-220px);
+    border-radius: var(--radius-14px);
     overflow: hidden;
     background: var(--color-paper-deep);
 }
@@ -70,44 +247,44 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(127, 110, 90, 0.08) 10px 20px);
+    background: repeating-linear-gradient(135deg, transparent 0 var(--len-10px), var(--orange-43-a8) var(--len-10px) var(--len-20px));
 }
-.try-status { margin: 0; font-size: 14px; color: var(--color-muted); }
-.try-name { margin: 0; font-family: var(--font-serif); font-size: 26px; line-height: 1.15; }
+.try-status { margin: 0; font-size: var(--text-14px); color: var(--color-muted); }
+.try-name { margin: 0; font-family: var(--font-serif); font-size: var(--text-26px); line-height: 1.15; }
 .try-sub {
     margin: 0;
     font-family: var(--font-mono);
-    font-size: 13px;
-    letter-spacing: 0.04em;
+    font-size: var(--text-13px);
+    letter-spacing: var(--track-0-04em);
     color: var(--color-accent-ink);
 }
 
-.try-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.try-actions { display: flex; flex-wrap: wrap; gap: var(--space-8px); align-items: center; }
 .try-stamp-btn {
-    min-height: 44px;
-    padding: 0 20px;
+    min-height: var(--size-44px);
+    padding: 0 var(--space-20px);
     border: none;
-    border-radius: 999px;
+    border-radius: var(--radius-999px);
     background: var(--color-button);
-    color: #fff;
-    font: 600 16px var(--font-sans);
+    color: var(--gray-100);
+    font: 600 var(--text-16px) var(--font-sans);
     cursor: pointer;
 }
 .try-stamp-btn[aria-pressed="true"] { background: var(--color-stamp-green); }
 .try-actions a {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
-    padding: 0 14px;
-    border: 1px solid var(--color-line);
-    border-radius: 999px;
+    min-height: var(--size-44px);
+    padding: 0 var(--space-14px);
+    border: var(--line-1px) solid var(--color-line);
+    border-radius: var(--radius-999px);
     color: var(--color-ink);
-    font-size: 15px;
+    font-size: var(--text-15px);
     font-weight: 600;
     text-decoration: none;
 }
-.try-note { margin: 16px 0 0; font-size: 14px; color: var(--color-muted); }
-.try-progress { margin: 0; font-family: var(--font-mono); font-size: 13px; color: var(--color-muted); }
+.try-note { margin: var(--space-16px) 0 0; font-size: var(--text-14px); color: var(--color-muted); }
+.try-progress { margin: 0; font-family: var(--font-mono); font-size: var(--text-13px); color: var(--color-muted); }
 
 .try-list {
     list-style: none;
@@ -115,7 +292,7 @@
     padding: 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: 4px 12px;
+    gap: var(--space-4px) var(--space-12px);
 }
 @media (min-width: 600px) {
     .try-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -123,15 +300,15 @@
 .try-list button {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--space-8px);
     width: 100%;
-    min-height: 36px;
-    padding: 4px 6px;
+    min-height: var(--size-36px);
+    padding: var(--space-4px) var(--space-6px);
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radius-8px);
     background: none;
     color: var(--color-ink);
-    font: 14px var(--font-sans);
+    font: var(--text-14px) var(--font-sans);
     text-align: left;
     cursor: pointer;
 }
@@ -141,12 +318,12 @@
     flex: 0 0 auto;
     display: inline-grid;
     place-items: center;
-    width: 22px;
-    height: 22px;
+    width: var(--size-22px);
+    height: var(--size-22px);
     border-radius: 50%;
     background: var(--color-accent);
-    color: #fff;
-    font: 700 12px var(--font-sans);
+    color: var(--gray-100);
+    font: 700 var(--text-12px) var(--font-sans);
 }
 .try-list .is-stamped .try-num { background: var(--color-stamp-green); }
 .try-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -154,10 +331,10 @@
 /* The stamp that thumps down on the Look Around preview */
 .try-stamp {
     position: absolute;
-    top: 24px;
-    right: 22px;
-    width: 128px;
-    height: 128px;
+    top: var(--space-24px);
+    right: var(--space-22px);
+    width: var(--size-128px);
+    height: var(--size-128px);
     color: var(--color-stamp-red);
     opacity: 0;
     pointer-events: none;
@@ -170,9 +347,9 @@
     font-weight: 700;
     text-anchor: middle;
 }
-.try-stamp .try-stamp-arc { font-size: 7.5px; letter-spacing: 0.1em; }
-.try-stamp .try-stamp-big { font-size: 15px; letter-spacing: 0.04em; }
-.try-stamp .try-stamp-small { font-size: 8px; }
+.try-stamp .try-stamp-arc { font-size: var(--text-7-5px); letter-spacing: var(--track-0-1em); }
+.try-stamp .try-stamp-big { font-size: var(--text-15px); letter-spacing: var(--track-0-04em); }
+.try-stamp .try-stamp-small { font-size: var(--text-8px); }
 .try-stamp.is-down { animation: try-stamp-down 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards; }
 @keyframes try-stamp-down {
     0%   { opacity: 0; transform: rotate(-12deg) scale(1.8); }
@@ -184,8 +361,8 @@
 }
 
 @media (min-width: 900px) {
-    .try { padding-top: 104px; padding-bottom: 104px; }
+    .try { padding-top: var(--space-104px); padding-bottom: var(--space-104px); }
     .try-layout { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: stretch; }
-    .try-map { height: auto; min-height: 600px; }
-    .try-look { height: 240px; }
+    .try-map { height: auto; min-height: var(--size-600px); }
+    .try-look { height: var(--size-240px); }
 }

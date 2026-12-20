@@ -54,21 +54,35 @@
     wrap.id = 'gc-consent'
     wrap.setAttribute('role', 'dialog')
     wrap.setAttribute('aria-live', 'polite')
+    // The bar's design tokens. It runs on pages with different stylesheets (portfolio, Stamped, city
+    // pages), so it carries its own instead of reading a page's :root.
+    var TOKENS = [
+      '--gc-bg:' + (STAMPED ? '#fbf7f0' : '#ffffff'),
+      '--gc-line:' + (STAMPED ? '#e7dccb' : '#e5e7eb'),
+      '--gc-link:' + (STAMPED ? '#a3431a' : '#1d4ed8'),
+      '--gc-accent:' + (STAMPED ? '#c4521f' : '#1d4ed8'),
+      '--gc-radius:' + (STAMPED ? '999px' : '8px'),
+      '--gc-ink:#111827', '--gc-button-line:#d1d5db', '--gc-on-accent:#fff',
+      '--gc-space-2:8px', '--gc-space-2-5:10px', '--gc-space-4:16px', '--gc-space-6:24px',
+      '--gc-text:13px', '--gc-line-w:1px', '--gc-button-h:36px', '--gc-measure:40rem'
+    ].join(';')
     wrap.setAttribute('aria-label', 'Analytics preferences')
     wrap.innerHTML =
       '<style>' +
-      // A slim bar along the bottom edge: full width, no card, no shadow. Stamped pages use Stamped's orange.
+      // Tokens: the only raw values in the bar. Stamped pages use Stamped's paper and orange.
+      '#gc-consent{' + TOKENS + '}' +
+      // A slim bar along the bottom edge: full width, no card, no shadow.
       '#gc-consent{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;box-sizing:border-box;margin:0;' +
-      'display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 24px;' +
-      'background:' + (STAMPED ? '#fbf7f0' : '#ffffff') + ';color:#111827;border-top:1px solid ' + (STAMPED ? '#e7dccb' : '#e5e7eb') + ';' +
-      'padding:10px 16px calc(10px + env(safe-area-inset-bottom));font:13px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:left}' +
-      '#gc-consent p{margin:0;max-width:40rem;color:inherit}' +
-      '#gc-consent a{color:' + (STAMPED ? '#a3431a' : '#1d4ed8') + '}' +
-      '#gc-consent .gc-row{display:flex;gap:8px}' +
-      '#gc-consent button{font:inherit;font-weight:600;border-radius:' + (STAMPED ? '999px' : '8px') + ';padding:0 16px;min-height:36px;cursor:pointer;border:1px solid #d1d5db;' +
-      'background:transparent;color:#111827 !important;height:auto;line-height:1.4;text-transform:none;letter-spacing:normal;box-shadow:none}' +
-      '#gc-consent button.gc-accept{background:' + (STAMPED ? '#c4521f' : '#1d4ed8') + ' !important;border-color:' + (STAMPED ? '#c4521f' : '#1d4ed8') + ' !important;color:#fff !important}' +
-      '@media (max-width:480px){#gc-consent{gap:8px;justify-content:stretch}#gc-consent p{flex:1 1 100%}#gc-consent .gc-row{flex:1 1 100%}#gc-consent button{flex:1}}' +
+      'display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:var(--gc-space-2) var(--gc-space-6);' +
+      'background:var(--gc-bg);color:var(--gc-ink);border-top:var(--gc-line-w) solid var(--gc-line);' +
+      'padding:var(--gc-space-2-5) var(--gc-space-4) calc(var(--gc-space-2-5) + env(safe-area-inset-bottom));font:var(--gc-text)/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:left}' +
+      '#gc-consent p{margin:0;max-width:var(--gc-measure);color:inherit}' +
+      '#gc-consent a{color:var(--gc-link)}' +
+      '#gc-consent .gc-row{display:flex;gap:var(--gc-space-2)}' +
+      '#gc-consent button{font:inherit;font-weight:600;border-radius:var(--gc-radius);padding:0 var(--gc-space-4);min-height:var(--gc-button-h);cursor:pointer;border:var(--gc-line-w) solid var(--gc-button-line);' +
+      'background:transparent;color:var(--gc-ink) !important;height:auto;line-height:1.4;text-transform:none;letter-spacing:normal;box-shadow:none}' +
+      '#gc-consent button.gc-accept{background:var(--gc-accent) !important;border-color:var(--gc-accent) !important;color:var(--gc-on-accent) !important}' +
+      '@media (max-width:480px){#gc-consent{gap:var(--gc-space-2);justify-content:stretch}#gc-consent p{flex:1 1 100%}#gc-consent .gc-row{flex:1 1 100%}#gc-consent button{flex:1}}' +
       '</style>' +
       '<p>This site uses ' + (STAMPED ? 'Google Analytics' : 'Google Analytics and Microsoft Clarity') + ' to understand how it\'s used. ' +
       (STAMPED ? 'It only runs' : 'They only run') + ' if you accept. <a href="/privacy.html">Privacy policy</a></p>' +

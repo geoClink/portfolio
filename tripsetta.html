@@ -20,33 +20,33 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20a" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-19j" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20b" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-20b" />
     <style>
         :root { --case-accent: #7c3aed; }
         .marketing-gallery {
             display: flex;
-            gap: 1em;
+            gap: var(--text-body);
             overflow-x: auto;
             scroll-snap-type: x mandatory;
             -webkit-overflow-scrolling: touch;
-            padding: 0.25em 0 1.25em;
+            padding: var(--space-0-25em) 0 var(--text-xl);
             scrollbar-width: thin;
             scrollbar-color: var(--color-border) transparent;
         }
         .marketing-gallery::before,
         .marketing-gallery::after {
             content: '';
-            flex: 0 0 0.25rem;
+            flex: 0 0 var(--size-0-25rem);
         }
-        .marketing-gallery::-webkit-scrollbar { height: 5px; }
-        .marketing-gallery::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+        .marketing-gallery::-webkit-scrollbar { height: var(--size-5px); }
+        .marketing-gallery::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: var(--radius-3px); }
 
         .marketing-gallery-item {
             flex: 0 0 auto;
-            width: 200px;
+            width: var(--size-200px);
             scroll-snap-align: start;
-            border-radius: 12px;
+            border-radius: var(--radius-lg);
             overflow: hidden;
         }
         .marketing-gallery-item img {
@@ -56,33 +56,33 @@
 
         .feature-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 1em;
-            margin-top: 1em;
+            grid-template-columns: repeat(auto-fill, minmax(var(--size-220px), 1fr));
+            gap: var(--text-body);
+            margin-top: var(--text-body);
         }
         .feature-item {
-            background: var(--color-surface, rgba(0,0,0,0.03));
-            border: 1px solid var(--color-border);
-            border-radius: 10px;
-            padding: 1em 1.1em;
+            background: var(--color-surface, var(--gray-0-a3));
+            border: var(--line-1px) solid var(--color-border);
+            border-radius: var(--radius-10px);
+            padding: var(--text-body) var(--text-lg);
         }
         .feature-item strong {
             display: block;
-            margin-bottom: 0.25em;
-            font-size: 0.9em;
+            margin-bottom: var(--space-0-25em);
+            font-size: var(--text-0-9em);
         }
         .feature-item p {
             margin: 0;
-            font-size: 0.85em;
+            font-size: var(--text-md);
             color: var(--color-text-muted);
             line-height: 1.5;
         }
 
         @media (prefers-color-scheme: dark) {
-            .feature-item { background: rgba(255,255,255,0.04); }
+            .feature-item { background: var(--gray-100-a4); }
         }
-        :root[data-theme="dark"] .feature-item { background: rgba(255,255,255,0.04); }
-        :root[data-theme="light"] .feature-item { background: rgba(0,0,0,0.03); }
+        :root[data-theme="dark"] .feature-item { background: var(--gray-100-a4); }
+        :root[data-theme="light"] .feature-item { background: var(--gray-0-a3); }
     </style>
     <script type="application/ld+json">
     {
@@ -107,7 +107,7 @@
         ]
     }
     </script>
-<script src="assets/js/consent.js?v=4" defer></script>
+<script src="assets/js/consent.js?v=5" defer></script>
 </head>
 <body class="is-preload">
 
@@ -331,11 +331,11 @@
             </a>
         </div>
 
-        <div class="case-section" style="border-top:1px solid var(--color-border);padding-top:var(--space-5);margin-top:var(--space-2);" id="client-feedback">
+        <div class="case-section" style="border-top:var(--line-1px) solid var(--color-border);padding-top:var(--space-5);margin-top:var(--space-2);" id="client-feedback">
             <h3>Client feedback</h3>
-            <blockquote style="margin:0;padding:1.25em 1.5em;background:var(--color-surface);border-left:3px solid var(--color-heading);border-radius:4px;font-style:italic;color:var(--color-text);">
-                <p style="margin:0 0 0.75em;">"George is fast, knowledgeable, proactive, and always willing to dig deeper than what's immediately in front of him. He consistently identifies opportunities for improvement, solves problems quickly, and helps keep our platform moving forward. A fantastic fit for any fast-growing company looking for a team that truly takes ownership and delivers results."</p>
-                <footer style="font-style:normal;font-size:0.9em;color:var(--color-text-muted);">- <a href="https://www.linkedin.com/in/lola-cee-597143b7/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">LaShelle McClaster (Lola)</a>, Founder, Tripsetta</footer>
+            <blockquote style="margin:0;padding:var(--text-xl) var(--text-2xl);background:var(--color-surface);border-left:var(--line-3px) solid var(--color-heading);border-radius:var(--radius-xs);font-style:italic;color:var(--color-text);">
+                <p style="margin:0 0 var(--text-sm);">"George is fast, knowledgeable, proactive, and always willing to dig deeper than what's immediately in front of him. He consistently identifies opportunities for improvement, solves problems quickly, and helps keep our platform moving forward. A fantastic fit for any fast-growing company looking for a team that truly takes ownership and delivers results."</p>
+                <footer style="font-style:normal;font-size:var(--text-0-9em);color:var(--color-text-muted);">- <a href="https://www.linkedin.com/in/lola-cee-597143b7/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">LaShelle McClaster (Lola)</a>, Founder, Tripsetta</footer>
             </blockquote>
         </div>
 

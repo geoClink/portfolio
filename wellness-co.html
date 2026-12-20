@@ -20,8 +20,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20a" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-19j" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20b" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-20b" />
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -44,7 +44,7 @@
     }
     </script>
 <style>:root { --case-accent: #16a34a; }</style>
-<script src="assets/js/consent.js?v=4" defer></script>
+<script src="assets/js/consent.js?v=5" defer></script>
 </head>
 <body class="is-preload">
 
@@ -212,7 +212,7 @@
                 </div>
             </details>
 
-            <details class="tech-details" style="margin-top:1.25em;">
+            <details class="tech-details" style="margin-top:var(--text-xl);">
                 <summary>Full admin feature list</summary>
                 <div class="tech-details-body">
                     <h4>Day to Day</h4>
@@ -249,28 +249,28 @@
                     <div class="ss-clickable shot-frame" onclick="openLightbox(this)">
                         <img class="u-block-full" loading="lazy" src="assets/images/thewellnessco/wbh-service-panel.webp" alt="Auricular Acupuncture detail panel offering a 30-minute and a 60-minute session" width="2160" height="1350" />
                     </div>
-                    <figcaption class="case-caption" style="margin:0.6em 0 0;">Each service opens a panel that explains it and lists its session lengths and prices.</figcaption>
+                    <figcaption class="case-caption" style="margin:var(--space-0-6em) 0 0;">Each service opens a panel that explains it and lists its session lengths and prices.</figcaption>
                 </figure>
                 <figure class="u-m0">
                     <div class="ss-clickable shot-frame" onclick="openLightbox(this)">
                         <img class="u-block-full" loading="lazy" src="assets/images/thewellnessco/wbh-scheduler.webp" alt="Booking page with Reiki selected, a date picked and the 6:00 PM slot chosen, beside the booking summary" width="2160" height="1350" />
                     </div>
-                    <figcaption class="case-caption" style="margin:0.6em 0 0;">The scheduler shows only the hours the owner has opened, with the total beside it.</figcaption>
+                    <figcaption class="case-caption" style="margin:var(--space-0-6em) 0 0;">The scheduler shows only the hours the owner has opened, with the total beside it.</figcaption>
                 </figure>
                 <figure class="u-m0">
                     <div class="ss-clickable shot-frame" onclick="openLightbox(this)">
                         <img class="u-block-full" loading="lazy" src="assets/images/thewellnessco/wbh-cancel.webp" alt="Cancel appointment page showing a 50% refund notice for an appointment about a day away" width="2160" height="1350" />
                     </div>
-                    <figcaption class="case-caption" style="margin:0.6em 0 0;">Inside 48 hours, clients see the partial refund before they confirm.</figcaption>
+                    <figcaption class="case-caption" style="margin:var(--space-0-6em) 0 0;">Inside 48 hours, clients see the partial refund before they confirm.</figcaption>
                 </figure>
                 <figure class="u-m0">
                     <div class="ss-clickable shot-frame" onclick="openLightbox(this)">
                         <img class="u-block-full" loading="lazy" src="assets/images/thewellnessco/wbh-gift-card.webp" alt="Gift card page with a balance check, preset amounts and the promo banner across the top" width="2160" height="1350" />
                     </div>
-                    <figcaption class="case-caption" style="margin:0.6em 0 0;">Gift cards are bought through Stripe and emailed with a code. The lime banner across the top is one the owner writes herself.</figcaption>
+                    <figcaption class="case-caption" style="margin:var(--space-0-6em) 0 0;">Gift cards are bought through Stripe and emailed with a code. The lime banner across the top is one the owner writes herself.</figcaption>
                 </figure>
             </div>
-            <h4 style="margin-top:2em;">On a phone</h4>
+            <h4 style="margin-top:var(--space-2em);">On a phone</h4>
                     <div class="phone-showcase">
                         <div class="phone-mockup">
                             <div class="phone-btns-left"></div>
@@ -343,7 +343,7 @@
                 <li>Active users grew 237% over the same 28 days.</li>
             </ul>
             <p>I kept working on it after launch, based on real usage:</p>
-            <ul style="margin:1.25em 0 0;padding-left:0;list-style:none;line-height:2.1;">
+            <ul style="margin:var(--text-xl) 0 0;padding-left:0;list-style:none;line-height:2.1;">
                 <li class="cs-step"><span class="cs-step-num">✓</span><strong>Booking notifications</strong> - the practitioner gets an email for every new booking, paid or free, so no appointment goes unnoticed.</li>
                 <li class="cs-step"><span class="cs-step-num">✓</span><strong>Date range blocking</strong> - she can take several days off at once instead of blocking each day.</li>
                 <li class="cs-step"><span class="cs-step-num">✓</span><strong>Fixed an XSS vulnerability</strong> - FAQ content from the API was going into <code>innerHTML</code> unescaped; all API content is now escaped.</li>
@@ -351,14 +351,14 @@
                 <li class="cs-step"><span class="cs-step-num">✓</span><strong>LCP from 9.7s to 2.9s, layout shift eliminated</strong> - preloaded the hero portrait server-side, deferred Google Tag Manager to the load event, and fixed a late font swap and a non-composited shimmer animation.</li>
                 <li class="cs-step"><span class="cs-step-num">✓</span><strong>Lighthouse Accessibility 96 to 100</strong> - gave the service detail panel an accessible name.</li>
             </ul>
-            <p style="margin-top:1.25em;">Designed and built solo in four weeks. Part of the Small Business Platform Suite. The fully populated spec deployment, The Wellness Co., is at <a href="https://the-wellness-co.vercel.app/" target="_blank" rel="noopener noreferrer">the-wellness-co.vercel.app ↗</a>.</p>
+            <p style="margin-top:var(--text-xl);">Designed and built solo in four weeks. Part of the Small Business Platform Suite. The fully populated spec deployment, The Wellness Co., is at <a href="https://the-wellness-co.vercel.app/" target="_blank" rel="noopener noreferrer">the-wellness-co.vercel.app ↗</a>.</p>
         </div>
 
         <div class="case-section cs-divider" id="feedback">
             <h3>Client feedback</h3>
             <blockquote class="cs-quote">
             <blockquote class="cs-quote">
-                <p style="margin:0 0 0.75em;">"My website is Beautiful! 🤩 Thank you George!"</p>
+                <p style="margin:0 0 var(--text-sm);">"My website is Beautiful! 🤩 Thank you George!"</p>
                 <footer class="cs-quote-cite">- <a href="https://www.facebook.com/p/White-Bear-Harmonics-100089805055422/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">Karen Alexander</a>, Owner, White Bear Harmonics</footer>
             </blockquote>
             </blockquote>
