@@ -3572,7 +3572,7 @@ footer#footer .footer-cols {
 footer#footer .footer-cols h2 {
     margin: 0 0 0.6em;
     font-family: inherit;
-    font-size: var(--text-sm);
+    font-size: var(--text-base);
     font-weight: 600;
     letter-spacing: normal;
     text-transform: none;
@@ -3611,10 +3611,10 @@ footer#footer .footer-bottom {
     gap: 0.5em 1.5em;
     padding-top: var(--space-3);
     font-size: var(--text-sm);
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.72);
 }
 footer#footer a.footer-legal {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(255, 255, 255, 0.72);
     text-decoration: none;
 }
 footer#footer a.footer-legal:hover {
@@ -4168,6 +4168,10 @@ div.phone-mockup.is-android::after {
 .org-badge-inline { display: block; width: 88px; height: 88px; margin: 0.5em 0 0.3em; }
 .hero-dark .org-logos { margin: 0.2em 0 1.4em; }
 .hero-dark .org-logos img { filter: brightness(0) invert(1); opacity: 0.85; }
+/* Hero: the stacked MSU + Academy mark and the long Henry Ford wordmark read at the same weight */
+.hero-dark .org-logos { gap: 0.6em 1.8em; }
+.hero-dark .org-logos .org-academy { height: 52px; }
+.hero-dark .org-logos .org-hfh { height: 13px; }
 .case-section .org-logos { margin-bottom: 1em; }
 .cs-group .org-logos { margin-bottom: 1.4em; }
 

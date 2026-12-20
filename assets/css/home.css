@@ -212,8 +212,8 @@ body::before {
 }
 
 .hero-butter-stats {
-    font-size: var(--text-xs);
-    color: rgba(255,255,255,0.55);
+    font-size: var(--text-sm);
+    color: rgba(255,255,255,0.72);
     letter-spacing: 0.02em;
     text-align: center;
     min-height: 1em;
@@ -1269,7 +1269,7 @@ body::before {
     background: var(--color-border);
 }
 .browser-url-sm {
-    font-size: var(--text-2xs);
+    font-size: var(--text-xs);
     color: var(--color-text-muted);
     font-family: monospace;
     overflow: hidden;
@@ -1295,7 +1295,7 @@ body::before {
     gap: 0.5em;
 }
 .screenshot-card-name {
-    font-size: var(--text-2xs);
+    font-size: var(--text-sm);
     font-weight: 600;
     color: var(--color-heading);
 }
@@ -1322,7 +1322,7 @@ body::before {
 .screenshot-card-desc {
     margin: 0;
     padding: 0 0.85em 0.85em;
-    font-size: var(--text-2xs);
+    font-size: var(--text-sm);
     line-height: 1.45;
     color: var(--color-text-muted);
 }
@@ -1505,24 +1505,14 @@ body::before {
 }
 .tally-btn-secondary:hover { border-color: var(--tally-ink) !important; }
 /* Buttons and store badges in one row share a 44px height */
-.tally-feature-badge img { display: block; height: 44px; width: auto; }
+.tally-feature-badge img { display: block; height: 36px; width: auto; }
+/* The store badges sit smaller on their own row under the main button, so the button leads */
+.tally-feature-ctas .tally-feature-badges { flex-basis: 100%; }
+.tally-feature-badge-note { flex-basis: 100%; margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); }
 .tally-btn-primary, .tally-btn-secondary { box-sizing: border-box; height: 44px; padding-top: 0 !important; padding-bottom: 0 !important; }
 .tally-feature-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75em; }
 .tally-feature-badge--beta { position: relative; }
-.tally-feature-beta {
-    position: absolute;
-    top: -8px;
-    right: -6px;
-    z-index: 1;
-    padding: 2px 6px;
-    border-radius: var(--radius-xs);
-    background: #4361EE;
-    color: #fff;
-    font-size: var(--text-2xs);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    line-height: 1.4;
-}
+
 
 /* Device stage: the phone rises from the bottom edge of the card, with moments from the app floating beside it */
 .tally-feature-device {
