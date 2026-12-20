@@ -346,6 +346,7 @@
             <ul>
                 <li><a href="#idea">The idea</a></li>
                 <li><a href="#tour">Full tour</a></li>
+                <li><a href="#results">Where it stands</a></li>
                 <li><a href="#see-it-play">See it play</a></li>
                 <li><a href="#engine">Squish engine</a></li>
                 <li><a href="#mechanics">Clickers and models</a></li>
@@ -353,7 +354,6 @@
                 <li><a href="#retention">Bringing players back</a></li>
                 <li><a href="#design-system">Design system</a></li>
                 <li><a href="#hard">What was hard</a></li>
-                <li><a href="#results">Where it stands</a></li>
                 <li><a href="#also-built">Also built</a></li>
             </ul>
         </nav>
@@ -361,8 +361,13 @@
         <div class="case-section" id="idea">
             <h3>The idea</h3>
             <p class="sb-hook">It started with a gift. Someone handed me a squishy butter toy and I immediately understood why people were obsessed with them.</p>
-            <p>Physical squishies were selling out at fairs and people were queueing for restocks. If people were this excited about a foam rectangle that does nothing, a digital version with real physics, a collection mechanic and something to show for it could work.</p>
-            <p>But almost every squishy thing on the web is a scale animation: the object shrinks toward its middle and springs back, and it feels like rubber. I wanted the feeling of a fingertip actually sinking into something soft. That's a materials problem, not an animation problem, so it needed a real deformation model running on the graphics card. The squish counter was deliberate too. Knowing you've squeezed something 12,000 times makes it yours.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+<p>Physical squishies were selling out at fairs and people were queueing for restocks. If people were this excited about a foam rectangle that does nothing, a digital version with real physics, a collection mechanic and something to show for it could work.</p>
+<p>But almost every squishy thing on the web is a scale animation: the object shrinks toward its middle and springs back, and it feels like rubber. I wanted the feeling of a fingertip actually sinking into something soft. That's a materials problem, not an animation problem, so it needed a real deformation model running on the graphics card. The squish counter was deliberate too. Knowing you've squeezed something 12,000 times makes it yours.</p>
+                </div>
+            </details>
         </div>
 
         <div class="case-section" id="tour">
@@ -375,6 +380,29 @@
                 </button>
             </div>
             <p class="case-caption"><a href="https://www.youtube.com/@squishybutterco" target="_blank" rel="noopener noreferrer">More videos on YouTube →</a></p>
+        </div>
+
+        <div class="case-section" id="results">
+            <h3>Where it stands</h3>
+            <div class="sb-stats" role="list" aria-label="Google Play results">
+                <div class="sb-stat" role="listitem"><span class="sb-stat-num">29,000+</span><span class="sb-stat-label">YouTube views across 52 Shorts, all cut from real gameplay (<a href="https://www.youtube.com/channel/UCsKn3fn_3-7Ngn45SIo-5Jg" target="_blank" rel="noopener noreferrer">channel ↗</a>)</span></div>
+                <div class="sb-stat" role="listitem"><span class="sb-stat-num">1,129</span><span class="sb-stat-label">Android device acquisitions in the 28 days to Dec 5, no paid promotion</span></div>
+                <div class="sb-stat" role="listitem"><span class="sb-stat-num">607</span><span class="sb-stat-label">Android devices with the app installed (Dec 5)</span></div>
+                <div class="sb-stat" role="listitem"><span class="sb-stat-num">9.2%</span><span class="sb-stat-label">Play store listing conversion in the 28 days to Dec 3</span></div>
+            </div>
+            <div class="sb-stats" role="list" aria-label="App Store results">
+                <div class="sb-stat" role="listitem"><span class="sb-stat-num">1,200+</span><span class="sb-stat-label">first-time App Store downloads since launch, on iPhone, iPad and Mac</span></div>
+                <div class="sb-stat" role="listitem"><span class="sb-stat-num">67.7K</span><span class="sb-stat-label">App Store impressions in the 30 days to Nov 21, no paid promotion</span></div>
+                <div class="sb-stat" role="listitem"><span class="sb-stat-num">4.7</span><span class="sb-stat-label">stars on the App Store, from 10 ratings</span></div>
+                <div class="sb-stat" role="listitem"><span class="sb-stat-num">4.2%</span><span class="sb-stat-label">day-1 return for signed-in players who joined since Nov 3 (3.8% before), the number to move next</span></div>
+            </div>
+            <p>Android launched September 16 with no paid promotion, and Google Play's recommendation rows did most of the work. Almost all of that traffic came through browse surfaces rather than search: people install an interesting icon and only about a third open it. Acquisition is no longer the bottleneck; keeping players past day one is. The first real in-app purchase came on November 16. The retention features above are live on every platform, and the honest result so far is no real change: re-running the same cohort query on November 22 gave 4.2% day-1 return (4 of 96) for players who joined since November 3, against 3.8% for the October group, and none of 71 back on day 7. The samples are small and some features only reached phones in the last week, but nothing yet beats the baseline. The latest releases go after the two biggest leaks analytics found: new players leaving the free case screen, and Google sign-ins that never made it back from the browser.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+                    <p><strong>What I'd do differently.</strong> Set up a local database from day one; for months every change was tested against the live project. Treat the economy as adversarial from the first coin, because every hole I closed came from trusting the client somewhere. Check store state by API before every release: an audit of App Store Connect found the iOS coin packs had never been submitted for review, weeks after launch. All eight in-app purchases are approved now. And measure retention before growth; I tracked downloads for weeks before building the cohort query that showed where players drop off.</p>
+                </div>
+            </details>
         </div>
 
         <div class="case-section" id="see-it-play">
@@ -506,28 +534,30 @@
         <div class="case-section" id="engine">
             <h3>One squish engine, 531 collectibles</h3>
             <p>Four decisions do most of the work, and you notice each one in the first three seconds without being able to name it.</p>
-            <ul>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 2 min</span></summary>
+                <div class="tech-details-body">
+<ul>
                 <li><strong>Jab it and it resists. Lean on it and it gives.</strong> Resistance rises with the square of how fast you're pressing, which is what separates memory foam from rubber.</li>
                 <li><strong>Hold it and it keeps giving.</strong> The target depth drifts lower the longer your finger stays down, so the butter never hits a wall and stops.</li>
                 <li><strong>Let go and the dent stays.</strong> It sits for a couple of seconds, then eases back without bouncing. A spring would overshoot, and overshoot is exactly what reads as jelly.</li>
                 <li><strong>Press in several places at once.</strong> Every dent is its own little simulation, and each fades on its own schedule.</li>
             </ul>
-            <p>Deformation runs in a GLSL vertex shader. The CPU evolves each dent's depth and velocity every frame and uploads them; the GPU only does the geometry math. The number of dents is compiled into the shader, and asking for too many makes it silently fail on lower-end hardware, which renders as a blank canvas. So before compiling, the engine asks the device what it can afford:</p>
-            <div class="sb-code">const budget = gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS) || 128;
+<p>Deformation runs in a GLSL vertex shader. The CPU evolves each dent's depth and velocity every frame and uploads them; the GPU only does the geometry math. The number of dents is compiled into the shader, and asking for too many makes it silently fail on lower-end hardware, which renders as a blank canvas. So before compiling, the engine asks the device what it can afford:</p>
+<div class="sb-code">const budget = gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS) || 128;
 // each dent slot costs ~2.75 vec4 uniforms
 const affordable = Math.floor((budget * 0.45) / 2.75);
 const cap = isMobile ? 20 : 48;
 return Math.max(6, Math.min(cap, affordable));</div>
-            <p class="sb-code-note">The phone cap is 20 because 48 was measurably slower on iOS.</p>
-            <details class="tech-details read-more">
-                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
-                <div class="tech-details-body">
+<p class="sb-code-note">The phone cap is 20 because 48 was measurably slower on iOS.</p>
+
                     <div class="skin-pan-wrap">
                         <img src="assets/images/squishy-butter/butter-skins-grid.webp" alt="Squishy Butter skin lineup: Classic, Aurora, Striped, Wood, and more" width="969" height="1969" loading="lazy" decoding="async">
                     </div>
                     <p style="font-size:0.8em;color:var(--color-text-muted);margin:0.6em 0 1.5em;text-align:center;">148 of the skins are also bundled iMessage stickers. Hover to pause the lineup.</p>
                     <p>A collectible is data plus a look: a compressed texture map or a generator that paints one at runtime, plus its own material, physics and sound. The same engine, shaders, sound model and certificate system drive all of them, so adding one means describing it, not building a new feature. That's what let the catalogue grow from 214 stick skins in October to 531 items today: 212 butters, 204 snacks, 46 objects and 69 clickers.</p>
                     <p>Some skins push the engine further. Frozen barely yields until you warm it, and it warms where you touch it, so one end can soften while the rest stays solid. Fur is 16 stacked shell layers, each run through the squish shader so the coat dents with the butter. Gold reflects the actual room instead of painted highlights. Sound is generated live in Web Audio and fed the dent's depth and speed every frame, so it tracks what your hand is doing.</p>
+                
                 </div>
             </details>
         </div>
@@ -535,26 +565,28 @@ return Math.max(6, Math.min(cap, affordable));</div>
         <div class="case-section" id="mechanics">
             <h3>Clickers, objects and the model pipeline</h3>
             <p>Players asked for more than butter, so the engine learned shapes. A soft snack still runs through the squish shader. A clicker is the opposite problem: it has to feel mechanical and must not squish at all. So each model carries named parts, and the catalogue entry says what each part does:</p>
-            <ul>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+<ul>
                 <li><strong>Press.</strong> A key, a big arcade button or each of a calculator's 16 keys springs down and back on its own. The spring is sub-stepped, because at 30 fps a single step let a keycap fly off.</li>
                 <li><strong>Pop and toggle.</strong> Push-pop bubbles invert one at a time and reset when all are done. A light switch, a click pen and a flip phone swap between two models without the object hopping.</li>
                 <li><strong>Drag.</strong> A joystick tilts and springs back, a combination-lock dial spins, a kitchen timer winds up and unwinds to a ding. On the computer mouse, a drag only grabs if it lands on the scroll wheel; it rolls with ticks and coasts after a flick.</li>
                 <li><strong>Rigid parts.</strong> Any mesh named <code>rigid_*</code> doesn't deform, so the mashed potatoes squish while the bowl stays a bowl.</li>
             </ul>
-            <details class="tech-details read-more">
-                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
-                <div class="tech-details-body">
+
                     <p>The models are built by headless Blender scripts rather than sculpted by hand, so a new shape or colourway is a code change that can be reviewed and rebuilt. When the 61 models reached 93 MB and pushed the Android bundle to 116 MB, I added Draco compression to the pipeline: <strong>93 MB down to 8.1 MB</strong>, with part names and transforms identical so every press and pop still worked. The decoder runs as plain JavaScript because the site's content security policy doesn't allow WebAssembly.</p>
-                </div>
-            </details>
-            <figure style="margin:1.5em 0 0;">
+                
+<figure style="margin:1.5em 0 0;">
                 <img class="u-img-fluid" src="assets/images/squishy-butter/thanksgiving-feast.webp" alt="Eight 3D Thanksgiving squishies: turkey leg, pumpkin pie slice, cornbread, a ridged cranberry sauce log with a slice, mashed potatoes in a rigid bowl, a sweet potato with a pat of butter, a dinner roll and corn on the cob" width="1600" height="800" loading="lazy" decoding="async" style="border-radius:var(--radius-lg);border:1px solid var(--color-border);">
                 <figcaption class="case-caption">The Thanksgiving Feast bundle, eight new models built by script and rendered in the game engine. Went on sale November 20.</figcaption>
             </figure>
-            <figure style="margin:1.25em auto 0;max-width:520px;">
+<figure style="margin:1.25em auto 0;max-width:520px;">
                 <img class="u-img-fluid" src="assets/images/squishy-butter/christmas-bundle.webp" alt="Nine 3D Christmas squishies in a grid: a wrapped gift box closed and with its lid popped open, a snowman, a Christmas tree with a gold star, a blue glass ornament, a stocking, a yule log, an eggnog mug and a Santa hat" width="1000" height="1000" loading="lazy" decoding="async" style="border-radius:var(--radius-lg);border:1px solid var(--color-border);">
                 <figcaption class="case-caption">The Christmas bundle in progress. The gift box lid pops open on a press, and the tree's star and the ornament's cap are rigid parts.</figcaption>
             </figure>
+                </div>
+            </details>
         </div>
 
         <div class="case-section" id="pulls">
@@ -588,25 +620,24 @@ return Math.max(6, Math.min(cap, affordable));</div>
                 </div>
             </div>
             <p style="font-size:0.75em;color:var(--color-text-muted);margin:0.5em 0 1.5em;">Base rates across the 394-item pull pool as of November 2026. The game loads them live from the database, and each drop of new items is weighted so these shares stay the same. A script compares the app catalogue with the live pool before every release.</p>
-            <p>Pulls run entirely on the server. One Postgres transaction locks the player's row, deducts the coins, applies the pity counters, draws only from skins the player doesn't own, assigns the next serial and refuses the pull if a limited skin has sold out. All or nothing. The client doesn't decide what you get or how many coins you have.</p>
             <details class="tech-details read-more">
-                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <summary>Read more <span class="read-more-time">· 2 min</span></summary>
                 <div class="tech-details-body">
+<p>Pulls run entirely on the server. One Postgres transaction locks the player's row, deducts the coins, applies the pity counters, draws only from skins the player doesn't own, assigns the next serial and refuses the pull if a limited skin has sold out. All or nothing. The client doesn't decide what you get or how many coins you have.</p>
+
                     <p>Before a release I audited the economy end to end and found real holes. A server-only function that credits purchases had never had its default public access revoked, so in principle anyone with the public API key could grant themselves coins. And because players could edit their own profile row, they could reset the last daily claim and collect the same reward again. One migration locked every coin-granting function to the server and turned the profile guard from a block-list into an allow-list. Purchases are now capped by what the store actually reports, so a fabricated transaction ID can't mint coins.</p>
-                </div>
-            </details>
-            <div role="img" aria-label="Purchase flow: the app sends a purchase to a server function, which verifies it with the store, then a locked database function credits coins exactly once." style="display:flex;flex-wrap:wrap;gap:0.75em;margin:1.25em 0 1.5em;">
+                
+<div role="img" aria-label="Purchase flow: the app sends a purchase to a server function, which verifies it with the store, then a locked database function credits coins exactly once." style="display:flex;flex-wrap:wrap;gap:0.75em;margin:1.25em 0 1.5em;">
                 <div class="cs-stat-card"><span class="cs-eyebrow">Client</span><strong style="font-size:0.95em;">iOS · Android · Mac · Web</strong><span class="cs-note">Sign in before checkout. Doesn't decide coins or pulls.</span></div>
                 <div aria-hidden="true" style="align-self:center;color:var(--color-text-muted);font-size:1.2em;"></div>
                 <div class="cs-stat-card"><span class="cs-eyebrow">Edge functions</span><strong style="font-size:0.95em;">Verify the purchase</strong><span class="cs-note">RevenueCat purchase count, Apple-signed StoreKit transactions, Stripe signatures. Fails closed.</span></div>
                 <div aria-hidden="true" style="align-self:center;color:var(--color-text-muted);font-size:1.2em;"></div>
                 <div class="cs-stat-card"><span class="cs-eyebrow">Postgres</span><strong style="font-size:0.95em;">Credit exactly once</strong><span class="cs-note">Server-only functions, per-user lock, idempotent transaction IDs. Profile changes allow-listed.</span></div>
             </div>
-            <details class="tech-details read-more">
-                <summary>Read more <span class="read-more-time">· 2 min</span></summary>
-                <div class="tech-details-body">
+
                     <p>The same pattern now covers more ways to pay. Every purchase, whether a Stripe checkout, a StoreKit transaction or a RevenueCat receipt, is verified on the server and credited inside one database transaction keyed by the store's transaction ID, so a retried webhook or a replayed receipt credits nothing twice. Limited holiday bundles grant their butters and coins in that same transaction and skip butters you already own. Refund take-backs are written and tested for the next payments release. Coin packs cost about half the US price in Indonesia, Brazil and the Philippines on both stores, where a large share of players live.</p>
                     <p>To test all of this without touching real players, I rebuilt the backend so a complete local copy comes up with one command, seeded with the full catalogue and test accounts. Now 22 SQL test files with more than 400 checks cover pulls, payments, bundles, permissions, consent and account deletion, 219 Deno tests run the server functions against forged and replayed store receipts, and 1,053 Vitest tests cover the game code, including the time limits that keep a slow phone from stalling a reveal. One command runs every suite locally before each push. The tests found four more real bugs, all fixed and deployed the same day, each with the test that proves it: limited skins could sell past their supply cap, two players pulling at the same instant could get the same serial number, buying the same coin pack on Mac and then iPhone didn't credit the second one, and a web bank transfer was credited before the money arrived.</p>
+                
                 </div>
             </details>
         </div>
@@ -636,8 +667,11 @@ return Math.max(6, Math.min(cap, affordable));</div>
         <div class="case-section" id="design-system">
             <h3>A design system under a live game</h3>
             <p>Squishy grew one screen at a time, so the same gold was typed dozens of different ways and some labels failed contrast. I pulled it into one system with two grounds: <strong>Paper</strong> for browsing butters, square and stamped like a shop label, and <strong>Dark</strong> for quick panels, the account and money. Then I made the code actually use it. About 800 hard-coded colors and 600 font sizes became named tokens, every text color now reaches 4.5:1 (Paper legendary went from 3.5:1 to 4.6:1), and every size sits on a nine-step scale. Butter skins and drawings stay as art.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
 <h4 class="cs-subhead">Two grounds, one gold</h4>
-            <div class="sb-ds-grounds">
+<div class="sb-ds-grounds">
                 <div class="sb-ground paper">
                     <h5>Paper</h5>
                     <p>Browsing butters and the game's world: My Butters, the catalogue, certificates, the Daily Spin.</p>
@@ -659,27 +693,24 @@ return Math.max(6, Math.min(cap, affordable));</div>
                     </div>
                 </div>
             </div>
-            <p class="sb-ds-note">A new screen picks its ground by that rule, not by taste.</p>
-
-            <h4 class="cs-subhead">Four voices of type</h4>
-            <div class="sb-ds-type">
+<p class="sb-ds-note">A new screen picks its ground by that rule, not by taste.</p>
+<h4 class="cs-subhead">Four voices of type</h4>
+<div class="sb-ds-type">
                 <div><span class="sample fraunces">Salted Butter</span><small>Fraunces: butter names and titles</small></div>
                 <div><span class="sample grotesk">Open a delivery</span><small>Space Grotesk: buttons, labels, navigation</small></div>
                 <div><span class="sample inter">Press, poke, squish.</span><small>Inter: body text and descriptions</small></div>
                 <div><span class="sample mono">No. 308</span><small>DM Mono: serials and registry numbers</small></div>
             </div>
-
-            <h4 class="cs-subhead">Rarity that passes contrast</h4>
-            <div class="sb-rarity" role="list" aria-label="Rarity labels on the Paper surface">
+<h4 class="cs-subhead">Rarity that passes contrast</h4>
+<div class="sb-rarity" role="list" aria-label="Rarity labels on the Paper surface">
                 <span role="listitem" style="color:#38743E">Common</span>
                 <span role="listitem" style="color:#2A7362">Uncommon</span>
                 <span role="listitem" style="color:#2A5CB8">Rare</span>
                 <span role="listitem" style="color:#7A36C0">Epic</span>
                 <span role="listitem" style="color:#905D00">Legendary</span>
             </div>
-            <p class="sb-ds-note">The Paper versions are darker than the Dark-ground ones so each word holds 4.5:1 on cream. Legendary went from 3.5:1 to 4.6:1.</p>
-
-            <div class="sb-ds-row">
+<p class="sb-ds-note">The Paper versions are darker than the Dark-ground ones so each word holds 4.5:1 on cream. Legendary went from 3.5:1 to 4.6:1.</p>
+<div class="sb-ds-row">
                 <div class="sb-ds-box">
                     <b>Spacing, 8px grid</b>
                     <div class="sb-ds-space">
@@ -693,43 +724,28 @@ return Math.max(6, Math.min(cap, affordable));</div>
                     </div>
                 </div>
             </div>
-
-            <h4 class="cs-subhead">Components</h4>
-            <div class="sb-ds-comps">
+<h4 class="cs-subhead">Components</h4>
+<div class="sb-ds-comps">
                 <figure><div class="tile"><span class="sb-btn-gold">Open delivery</span></div><figcaption><b>Gold action</b>Ink on gold (10:1) with a hard offset shadow, like a pressed key.</figcaption></figure>
                 <figure><div class="tile"><span class="sb-stamp">Certified<strong>Holographic Butter</strong>No. 308</span></div><figcaption><b>Shop stamp</b>Dashed gold border and a slight tilt, square like a shop label.</figcaption></figure>
                 <figure><div class="tile dark"><span class="sb-serial">No. 308 · EPIC</span></div><figcaption><b>Serial pill</b>Mono serials on Dark, where the account and money live.</figcaption></figure>
             </div>
+                </div>
+            </details>
         </div>
 
         <div class="case-section" id="hard" style="margin-top:3em;">
             <h3>What was hard</h3>
             <p>Getting the feel right was mostly deleting things that were subtly wrong: a spring on release, a dent that never deepened, a drag that slid one divot around instead of leaving a trail. Each was defensible on its own, and each made the butter feel like a different material.</p>
-            <p>The worst bug looked correct in the code. The spacing check measured the gap between the cursor and the active dent, but that dent eases toward the cursor every frame, so the distance never grew large enough to trigger. Below a certain speed, dragging left no trail at all. Simulating the loop outside the browser found it in one pass.</p>
-        </div>
-
-        <div class="case-section" id="results">
-            <h3>Where it stands</h3>
-            <div class="sb-stats" role="list" aria-label="Google Play results">
-                <div class="sb-stat" role="listitem"><span class="sb-stat-num">29,000+</span><span class="sb-stat-label">YouTube views across 52 Shorts, all cut from real gameplay (<a href="https://www.youtube.com/channel/UCsKn3fn_3-7Ngn45SIo-5Jg" target="_blank" rel="noopener noreferrer">channel ↗</a>)</span></div>
-                <div class="sb-stat" role="listitem"><span class="sb-stat-num">1,129</span><span class="sb-stat-label">Android device acquisitions in the 28 days to Dec 5, no paid promotion</span></div>
-                <div class="sb-stat" role="listitem"><span class="sb-stat-num">607</span><span class="sb-stat-label">Android devices with the app installed (Dec 5)</span></div>
-                <div class="sb-stat" role="listitem"><span class="sb-stat-num">9.2%</span><span class="sb-stat-label">Play store listing conversion in the 28 days to Dec 3</span></div>
-            </div>
-            <div class="sb-stats" role="list" aria-label="App Store results">
-                <div class="sb-stat" role="listitem"><span class="sb-stat-num">1,200+</span><span class="sb-stat-label">first-time App Store downloads since launch, on iPhone, iPad and Mac</span></div>
-                <div class="sb-stat" role="listitem"><span class="sb-stat-num">67.7K</span><span class="sb-stat-label">App Store impressions in the 30 days to Nov 21, no paid promotion</span></div>
-                <div class="sb-stat" role="listitem"><span class="sb-stat-num">4.7</span><span class="sb-stat-label">stars on the App Store, from 10 ratings</span></div>
-                <div class="sb-stat" role="listitem"><span class="sb-stat-num">4.2%</span><span class="sb-stat-label">day-1 return for signed-in players who joined since Nov 3 (3.8% before), the number to move next</span></div>
-            </div>
-            <p>Android launched September 16 with no paid promotion, and Google Play's recommendation rows did most of the work. Almost all of that traffic came through browse surfaces rather than search: people install an interesting icon and only about a third open it. Acquisition is no longer the bottleneck; keeping players past day one is. The first real in-app purchase came on November 16. The retention features above are live on every platform, and the honest result so far is no real change: re-running the same cohort query on November 22 gave 4.2% day-1 return (4 of 96) for players who joined since November 3, against 3.8% for the October group, and none of 71 back on day 7. The samples are small and some features only reached phones in the last week, but nothing yet beats the baseline. The latest releases go after the two biggest leaks analytics found: new players leaving the free case screen, and Google sign-ins that never made it back from the browser.</p>
             <details class="tech-details read-more">
                 <summary>Read more <span class="read-more-time">· 1 min</span></summary>
                 <div class="tech-details-body">
-                    <p><strong>What I'd do differently.</strong> Set up a local database from day one; for months every change was tested against the live project. Treat the economy as adversarial from the first coin, because every hole I closed came from trusting the client somewhere. Check store state by API before every release: an audit of App Store Connect found the iOS coin packs had never been submitted for review, weeks after launch. All eight in-app purchases are approved now. And measure retention before growth; I tracked downloads for weeks before building the cohort query that showed where players drop off.</p>
+<p>The worst bug looked correct in the code. The spacing check measured the gap between the cursor and the active dent, but that dent eases toward the cursor every frame, so the distance never grew large enough to trigger. Below a certain speed, dragging left no trail at all. Simulating the loop outside the browser found it in one pass.</p>
                 </div>
             </details>
         </div>
+
+        
 
         <div class="case-section" id="also-built">
             <h3>Also built</h3>

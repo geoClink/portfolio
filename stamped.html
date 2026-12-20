@@ -366,6 +366,7 @@
             <ul>
                 <li><a href="#problem">The problem</a></li>
                 <li><a href="#tour">Full tour</a></li>
+                <li><a href="#outcome">The outcome</a></li>
                 <li><a href="#see-it-work">See it work</a></li>
                 <li><a href="#then-now">Then &amp; Now</a></li>
                 <li><a href="#design">Design</a></li>
@@ -373,7 +374,6 @@
                 <li><a href="#architecture">Architecture</a></li>
                 <li><a href="#hard">What was hard</a></li>
                 <li><a href="#next">Where it could go</a></li>
-                <li><a href="#outcome">The outcome</a></li>
             </ul>
         </nav>
 
@@ -392,6 +392,17 @@
                 </button>
             </div>
             <p class="case-caption"><a href="https://www.youtube.com/@stampedcitypassport" target="_blank" rel="noopener noreferrer">More videos on YouTube →</a></p>
+        </div>
+
+        <div class="case-section" id="outcome">
+            <h3>The outcome</h3>
+            <div class="case-glance">
+                <div class="case-glance-item"><div class="case-glance-label">App Store releases</div><div class="case-glance-value">36 (18 iPhone, 10 Mac, 8 Vision Pro)</div></div>
+                <div class="case-glance-item"><div class="case-glance-label">Landmarks</div><div class="case-glance-value">2,405 in 288 cities and campuses</div></div>
+                <div class="case-glance-item"><div class="case-glance-label">Archive photos</div><div class="case-glance-value">670, every one credited</div></div>
+                <div class="case-glance-item"><div class="case-glance-label">Archive partners</div><div class="case-glance-value">MSU Archives, Detroit Public Library</div></div>
+            </div>
+            <p>Stamped! started in February 2026 as my Swift Student Challenge entry and became the first app I took from zero to the App Store on my own. In ten months it went from 1.0 to 2.23 on iPhone, iPad, Mac and Apple Vision Pro, with 2.21 in App Review on all four. The patterns I worked out here (one observable store, computed state instead of duplicates, a clean split between content, state, and UI) are the ones I've used in every app since, including Tally. See the app itself on the <a href="stamped-app.html">Stamped! website</a>, which has a page for every <a href="stamped-cities/index.html">city</a> and <a href="stamped-colleges.html">college campus</a> in the app.</p>
         </div>
 
         <div class="case-section" id="see-it-work">
@@ -456,7 +467,10 @@
         <div class="case-section" id="design">
             <h3>Design: A passport, not a database</h3>
             <p>Under the hood it's a list of 2,400+ buildings. The design job was making it feel like something you collect, not something you scroll. I wrote a style guide for the app (editorial, travel-inspired, reward-driven) and hold every screen to it.</p>
-            <div class="stamped-shots" style="--cols:4;">
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 2 min</span></summary>
+                <div class="tech-details-body">
+<div class="stamped-shots" style="--cols:4;">
                 <figure>
                     <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/04-traditions.webp" alt="A Michigan State University passport stamp with a dashed border, a typewriter completion date and a Did You Know fact" width="600" height="1304" loading="lazy"></div></div>
                     <figcaption><strong>Rewards feel ceremonial</strong>Dashed border, typewriter date, a fact.</figcaption>
@@ -474,27 +488,25 @@
                     <figcaption><strong>Customs-form type</strong>Serif names, monospaced field labels.</figcaption>
                 </figure>
             </div>
-
-            <h4 class="cs-subhead">One accent, three voices of type</h4>
-            <div class="stamped-swatches">
+<h4 class="cs-subhead">One accent, three voices of type</h4>
+<div class="stamped-swatches">
                 <div class="stamped-swatch"><i style="background:#F2743F;"></i><div><b>Adventure Orange</b>#F2743F · actions, progress, stamps</div></div>
                 <div class="stamped-swatch"><i style="background:linear-gradient(135deg,#F2743F,#FF8A57);"></i><div><b>Warm gradient</b>#FF8A57 · celebrations</div></div>
                 <div class="stamped-swatch"><i style="background:#D9A621;"></i><div><b>Reward Gold</b>#D9A621 · mastery only</div></div>
                 <div class="stamped-swatch"><i style="background:#F2F2F7;border-bottom:1px solid var(--color-border);"></i><div><b>System surfaces</b>Dark mode for free</div></div>
             </div>
-            <div class="stamped-type">
+<div class="stamped-type">
                 <div><span class="sample serif">Paris</span><small>Serif for destinations and stamps.</small></div>
                 <div><span class="sample mono">Passport Stamped</span><small>Monospaced labels, like a customs form.</small></div>
                 <div><span class="sample rounded">Plan a Trip</span><small>SF for everything you read and tap.</small></div>
             </div>
-
-            <h4 class="cs-subhead">Built from one system</h4>
-            <p>Every screen is put together from the same small set of parts, defined once in a single Swift file: spacing, corner radii, colors, type and shared components. That's how one person kept 166 cities and 122 campuses consistent.</p>
-            <div class="stamped-tokens">
+<h4 class="cs-subhead">Built from one system</h4>
+<p>Every screen is put together from the same small set of parts, defined once in a single Swift file: spacing, corner radii, colors, type and shared components. That's how one person kept 166 cities and 122 campuses consistent.</p>
+<div class="stamped-tokens">
                 <div><b>Spacing scale</b><div class="stamped-space"><span><i style="--s:4"></i>4</span><span><i style="--s:8"></i>8</span><span><i style="--s:12"></i>12</span><span><i style="--s:16"></i>16</span><span><i style="--s:24"></i>24</span><span><i style="--s:32"></i>32</span></div></div>
                 <div><b>Corner radius</b><div class="stamped-radius"><span><i style="--r:10"></i>10</span><span><i style="--r:16"></i>16</span><span><i style="--r:24"></i>24</span></div></div>
             </div>
-            <div class="stamped-components">
+<div class="stamped-components">
                 <figure class="wide"><div class="tile"><img src="assets/images/stamped/app/ds-hero-card.webp" alt="An orange Exploration Progress card: 6 Cities Stamped, 4 of 122 campuses, with a progress bar" width="1240" height="424" loading="lazy"></div><figcaption><b>Progress card</b>The one bold orange surface on a screen.</figcaption></figure>
                 <figure><div class="tile"><img src="assets/images/stamped/app/ds-card.webp" alt="A white Plan a Trip card with an orange suitcase icon and the line Day by day" width="411" height="413" loading="lazy" style="max-height:150px"></div><figcaption><b>Card</b>Every tappable tile, one radius.</figcaption></figure>
                 <figure><div class="tile"><img src="assets/images/stamped/app/ds-chip.webp" alt="A Big Ten conference chip" width="225" height="95" loading="lazy" style="max-height:48px"></div><figcaption><b>Chip</b>Tags like a college's conference.</figcaption></figure>
@@ -504,10 +516,9 @@
                 <figure class="wide"><div class="tile" style="text-align:left;place-items:center start;"><p style="margin:0;font-size:0.92em;line-height:1.55;color:#3a3a3c;"><strong style="color:#1c1c1e;">One system, three platforms.</strong> The same parts run the iPhone app, the native Mac app and Apple Vision Pro, where cards turn to glass on their own. See <a href="#vision-pro">2.6</a> and <a href="#offline-mac">2.8</a>.</p></div><figcaption><b>Shared code</b>No separate design per device.</figcaption></figure>
                 <figure style="grid-column:1 / -1;"><div class="tile"><img src="assets/images/stamped/app/ds-stamp.webp" alt="A Paris passport stamp with a dashed orange border, a typewriter completion date and a fact about the Eiffel Tower" width="673" height="700" loading="lazy" style="max-height:260px"></div><figcaption><b>Passport stamp</b>The reward, built from the same tokens.</figcaption></figure>
             </div>
-
-            <h4 class="cs-subhead">Before and after the design pass</h4>
-            <p>The same two screens in 2.11 and in 2.18. The pass put progress first on the home screen, swapped the long continent list for one filter, gave the passport search and running counts, and moved shadows and animation timings into the shared file too: three shadow heights, four motion timings.</p>
-            <div class="stamped-shots" style="--cols:4;">
+<h4 class="cs-subhead">Before and after the design pass</h4>
+<p>The same two screens in 2.11 and in 2.18. The pass put progress first on the home screen, swapped the long continent list for one filter, gave the passport search and running counts, and moved shadows and animation timings into the shared file too: three shadow heights, four motion timings.</p>
+<div class="stamped-shots" style="--cols:4;">
                 <figure>
                     <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/ba-211-home.webp" alt="Home screen in 2.11: shortcut tiles, a My College List row, a World Explorer progress card and a long list of continents" width="600" height="1303" loading="lazy"></div></div>
                     <figcaption><strong>Home, 2.11</strong>Shortcuts first, then a long continent list.</figcaption>
@@ -525,21 +536,23 @@
                     <figcaption><strong>Passport, 2.18</strong>Search, and a count on every section.</figcaption>
                 </figure>
             </div>
-
-            <ul class="stamped-principles">
+<ul class="stamped-principles">
                 <li><strong>Every screen serves the loop: browse → visit → stamp.</strong> Weather, events, and dining stayed because they answer "what now that I'm here?"</li>
                 <li><strong>Rewards feel ceremonial:</strong> a dashed border, a slight tilt, a typewriter date, a fact, and a haptic.</li>
                 <li><strong>The map is the app.</strong> Stamp, Want to Go, Add to Trip, and Look Around all live on the map card.</li>
                 <li><strong>Accessibility changes the skin, not the structure.</strong> High contrast swaps color for borders; Reduce Motion stills the stamp and pins.</li>
             </ul>
+                </div>
+            </details>
         </div>
 
         <section class="case-section" id="how-it-grew">
             <h3>How it grew</h3>
             <p>From 1.0 to 2.18 in nine months, every release shipped to the App Store. The short version:</p>
             <details class="tech-details read-more">
-                <summary>Read more <span class="read-more-time">· 2 min</span></summary>
+                <summary>Read more <span class="read-more-time">· 7 min</span></summary>
                 <div class="tech-details-body">
+
                     <ul class="stamped-timeline">
                         <li><a href="#trips"><strong>2.3 to 2.4</strong></a> A photoreal 3D map at the center, and a day-by-day trip planner on top of it.</li>
                         <li><a href="#college"><strong>2.5</strong></a> College visits: 101 campuses, a college list and road trips.</li>
@@ -558,14 +571,14 @@
                         <li><span class="tl-version"><strong>2.23</strong></span> In App Review: Cross the Bridge in 3D over 20 famous bridges, film and sports cards with 27 famous venues, landmark names and stories in 8 languages, Anchorage, Mackinac Island and Traverse City, faster landmark pages, and nearly 200 map pins moved to their exact spots.</li>
                     </ul>
                     <p>The details of each release follow.</p>
-                </div>
-            </details>
-        </section>
+                
+
 
         <div class="case-section" id="trips">
             <h3>2.4: Plan a trip on a 3D map</h3>
             <p>2.3 made the photoreal 3D map the center of the app, and 2.4 built a trip planner on top of it.</p>
-            <div class="stamped-shots">
+            
+<div class="stamped-shots">
                 <figure>
                     <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/city-trip.webp" alt="NYC Long Weekend trip planner with a numbered route map, day tabs, Tour This Trip in 3D and an Optimize route button" width="600" height="1304" loading="lazy"></div></div>
                     <figcaption><strong>Trip planner</strong>Days of stops, walking times, and one-tap route optimizing.</figcaption>
@@ -579,7 +592,7 @@
                     <figcaption><strong>Everything on the card</strong>Stamp, save, add to a trip, or look around.</figcaption>
                 </figure>
             </div>
-            <div class="stamped-new-grid">
+<div class="stamped-new-grid">
                 <div class="stamped-new-item">
                     <h4>Guided city tour</h4>
                     <p>The camera flies between every landmark in a city on its own, with Ticketmaster events on the cards.</p>
@@ -589,12 +602,14 @@
                     <p>Heart any landmark or save any Apple Maps place, synced through iCloud.</p>
                 </div>
             </div>
+                
         </div>
 
         <div class="case-section" id="college">
             <h3>2.5: Plan your college visits</h3>
             <p>2.5 grew the campus collection from 41 to 101 campuses, every Big Ten, SEC, ACC and Big 12 school plus the Ivy League, grouped by conference, and turned the trip planner toward students touring schools.</p>
-            <div class="stamped-shots">
+            
+<div class="stamped-shots">
                 <figure>
                     <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img src="assets/images/stamped/app/02-college-list.webp" alt="My College List with five schools, each with its conference, motto and landmarks stamped, and a Plan a College Road Trip button" width="600" height="1304" loading="lazy"></div></div>
                     <figcaption><strong>My College List</strong>Heart a campus to save it, with progress for each.</figcaption>
@@ -608,7 +623,7 @@
                     <figcaption><strong>Campus Visit</strong>A one-day walking tour of a campus's landmarks.</figcaption>
                 </figure>
             </div>
-            <div class="stamped-new-grid">
+<div class="stamped-new-grid">
                 <div class="stamped-new-item">
                     <h4>Campus traditions</h4>
                     <p>Over 250 traditions to do or see, like rubbing a statue for luck, checked off and synced through iCloud.</p>
@@ -626,6 +641,7 @@
                     <p>A Stay filter shows hotels on the map, and Find Hotels searches for your trip dates.</p>
                 </div>
             </div>
+                
         </div>
 
         <section class="case-section" id="vision-pro">
@@ -852,7 +868,8 @@
         <div class="case-section" id="version-2-20">
             <h3>2.20: A real narrator</h3>
             <p>Listen used to read each landmark's story with the device's own voice, and most people only have the basic, robotic one installed. In 2.20 every story is recorded ahead of time with Kokoro, an open-source voice model, run on my Mac: 2,405 stories, 23 hours of audio, in one overnight batch.</p>
-            <div class="stamped-new-grid">
+            
+<div class="stamped-new-grid">
                 <div class="stamped-new-item">
                     <h4>Downloaded per city, not bundled</h4>
                     <p>The audio is 513 MB, too much to add to the app. It ships as 40 Apple-hosted asset packs. Opening a landmark fetches its city's pack in the background (2 to 41 MB), and the device voice reads the story until it arrives or when offline.</p>
@@ -870,7 +887,11 @@
                     <p>A release records only stories whose text changed, then packages and uploads the packs. The narrator works on iPhone, iPad, Mac and Vision Pro.</p>
                 </div>
             </div>
+                
         </div>
+                </div>
+            </details>
+        </section>
 
         <div class="case-section">
             <h3>App Store screenshots</h3>
@@ -1079,16 +1100,7 @@
         </div>
     </div>
 
-        <div class="case-section" id="outcome" style="margin-top:3em;">
-            <h3>The outcome</h3>
-            <div class="case-glance">
-                <div class="case-glance-item"><div class="case-glance-label">App Store releases</div><div class="case-glance-value">36 (18 iPhone, 10 Mac, 8 Vision Pro)</div></div>
-                <div class="case-glance-item"><div class="case-glance-label">Landmarks</div><div class="case-glance-value">2,405 in 288 cities and campuses</div></div>
-                <div class="case-glance-item"><div class="case-glance-label">Archive photos</div><div class="case-glance-value">670, every one credited</div></div>
-                <div class="case-glance-item"><div class="case-glance-label">Archive partners</div><div class="case-glance-value">MSU Archives, Detroit Public Library</div></div>
-            </div>
-            <p>Stamped! started in February 2026 as my Swift Student Challenge entry and became the first app I took from zero to the App Store on my own. In ten months it went from 1.0 to 2.23 on iPhone, iPad, Mac and Apple Vision Pro, with 2.21 in App Review on all four. The patterns I worked out here (one observable store, computed state instead of duplicates, a clean split between content, state, and UI) are the ones I've used in every app since, including Tally. See the app itself on the <a href="stamped-app.html">Stamped! website</a>, which has a page for every <a href="stamped-cities/index.html">city</a> and <a href="stamped-colleges.html">college campus</a> in the app.</p>
-        </div>
+        
 
         <nav class="spec-nav" aria-label="Case study navigation">
             <a href="squishy-butter.html" class="spec-nav-btn">
@@ -1242,6 +1254,24 @@
                 tour.replaceChildren(iframe);
                 iframe.focus({ preventScroll: true });
             });
+        })();
+    </script>
+    <script>
+        // Links into the folded version history: open the "Read more" first, then jump.
+        (function () {
+            function openTo(hash) {
+                const el = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
+                const d = el && el.closest('details');
+                if (!d) return false;
+                d.open = true;
+                el.scrollIntoView();
+                return true;
+            }
+            document.addEventListener('click', function (e) {
+                const a = e.target.closest('a[href^="#"]');
+                if (a && openTo(a.getAttribute('href'))) { e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); }
+            });
+            if (location.hash) openTo(location.hash);
         })();
     </script>
 </body>
