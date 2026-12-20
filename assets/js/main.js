@@ -183,3 +183,44 @@ function openLightbox(el) {
     overlay.addEventListener('click', close);
     document.addEventListener('keydown', onKey);
 }
+
+// Sideways-scrolling strips (screenshot rows, galleries) must be reachable by keyboard (WCAG 2.1.1):
+// any box that scrolls and holds nothing focusable becomes a focusable, named region, and stops being
+// one when a wider window shows everything. Runs on load and after resizes.
+(function () {
+    var FOCUSABLE = 'a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])';
+    function scrolls(el) {
+        var cs = getComputedStyle(el);
+        return (/(auto|scroll)/.test(cs.overflowX) && el.scrollWidth > el.clientWidth + 1) ||
+            (/(auto|scroll)/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 1 && el !== document.body);
+    }
+    function label(el) {
+        var section = el.closest('section, article, .case-section') || el.parentElement;
+        var h = section && section.querySelector('h1, h2, h3, h4');
+        return (h ? h.textContent.trim().replace(/\s+/g, ' ') + ': ' : '') + 'scrolls sideways';
+    }
+    function mark() {
+        document.querySelectorAll('[data-scroll-focus]').forEach(function (el) {
+            if (!scrolls(el)) {
+                var added = el.getAttribute('data-scroll-focus');
+                el.removeAttribute('tabindex');
+                if (added.indexOf('role') > -1) el.removeAttribute('role');
+                if (added.indexOf('label') > -1) el.removeAttribute('aria-label');
+                el.removeAttribute('data-scroll-focus');
+            }
+        });
+        document.querySelectorAll('body *:not(script):not(style):not(svg *)').forEach(function (el) {
+            if (el.hasAttribute('data-scroll-focus') || el.hasAttribute('tabindex') || !el.firstElementChild) return;
+            if (!scrolls(el) || el.querySelector(FOCUSABLE)) return;
+            var added = [];
+            el.setAttribute('tabindex', '0');
+            if (!el.hasAttribute('role')) { el.setAttribute('role', 'region'); added.push('role'); }
+            if (!el.hasAttribute('aria-label')) { el.setAttribute('aria-label', label(el)); added.push('label'); }
+            el.setAttribute('data-scroll-focus', added.join(' '));
+        });
+    }
+    var timer;
+    window.addEventListener('load', mark);
+    window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(mark, 200); });
+    if (document.readyState === 'complete') mark();
+})();

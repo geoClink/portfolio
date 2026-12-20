@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20b" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20d" />
     <style>
         .about-title {
             font-size: var(--text-5xl);
@@ -49,7 +49,7 @@
             text-transform: none;
             color: var(--color-text);
             margin: 0 0 var(--text-xl);
-            padding-bottom: var(--text-sm);
+            padding-bottom: var(--space-0-75em);
             border-bottom: var(--line-1px) solid var(--color-border);
         }
 
@@ -111,7 +111,7 @@
         .photo-mosaic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
         .photo-mosaic figcaption {
             position: absolute; left: 0; right: 0; bottom: 0;
-            padding: var(--space-1-6em) var(--text-xs) var(--space-0-55em);
+            padding: var(--space-1-6em) var(--space-0-7em) var(--space-0-55em);
             font-size: var(--text-sm); font-weight: 500; line-height: 1.3; color: var(--gray-100);
             background: linear-gradient(to top, var(--gray-0-a55), var(--gray-0-a0));
         }
@@ -178,7 +178,7 @@
             font-weight: 600 !important;
             text-transform: none !important;
             letter-spacing: var(--track-0-04em) !important;
-            padding: var(--text-xs) var(--space-1-2em) !important;
+            padding: var(--space-0-7em) var(--space-1-2em) !important;
             border-radius: var(--radius-xs) !important;
             box-shadow: inset 0 0 0 var(--shadow-1-5px) var(--color-border) !important;
             gap: var(--space-0-45em);
@@ -187,7 +187,7 @@
         }
 
         /* Buttons under the tagline, same place as the resume page: View my work is the filled main button, matching the home page hero */
-        .about-actions { display: flex; flex-wrap: wrap; gap: var(--text-sm); margin: 0 0 var(--space-2em); }
+        .about-actions { display: flex; flex-wrap: wrap; gap: var(--space-0-75em); margin: 0 0 var(--space-2em); }
         .about-actions .about-btn { margin-top: 0 !important; box-sizing: border-box; height: var(--size-44px) !important; padding-top: 0 !important; padding-bottom: 0 !important; }
         .about-btn.is-primary,
         .about-btn.is-primary:hover {
@@ -274,7 +274,7 @@
         @media (max-width: 600px) { .journey-legend { grid-template-columns: 1fr; } }
         .timeline-logo { display: block; width: var(--size-44px); height: var(--size-44px); border-radius: var(--radius-10px); object-fit: contain; margin: 0 0 var(--space-0-3em); }
         .timeline-logo--wide { width: auto; max-width: 100%; height: var(--size-32px); border-radius: 0; }
-        .timeline-logo--dark { height: var(--size-40px); padding: var(--radius-sm) var(--space-10px); box-sizing: border-box; background: var(--gray-7); border-radius: var(--radius-md); }
+        .timeline-logo--dark { height: var(--size-40px); padding: var(--radius-sm) var(--space-12px); box-sizing: border-box; background: var(--gray-7); border-radius: var(--radius-md); }
 
         .timeline-title {
             font-weight: 600;
@@ -302,9 +302,9 @@
         .timeline-details.open {
             max-height: var(--size-1200px);
             opacity: 1;
-            margin-top: var(--text-sm);
+            margin-top: var(--space-0-75em);
             border-top: var(--line-1px) solid var(--color-border);
-            padding-top: var(--text-sm);
+            padding-top: var(--space-0-75em);
         }
 
         .timeline-details strong {
@@ -412,7 +412,7 @@
             gap: var(--space-0-5em);
             width: 100%;
             margin: 0;
-            padding: var(--text-md) var(--text-body);
+            padding: var(--space-0-85em) var(--text-body);
             min-height: var(--size-44px);
             height: auto;
             font: inherit;
@@ -463,7 +463,7 @@
         ]
     }
     </script>
-<script src="assets/js/consent.js?v=5" defer></script>
+<script src="assets/js/consent.js?v=6" defer></script>
 </head>
 <body class="is-preload">
 
@@ -1318,7 +1318,7 @@
             <p>On client work I over-communicate. A short update before a client thinks to ask is always better than a long explanation after something breaks. Most "technical" problems are alignment problems in disguise.</p>
             <p>I build with the user in front of me, not as an abstraction. Accessibility isn't a checklist - it's in the first prototype. Design should reduce friction, not add it. And the best implementation is the one the next developer doesn't have to untangle.</p>
             <p>I ship in small, frequent steps. In 2026 that added up to 3,700+ deploys across 20 projects, which put me in the top 1% of Vercel deployers.</p>
-            <p style="margin-top:var(--text-xl);"><a href="case-studies.html" style="color:var(--color-heading);font-weight:600;text-decoration:none;border-bottom:var(--line-1-5px) solid var(--color-heading);font-size:var(--text-0-95em);transition:opacity 0.2s ease;" onmouseover="this.style.opacity='0.65'" onmouseout="this.style.opacity='1'">See it in practice</a></p>
+            <p style="margin-top:var(--text-xl);"><a href="case-studies.html" class="text-cta">See it in practice</a></p>
         </section>
 
     </div>
@@ -1372,9 +1372,9 @@
         </div>
     </footer>
 
-    <script src="assets/js/main.js?v=2026-12-19a"></script>
+    <script src="assets/js/main.js?v=2026-12-20a"></script>
 
-    <div id="lightbox" style="position:fixed;inset:0;background:var(--gray-0-a85);z-index:10030;cursor:zoom-out;flex-direction:column;align-items:center;justify-content:center;gap:var(--text-sm);padding:var(--text-2xl);" onclick="closeLightbox()">
+    <div id="lightbox" style="position:fixed;inset:0;background:var(--gray-0-a85);z-index:10030;cursor:zoom-out;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-0-75em);padding:var(--text-2xl);" onclick="closeLightbox()">
         <img id="lightbox-img" src="" alt="" style="max-width:100%;max-height:calc(100% - var(--size-3em));border-radius:var(--radius-md);box-shadow:0 var(--radius-md) var(--shadow-40px) var(--gray-0-a50);" />
         <p id="lightbox-cap" style="margin:0;color:var(--gray-100);font-size:var(--text-md);text-align:center;"></p>
     </div>
@@ -1424,7 +1424,9 @@
             fig.classList.add('u-zoom-in');
             fig.setAttribute('tabindex', '0');
             fig.setAttribute('role', 'button');
-            fig.setAttribute('aria-label', 'Open full photo: ' + fig.querySelector('img').alt);
+            // The caption is the visible text, so the name starts with it (WCAG 2.5.3 label in name).
+            var cap = fig.querySelector('figcaption');
+            fig.setAttribute('aria-label', (cap ? cap.textContent.trim() + ' ' : '') + 'Open full photo: ' + fig.querySelector('img').alt);
             fig.addEventListener('click', function () { openLightbox(fig); });
             fig.addEventListener('keydown', function (e) {
                 if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(fig); }

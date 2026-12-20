@@ -20,8 +20,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20b" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-20b" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20d" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-20d" />
     <style>
         :root { --case-accent: #4361EE; }
         .screenshot-scroll-track { display: flex; gap: var(--text-3xl); overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding: var(--text-body) 0 var(--text-2xl); scrollbar-width: thin; scrollbar-color: var(--color-border) transparent; }
@@ -29,11 +29,11 @@
         .screenshot-scroll-track::-webkit-scrollbar { height: var(--radius-sm); }
         .screenshot-scroll-track::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: var(--radius-3px); }
         .screenshot-scroll-item { flex: 0 0 auto; width: var(--size-260px); scroll-snap-align: start; }
-        .screenshot-scroll-item p { font-size: var(--text-sm); color: var(--color-text-muted); margin-top: var(--text-2xs); text-align: center; font-style: italic; line-height: 1.4; }
+        .screenshot-scroll-item p { font-size: var(--text-sm); color: var(--color-text-muted); margin-top: var(--space-0-65em); text-align: center; font-style: italic; line-height: 1.4; }
         .screenshot-bezel { max-width: 100% !important; }
         /* Shared .phone-mockup.is-android bezel; these captures have no status bar, so add a strip for the camera */
         .phone-mockup.is-android { --cam-top: var(--radius-lg); }
-        .phone-mockup.is-android .phone-screen-static { overflow: hidden; padding-top: var(--space-22px); background: var(--gray-98-d); }
+        .phone-mockup.is-android .phone-screen-static { overflow: hidden; padding-top: var(--space-3); background: var(--gray-98-d); }
         /* Gallery link: same look as the Web App link, inset to line up with the first phone in the track */
         .case-links.tally-gallery-cta { margin: var(--space-0-25em) 0 0; padding-left: calc(var(--space-4) + var(--text-3xl)); }
         /* On phones the track overflows and snaps its first item to scroll-padding-left (1.5em) */
@@ -41,21 +41,21 @@
         /* Hero: the Mac app with the iPhone in front of it, bottom right */
         .tally-hero-store { margin: 0 0 var(--space-5); }
         .tally-hero-store img { display: block; width: 100%; height: auto; }
-        .tally-hero-store .case-caption { margin-top: var(--text-sm); }
+        .tally-hero-store .case-caption { margin-top: var(--space-0-75em); }
         .tally-hero-devices { position: relative; margin: 0 0 var(--space-5); padding: 0 14% 0 0; }
         .tally-hero-mac { display: block; width: 100%; height: auto; }
         .tally-hero-devices .phone-mockup { position: absolute; right: 2%; bottom: var(--space-1-6em); width: clamp(var(--size-92px), 21%, var(--size-180px)); }
         .tally-hero-devices .phone-mockup::after { display: none; }
         .tally-hero-devices .phone-screen-static img { display: block; width: 100%; height: auto; }
-        .tally-hero-devices .case-caption { margin-top: var(--text-sm); }
+        .tally-hero-devices .case-caption { margin-top: var(--space-0-75em); }
         /* Closing call to action for people who want to use Tally */
         .tally-try { padding: var(--space-1-75em); border-radius: var(--radius-20px); border: var(--line-1px) solid var(--color-border);
             background: radial-gradient(70% 70% at 80% 30%, var(--blue-60-a12), transparent 70%), var(--color-surface); }
         .tally-try .case-links { margin-bottom: 0; }
         /* Watch: crop the store headline off the top so only the watch shows */
         /* Real Watch screens in a drawn case, not marketing shots */
-        .tally-watch-frame { width: var(--size-170px); margin: 0 auto; padding: var(--space-10px); background: var(--gray-11-b); border-radius: var(--radius-44px); box-shadow: inset 0 0 0 var(--shadow-1-5px) var(--gray-23-b), 0 var(--shadow-18px) var(--shadow-40px) calc(-1 * var(--shadow-18px)) var(--gray-0-a45); position: relative; }
-        .tally-watch-frame::after { content: ""; position: absolute; right: calc(-1 * var(--space-5px)); top: 30%; width: var(--size-5px); height: var(--size-34px); background: var(--gray-23-b); border-radius: 0 var(--radius-xs) var(--radius-xs) 0; }
+        .tally-watch-frame { width: var(--size-170px); margin: 0 auto; padding: var(--space-12px); background: var(--gray-11-b); border-radius: var(--radius-44px); box-shadow: inset 0 0 0 var(--shadow-1-5px) var(--gray-23-b), 0 var(--shadow-18px) var(--shadow-40px) calc(-1 * var(--shadow-18px)) var(--gray-0-a45); position: relative; }
+        .tally-watch-frame::after { content: ""; position: absolute; right: calc(-1 * var(--space-4px)); top: 30%; width: var(--size-5px); height: var(--size-34px); background: var(--gray-23-b); border-radius: 0 var(--radius-xs) var(--radius-xs) 0; }
         .tally-watch-frame img { display: block; width: 100%; height: auto; border-radius: var(--radius-34px); }
         /* iPad pair: side by side, stacked on phones where two-up is too small to read */
         .tally-ipad-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-20px); margin-top: var(--text-xl); }
@@ -67,7 +67,7 @@
         .tally-tour button { all: unset; position: absolute; inset: 0; cursor: pointer; }
         .tally-tour button:focus-visible { outline: var(--line-3px) solid var(--case-accent, var(--blue-60)); outline-offset: calc(-1 * var(--line-3px)); }
         .tally-tour img { display: block; width: 100%; height: 100%; object-fit: cover; }
-        .tally-tour-icon { position: absolute; left: 50%; top: 50%; width: var(--size-72px); height: var(--size-72px); margin: calc(-1 * var(--space-36px)) 0 0 calc(-1 * var(--space-36px)); border-radius: 50%; background: var(--case-accent, var(--blue-60)); color: var(--gray-100); display: grid; place-items: center; }
+        .tally-tour-icon { position: absolute; left: 50%; top: 50%; width: var(--size-72px); height: var(--size-72px); margin: calc(-1 * var(--space-5)) 0 0 calc(-1 * var(--space-5)); border-radius: 50%; background: var(--case-accent, var(--blue-60)); color: var(--gray-100); display: grid; place-items: center; }
         .tally-demo { display: grid; grid-template-columns: minmax(0, 1fr) var(--size-300px); gap: var(--text-2xl); align-items: center; margin-top: var(--text-xl);
             padding: var(--text-2xl); border-radius: var(--radius-20px); border: var(--line-1px) solid var(--color-border);
             background: radial-gradient(70% 70% at 80% 30%, var(--blue-60-a12), transparent 70%), var(--color-surface); }
@@ -94,7 +94,7 @@
 
         /* Architecture diagram */
         .tally-arch { margin: var(--text-xl) 0 var(--space-1-75em); display: flex; flex-direction: column; align-items: stretch; }
-        .tally-arch-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--text-sm); }
+        .tally-arch-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--space-0-75em); }
         .tally-arch-node { background: var(--color-bg); border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-10px); padding: var(--space-0-9em) var(--text-body); display: flex; flex-direction: column; gap: var(--space-0-2em); box-shadow: 0 var(--shadow-2px) var(--radius-sm) var(--color-shadow); }
         .tally-arch-node strong { font-size: var(--text-0-95em); color: var(--color-heading); }
         .tally-arch-node span { font-size: var(--text-0-78em); color: var(--color-text-muted); line-height: 1.45; }
@@ -103,10 +103,10 @@
         .tally-arch-core { background: var(--case-accent); color: var(--gray-100); border-radius: var(--radius-lg); padding: var(--text-lg) var(--text-xl); text-align: center; }
         .tally-arch-core strong { display: block; font-size: var(--text-1-15em); letter-spacing: calc(-1 * var(--track-0-01em)); margin-bottom: var(--space-0-45em); color: var(--gray-100); }
         .tally-arch-core-parts { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-0-4em); }
-        .tally-arch-core-parts span { font-size: var(--text-0-78em); background: var(--gray-100-a16); border-radius: var(--radius-99px); padding: var(--space-0-25em) var(--text-sm); }
+        .tally-arch-core-parts span { font-size: var(--text-0-78em); background: var(--gray-0-a18); border-radius: var(--radius-99px); padding: var(--space-0-25em) var(--space-0-75em); }
         .tally-arch-integrations { background: var(--color-surface); border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-10px); padding: var(--space-0-9em) var(--text-body); text-align: center; }
         .tally-arch-integrations ul { list-style: none; margin: var(--space-0-55em) 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-0-4em); }
-        .tally-arch-integrations li { margin: 0; padding: var(--space-0-3em) var(--text-sm); font-size: var(--text-0-78em); font-weight: 500; color: var(--color-heading); background: var(--color-bg); border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-99px); }
+        .tally-arch-integrations li { margin: 0; padding: var(--space-0-3em) var(--space-0-75em); font-size: var(--text-0-78em); font-weight: 500; color: var(--color-heading); background: var(--color-bg); border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-99px); }
         .tally-arch figcaption { font-size: var(--text-0-78em); color: var(--color-text-muted); font-style: italic; text-align: center; margin-top: var(--space-0-9em); line-height: 1.5; }
         .tally-ba { margin: var(--text-2xl) 0; display: grid; gap: var(--text-body); }
         .tally-ba-item { margin: 0; }
@@ -156,7 +156,7 @@
         ]
     }
     </script>
-<script src="assets/js/consent.js?v=5" defer></script>
+<script src="assets/js/consent.js?v=6" defer></script>
 </head>
 <body class="is-preload">
 
@@ -472,9 +472,9 @@
 
         <div class="case-section">
             <h3>iOS integration</h3>
-            <div style="margin-top:var(--text-sm);">
-                <img class="u-block" src="assets/images/tallyios/lockscreentimertallyios.webp" width="1077" height="294" alt="Tally Live Activity on the iOS lock screen showing the running timer" style="width:var(--size-200px);height:auto;max-width:100%;margin-bottom:var(--space-0-4rem);" loading="lazy">
-                <p style="font-size:var(--text-0-78rem);color:var(--color-text-muted);margin-top:0;margin-bottom:var(--text-body);font-style:italic;">Lock screen Live Activity</p>
+            <div style="margin-top:var(--space-0-75em);">
+                <img class="u-block" src="assets/images/tallyios/lockscreentimertallyios.webp" width="1077" height="294" alt="Tally Live Activity on the iOS lock screen showing the running timer" style="width:var(--size-200px);height:auto;max-width:100%;margin-bottom:var(--space-1);" loading="lazy">
+                <p style="font-size:var(--text-12px);color:var(--color-text-muted);margin-top:0;margin-bottom:var(--text-body);font-style:italic;">Lock screen Live Activity</p>
                 <p>A Live Activity keeps the running timer on the Lock Screen and Dynamic Island, widgets show today's hours, Siri can start and stop timers, and a Focus filter switches Tally to your work client automatically.</p>
             </div>
             <img class="u-block-full" src="assets/images/tallyios/widget-background-and-widgets-TALLY.jpg" alt="Tally home screen widgets - large, medium, and small" loading="lazy" style="border-radius:var(--radius-lg);margin-top:var(--text-xl);" width="1538" height="759">
@@ -682,7 +682,7 @@
             </ul>
             <figure style="flex-shrink:0;width:var(--size-280px);max-width:100%;margin:0 auto;">
                 <img class="u-block-full" src="assets/images/tallyios/billing-cycles-clients.webp" alt="Tally Clients screen showing per-client billing cycles: Acme bills from the 15th, River North from the 1st, Blue Sky every Monday, with a tip explaining rates and billing cycles" loading="lazy" style="border-radius:var(--radius-lg);border:var(--line-1px) solid var(--color-border);" width="660" height="540">
-                <figcaption class="case-caption" style="margin-top:var(--text-md);">Per-client billing cycles, built from her feedback</figcaption>
+                <figcaption class="case-caption" style="margin-top:var(--space-0-85em);">Per-client billing cycles, built from her feedback</figcaption>
             </figure>
             </div>
             <p>One respondent who explains their workflow is worth more than a hundred survey answers.</p>
@@ -714,7 +714,7 @@
                 <span class="vp-teaser-badge">Now on Vision Pro</span>
                 <h2 class="vp-teaser-title">Tally for Apple Vision Pro</h2>
                 <p class="vp-teaser-text">A native visionOS app, now on the App Store: the same SwiftUI source as iPhone and Mac, in a glass window with a sidebar, plus a timer volume you can place anywhere in the room and an ornament to open it. Text and progress are sized to read from across the room.</p>
-                <a href="https://apps.apple.com/us/app/tally-time-tracker/id6775275483?platform=vision&amp;pt=128288066&amp;ct=portfolio_tally_visionpro&amp;mt=8" target="_blank" rel="noopener noreferrer" style="display:inline-block;"><img class="u-block" src="assets/images/site/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download Tally for Apple Vision Pro on the App Store" width="120" height="40"></a>
+                <a href="https://apps.apple.com/us/app/tally-time-tracker/id6775275483?platform=vision&amp;pt=128288066&amp;ct=portfolio_tally_visionpro&amp;mt=8" target="_blank" rel="noopener noreferrer" style="display:inline-block;"><img class="u-block" src="assets/images/site/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download Tally for Apple Vision Pro on the App Store" width="132" height="44"></a>
             </div>
             <div class="vp-teaser-media vp-teaser-media--wide">
                 <img class="u-img-fluid" src="assets/images/tallyios/app/visionpro-timer-126.webp" width="1600" height="900" loading="lazy" alt="Tally on Apple Vision Pro: a glass window in a living room with the sidebar and the Timer showing 4 hours 30 minutes today" style="border-radius:var(--radius-lg);" />
@@ -804,7 +804,7 @@
         </div>
     </footer>
 
-    <script src="assets/js/main.js?v=2026-12-19a"></script>
+    <script src="assets/js/main.js?v=2026-12-20a"></script>
     <script src="assets/js/case-toc.js" defer></script>
 <script>
 // Load and play the landing-page recordings only when they scroll into view (keeps the page fast on mobile).

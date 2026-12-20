@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20b" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20d" />
     <style>
         .resume-title {
             font-size: var(--text-5xl);
@@ -40,7 +40,7 @@
 
         .resume-actions {
             display: flex;
-            gap: var(--text-sm);
+            gap: var(--space-0-75em);
             flex-wrap: wrap;
             align-items: center;
             margin-bottom: var(--space-3em);
@@ -63,7 +63,7 @@
             font-weight: 600 !important;
             text-transform: none !important;
             letter-spacing: var(--track-0-04em) !important;
-            padding: var(--text-xs) var(--space-1-2em) !important;
+            padding: var(--space-0-7em) var(--space-1-2em) !important;
             border-radius: var(--radius-xs) !important;
             gap: var(--space-0-45em);
             transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease !important;
@@ -88,7 +88,7 @@
             text-transform: uppercase;
             color: var(--color-text);
             margin: 0 0 var(--text-xl);
-            padding-bottom: var(--text-sm);
+            padding-bottom: var(--space-0-75em);
             border-bottom: var(--line-1px) solid var(--color-border);
         }
 
@@ -167,14 +167,14 @@
         .resume-contact-links {
             display: flex;
             flex-direction: column;
-            gap: var(--text-sm);
+            gap: var(--space-0-75em);
             align-items: flex-start;
         }
 
         .resume-contact-btns {
             display: flex;
             flex-wrap: wrap;
-            gap: var(--text-sm);
+            gap: var(--space-0-75em);
             align-items: center;
         }
 
@@ -187,7 +187,7 @@
             font-weight: 600 !important;
             text-transform: none !important;
             letter-spacing: var(--track-0-04em) !important;
-            padding: var(--text-xs) var(--space-1-2em) !important;
+            padding: var(--space-0-7em) var(--space-1-2em) !important;
             border-radius: var(--radius-xs) !important;
             box-shadow: inset 0 0 0 var(--shadow-1-5px) var(--color-border) !important;
             gap: var(--space-0-45em);
@@ -319,7 +319,8 @@
             flex: 1;
         }
 
-        .resume-accordion-icon {
+        .resume-accordion-icon,
+        .resume-accordion-toggle {
             display: none;
         }
 
@@ -382,7 +383,7 @@
 
             .resume-accordion-icon {
                 display: inline-block;
-                font-size: var(--text-1-3rem);
+                font-size: var(--text-20px);
                 font-weight: 400;
                 color: var(--color-text-muted);
                 flex-shrink: 0;
@@ -392,6 +393,28 @@
                 user-select: none;
             }
 
+            /* When the "+" is the toggle button itself: no button chrome, 44px tap area, same spot as before */
+            button.resume-accordion-toggle {
+                display: inline-flex;
+                align-items: flex-start;
+                justify-content: flex-end;
+                flex-shrink: 0;
+                min-width: var(--tap-min);
+                min-height: var(--tap-min);
+                margin: calc(-1 * var(--space-0-6em)) calc(-1 * var(--space-0-6em)) 0 0;
+                padding: var(--space-0-6em) var(--space-0-6em) 0 0;
+                color: inherit;
+                height: auto !important;
+                line-height: inherit !important;
+                background: none !important;
+                border: none !important;
+                box-shadow: none !important;
+                font-family: inherit;
+                letter-spacing: normal !important;
+                text-transform: none !important;
+                cursor: pointer;
+            }
+            button.resume-accordion-toggle:hover { background: none !important; box-shadow: none !important; }
             .resume-accordion-header.open .resume-accordion-icon {
                 transform: rotate(45deg);
                 color: var(--color-heading);
@@ -417,7 +440,7 @@
             .resume-accordion-body p,
             .resume-accordion-body .resume-item-links,
             .resume-accordion-body .resume-item-note {
-                margin-bottom: var(--text-sm);
+                margin-bottom: var(--space-0-75em);
             }
 
             .resume-accordion-body p:last-child,
@@ -602,7 +625,7 @@
         ]
     }
     </script>
-<script src="assets/js/consent.js?v=5" defer></script>
+<script src="assets/js/consent.js?v=6" defer></script>
 </head>
 <body class="is-preload">
 
@@ -749,13 +772,13 @@
             <h3>Projects</h3>
             <ul class="resume-accordion-list">
                 <li>
-                    <button class="resume-accordion-header">
+                    <div class="resume-accordion-header">
                         <div>
                             <div class="resume-item-title"><a href="https://apps.apple.com/us/app/tally-time-tracker/id6775275483?pt=128288066&amp;ct=portfolio_resume&amp;mt=8" target="_blank" rel="noopener noreferrer">Tally - Time Tracker</a></div>
                             <div class="resume-item-meta">Swift · SwiftUI · StoreKit · Stripe · React · Capacitor · Supabase &middot; Jul 2026 · Solo build</div>
                         </div>
-                        <span class="resume-accordion-icon">+</span>
-                    </button>
+                        <button type="button" class="resume-accordion-toggle" aria-label="Details: Tally - Time Tracker"><span class="resume-accordion-icon" aria-hidden="true">+</span></button>
+                    </div>
                     <div class="resume-accordion-body">
                         <div class="resume-item-links">
                             <a href="tally.html" target="_blank" rel="noopener noreferrer">Case Study ↗</a>
@@ -770,13 +793,13 @@
                     </div>
                 </li>
                 <li>
-                    <button class="resume-accordion-header">
+                    <div class="resume-accordion-header">
                         <div>
                             <div class="resume-item-title"><a href="https://apps.apple.com/us/app/squishy-butter/id6801368552?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer">Squishy Butter</a></div>
                             <div class="resume-item-meta">Three.js · GLSL · Capacitor · Supabase · Stripe · RevenueCat · Vite &middot; Sep 2026 · Solo build</div>
                         </div>
-                        <span class="resume-accordion-icon">+</span>
-                    </button>
+                        <button type="button" class="resume-accordion-toggle" aria-label="Details: Squishy Butter"><span class="resume-accordion-icon" aria-hidden="true">+</span></button>
+                    </div>
                     <div class="resume-accordion-body">
                         <div class="resume-item-links">
                             <a href="squishy-butter.html" target="_blank" rel="noopener noreferrer">Case Study ↗</a>
@@ -792,13 +815,13 @@
                     </div>
                 </li>
                 <li>
-                    <button class="resume-accordion-header">
+                    <div class="resume-accordion-header">
                         <div>
                             <div class="resume-item-title"><a href="https://apps.apple.com/us/app/stamped-a-city-passport/id6759680336?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer">Stamped! A City Passport</a></div>
                             <div class="resume-item-meta">Swift · SwiftUI · visionOS · MapKit 3D · Apple Intelligence · iCloud &middot; Feb 2026 · Solo build</div>
                         </div>
-                        <span class="resume-accordion-icon">+</span>
-                    </button>
+                        <button type="button" class="resume-accordion-toggle" aria-label="Details: Stamped! A City Passport"><span class="resume-accordion-icon" aria-hidden="true">+</span></button>
+                    </div>
                     <div class="resume-accordion-body">
                         <div class="resume-item-links">
                             <a href="stamped.html" target="_blank" rel="noopener noreferrer">Case Study ↗</a>
@@ -811,13 +834,13 @@
                     </div>
                 </li>
                 <li>
-                    <button class="resume-accordion-header">
+                    <div class="resume-accordion-header">
                         <div>
                             <div class="resume-item-title"><a href="https://apps.apple.com/us/app/coastcast/id6760917476?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer">CoastCast</a></div>
                             <div class="resume-item-meta">Swift · SwiftUI · CoreML · WeatherKit · WidgetKit · Python · FastAPI &middot; May 2026 · Co-developer</div>
                         </div>
-                        <span class="resume-accordion-icon">+</span>
-                    </button>
+                        <button type="button" class="resume-accordion-toggle" aria-label="Details: CoastCast"><span class="resume-accordion-icon" aria-hidden="true">+</span></button>
+                    </div>
                     <div class="resume-accordion-body">
                         <div class="resume-item-links">
                             <a href="coastcast.html" target="_blank" rel="noopener noreferrer">Case Study ↗</a>
@@ -830,13 +853,13 @@
                     </div>
                 </li>
                 <li>
-                    <button class="resume-accordion-header">
+                    <div class="resume-accordion-header">
                         <div>
                             <div class="resume-item-title"><a href="https://apps.apple.com/us/app/takeflight-a-bird-life/id6758803964?pt=128288066&amp;ct=portfolio&amp;mt=8" target="_blank" rel="noopener noreferrer">TakeFlight</a></div>
                             <div class="resume-item-meta">Swift · SpriteKit · GameKit &middot; Apr 2026 · Co-developer</div>
                         </div>
-                        <span class="resume-accordion-icon">+</span>
-                    </button>
+                        <button type="button" class="resume-accordion-toggle" aria-label="Details: TakeFlight"><span class="resume-accordion-icon" aria-hidden="true">+</span></button>
+                    </div>
                     <div class="resume-accordion-body">
                         <div class="resume-item-links">
                             <a href="takeflight.html" target="_blank" rel="noopener noreferrer">Case Study ↗</a>
@@ -855,13 +878,13 @@
             <h3>Experience</h3>
             <ul class="resume-accordion-list">
                 <li>
-                    <button class="resume-accordion-header">
+                    <div class="resume-accordion-header">
                         <div>
                             <div class="resume-item-title">Founder · <a href="https://mittenmadesoftware.com/" target="_blank" rel="noopener noreferrer">Mitten Made Software</a></div>
                             <div class="resume-item-meta">Detroit, MI &middot; Dec 2026 – Present</div>
                         </div>
-                        <span class="resume-accordion-icon">+</span>
-                    </button>
+                        <button type="button" class="resume-accordion-toggle" aria-label="Details: Founder · Mitten Made Software"><span class="resume-accordion-icon" aria-hidden="true">+</span></button>
+                    </div>
                     <div class="resume-accordion-body">
                         <ul class="resume-bullets">
                             <li>Run my own studio building booking and ordering sites for Michigan small businesses (client work below).</li>
@@ -869,13 +892,13 @@
                     </div>
                 </li>
                 <li>
-                    <button class="resume-accordion-header">
+                    <div class="resume-accordion-header">
                         <div>
                             <div class="resume-item-title">Android, Web &amp; Backend Developer (Part-time) · <a href="https://www.tripsetta.com/" target="_blank" rel="noopener noreferrer">Tripsetta</a></div>
                             <div class="resume-item-meta">Remote &middot; Apr 2026 – Present</div>
                         </div>
-                        <span class="resume-accordion-icon">+</span>
-                    </button>
+                        <button type="button" class="resume-accordion-toggle" aria-label="Details: Android, Web &amp; Backend Developer (Part-time) · Tripsetta"><span class="resume-accordion-icon" aria-hidden="true">+</span></button>
+                    </div>
                     <div class="resume-accordion-body">
                         <ul class="resume-bullets">
                             <li>Work on the Android app, web app and backend of a live travel platform with an AI copilot, trip planning and CRM; also ship iOS features.</li>
@@ -884,13 +907,13 @@
                     </div>
                 </li>
                 <li>
-                    <button class="resume-accordion-header">
+                    <div class="resume-accordion-header">
                         <div>
                             <div class="resume-item-title">visionOS Developer (Renaissance Program) · <a href="https://developeracademy.msu.edu/" target="_blank" rel="noopener noreferrer">MSU Apple Developer Academy</a></div>
                             <div class="resume-item-meta">Detroit, MI &middot; Aug 2026 – May 2027 &middot; Vision Pro / visionOS</div>
                         </div>
-                        <span class="resume-accordion-icon">+</span>
-                    </button>
+                        <button type="button" class="resume-accordion-toggle" aria-label="Details: visionOS Developer (Renaissance Program) · MSU Apple Developer Academy"><span class="resume-accordion-icon" aria-hidden="true">+</span></button>
+                    </div>
                     <div class="resume-accordion-body">
                         <ul class="resume-bullets">
                             <li>Selected for the advanced Year 2 Renaissance cohort, 25 of 240 first-year students.</li>
@@ -900,13 +923,13 @@
                     </div>
                 </li>
                 <li>
-                    <button class="resume-accordion-header">
+                    <div class="resume-accordion-header">
                         <div>
                             <div class="resume-item-title">Software Developer (Part-time) · <a href="https://sort-tek.com/" target="_blank" rel="noopener noreferrer">Sort-Tek Inspection Systems</a></div>
                             <div class="resume-item-meta">Troy, MI &middot; Aug 2026 – Present</div>
                         </div>
-                        <span class="resume-accordion-icon">+</span>
-                    </button>
+                        <button type="button" class="resume-accordion-toggle" aria-label="Details: Software Developer (Part-time) · Sort-Tek Inspection Systems"><span class="resume-accordion-icon" aria-hidden="true">+</span></button>
+                    </div>
                     <div class="resume-accordion-body">
                         <ul class="resume-bullets">
                             <li>Hired as a part-time Software Developer in Dec 2026 after starting as an intern in Aug 2026.</li>
@@ -915,13 +938,13 @@
                     </div>
                 </li>
                 <li>
-                    <button class="resume-accordion-header">
+                    <div class="resume-accordion-header">
                         <div>
                             <div class="resume-item-title">Former Co-Founder &amp; Developer · <a href="https://chstudiosdetroit.com/" target="_blank" rel="noopener noreferrer">CH Studios LLC</a></div>
                             <div class="resume-item-meta">Detroit, MI &middot; Apr 2026 – Oct 2026</div>
                         </div>
-                        <span class="resume-accordion-icon">+</span>
-                    </button>
+                        <button type="button" class="resume-accordion-toggle" aria-label="Details: Former Co-Founder &amp; Developer · CH Studios LLC"><span class="resume-accordion-icon" aria-hidden="true">+</span></button>
+                    </div>
                     <div class="resume-accordion-body">
                         <ul class="resume-bullets">
                             <li>Co-founded a Detroit software studio with Jaiden Henley; registered the LLC and handled client scoping, pricing and contracts.</li>
@@ -929,13 +952,13 @@
                     </div>
                 </li>
                 <li>
-                    <button class="resume-accordion-header">
+                    <div class="resume-accordion-header">
                         <div>
                             <div class="resume-item-title">iOS Developer (Year 1) · <a href="https://developeracademy.msu.edu/" target="_blank" rel="noopener noreferrer">MSU Apple Developer Academy</a></div>
                             <div class="resume-item-meta">Detroit, MI &middot; Sep 2025 – May 2026</div>
                         </div>
-                        <span class="resume-accordion-icon">+</span>
-                    </button>
+                        <button type="button" class="resume-accordion-toggle" aria-label="Details: iOS Developer (Year 1) · MSU Apple Developer Academy"><span class="resume-accordion-icon" aria-hidden="true">+</span></button>
+                    </div>
                     <div class="resume-accordion-body">
                         <ul class="resume-bullets">
                             <li>Learned Swift, SwiftUI, design principles, project management and team-based development; shipped multiple App Store submissions.</li>
@@ -1072,13 +1095,13 @@
                     </div>
                 </li>
                 <li>
-                    <button class="resume-accordion-header">
+                    <div class="resume-accordion-header">
                         <div>
                             <div class="resume-item-title">Build Support · <a href="https://techtowndetroit.org/" target="_blank" rel="noopener noreferrer">Venture 313 Buildathon</a></div>
                             <div class="resume-item-meta">Detroit, MI &middot; Sep 2026 &middot; TechTown Detroit with the City of Detroit</div>
                         </div>
-                        <span class="resume-accordion-icon">+</span>
-                    </button>
+                        <button type="button" class="resume-accordion-toggle" aria-label="Details: Build Support · Venture 313 Buildathon"><span class="resume-accordion-icon" aria-hidden="true">+</span></button>
+                    </div>
                     <div class="resume-accordion-body">
                         <ul class="resume-bullets">
                             <li>Supported teams building AI-assisted products for municipal challenges with Claude Code, GitHub and Vercel at a five-day, $50K buildathon.</li>
@@ -1100,13 +1123,13 @@
                     </div>
                 </li>
                 <li>
-                    <button class="resume-accordion-header">
+                    <div class="resume-accordion-header">
                         <div>
                             <div class="resume-item-title">Tech Workshop Volunteer · <a href="https://www.accelerate4kids.org" target="_blank" rel="noopener noreferrer">D-Hack 2026 (Accelerate4KIDS Foundation)</a></div>
                             <div class="resume-item-meta">Western International High School, Detroit, MI &middot; Dec 2026</div>
                         </div>
-                        <span class="resume-accordion-icon">+</span>
-                    </button>
+                        <button type="button" class="resume-accordion-toggle" aria-label="Details: Tech Workshop Volunteer · D-Hack 2026 (Accelerate4KIDS Foundation)"><span class="resume-accordion-icon" aria-hidden="true">+</span></button>
+                    </div>
                     <div class="resume-accordion-body">
                         <ul class="resume-bullets">
                             <li>Helped Detroit high school students with hands-on coding and AI activities in the event's tech workshop.</li>
@@ -1211,21 +1234,25 @@
         </div>
     </footer>
 
-    <script src="assets/js/main.js?v=2026-12-19a"></script>
+    <script src="assets/js/main.js?v=2026-12-20a"></script>
     <script>
+        // A header is either the toggle button itself, or (when its title is a link) a row whose "+" is the button,
+        // so a link never sits inside a button.
+        const toggleOf = function (header) { return header.matches('button') ? header : header.querySelector('.resume-accordion-toggle'); };
         document.querySelectorAll('.resume-accordion-header').forEach(function (header) {
-            header.setAttribute('aria-expanded', 'false');
-            header.addEventListener('click', function () {
+            toggleOf(header).setAttribute('aria-expanded', 'false');
+            header.addEventListener('click', function (e) {
+                if (e.target.closest('a')) return;
                 const body = this.closest('li').querySelector('.resume-accordion-body');
                 const isOpen = this.classList.toggle('open');
 
-                this.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                toggleOf(this).setAttribute('aria-expanded', isOpen ? 'true' : 'false');
 
                 if (isOpen) {
                     document.querySelectorAll('.resume-accordion-header.open').forEach(function (other) {
                         if (other !== header) {
                             other.classList.remove('open');
-                            other.setAttribute('aria-expanded', 'false');
+                            toggleOf(other).setAttribute('aria-expanded', 'false');
                             other.closest('li').querySelector('.resume-accordion-body').style.maxHeight = '0';
                         }
                     });

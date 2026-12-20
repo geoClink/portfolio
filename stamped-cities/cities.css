@@ -9,7 +9,7 @@
     --color-muted: #6B6358;
     --color-line: #E2D8C7;
     --color-accent: #F2743F;
-    --color-accent-ink: #C4521F;
+    --color-accent-ink: #A8441A;   /* darker orange for small text on paper, same as stamped-app.html */
     --color-button: #C4521F;
     --color-band: #1F1B16;
     --color-band-ink: #F5EFE4;
@@ -235,6 +235,7 @@
   --space-9999px: 9999px;
   --text-10px: 10px;
   --text-11px: 11px;
+  --text-min: 12px;
   --text-12px: 12px;
   --text-13px: 13px;
   --text-14px: 14px;
@@ -420,7 +421,7 @@ a { color: inherit; }
     color: var(--color-muted);
     margin-bottom: var(--space-24px);
 }
-.crumbs a { color: var(--color-accent-ink); text-decoration: none; }
+.crumbs a { color: var(--color-accent-ink); text-decoration: underline; text-underline-offset: var(--line-2px); }
 .crumbs a:hover { text-decoration: underline; }
 .hero h1 {
     font-family: var(--font-serif);
@@ -481,7 +482,7 @@ a { color: inherit; }
 .fact-label {
     display: block;
     font-family: var(--font-mono);
-    font-size: var(--text-11px);
+    font-size: var(--text-min);
     letter-spacing: var(--track-0-12em);
     text-transform: uppercase;
     color: var(--color-accent-ink);
@@ -529,7 +530,7 @@ a { color: inherit; }
 }
 .landmark-list dt {
     font-family: var(--font-mono);
-    font-size: var(--text-10px);
+    font-size: var(--text-min);
     letter-spacing: var(--track-0-12em);
     text-transform: uppercase;
     color: var(--color-muted);
@@ -591,7 +592,7 @@ a { color: inherit; }
 .cta .signup label { display: block; margin-bottom: var(--space-10px); font-size: var(--text-15px); opacity: 0.85; }
 .cta .signup-row { display: flex; gap: var(--space-8px); }
 .cta .signup input[type="email"] { flex: 1; min-width: 0; padding: var(--space-11px) var(--space-14px); border: 0; border-radius: var(--radius-999px); font: inherit; font-size: var(--text-15px); }
-.cta .signup button { padding: var(--space-11px) var(--space-18px); border: 0; border-radius: var(--radius-999px); background: var(--orange-60); color: var(--gray-100); font: inherit; font-size: var(--text-15px); font-weight: 600; cursor: pointer; }
+.cta .signup button { padding: var(--space-11px) var(--space-18px); border: 0; border-radius: var(--radius-999px); background: var(--color-button); color: var(--gray-100); font: inherit; font-size: var(--text-15px); font-weight: 600; cursor: pointer; }
 .cta .signup button:focus-visible, .cta .signup input:focus-visible { outline: var(--line-2px) solid var(--orange-60); outline-offset: var(--line-2px); }
 .cta .signup-note { margin: var(--space-8px) 0 0; font-size: var(--text-13px); opacity: 0.6; }
 .app-store-button {
@@ -606,7 +607,7 @@ a { color: inherit; }
     line-height: 1.15;
     text-align: left;
 }
-.app-store-button small { display: block; font-size: var(--text-11px); }
+.app-store-button small { display: block; font-size: var(--text-min); }
 .app-store-button strong { display: block; font-size: var(--text-19px); font-weight: 600; }
 
 /* ===== Footer ===== */
@@ -676,7 +677,7 @@ a { color: inherit; }
 }
 .landmark-photo figcaption {
     padding: var(--space-6px) var(--space-22px) 0;
-    font-size: var(--text-11px);
+    font-size: var(--text-min);
     line-height: 1.4;
     color: var(--color-muted);
 }
@@ -747,12 +748,12 @@ a { color: inherit; }
 .quiz-data-name { font-family: var(--font-serif); font-weight: 700; font-size: var(--text-18px); margin: 0 0 var(--space-10px); }
 .quiz-data-name.is-hidden { color: var(--color-muted); font-style: italic; font-weight: 400; }
 .quiz-data dl { margin: 0; display: grid; gap: var(--space-8px) var(--gutter); grid-template-columns: repeat(auto-fit, minmax(var(--size-130px), 1fr)); }
-.quiz-data dt { font-family: var(--font-mono); font-size: var(--text-11px); letter-spacing: var(--track-0-08em); text-transform: uppercase; color: var(--color-muted); }
+.quiz-data dt { font-family: var(--font-mono); font-size: var(--text-min); letter-spacing: var(--track-0-08em); text-transform: uppercase; color: var(--color-muted); }
 .quiz-data dd { margin: 0; font-weight: 600; }
 .quiz-data .is-hidden dd { color: var(--color-accent-ink); letter-spacing: var(--track-0-06em); text-transform: uppercase; font-size: var(--text-14px); }
 .quiz-photo { margin: 0; }
 .quiz-photo img { width: 100%; height: auto; max-height: var(--size-340px); object-fit: cover; border-radius: var(--radius-10px); }
-.quiz-photo figcaption { margin-top: var(--space-6px); font-size: var(--text-11px); color: var(--color-muted); }
+.quiz-photo figcaption { margin-top: var(--space-6px); font-size: var(--text-min); color: var(--color-muted); }
 .quiz-options { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-10px); }
 .quiz-option {
     width: 100%;
@@ -931,8 +932,8 @@ a { color: inherit; }
 .section-title a:hover { color: var(--color-accent-ink); }
 .card-static { display: block; height: 100%; overflow: hidden; background: var(--color-card); border: var(--line-1px) solid var(--color-line); border-radius: var(--gutter); }
 .photo-note { margin: var(--space-20px) 0 0; font-size: var(--text-13px); color: var(--color-muted); }
-.card-credit { display: block; margin-top: var(--space-6px); font-size: var(--text-10px); line-height: 1.35; color: var(--color-muted); opacity: 0.85; }
-.photo-note { margin-top: var(--space-10px); font-size: var(--text-11px); }
+.card-credit { display: block; margin-top: var(--space-6px); font-size: var(--text-min); line-height: 1.35; color: var(--color-muted); opacity: 0.85; }
+.photo-note { margin-top: var(--space-10px); font-size: var(--text-min); }
 
 /* "Know this place well?" suggestion form */
 .suggest { padding: 0 0 var(--space-64px); }
@@ -1063,10 +1064,46 @@ a { color: inherit; }
     border-radius: var(--radius-999px);
     border: var(--line-1px) solid currentColor;
     font-family: var(--font-mono);
-    font-size: var(--text-10px);
+    font-size: var(--text-min);
     font-style: normal;
     letter-spacing: var(--track-0-08em);
     text-transform: uppercase;
     vertical-align: middle;
     opacity: 0.8;
 }
+
+/* Touch targets: every control is at least 44×44 (Apple HIG, WCAG 2.5.5). --tap-pad is the padding that
+   makes one line of text --tap-min tall; it reads the element's own line height. */
+:root {
+  --tap-min: 44px;
+  --tap-pad: calc((var(--tap-min) + 1px - 1lh) / 2);  /* +1px: sub-pixel rounding never lands under 44 */
+}
+
+/* Buttons, pills and menu rows grow to --tap-min. */
+.skip-link,
+.brand,
+.header-button,
+.suggest-form fieldset label,
+.city-chips a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    min-width: var(--tap-min);
+    box-sizing: border-box;
+}
+/* Text links: --tap-pad above and below with the same negative margin, so the hit area is 44px
+   tall and the text stays where it was. */
+.site-footer nav a,
+.header-nav a:not(.header-button),
+.fact-grid .hotel-link,
+.card-link a,
+.crumbs a,
+dd > a {
+    min-width: var(--tap-min);
+    padding-block: var(--tap-pad);
+    margin-block: calc(-1 * var(--tap-pad));
+}
+.site-footer nav a,
+.card-link a,
+.crumbs a,
+dd > a { display: inline-block; }

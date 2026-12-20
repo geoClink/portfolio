@@ -45,11 +45,16 @@
 	--space-8: 4rem;     /* 64px */
 
 	/* Type scale (em-based: each step is relative to its parent, as before) */
-	--text-2xs: 0.65em;
-	--text-xs:  0.7em;
-	--text-sm:  0.75em;
-	--text-md:  0.85em;
-	--text-base:0.88em;
+	--text-min: 12px;
+	/* Touch targets: every control is at least 44×44 (Apple HIG, WCAG 2.5.5). --tap-pad is the
+	   padding that makes one line of text --tap-min tall; it reads the element's own line height. */
+	--tap-min: 44px;
+	--tap-pad: calc((var(--tap-min) + 1px - 1lh) / 2);  /* +1px: sub-pixel rounding never lands under 44 */  /* floor for every small text token: nothing on the site renders under 12px */
+	--text-2xs: max(var(--text-min), 0.65em);
+	--text-xs: max(var(--text-min), 0.7em);
+	--text-sm: max(var(--text-min), 0.75em);
+	--text-md: max(var(--text-min), 0.85em);
+	--text-base: max(var(--text-min), 0.88em);
 	--text-body:1em;
 	--text-lg:  1.1em;
 
@@ -344,7 +349,18 @@
   --teal-63: #7fc4a6;
   --teal-67: #6ee7b7;
   --teal-89: #dfe9e6;
+  --space-12px: 12px;
+  --space-4px: 4px;
+  --space-96px: 96px;
+  --text-12px: 12px;
+  --text-16px: 16px;
+  --text-24px: 24px;
   --space-0-05em: 0.05em;
+  --space-0-65em: 0.65em;
+  --space-0-75em: 0.75em;
+  --space-0-78em: 0.78em;
+  --space-0-7em: 0.7em;
+  --space-0-85em: 0.85em;
   --space-0-1em: 0.1em;
   --space-0-15em: 0.15em;
   --space-0-15rem: 0.15rem;
@@ -353,21 +369,16 @@
   --space-0-25em: 0.25em;
   --space-0-25rem: 0.25rem;
   --space-0-3em: 0.3em;
-  --space-0-3rem: 0.3rem;
   --space-0-35em: 0.35em;
   --space-0-4em: 0.4em;
-  --space-0-4rem: 0.4rem;
   --space-0-45em: 0.45em;
   --space-0-5em: 0.5em;
   --space-0-55em: 0.55em;
   --space-0-6em: 0.6em;
-  --space-0-6rem: 0.6rem;
   --space-0-62em: 0.62em;
-  --space-0-7rem: 0.7rem;
   --space-0-72em: 0.72em;
   --space-0-75rem: 0.75rem;
   --space-0-8em: 0.8em;
-  --space-0-85rem: 0.85rem;
   --space-0-9em: 0.9em;
   --space-0-95em: 0.95em;
   --space-1px: 1px;
@@ -391,41 +402,17 @@
   --space-3-25em: 3.25em;
   --space-3-3em: 3.3em;
   --space-3-5em: 3.5em;
-  --space-3-5rem: 3.5rem;
   --space-3-5px: 3.5px;
   --space-3-75em: 3.75em;
   --space-4em: 4em;
   --space-4-5em: 4.5em;
-  --space-4-5px: 4.5px;
-  --space-5px: 5px;
   --space-5em: 5em;
-  --space-5-5px: 5.5px;
-  --space-7px: 7px;
-  --space-9px: 9px;
-  --space-10px: 10px;
-  --space-13px: 13px;
-  --space-14px: 14px;
-  --space-15px: 15px;
-  --space-17px: 17px;
-  --space-18px: 18px;
   --space-20px: 20px;
-  --space-21px: 21px;
-  --space-22px: 22px;
   --space-24px: 24px;
-  --space-26px: 26px;
-  --space-28px: 28px;
   --space-32px: 32px;
-  --space-36px: 36px;
   --space-40px: 40px;
-  --space-44px: 44px;
-  --space-56px: 56px;
-  --space-62px: 62px;
   --space-64px: 64px;
-  --space-70px: 70px;
-  --space-79px: 79px;
   --space-80px: 80px;
-  --space-90px: 90px;
-  --space-110px: 110px;
   --space-120px: 120px;
   --space-124px: 124px;
   --space-130px: 130px;
@@ -436,52 +423,34 @@
   --space-430px: 430px;
   --space-960px: 960px;
   --space-9999px: 9999px;
-  --text-0-5em: 0.5em;
-  --text-0-53em: 0.53em;
-  --text-0-6em: 0.6em;
-  --text-0-62em: 0.62em;
-  --text-0-66rem: 0.66rem;
-  --text-0-67em: 0.67em;
-  --text-0-68rem: 0.68rem;
-  --text-0-7rem: 0.7rem;
-  --text-0-72em: 0.72em;
-  --text-0-72rem: 0.72rem;
-  --text-0-73em: 0.73em;
-  --text-0-75rem: 0.75rem;
-  --text-0-78em: 0.78em;
-  --text-0-78rem: 0.78rem;
-  --text-0-8em: 0.8em;
-  --text-0-8rem: 0.8rem;
-  --text-0-82rem: 0.82rem;
-  --text-0-82em: 0.82em;
-  --text-0-84em: 0.84em;
-  --text-0-85rem: 0.85rem;
-  --text-0-875rem: 0.875rem;
-  --text-0-88rem: 0.88rem;
-  --text-0-9em: 0.9em;
-  --text-0-9rem: 0.9rem;
-  --text-0-92em: 0.92em;
-  --text-0-95rem: 0.95rem;
-  --text-0-95em: 0.95em;
+  --text-0-5em: max(var(--text-min), 0.5em);
+  --text-0-53em: max(var(--text-min), 0.53em);
+  --text-0-6em: max(var(--text-min), 0.6em);
+  --text-0-62em: max(var(--text-min), 0.62em);
+  --text-0-67em: max(var(--text-min), 0.67em);
+  --text-0-72em: max(var(--text-min), 0.72em);
+  --text-0-73em: max(var(--text-min), 0.73em);
+  --text-0-75rem: max(var(--text-min), 0.75rem);
+  --text-0-78em: max(var(--text-min), 0.78em);
+  --text-0-8em: max(var(--text-min), 0.8em);
+  --text-0-82em: max(var(--text-min), 0.82em);
+  --text-0-84em: max(var(--text-min), 0.84em);
+  --text-0-875rem: max(var(--text-min), 0.875rem);
+  --text-0-9em: max(var(--text-min), 0.9em);
+  --text-0-92em: max(var(--text-min), 0.92em);
+  --text-0-95em: max(var(--text-min), 0.95em);
   --text-1-02em: 1.02em;
   --text-1-05em: 1.05em;
   --text-1-08em: 1.08em;
-  --text-1-1rem: 1.1rem;
   --text-1-125rem: 1.125rem;
   --text-1-15em: 1.15em;
-  --text-1-15rem: 1.15rem;
   --text-1-2em: 1.2em;
-  --text-1-2rem: 1.2rem;
-  --text-1-3rem: 1.3rem;
   --text-1-3em: 1.3em;
   --text-1-35em: 1.35em;
-  --text-1-35rem: 1.35rem;
   --text-1-45em: 1.45em;
   --text-1-6em: 1.6em;
-  --text-1-6rem: 1.6rem;
   --text-1-75em: 1.75em;
   --text-2-05em: 2.05em;
-  --text-2-1rem: 2.1rem;
   --text-2-2em: 2.2em;
   --text-2-6em: 2.6em;
   --text-2-8em: 2.8em;
@@ -493,14 +462,9 @@
   --text-11px: 11px;
   --text-11-5px: 11.5px;
   --text-14px: 14px;
-  --text-15px: 15px;
   --text-18px: 18px;
   --text-20px: 20px;
-  --text-22px: 22px;
-  --text-26px: 26px;
-  --text-28px: 28px;
   --text-32px: 32px;
-  --text-34px: 34px;
   --text-40px: 40px;
   --leading-1-75em: 1.75em;
   --leading-2-0625em: 2.0625em;
@@ -771,7 +735,7 @@ a:link, a:visited {
 	display: block;
 	position: relative;
 	margin: 0 auto var(--space-0-5em);
-	padding: var(--space-7px);
+	padding: var(--space-1);
 	background: var(--color-heading);
 	box-shadow: 0 var(--radius-lg) var(--shadow-24px) var(--gray-0-a20);
 	cursor: pointer;
@@ -806,7 +770,7 @@ a:link, a:visited {
 	}
 	#header .site-title {
 		display: block !important;
-		font-size: var(--text-0-95rem) !important;
+		font-size: var(--text-16px) !important;
 		font-weight: 700 !important;
 		color: var(--color-on-dark) !important;
 		letter-spacing: var(--track-0-01em) !important;
@@ -959,7 +923,7 @@ a:link, a:visited {
 		left: 0;
 		right: 0;
 		text-align: center;
-		font-size: var(--text-0-7rem);
+		font-size: var(--text-12px);
 		color: var(--color-on-dark-subtle);
 		letter-spacing: 0;
 		text-transform: none;
@@ -1022,7 +986,7 @@ a:link, a:visited {
 .menu-btn {
 	display: none;
 	position: absolute;
-	top: var(--space-0-7rem);
+	top: var(--space-12px);
 	right: var(--space-2);
 	z-index: 10010;
 	background: var(--gray-100);
@@ -1060,7 +1024,7 @@ a:link, a:visited {
 	transition: background 0.2s;
 }
 .menu-icon span {
-	top: var(--space-9px);
+	top: var(--space-1);
 }
 .menu-icon:before {
 	top: var(--space-2px);
@@ -1111,7 +1075,7 @@ a:link, a:visited {
 	font-weight: 500;
 	color: var(--color-text);
 	text-decoration: none;
-	padding: var(--text-2xs) 0;
+	padding: var(--space-0-65em) 0;
 	letter-spacing: var(--track-0-01em);
 	transition: color 0.15s ease;
 }
@@ -1396,7 +1360,7 @@ input, select, textarea {
 		font-family: "Courier New", monospace;
 		font-size: var(--text-base);
 		margin: 0 var(--space-0-25em);
-		padding: var(--space-0-25em) var(--text-2xs);
+		padding: var(--space-0-25em) var(--space-0-65em);
 	}
 
 	pre {
@@ -2993,7 +2957,7 @@ input, select, textarea {
 		button:before,
 		.button:before {
 			left: calc(-1 * var(--text-body));
-			padding: 0 0 0 var(--text-sm);
+			padding: 0 0 0 var(--space-0-75em);
 		}
 
 		input[type="submit"]:after,
@@ -3002,7 +2966,7 @@ input, select, textarea {
 		button:after,
 		.button:after {
 			left: var(--text-body);
-			padding: 0 var(--text-sm) 0 0;
+			padding: 0 var(--space-0-75em) 0 0;
 		}
 
 		input[type="submit"].fit,
@@ -3071,7 +3035,7 @@ input, select, textarea {
 		font-size: var(--text-base);
 		font-weight: 600;
 		letter-spacing: var(--track-0-03em);
-		padding: var(--text-sm) var(--space-1-6em);
+		padding: var(--space-0-75em) var(--space-1-6em);
 		border-radius: var(--radius-sm);
 		text-decoration: none;
 		white-space: nowrap;
@@ -3191,7 +3155,7 @@ input, select, textarea {
 	}
 
 	textarea {
-		padding: var(--text-sm) var(--text-body);
+		padding: var(--space-0-75em) var(--text-body);
 	}
 
 	input[type="checkbox"],
@@ -3217,7 +3181,7 @@ input, select, textarea {
 			font-size: var(--text-body);
 			font-weight: 400;
 			padding-left: var(--text-5xl);
-			padding-right: var(--text-sm);
+			padding-right: var(--space-0-75em);
 			position: relative;
 		}
 
@@ -3716,14 +3680,14 @@ input, select, textarea {
 			}
 
 		table td {
-			padding: var(--text-sm) var(--text-sm);
+			padding: var(--space-0-75em) var(--space-0-75em);
 		}
 
 		table th {
 			color: var(--color-text);
 			font-size: var(--text-base);
 			font-weight: 700;
-			padding: 0 var(--text-sm) var(--text-sm) var(--text-sm);
+			padding: 0 var(--space-0-75em) var(--space-0-75em) var(--space-0-75em);
 			text-align: left;
 		}
 
@@ -3890,7 +3854,7 @@ input, select, textarea {
 
 			#header .links {
 				display: block;
-				margin-left: var(--text-sm);
+				margin-left: var(--space-0-75em);
 				overflow-x: auto;
 				white-space: nowrap;
 			}
@@ -3898,11 +3862,11 @@ input, select, textarea {
 				#header .links ul {
 					justify-content: flex-end;
 					padding-right: var(--space-0-4em);
-					gap: var(--text-sm);
+					gap: var(--space-0-75em);
 				}
 
 				#header .links ul li a.button {
-					padding: var(--text-md) var(--text-xs);
+					padding: var(--space-0-85em) var(--space-0-7em);
 					font-size: var(--text-xs);
 				}
 
@@ -4116,7 +4080,7 @@ input, select, textarea {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: var(--space-0-35em) var(--text-sm);
+	gap: var(--space-0-35em) var(--space-0-75em);
 	background: var(--color-surface);
 	border-left: var(--line-3px) solid var(--color-accent);
 	border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
@@ -4150,7 +4114,7 @@ footer#footer {
     padding: var(--space-8) var(--space-4) var(--space-4);
     width: 100%;
     box-sizing: border-box;
-    font-size: var(--text-0-95rem);
+    font-size: var(--text-16px);
     text-align: left;
 }
 footer#footer .footer-inner {
@@ -4168,7 +4132,7 @@ footer#footer .footer-top {
 footer#footer .footer-name {
     display: flex;
     align-items: flex-start;
-    gap: var(--text-sm);
+    gap: var(--space-0-75em);
 }
 footer#footer .footer-favicon {
     flex-shrink: 0;
@@ -4298,7 +4262,7 @@ footer#footer .footer-squishy a:hover {
     }
     footer#footer .footer-bottom {
         flex-direction: column;
-        gap: var(--text-sm);
+        gap: var(--space-0-75em);
     }
     footer#footer .footer-squishy {
         margin-left: 0;
@@ -4496,7 +4460,7 @@ footer#footer a.footer-email::after, footer#footer a.footer-legal::after, .resum
 }
 /* doubled class so it beats the generic h4 rules, as the inline style did */
 .cs-subhead.cs-subhead {
-	font-size: var(--text-0-95rem);
+	font-size: var(--text-16px);
 	font-weight: 600;
 	color: var(--color-heading);
 	margin: var(--space-2em) 0 var(--space-0-25em);
@@ -4556,7 +4520,7 @@ footer#footer a.footer-email::after, footer#footer a.footer-legal::after, .resum
 	margin: 0 auto;
 	display: flex;
 	align-items: center;
-	gap: var(--space-3-5rem);
+	gap: var(--space-8);
 	flex-wrap: wrap;
 }
 .vp-teaser-copy { flex: 1; min-width: var(--size-260px); }
@@ -4574,12 +4538,12 @@ footer#footer a.footer-email::after, footer#footer a.footer-legal::after, .resum
 	margin-bottom: var(--space-2);
 }
 .vp-teaser .vp-teaser-title {
-	font-size: clamp(var(--space-3), 3.5vw, var(--text-2-1rem));
+	font-size: clamp(var(--space-3), 3.5vw, var(--text-32px));
 	font-weight: 700;
 	color: var(--gray-100);
 	letter-spacing: calc(-1 * var(--track-0-03em));
 	line-height: 1.15;
-	margin-bottom: var(--space-0-85rem);
+	margin-bottom: var(--space-12px);
 }
 .vp-teaser .vp-teaser-text {
 	font-size: var(--space-2);
@@ -4603,7 +4567,7 @@ footer#footer a.footer-email::after, footer#footer a.footer-legal::after, .resum
 .cs-kicker.cs-kicker { font-weight: 600; margin: 0 0 var(--space-0-3em); font-size: var(--text-0-8em); text-transform: none; letter-spacing: 0; color: var(--color-text-muted); }
 .cs-lead.cs-lead { font-size: var(--text-body); color: var(--color-text); font-weight: 500; margin: 0 0 var(--text-body); }
 .cs-caption.cs-caption { font-size: var(--text-sm); color: var(--color-text-muted); text-align: center; font-style: normal; margin: 0; }
-.cs-chip.cs-chip { display: flex; align-items: center; gap: var(--space-0-5em); background: var(--color-surface); border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-sm); padding: var(--space-0-45em) var(--text-md); font-size: var(--text-base); }
+.cs-chip.cs-chip { display: flex; align-items: center; gap: var(--space-0-5em); background: var(--color-surface); border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-sm); padding: var(--space-0-45em) var(--space-0-85em); font-size: var(--text-base); }
 a.cs-chip:link, a.cs-chip:visited { text-decoration: none; color: inherit; }
 .cs-quote.cs-quote { margin: 0; padding: var(--text-xl) var(--text-2xl); background: var(--color-surface); border-left: var(--line-3px) solid var(--color-heading); border-radius: var(--radius-xs); font-style: italic; color: var(--color-text); }
 .cs-quote-cite.cs-quote-cite { font-style: normal; font-size: var(--text-0-9em); color: var(--color-text-muted); }
@@ -4798,7 +4762,7 @@ div.phone-mockup.is-android::after {
 
 
 /* Program and partner logos (Academy, Henry Ford Health) */
-.org-logos { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-0-6em) var(--space-1-4em); margin-top: var(--text-xs); }
+.org-logos { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-0-6em) var(--space-1-4em); margin-top: var(--space-0-7em); }
 .org-logos img { display: block; width: auto; max-width: 100%; }
 .org-logos .org-academy { height: var(--size-60px); }
 .org-logos .org-hfh { height: var(--size-17px); }
@@ -4806,6 +4770,7 @@ div.phone-mockup.is-android::after {
 .org-logos .org-badge { height: var(--size-140px); }
 .org-badge-inline { display: block; width: var(--size-88px); height: var(--size-88px); margin: var(--space-0-5em) 0 var(--space-0-3em); }
 .hero-dark .org-logos { margin: var(--space-0-2em) 0 var(--space-1-4em); }
+.hero-dark .org-logos-note { color: var(--gray-100-a65); }
 .hero-dark .org-logos img { filter: brightness(0) invert(1); opacity: 0.85; }
 /* Hero: the stacked MSU + Academy mark and the long Henry Ford wordmark read at the same weight */
 .hero-dark .org-logos { gap: var(--space-0-6em) var(--text-3xl); }
@@ -4816,3 +4781,124 @@ div.phone-mockup.is-android::after {
 
 /* Long code names in text wrap on small phones instead of pushing the page sideways */
 #main p code, #main li code { overflow-wrap: anywhere; }
+
+/* ─── Touch targets ──────────────────────────────────────────────
+   Every control is at least --tap-min (44px) square. Two patterns:
+   1. Buttons, pills and menu rows grow to --tap-min and centre their label.
+   2. Text links get --tap-pad above and below and the same negative margin, so the
+      hit area is 44px tall while the text stays exactly where it was. Their underline
+      is drawn as a text underline (a border would drop to the bottom of the padding). */
+body .skip-nav,
+body #header .links ul li a,
+body #header .site-title a,
+body footer#footer .footer-cols a,
+body .case-toc a,
+body .tech-details summary,
+body .cs-cta,
+body .cs-store,
+body .cs-chip,
+body .embed-facade-btn,
+body #main a.button,
+body #main button.button,
+body .tally-feature-badge,
+body .hero-butter-play,
+body .contact-intent-options label,
+body .contact-book-btn,
+body .sb-tabs [role="tab"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--tap-min);
+    min-width: var(--tap-min);
+    box-sizing: border-box;
+}
+body footer#footer .footer-cols a,
+body .case-toc a,
+body .cs-chip,
+body .tech-details summary { justify-content: flex-start; }
+body .cs-cta { padding-block: 0; }
+body #header .links ul li a { padding-block: 0; }
+/* The current-page and hover marks stay 0.4em under the text, as before. */
+body #header .links ul li a.button.active,
+body #header .links ul li a.button[aria-current="page"],
+body #header .links ul li a.button:hover {
+    border-bottom: 0 !important;
+    text-decoration: underline var(--line-2px) var(--color-accent);
+    text-underline-offset: var(--space-0-4em);
+}
+body .menu-btn {
+    min-width: var(--tap-min) !important;
+    min-height: var(--tap-min) !important;
+}
+
+body .page-cta a,
+body .collage-all,
+body .screenshot-strip-all,
+body .hero-butter-link,
+body .feature-site-link,
+body .resume-item-links a,
+body .phone-open-btn,
+body .sb-app-link,
+body footer#footer a.footer-legal,
+body footer#footer a.footer-email,
+body .text-cta,
+body .testimonial-name a,
+body .badge-item a,
+body .case-caption a,
+body .iframe-note a,
+body .resume-item-title a,
+body .resume-contact-email {
+    padding-block: var(--tap-pad);
+    margin-block: calc(-1 * var(--tap-pad));
+    min-width: var(--tap-min);
+    box-sizing: border-box;
+}
+body .page-cta a {
+    border-bottom: 0;
+    text-decoration: underline var(--line-1px) var(--color-heading);
+    text-underline-offset: var(--space-0-3em);
+}
+body footer#footer a.footer-email {
+    margin-top: calc(var(--space-0-6em) - var(--tap-pad));
+    border-bottom: 0;
+    text-decoration: underline var(--line-1px) var(--gray-100-a35);
+    text-underline-offset: var(--space-0-3em);
+}
+body footer#footer a.footer-email:hover { text-decoration-color: var(--color-on-dark); }
+body .sb-app-link {
+    border-bottom: 0;
+    text-decoration: underline var(--line-1px) var(--color-border);
+    text-underline-offset: var(--space-0-3em);
+}
+body .sb-app-link:hover { text-decoration-color: var(--color-heading); }
+/* Links that sit inline in their line: an inline box is only as tall as the font, so they become
+   inline-block (as tall as the line) for the padding above to reach 44px. */
+body .text-cta,
+body .testimonial-name a,
+body .badge-item a,
+body .case-caption a,
+body .iframe-note a,
+body .resume-item-title a,
+body .resume-contact-email { display: inline-block; }
+
+/* Form fields and submit buttons: at least --tap-min tall. */
+body input[type="text"],
+body input[type="email"],
+body input[type="password"],
+body input[type="tel"],
+body input[type="search"],
+body input[type="url"],
+body select,
+body input[type="submit"] { min-height: var(--tap-min); }
+
+/* A standalone text link that closes a section ("See it in practice"): heading colour, underlined. */
+.text-cta {
+    color: var(--color-heading);
+    font-weight: 600;
+    font-size: var(--text-0-95em);
+    text-decoration: underline var(--line-1-5px) var(--color-heading);
+    text-underline-offset: var(--space-0-3em);
+    border-bottom: 0;
+    transition: opacity 0.2s ease;
+}
+.text-cta:hover { opacity: 0.65; }

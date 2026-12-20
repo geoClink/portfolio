@@ -17,7 +17,7 @@
     border-radius: var(--radius-xl);
     display: block;
     flex-shrink: 0;
-    margin-bottom: var(--text-sm);
+    margin-bottom: var(--space-0-75em);
     object-fit: contain;
     animation: case-hero-icon-in 0.55s ease 0.1s both;
 }
@@ -92,12 +92,12 @@
 /* Rows of text links only (no store badges): centre the text in its 44px tap area. It sits on the bottom edge
    only to line up with badges; without them that leaves a blank band above the link. */
 .case-links:not(:has(img)) a.button { align-items: center !important; }
-/* Text-link rows sit closer to the tagline above and the screenshot below: a 32px tap area (still above the 24px minimum),
+/* Text-link rows sit closer to the tagline above and the screenshot below: a 44px tap area,
    16px under the tagline, and no extra margin below because the page grid already adds 24px. */
 .case-links:not(:has(img)) { margin-bottom: 0; }
 /* Same inside the page header with store badges: the header grid's 24px gap is the space before the screenshot (48px margin + 24px gap left a 72px hole). */
 .case-head .case-links { margin-bottom: 0; }
-.case-links:not(:has(img)) a.button { min-height: var(--size-32px) !important; }
+.case-links:not(:has(img)) a.button { min-height: var(--tap-min) !important; }
 .case-head-text:has(> .case-links):not(:has(.case-links img)) .case-hero,
 .case-head-text:has(> .case-links):not(:has(.case-links img)) .case-tagline { margin-bottom: var(--space-2); }
 
@@ -288,7 +288,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 var(--space-22px) 0 var(--space-26px);
+    padding: 0 var(--space-3) 0 var(--space-3);
     pointer-events: none;
     position: relative;
     z-index: 5;
@@ -307,7 +307,7 @@
 .status-icons {
     display: flex;
     align-items: center;
-    gap: var(--space-5px);
+    gap: var(--space-4px);
 }
 
 /* iframe rendered at 390px iPhone width, scaled down to fit the phone frame.
@@ -328,7 +328,7 @@
     border-radius: var(--radius-md);
     border: var(--line-1px) solid var(--color-border);
     display: block;
-    margin-bottom: var(--text-sm);
+    margin-bottom: var(--space-0-75em);
 }
 
 
@@ -382,7 +382,7 @@
 p.ipad-item-label {
     font-size: var(--text-sm);
     color: var(--color-text-muted);
-    margin: var(--text-2xs) 0 0;
+    margin: var(--space-0-65em) 0 0;
     text-align: center;
     font-style: italic;
     line-height: 1.4;
@@ -415,7 +415,7 @@ p.ipad-item-label {
 .desktop-ss-item p {
     font-size: var(--text-sm);
     color: var(--color-text-muted);
-    margin: var(--text-2xs) 0 0;
+    margin: var(--space-0-65em) 0 0;
     text-align: center;
     font-style: italic;
     line-height: 1.4;
@@ -446,7 +446,7 @@ p.ipad-item-label {
 
 /* Dynamic island — rescaled */
 .device-showcase-grid .phone-mockup::after {
-    top: var(--space-5px);
+    top: var(--space-4px);
     height: var(--size-15px);
     border-radius: var(--radius-md);
 }
@@ -454,7 +454,7 @@ p.ipad-item-label {
 /* Mute switch — rescaled */
 .device-showcase-grid .phone-btns-left {
     left: calc(-1 * var(--radius-md));
-    top: var(--space-79px);
+    top: var(--space-80px);
     height: var(--size-9px);
 }
 
@@ -467,7 +467,7 @@ p.ipad-item-label {
 
 /* Volume down — rescaled */
 .device-showcase-grid .phone-btns-left::after {
-    top: var(--space-62px);
+    top: var(--space-8);
     height: var(--size-29px);
     width: var(--radius-xs);
 }
@@ -484,10 +484,10 @@ p.ipad-item-label {
 }
 .device-showcase-grid .status-bar {
     height: var(--size-24px);
-    padding: 0 var(--space-13px) 0 var(--radius-xl);
+    padding: 0 var(--space-12px) 0 var(--radius-xl);
 }
 .device-showcase-grid .status-time {
-    font-size: var(--text-11px);
+    font-size: var(--text-min);
 }
 .device-showcase-grid .status-icons {
     gap: var(--radius-xs);
@@ -697,7 +697,7 @@ p.ipad-item-label {
     align-items: center;
     justify-content: center;
     padding: 0 var(--radius-md);
-    font-size: var(--text-11-5px);
+    font-size: var(--text-min);
     color: var(--gray-33);
     font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     letter-spacing: calc(-1 * var(--track-0-1px));
@@ -736,10 +736,10 @@ figure > .case-caption,
     }
     .status-bar {
         height: var(--size-22px);
-        padding: 0 var(--space-21px) 0 var(--space-26px);
+        padding: 0 var(--space-20px) 0 var(--space-3);
     }
     .status-time {
-        font-size: var(--text-10px);
+        font-size: var(--text-min);
     }
     .status-icons {
         gap: var(--space-3px);
@@ -940,10 +940,10 @@ figure > .case-caption,
     display: inline-flex;
     align-items: center;
     min-height: var(--size-36px);
-    padding: 0 var(--text-md);
+    padding: 0 var(--space-0-85em);
     border: var(--line-1px) solid var(--color-border);
     border-radius: var(--radius-pill);
-    font-size: var(--text-0-8rem);
+    font-size: var(--text-12px);
     color: var(--color-text-muted);
     text-decoration: none;
     white-space: nowrap;
@@ -1043,7 +1043,7 @@ figure > .case-caption,
     grid-template-columns: var(--size-10em) minmax(0, 1fr);
     gap: var(--text-xl);
     align-items: baseline;
-    padding: var(--text-xs) 0;
+    padding: var(--space-0-7em) 0;
     border-top: var(--line-1px) solid var(--color-border);
 }
 .case-glance-item::before { content: none; }
@@ -1063,7 +1063,7 @@ figure > .case-caption,
 /* Lead figure with two phone screenshots side by side */
 .case-lead--phones { display: flex; justify-content: center; gap: var(--text-body); }
 .case-lead--phones { gap: var(--text-2xl); padding: var(--radius-sm) 0; }
-.case-lead--phones .phone-mockup { width: calc(50% - var(--text-sm)); max-width: var(--size-200px); --ring: 0.5; }
+.case-lead--phones .phone-mockup { width: calc(50% - var(--space-0-75em)); max-width: var(--size-200px); --ring: 0.5; }
 .case-lead--phones .phone-mockup::after { display: none; }
 .case-lead--phones .phone-screen-static img { border: 0; border-radius: 0; box-shadow: none; }
 /* Three phones on a case-study cover, same shared bezel */
@@ -1222,7 +1222,7 @@ figure > .case-caption,
     align-items: center;
     justify-content: flex-start;
     gap: var(--space-0-45em);
-    min-height: var(--size-36px);
+    min-height: var(--tap-min);
     padding: 0 var(--space-2);
     color: var(--color-text);
     text-decoration: none;
@@ -1234,7 +1234,7 @@ figure > .case-caption,
 .tech-details.read-more summary:focus-visible { outline: var(--line-2px) solid currentColor; outline-offset: var(--line-2px); }
 .tech-details.read-more summary::after { font-size: var(--text-lg); }
 .tech-details.read-more .read-more-time { font-weight: 400; color: var(--color-text-muted); }
-.tech-details.read-more[open] summary { font-size: 0; gap: var(--space-0-4rem); margin-bottom: var(--space-2); }
+.tech-details.read-more[open] summary { font-size: 0; gap: var(--space-1); margin-bottom: var(--space-2); }
 .tech-details.read-more[open] summary::before { content: 'Show less'; font-size: var(--text-0-875rem); }
 .tech-details.read-more[open] summary::after { font-size: var(--text-1-125rem); }
 .tech-details.read-more .tech-details-body {

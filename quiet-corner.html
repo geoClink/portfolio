@@ -20,8 +20,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&family=Newsreader:opsz,wght@6..72,500&family=Atkinson+Hyperlegible+Next:wght@400;500&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&family=Newsreader:opsz,wght@6..72,500&family=Atkinson+Hyperlegible+Next:wght@400;500&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20b" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-20b" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20d" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-20d" />
     <style>
         :root { --case-accent: #2B5E63; }
         .qc-figure { margin: var(--text-xl) 0 0; }
@@ -44,39 +44,39 @@
         .qc-ds { --q-paper:var(--amber-92-b); --q-surface:var(--gray-100); --q-sunk:var(--amber-91); --q-line:var(--gray-85); --q-ink:var(--teal-13); --q-ink2:var(--gray-32); --q-ink3:var(--gray-42); --q-accent:var(--cyan-28); --q-soft:var(--teal-89); --q-off:var(--gray-83); --q-busy:var(--orange-33); --q-danger:var(--red-41);
                  --q-serif:"Newsreader",Georgia,serif; --q-sans:"Atkinson Hyperlegible Next",system-ui,sans-serif; }
         .qc-ds-colors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-0-5em); margin-top: var(--text-xl); padding: var(--text-body); border-radius: var(--radius-lg); background: var(--q-paper); border: var(--line-1px) solid var(--color-border); }
-        .qc-ds-colors span { display: block; font: 400 var(--text-0-7rem)/1.35 var(--q-sans); color: var(--q-ink2); }
+        .qc-ds-colors span { display: block; font: 400 var(--text-12px)/1.35 var(--q-sans); color: var(--q-ink2); }
         .qc-ds-colors b { display: block; font-weight: 500; color: var(--q-ink); }
         .qc-ds-colors i { display: block; height: var(--size-38px); border-radius: var(--radius-sm); margin-bottom: var(--space-0-35em); box-shadow: inset 0 0 0 var(--shadow-1px) var(--gray-50-a25); }
-        .qc-ds-type { margin-top: var(--text-sm); border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-lg); background: var(--q-paper); overflow: hidden; }
-        .qc-ds-type div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--text-body); padding: var(--text-sm) var(--text-body); border-top: var(--line-1px) solid var(--q-line); }
+        .qc-ds-type { margin-top: var(--space-0-75em); border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-lg); background: var(--q-paper); overflow: hidden; }
+        .qc-ds-type div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--text-body); padding: var(--space-0-75em) var(--text-body); border-top: var(--line-1px) solid var(--q-line); }
         .qc-ds-type div:first-child { border-top: 0; }
         .qc-ds-type .sample { color: var(--q-ink); min-width: 0; }
         .qc-ds-type .serif { font-family: var(--q-serif); font-weight: 500; }
         .qc-ds-type .sans { font-family: var(--q-sans); }
         .qc-ds-type small { flex-shrink: 0; font-size: var(--text-xs, var(--text-0-75rem)); color: var(--q-ink2); font-family: ui-monospace, monospace; }
-        .qc-ds-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--text-sm); margin-top: var(--text-sm); }
+        .qc-ds-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--space-0-75em); margin-top: var(--space-0-75em); }
         .qc-ds-box { border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-lg); padding: var(--text-body); background: var(--color-surface); }
-        .qc-ds-box b { display: block; color: var(--color-heading); font-size: var(--text-md); margin-bottom: var(--text-xs); }
+        .qc-ds-box b { display: block; color: var(--color-heading); font-size: var(--text-md); margin-bottom: var(--space-0-7em); }
         .qc-ds-space, .qc-ds-radius { display: flex; align-items: flex-end; gap: var(--space-0-8em); flex-wrap: wrap; }
         .qc-ds-space span, .qc-ds-radius span { display: flex; flex-direction: column; align-items: center; gap: var(--space-0-35em); font: 500 var(--text-xs)/1 ui-monospace, monospace; color: var(--color-text-muted); }
         .qc-ds-space i { display: block; width: calc(var(--s) * var(--size-1px)); height: calc(var(--s) * var(--size-1px)); background: var(--q-accent); border-radius: var(--radius-2px); }
         .qc-ds-radius i { display: block; width: var(--size-44px); height: var(--size-44px); border: var(--line-2px) solid var(--q-accent); border-radius: calc(var(--r) * var(--radius-1px)); }
         .case-section p.qc-ds-note { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.5; margin: var(--space-0-6em) 0 0; }
-        .qc-ds-comps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--text-sm); margin-top: var(--text-sm); }
+        .qc-ds-comps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-0-75em); margin-top: var(--space-0-75em); }
         .qc-ds-comps figure { margin: 0; border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); display: flex; flex-direction: column; }
         .qc-ds-comps .tile { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--space-0-6em); padding: var(--space-1-2em) var(--text-body); min-height: var(--size-120px); background: var(--q-paper); font-family: var(--q-sans); color: var(--q-ink); }
-        .qc-ds-comps figcaption { padding: var(--space-0-6em) var(--text-sm); font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted); }
+        .qc-ds-comps figcaption { padding: var(--space-0-6em) var(--space-0-75em); font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted); }
         .qc-ds-comps figcaption b { display: block; color: var(--color-heading); font-size: var(--text-body); }
         .qc-meter { display: flex; align-items: flex-end; gap: var(--radius-xs); }
         .qc-meter i { display: block; width: var(--size-10px); border-radius: var(--radius-2px); background: var(--q-off); }
         .qc-meter i.on { background: var(--q-accent); }
-        .qc-meter-row { display: flex; align-items: center; gap: var(--space-0-6em); font-size: var(--text-0-9rem); }
+        .qc-meter-row { display: flex; align-items: center; gap: var(--space-0-6em); font-size: var(--text-14px); }
         .qc-pills { display: flex; flex-wrap: wrap; gap: var(--space-0-4em); }
-        .qc-pills span { display: inline-flex; align-items: center; min-height: var(--size-36px); padding: 0 var(--space-0-8em); border-radius: var(--radius-10px); border: var(--line-1px) solid var(--q-line); background: var(--q-surface); font-size: var(--text-0-88rem); font-weight: 500; }
+        .qc-pills span { display: inline-flex; align-items: center; min-height: var(--size-36px); padding: 0 var(--space-0-8em); border-radius: var(--radius-10px); border: var(--line-1px) solid var(--q-line); background: var(--q-surface); font-size: var(--text-14px); font-weight: 500; }
         .qc-pills span.on { background: var(--q-soft); border-color: var(--q-accent); color: var(--q-accent); }
-        .qc-place { width: 100%; box-sizing: border-box; background: var(--q-surface); border: var(--line-1px) solid var(--q-line); border-radius: var(--radius-14px); padding: var(--text-md) var(--text-body); }
-        .qc-place strong { display: block; font: 500 var(--text-1-15rem)/1.25 var(--q-serif); color: var(--q-accent); }
-        .qc-place span { display: block; font-size: var(--text-0-82rem); color: var(--q-ink2); margin-top: var(--space-0-2em); }
+        .qc-place { width: 100%; box-sizing: border-box; background: var(--q-surface); border: var(--line-1px) solid var(--q-line); border-radius: var(--radius-14px); padding: var(--space-0-85em) var(--text-body); }
+        .qc-place strong { display: block; font: 500 var(--text-18px)/1.25 var(--q-serif); color: var(--q-accent); }
+        .qc-place span { display: block; font-size: var(--text-14px); color: var(--q-ink2); margin-top: var(--space-0-2em); }
         .qc-place .closed { color: var(--q-busy); font-weight: 500; }
         .qc-place .closed::before { content: '● '; }
         @media (max-width: 736px) {
@@ -108,7 +108,7 @@
         ]
     }
     </script>
-<script src="assets/js/consent.js?v=5" defer></script>
+<script src="assets/js/consent.js?v=6" defer></script>
 </head>
 <body class="is-preload">
 
@@ -224,7 +224,7 @@
                 <h4 class="cs-subhead">Two typefaces</h4>
                 <div class="qc-ds-type">
                     <div><span class="sample serif" style="font-size:clamp(var(--text-32px),9vw,var(--text-40px));line-height:1.1">Find a quiet corner</span><small>Newsreader · title 40/44</small></div>
-                    <div><span class="sample serif" style="font-size:var(--text-28px);line-height:var(--leading-34px)">Baldwin Public Library</span><small>Newsreader · title 28/34</small></div>
+                    <div><span class="sample serif" style="font-size:var(--text-32px);line-height:var(--leading-34px)">Baldwin Public Library</span><small>Newsreader · title 28/34</small></div>
                     <div><span class="sample sans" style="font-size:var(--text-18px);line-height:var(--leading-28px)">Libraries, gardens and trails where you can hear yourself think.</span><small>Atkinson · body 18/28</small></div>
                     <div><span class="sample sans" style="font-size:var(--text-14px);line-height:var(--leading-20px);font-weight:500">Library · Birmingham</span><small>Atkinson · label 14/20</small></div>
                 </div>
@@ -391,7 +391,7 @@
         </div>
     </footer>
 
-    <script src="assets/js/main.js?v=2026-12-19a"></script>
+    <script src="assets/js/main.js?v=2026-12-20a"></script>
     <script src="assets/js/case-toc.js" defer></script>
     <!-- GoatCounter: cookie-free page counts, no banner needed -->
     <script data-goatcounter="https://georgeclinkscales.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

@@ -64,7 +64,7 @@
       '--gc-radius:' + (STAMPED ? '999px' : '8px'),
       '--gc-ink:#111827', '--gc-button-line:#d1d5db', '--gc-on-accent:#fff',
       '--gc-space-2:8px', '--gc-space-2-5:10px', '--gc-space-4:16px', '--gc-space-6:24px',
-      '--gc-text:13px', '--gc-line-w:1px', '--gc-button-h:36px', '--gc-measure:40rem'
+      '--gc-text:13px', '--gc-line-w:1px', '--gc-button-h:44px', '--gc-measure:40rem'
     ].join(';')
     wrap.setAttribute('aria-label', 'Analytics preferences')
     wrap.innerHTML =

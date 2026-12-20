@@ -29,7 +29,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'embed-facade-btn';
-        btn.setAttribute('aria-label', 'Load the live site here: ' + (iframe.title || 'embed'));
+        btn.setAttribute('aria-label', 'Try it live: load ' + (iframe.title || 'the site') + ' here');
         btn.innerHTML = '<span class="embed-facade-icon" aria-hidden="true"></span><span class="embed-facade-label">Try it live</span>';
         facade.appendChild(btn);
         host.appendChild(facade);

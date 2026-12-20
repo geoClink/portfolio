@@ -246,3 +246,27 @@
         });
     });
 })();
+
+// Sideways-scrolling rows (the phone screens) must be reachable by keyboard (WCAG 2.1.1): while a row
+// scrolls and holds nothing focusable it is a focusable region named after its section heading.
+(function () {
+    var rows = document.querySelectorAll('.phone-row');
+    function mark() {
+        rows.forEach(function (row) {
+            var scrolls = row.scrollWidth > row.clientWidth + 1 && !row.querySelector('a[href], button, [tabindex]:not([tabindex="-1"])');
+            if (scrolls && !row.hasAttribute('tabindex')) {
+                var section = row.closest('section');
+                var h = section && section.querySelector('h2, h3');
+                row.setAttribute('tabindex', '0');
+                row.setAttribute('role', 'region');
+                row.setAttribute('aria-label', h ? h.textContent.trim().replace(/\s+/g, ' ') : document.title);
+            } else if (!scrolls && row.getAttribute('tabindex') === '0') {
+                row.removeAttribute('tabindex'); row.removeAttribute('role'); row.removeAttribute('aria-label');
+            }
+        });
+    }
+    var timer;
+    window.addEventListener('load', mark);
+    window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(mark, 200); });
+    if (document.readyState === 'complete') mark();
+})();

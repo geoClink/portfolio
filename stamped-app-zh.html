@@ -163,6 +163,7 @@
   --text-9px: 9px;
   --text-10px: 10px;
   --text-11px: 11px;
+  --text-min: 12px;
   --text-12px: 12px;
   --text-13px: 13px;
   --text-14px: 14px;
@@ -568,9 +569,9 @@ a { color: inherit; }
     text-anchor: middle;
     letter-spacing: var(--track-0-08em);
 }
-.stamp .stamp-arc { font-size: var(--text-9px); letter-spacing: var(--track-0-16em); }
+.stamp .stamp-arc { font-size: var(--text-min); letter-spacing: var(--track-0-16em); }
 .stamp .stamp-big { font-size: var(--text-15px); letter-spacing: var(--track-0-04em); }
-.stamp .stamp-small { font-size: var(--text-8px); }
+.stamp .stamp-small { font-size: var(--text-min); }
 .stamp--green { color: var(--color-stamp-green); }
 .stamp--navy { color: var(--color-stamp-navy); }
 .stamp--red { color: var(--color-stamp-red); }
@@ -772,7 +773,7 @@ a { color: inherit; }
     background: var(--color-stamp-navy);
     color: var(--orange-93);
     font-family: var(--font-mono);
-    font-size: var(--text-10px);
+    font-size: var(--text-min);
     letter-spacing: var(--track-0-16em);
     text-transform: uppercase;
 }
@@ -804,7 +805,7 @@ a { color: inherit; }
     display: block;
     overflow-wrap: break-word;
     font-family: var(--font-mono);
-    font-size: var(--text-11px);
+    font-size: var(--text-min);
     letter-spacing: var(--track-0-12em);
     text-transform: uppercase;
     color: var(--color-muted);
@@ -815,7 +816,7 @@ a { color: inherit; }
     padding: var(--space-8px) var(--space-14px);
     border-top: var(--line-1px) solid var(--color-line);
     font-family: var(--font-mono);
-    font-size: var(--text-11px);
+    font-size: var(--text-min);
     letter-spacing: var(--track-0-2em);
     color: var(--color-muted);
     white-space: nowrap;
@@ -998,7 +999,7 @@ a { color: inherit; }
 .photo-strip small {
     display: block;
     margin-top: var(--space-8px);
-    font-size: var(--text-11px);
+    font-size: var(--text-min);
     line-height: 1.4;
     color: var(--color-muted);
 }
@@ -1121,7 +1122,7 @@ a { color: inherit; }
     background: var(--color-paper-deep);
     padding: 0 var(--space-8px);
     color: var(--color-accent-ink);
-    font-size: var(--text-11px);
+    font-size: var(--text-min);
 }
 .timeline strong {
     display: block;
@@ -1149,7 +1150,7 @@ a { color: inherit; }
     align-items: center;
     margin-bottom: var(--space-14px);
     font-family: var(--font-mono);
-    font-size: var(--text-11px);
+    font-size: var(--text-min);
     letter-spacing: var(--track-0-12em);
     text-transform: uppercase;
     color: var(--color-muted);
@@ -1424,7 +1425,7 @@ a { color: inherit; }
 .cta .signup label { display: block; margin-bottom: var(--space-10px); font-size: var(--text-15px); opacity: 0.85; }
 .cta .signup-row { display: flex; gap: var(--space-8px); }
 .cta .signup input[type="email"] { flex: 1; min-width: 0; padding: var(--space-11px) var(--space-14px); border: 0; border-radius: var(--radius-999px); font: inherit; font-size: var(--text-15px); }
-.cta .signup button { padding: var(--space-11px) var(--space-18px); border: 0; border-radius: var(--radius-999px); background: var(--orange-60); color: var(--gray-100); font: inherit; font-size: var(--text-15px); font-weight: 600; cursor: pointer; }
+.cta .signup button { padding: var(--space-11px) var(--space-18px); border: 0; border-radius: var(--radius-999px); background: var(--color-button); color: var(--gray-100); font: inherit; font-size: var(--text-15px); font-weight: 600; cursor: pointer; }
 .cta .signup button:focus-visible, .cta .signup input:focus-visible { outline: var(--line-2px) solid var(--orange-60); outline-offset: var(--line-2px); }
 .cta .signup-note { margin: var(--space-8px) 0 0; font-size: var(--text-13px); opacity: 0.6; }
 /* The stamped "check your inbox" note that replaces the form once it's sent */
@@ -1472,7 +1473,7 @@ a { color: inherit; }
     .section-title { font-size: var(--text-46px); }
 
     .header-nav { gap: var(--space-22px); }
-    .header-nav > a:not(.header-button) { display: inline; }
+    .header-nav > a:not(.header-button) { display: inline-block; }
     .header-nav > a { white-space: nowrap; }
     .header-nav > a.nav-wide { display: none; }   /* no room for it on tablets */
 
@@ -1522,7 +1523,7 @@ a { color: inherit; }
 
 @media (min-width: 1024px) {
     .hero h1 { font-size: var(--text-64px); }
-    .header-nav > a.nav-wide { display: inline; }
+    .header-nav > a.nav-wide { display: inline-block; }
     .phone--hero { max-width: var(--size-320px); }
 }
 
@@ -1568,12 +1569,50 @@ a { color: inherit; }
 
 /* Inline SVG icons (assets/images/site/icons.svg). Width comes from each icon's width attribute. */
 .icon-svg { display: inline-block; height: var(--size-1em); fill: currentColor; vertical-align: calc(-1 * var(--len-0-125em)); overflow: visible; }
+
+/* Touch targets: every control is at least 44×44 (Apple HIG, WCAG 2.5.5). --tap-pad is the padding that
+   makes one line of text --tap-min tall; it reads the element's own line height. */
+:root {
+  --tap-min: 44px;
+  --tap-pad: calc((var(--tap-min) + 1px - 1lh) / 2);  /* +1px: sub-pixel rounding never lands under 44 */
+}
+
+/* Buttons, pills and menu rows grow to --tap-min. */
+.skip-link,
+.brand,
+.header-button,
+.lang-switch summary,
+.lang-switch a,
+.hero-paths a,
+.try-cities button {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-min);
+    min-width: var(--tap-min);
+    box-sizing: border-box;
+}
+/* Text links: --tap-pad above and below with the same negative margin, so the hit area is 44px
+   tall and the text stays where it was. */
+.site-footer nav a,
+.band-link a,
+.architects a {
+    display: inline-block;
+    min-width: var(--tap-min);
+    padding-block: var(--tap-pad);
+    margin-block: calc(-1 * var(--tap-pad));
+}
+/* Header text links (shown as inline-block from 768px): same padding trick. */
+.header-nav > a:not(.header-button) {
+    min-width: var(--tap-min);
+    padding-block: var(--tap-pad);
+    margin-block: calc(-1 * var(--tap-pad));
+}
     </style>
     <!-- /inline -->
     <!-- Styles for the "Try it" demo further down: loaded without holding up the first paint -->
-    <link rel="preload" href="assets/css/stamped-try.css?v=4" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="assets/css/stamped-try.css?v=4" /></noscript>
-    <script src="assets/js/consent.js?v=5" defer></script>
+    <link rel="preload" href="assets/css/stamped-try.css?v=5" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="assets/css/stamped-try.css?v=5" /></noscript>
+    <script src="assets/js/consent.js?v=6" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">跳到正文</a>
@@ -2517,7 +2556,7 @@ a { color: inherit; }
                 ]
             };
     </script>
-    <script src="assets/js/stamped-app.js?v=3e9ac665" defer></script>
+    <script src="assets/js/stamped-app.js?v=bb66f2ea" defer></script>
     <script src="stamped-cities/map-token.js" defer></script>
     <script src="assets/js/stamped-try.js?v=2" defer></script>
     <!-- GoatCounter: cookie-free page counts, no banner needed -->

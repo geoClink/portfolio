@@ -24,10 +24,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20b" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-20b" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20d" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-20d" />
     <style>
-        :root { --case-accent: #E8621A; }
+        :root { --case-accent: #E8621A; --case-accent-ink: #b34a1b; /* accent as small text: 5:1 on white */ }
         .vp-teaser-store { display: inline-block; margin-top: var(--text-lg); }
         .vp-teaser-store img { display: block; height: var(--size-44px); width: auto; }
 
@@ -87,7 +87,7 @@
             display: block;
             font-size: var(--text-md);
             font-weight: 600;
-            color: var(--case-accent);
+            color: var(--case-accent-ink);
             margin-bottom: var(--space-0-3em);
             letter-spacing: 0;
             text-transform: none;
@@ -109,7 +109,7 @@
         .data-source-chip {
             font-size: var(--text-sm);
             font-weight: 600;
-            padding: var(--space-0-3em) var(--text-sm);
+            padding: var(--space-0-3em) var(--space-0-75em);
             border-radius: var(--radius-20px);
             background: var(--color-surface);
             border: var(--line-1px) solid var(--color-border);
@@ -127,7 +127,7 @@
         .case-section .stamped-new-item p { font-size: var(--text-base); line-height: 1.65; color: var(--color-text-muted); margin: 0; }
         /* "Coming in 2.9" label on a section for a version that isn't out yet */
         .case-coming { display: inline-block; font-size: var(--text-sm); font-weight: 600; letter-spacing: 0; text-transform: none;
-            color: var(--case-accent); border: var(--line-1px) solid var(--case-accent); border-radius: var(--radius-99px); padding: var(--space-0-25em) var(--text-sm); margin-bottom: var(--text-sm); }
+            color: var(--case-accent); border: var(--line-1px) solid var(--case-accent); border-radius: var(--radius-99px); padding: var(--space-0-25em) var(--space-0-75em); margin-bottom: var(--space-0-75em); }
 
         /* 3D map demo: the video, with chapter buttons beside it */
         .stamped-demo { display: grid; grid-template-columns: minmax(0, 1fr) var(--size-300px); gap: var(--text-2xl); align-items: center; margin-top: var(--text-xl);
@@ -148,14 +148,14 @@
         .stamped-demo-chapters button[aria-current="true"] { background: var(--color-bg); border-color: var(--color-border); box-shadow: 0 var(--radius-sm) var(--shadow-18px) calc(-1 * var(--shadow-10px)) var(--gray-0-a25); }
         .stamped-demo-chapters strong { display: block; font-size: var(--text-0-92em); color: var(--color-heading); }
         .stamped-demo-chapters span { display: block; font-size: var(--text-sm); line-height: 1.45; color: var(--color-text-muted); margin-top: var(--space-0-2em); }
-        .stamped-demo-chapters .stamped-demo-time { display: inline; font-size: var(--text-sm); font-weight: 600; color: var(--case-accent); margin: 0 0 0 var(--space-0-4em); }
+        .stamped-demo-chapters .stamped-demo-time { display: inline; font-size: var(--text-sm); font-weight: 600; color: var(--case-accent-ink); margin: 0 0 0 var(--space-0-4em); }
 
         /* App Store screenshots are taller marketing images, so give them more room */
         .screenshot-scroll-track.appstore .screenshot-scroll-item { width: var(--size-240px); }
         .screenshot-scroll-track.appstore .screenshot-scroll-item img { height: auto; border: none; border-radius: var(--radius-18px); }
         .screenshot-scroll-track.appstore.wide .screenshot-scroll-item { width: var(--size-460px); }
         .screenshot-scroll-track.appstore.wide .screenshot-scroll-item img { border-radius: var(--radius-lg); }
-        .appstore-platform { margin: var(--space-28px) 0 var(--space-10px); font-size: var(--text-15px); }
+        .appstore-platform { margin: var(--space-4) 0 var(--space-12px); font-size: var(--text-16px); }
         .appstore-previews { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-20px); margin-top: var(--radius-md); }
         .appstore-previews figure { margin: 0; }
         .appstore-previews video { width: 100%; height: auto; border-radius: var(--radius-lg); display: block; background: var(--gray-0); }
@@ -182,12 +182,12 @@
         .stamped-shots figcaption strong { display: block; color: var(--color-heading); font-size: var(--text-body); margin-bottom: var(--space-0-1em); }
 
         /* Design system: palette swatches and type roles */
-        .stamped-swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--text-sm); margin-top: var(--text-xl); }
+        .stamped-swatches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-0-75em); margin-top: var(--text-xl); }
         .stamped-swatch { border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); }
         .stamped-swatch i { display: block; height: var(--size-56px); }
-        .stamped-swatch div { padding: var(--space-0-6em) var(--text-sm); font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted); }
+        .stamped-swatch div { padding: var(--space-0-6em) var(--space-0-75em); font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted); }
         .stamped-swatch b { display: block; color: var(--color-heading); font-size: var(--text-body); }
-        .stamped-type { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--text-sm); margin-top: var(--text-sm); }
+        .stamped-type { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-0-75em); margin-top: var(--space-0-75em); }
         .stamped-type div { border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-lg); padding: var(--text-body); background: var(--color-surface); }
         .stamped-type .sample { display: block; color: var(--color-heading); margin-bottom: var(--space-0-35em); line-height: 1.2; }
         .stamped-type .serif { font-family: "New York", Georgia, "Times New Roman", serif; font-size: var(--text-2xl); font-weight: 700; }
@@ -195,22 +195,22 @@
         .stamped-type .rounded { font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif; font-size: var(--text-xl); font-weight: 700; }
         .stamped-type small { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.45; display: block; }
         /* Design system: spacing and radius tokens, real components cut from the app */
-        .stamped-tokens { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--text-sm); margin-top: var(--text-sm); }
+        .stamped-tokens { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--space-0-75em); margin-top: var(--space-0-75em); }
         .stamped-tokens > div { border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-lg); padding: var(--text-body); background: var(--color-surface); }
-        .stamped-tokens b { display: block; color: var(--color-heading); font-size: var(--text-md); margin-bottom: var(--text-xs); }
+        .stamped-tokens b { display: block; color: var(--color-heading); font-size: var(--text-md); margin-bottom: var(--space-0-7em); }
         .stamped-space { display: flex; align-items: flex-end; gap: var(--space-0-9em); }
         .stamped-space span { display: flex; flex-direction: column; align-items: center; gap: var(--space-0-35em); font: 600 var(--text-xs)/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--color-text-muted); }
         .stamped-space i { display: block; width: calc(var(--s) * var(--size-1px)); height: calc(var(--s) * var(--size-1px)); background: var(--case-accent); border-radius: var(--radius-2px); }
         .stamped-radius { display: flex; gap: var(--space-0-9em); }
         .stamped-radius span { display: flex; flex-direction: column; align-items: center; gap: var(--space-0-35em); font: 600 var(--text-xs)/1 ui-monospace, "SF Mono", Menlo, monospace; color: var(--color-text-muted); }
         .stamped-radius i { display: block; width: var(--size-44px); height: var(--size-44px); border: var(--line-2px) solid var(--case-accent); border-radius: calc(var(--r) * var(--radius-1px)); }
-        .stamped-components { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--text-sm); margin-top: var(--text-sm); }
+        .stamped-components { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-0-75em); margin-top: var(--space-0-75em); }
         .stamped-components figure { margin: 0; border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); display: flex; flex-direction: column; }
         .stamped-components .tile { flex: 1; display: grid; place-items: center; padding: var(--text-body); background: var(--indigo-96); min-height: var(--size-120px); }
         .stamped-components .tile.dark { background: var(--gray-11-b); }
         .stamped-components img { display: block; width: auto; max-width: 100%; height: auto; max-height: var(--size-190px); }
         .stamped-components .wide { grid-column: span 2; }
-        .stamped-components figcaption { padding: var(--space-0-6em) var(--text-sm); font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted); }
+        .stamped-components figcaption { padding: var(--space-0-6em) var(--space-0-75em); font-size: var(--text-sm); line-height: 1.4; color: var(--color-text-muted); }
         .stamped-components figcaption b { display: block; color: var(--color-heading); font-size: var(--text-body); }
         @media (max-width: 736px) { .stamped-tokens { grid-template-columns: 1fr; } .stamped-components { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
         .stamped-principles { margin: var(--text-xl) 0 0; padding: 0; list-style: none; display: grid; gap: var(--space-0-6em); }
@@ -249,7 +249,7 @@
         .yt-tour button { all: unset; position: absolute; inset: 0; cursor: pointer; }
         .yt-tour button:focus-visible { outline: var(--line-3px) solid var(--case-accent, currentColor); outline-offset: calc(-1 * var(--line-3px)); }
         .yt-tour img { display: block; width: 100%; height: 100%; object-fit: cover; }
-        .yt-tour-icon { position: absolute; left: 50%; top: 50%; width: var(--size-72px); height: var(--size-72px); margin: calc(-1 * var(--space-36px)) 0 0 calc(-1 * var(--space-36px)); border-radius: 50%; background: var(--case-accent, var(--gray-7)); color: var(--gray-100); display: grid; place-items: center; }
+        .yt-tour-icon { position: absolute; left: 50%; top: 50%; width: var(--size-72px); height: var(--size-72px); margin: calc(-1 * var(--space-5)) 0 0 calc(-1 * var(--space-5)); border-radius: 50%; background: var(--case-accent, var(--gray-7)); color: var(--gray-100); display: grid; place-items: center; }
     </style>
     <script type="application/ld+json">
     {
@@ -275,7 +275,7 @@
         ]
     }
     </script>
-<script src="assets/js/consent.js?v=5" defer></script>
+<script src="assets/js/consent.js?v=6" defer></script>
 </head>
 <body class="is-preload">
 
@@ -1163,7 +1163,7 @@
         </div>
     </footer>
 
-    <script src="assets/js/main.js?v=2026-12-19a"></script>
+    <script src="assets/js/main.js?v=2026-12-20a"></script>
     <script src="assets/js/case-toc.js" defer></script>
     <script>
     // The Mac and Vision Pro App Previews: fetch each video when it scrolls near, so its play

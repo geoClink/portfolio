@@ -75,6 +75,8 @@
   --text-9px: 9px;
   --text-10px: 10px;
   --text-11px: 11px;
+  --text-min: 12px;
+  --tap-min: 44px;  /* touch targets: 44×44 at least (Apple HIG, WCAG 2.5.5) */
   --text-12px: 12px;
   --text-13px: 13px;
   --text-14px: 14px;
@@ -347,9 +349,9 @@
     font-weight: 700;
     text-anchor: middle;
 }
-.try-stamp .try-stamp-arc { font-size: var(--text-7-5px); letter-spacing: var(--track-0-1em); }
+.try-stamp .try-stamp-arc { font-size: var(--text-min); letter-spacing: var(--track-0-1em); }
 .try-stamp .try-stamp-big { font-size: var(--text-15px); letter-spacing: var(--track-0-04em); }
-.try-stamp .try-stamp-small { font-size: var(--text-8px); }
+.try-stamp .try-stamp-small { font-size: var(--text-min); }
 .try-stamp.is-down { animation: try-stamp-down 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) forwards; }
 @keyframes try-stamp-down {
     0%   { opacity: 0; transform: rotate(-12deg) scale(1.8); }
@@ -366,3 +368,6 @@
     .try-map { height: auto; min-height: var(--size-600px); }
     .try-look { height: var(--size-240px); }
 }
+
+/* Touch target: city buttons are at least --tap-min tall */
+.try-cities button { min-height: var(--tap-min); }

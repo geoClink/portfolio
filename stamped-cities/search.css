@@ -133,7 +133,7 @@
     grid-row: span 2;
     min-width: var(--size-76px);
     font-family: var(--font-mono);
-    font-size: var(--text-10px);
+    font-size: var(--text-min);
     letter-spacing: var(--track-0-08em);
     text-transform: uppercase;
     color: var(--color-accent-ink);
@@ -158,3 +158,6 @@
 @media (min-width: 768px) {
     .search-toggle-label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
 }
+
+/* Touch target: 44×44 (--tap-min comes from cities.css) */
+.search-toggle { min-width: var(--tap-min); min-height: var(--tap-min); }
