@@ -904,6 +904,7 @@
             tour.querySelector('button').addEventListener('click', function () {
                 const iframe = document.createElement('iframe');
                 iframe.src = 'https://www.youtube-nocookie.com/embed/kJhwJgikHIs?autoplay=1&rel=0';
+                iframe.referrerPolicy = 'strict-origin-when-cross-origin';
                 iframe.title = 'A one-minute tour of Tally on the web';
                 iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
                 iframe.allowFullscreen = true;
