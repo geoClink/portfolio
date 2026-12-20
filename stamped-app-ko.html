@@ -30,12 +30,12 @@
     <meta property="og:site_name" content="Stamped! A City Passport" />
     <meta property="og:locale" content="ko_KR" />
     <meta property="og:url" content="https://georgeclinkscalesdev.com/stamped-app-ko.html" />
-    <meta property="og:image" content="https://georgeclinkscalesdev.com/assets/images/og/stamped.jpg" />
+    <meta property="og:image" content="https://georgeclinkscalesdev.com/assets/images/stamped/app/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Stamped! A City Passport: 3D 도시 지도 위에 찍힌 여권 스탬프" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://georgeclinkscalesdev.com/assets/images/og/stamped.jpg" />
+    <meta name="twitter:image" content="https://georgeclinkscalesdev.com/assets/images/stamped/app/og-image.png" />
 
     <!-- App details for search engines -->
     <script type="application/ld+json">
@@ -46,7 +46,7 @@
         "description": "6개 대륙 169개 도시의 2,400곳 이상의 건축 랜드마크와 122개 대학 캠퍼스에서 여권 스탬프를 모아 보세요. 3D로 도시를 날아다니고, 건축가를 만나고, 퀴즈에 도전하고, 여행을 계획해 보세요.",
         "applicationCategory": "TravelApplication",
         "operatingSystem": "iOS, iPadOS, macOS, visionOS",
-        "image": "https://georgeclinkscalesdev.com/assets/images/og/stamped.jpg",
+        "image": "https://georgeclinkscalesdev.com/assets/images/stamped/app/og-image.png",
         "url": "https://georgeclinkscalesdev.com/stamped-app-ko.html",
         "downloadUrl": "https://apps.apple.com/kr/app/stamped-a-city-passport/id6759680336",
         "inLanguage": ["en", "de", "es", "fr", "it", "ja", "ko", "pt", "zh"],
@@ -231,12 +231,12 @@ a { color: inherit; }
     color: var(--color-muted);
 }
 
-/* Two quick paths for the two main audiences */
+/* Two quick paths for the two main audiences: quiet text links under the store badges, not more buttons */
 .hero-paths {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin: 20px 0 0;
+    gap: 4px 20px;
+    margin: 16px 0 0;
     padding: 0;
     list-style: none;
 }
@@ -245,20 +245,16 @@ a { color: inherit; }
     align-items: center;
     gap: 8px;
     min-height: 40px;
-    padding: 8px 14px;
-    border: 1px solid var(--color-line);
-    border-radius: 999px;
-    background: var(--color-card);
     font-size: 15px;
     font-weight: 600;
-    text-decoration: none;
-    transition: border-color 0.2s;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-line);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.2s;
 }
-.hero-paths a:hover { border-color: var(--color-accent); }
+.hero-paths a:hover { text-decoration-color: var(--color-accent); }
 .hero-paths .icon-svg { color: var(--color-accent-ink); font-size: 14px; }
-@media (max-width: 400px) {
-    .hero-paths a { gap: 6px; padding: 8px 11px; font-size: 14px; }
-}
 
 /* QR code for desktop visitors: scan it with the iPhone camera to open the App Store */
 .qr-card {
@@ -297,6 +293,8 @@ a { color: inherit; }
     .qr-card { display: flex; grid-column: 1 / -1; }
     .cta-row .cta-note { display: none; }
 }
+/* The hero keeps only the two store badges; the QR card waits in the closing call to action */
+.hero .qr-card { display: none !important; }
 .cta .qr-card { background: rgba(245, 239, 228, 0.06); border-color: rgba(245, 239, 228, 0.18); }
 .cta .qr-card strong { color: var(--color-band-ink); }
 .cta .qr-card span { color: var(--color-band-ink); opacity: 0.8; }
@@ -1413,7 +1411,7 @@ a { color: inherit; }
     <!-- Styles for the "Try it" demo further down: loaded without holding up the first paint -->
     <link rel="preload" href="assets/css/stamped-try.css?v=3" as="style" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href="assets/css/stamped-try.css?v=3" /></noscript>
-    <script src="assets/js/consent.js?v=3" defer></script>
+    <script src="assets/js/consent.js?v=4" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -2357,7 +2355,7 @@ a { color: inherit; }
                 ]
             };
     </script>
-    <script src="assets/js/stamped-app.js?v=4db82aab" defer></script>
+    <script src="assets/js/stamped-app.js?v=3e9ac665" defer></script>
     <script src="stamped-cities/map-token.js" defer></script>
     <script src="assets/js/stamped-try.js?v=2" defer></script>
     <!-- GoatCounter: cookie-free page counts, no banner needed -->

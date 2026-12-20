@@ -231,12 +231,12 @@ a { color: inherit; }
     color: var(--color-muted);
 }
 
-/* Two quick paths for the two main audiences */
+/* Two quick paths for the two main audiences: quiet text links under the store badges, not more buttons */
 .hero-paths {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin: 20px 0 0;
+    gap: 4px 20px;
+    margin: 16px 0 0;
     padding: 0;
     list-style: none;
 }
@@ -245,20 +245,16 @@ a { color: inherit; }
     align-items: center;
     gap: 8px;
     min-height: 40px;
-    padding: 8px 14px;
-    border: 1px solid var(--color-line);
-    border-radius: 999px;
-    background: var(--color-card);
     font-size: 15px;
     font-weight: 600;
-    text-decoration: none;
-    transition: border-color 0.2s;
+    color: var(--color-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--color-line);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.2s;
 }
-.hero-paths a:hover { border-color: var(--color-accent); }
+.hero-paths a:hover { text-decoration-color: var(--color-accent); }
 .hero-paths .icon-svg { color: var(--color-accent-ink); font-size: 14px; }
-@media (max-width: 400px) {
-    .hero-paths a { gap: 6px; padding: 8px 11px; font-size: 14px; }
-}
 
 /* QR code for desktop visitors: scan it with the iPhone camera to open the App Store */
 .qr-card {
@@ -297,6 +293,8 @@ a { color: inherit; }
     .qr-card { display: flex; grid-column: 1 / -1; }
     .cta-row .cta-note { display: none; }
 }
+/* The hero keeps only the two store badges; the QR card waits in the closing call to action */
+.hero .qr-card { display: none !important; }
 .cta .qr-card { background: rgba(245, 239, 228, 0.06); border-color: rgba(245, 239, 228, 0.18); }
 .cta .qr-card strong { color: var(--color-band-ink); }
 .cta .qr-card span { color: var(--color-band-ink); opacity: 0.8; }
@@ -1413,7 +1411,7 @@ a { color: inherit; }
     <!-- Styles for the "Try it" demo further down: loaded without holding up the first paint -->
     <link rel="preload" href="assets/css/stamped-try.css?v=3" as="style" onload="this.onload=null;this.rel='stylesheet'" />
     <noscript><link rel="stylesheet" href="assets/css/stamped-try.css?v=3" /></noscript>
-    <script src="assets/js/consent.js?v=3" defer></script>
+    <script src="assets/js/consent.js?v=4" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -2357,7 +2355,7 @@ a { color: inherit; }
                 ]
             };
     </script>
-    <script src="assets/js/stamped-app.js?v=4db82aab" defer></script>
+    <script src="assets/js/stamped-app.js?v=3e9ac665" defer></script>
     <script src="stamped-cities/map-token.js" defer></script>
     <script src="assets/js/stamped-try.js?v=2" defer></script>
     <!-- GoatCounter: cookie-free page counts, no banner needed -->

@@ -57,17 +57,18 @@
     wrap.setAttribute('aria-label', 'Analytics preferences')
     wrap.innerHTML =
       '<style>' +
-      '#gc-consent{position:fixed;left:auto;right:16px;bottom:16px;z-index:2147483000;width:min(340px,calc(100vw - 32px));box-sizing:border-box;margin:0;' +
-      'background:#ffffff;color:#111827;border:1px solid #e5e7eb;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.15);' +
-      'padding:14px;font:13px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:left}' +
-      '#gc-consent p{margin:0 0 12px;color:inherit}' +
-      '#gc-consent a{color:#1d4ed8}' +
-      '#gc-consent .gc-row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}' +
-      '#gc-consent button{font:inherit;font-weight:600;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid #d1d5db;' +
+      // A slim bar along the bottom edge: full width, no card, no shadow. Stamped pages use Stamped's orange.
+      '#gc-consent{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;box-sizing:border-box;margin:0;' +
+      'display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 24px;' +
+      'background:' + (STAMPED ? '#fbf7f0' : '#ffffff') + ';color:#111827;border-top:1px solid ' + (STAMPED ? '#e7dccb' : '#e5e7eb') + ';' +
+      'padding:10px 16px calc(10px + env(safe-area-inset-bottom));font:13px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;text-align:left}' +
+      '#gc-consent p{margin:0;max-width:40rem;color:inherit}' +
+      '#gc-consent a{color:' + (STAMPED ? '#a3431a' : '#1d4ed8') + '}' +
+      '#gc-consent .gc-row{display:flex;gap:8px}' +
+      '#gc-consent button{font:inherit;font-weight:600;border-radius:' + (STAMPED ? '999px' : '8px') + ';padding:0 16px;min-height:36px;cursor:pointer;border:1px solid #d1d5db;' +
       'background:transparent;color:#111827 !important;height:auto;line-height:1.4;text-transform:none;letter-spacing:normal;box-shadow:none}' +
-      '#gc-consent button.gc-accept{background:#1d4ed8 !important;border-color:#1d4ed8 !important;color:#fff !important}' +
-      '@media (max-width:480px){#gc-consent{left:8px;right:8px;bottom:8px;width:auto;padding:8px 10px;font-size:11.5px;line-height:1.35;display:flex;align-items:center;gap:10px}' +
-      '#gc-consent p{margin:0;flex:1}#gc-consent .gc-row{flex-direction:column;flex-wrap:nowrap;gap:6px}#gc-consent button{padding:6px 12px}}' +
+      '#gc-consent button.gc-accept{background:' + (STAMPED ? '#c4521f' : '#1d4ed8') + ' !important;border-color:' + (STAMPED ? '#c4521f' : '#1d4ed8') + ' !important;color:#fff !important}' +
+      '@media (max-width:480px){#gc-consent{gap:8px;justify-content:stretch}#gc-consent p{flex:1 1 100%}#gc-consent .gc-row{flex:1 1 100%}#gc-consent button{flex:1}}' +
       '</style>' +
       '<p>This site uses ' + (STAMPED ? 'Google Analytics' : 'Google Analytics and Microsoft Clarity') + ' to understand how it\'s used. ' +
       (STAMPED ? 'It only runs' : 'They only run') + ' if you accept. <a href="/privacy.html">Privacy policy</a></p>' +
