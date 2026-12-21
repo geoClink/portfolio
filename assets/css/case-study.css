@@ -719,6 +719,9 @@ p.ipad-item-label {
 /* The pull-up above suits videos, which carry their own bottom margin; a figure's image doesn't */
 figure > .case-caption,
 .u-img-fluid + .case-caption { margin-top: var(--space-0-8em); }
+/* The tour videos have no bottom margin, so their link needs its own gap */
+.yt-tour + .case-caption,
+.tally-tour + .case-caption { margin-top: var(--space-0-8em); }
 
 @media (max-width: 600px) {
     .phone-mockup {
