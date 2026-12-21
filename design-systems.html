@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20i" />
     <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-21a" />
     <style>
-        :root { --b-tally-ink: #0F1B33; --b-tally-accent: #2563EB; --b-tally-soft: #EFF6FF; --b-sq-brown: #1C1007; --b-sq-gold: #E8B820; --b-sq-paper: #F3EBDD; --b-qc-ink: #1C2423; --b-qc-accent: #2B5E63; --b-qc-paper: #EFEDE6; --b-mm-ink: #1C1B22; --b-mm-cherry: #B3122E; --b-mm-mist: #F1F3F6; }
+        :root { --b-st-paper: #F5EFE4; --b-st-orange-old: #C4521F; --b-st-orange: #A8441A; --b-tally-ink: #0F1B33; --b-tally-accent: #2563EB; --b-tally-soft: #EFF6FF; --b-sq-brown: #1C1007; --b-sq-gold: #E8B820; --b-sq-paper: #F3EBDD; --b-qc-ink: #1C2423; --b-qc-accent: #2B5E63; --b-qc-paper: #EFEDE6; --b-mm-ink: #1C1B22; --b-mm-cherry: #B3122E; --b-mm-mist: #F1F3F6; }
         .ds-systems { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-0-75em); margin-top: var(--text-xl); }
         .ds-sys { border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-lg); padding: var(--text-body); background: var(--color-surface); }
         .ds-sys b { display: block; color: var(--color-heading); font-size: var(--text-md); }
@@ -61,6 +61,11 @@
         .ds-grid-shot figcaption { font-size: var(--text-0-8em); color: var(--color-text-muted); margin-top: var(--space-0-6em); line-height: 1.4; }
         .ds-grid-pair { display: grid; grid-template-columns: 3fr 1fr; gap: var(--text-xl); align-items: start; margin-top: var(--text-xl); }
         .ds-grid-pair .ds-grid-shot { margin: 0; }
+        .ds-code--wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+        .ds-contrast { display: grid; grid-template-columns: 1fr 1fr; gap: var(--text-xl); margin-top: var(--text-xl); }
+        .ds-contrast figure { margin: 0; }
+        .ds-contrast svg { width: 100%; height: auto; display: block; border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-md); }
+        .ds-contrast figcaption { font-size: var(--text-0-8em); color: var(--color-text-muted); margin-top: var(--space-0-6em); line-height: 1.4; }
         @media (max-width: 640px) {
             .ds-systems { grid-template-columns: 1fr; }
             .ds-row { grid-template-columns: 1fr; gap: var(--space-0-25em); }
@@ -69,6 +74,7 @@
             .ds-row--5, .ds-row--4 { grid-template-columns: 1fr; }
             .ds-cell-label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; color: var(--color-text-muted); margin-right: var(--space-0-4em); }
             .ds-grid-pair { grid-template-columns: 1fr; }
+            .ds-contrast { grid-template-columns: 1fr; }
         }
     </style>
     <script type="application/ld+json">
@@ -148,10 +154,12 @@
             <ul>
                 <li><a href="#problem">The problem</a></li>
                 <li><a href="#systems">Six systems</a></li>
+                <li><a href="#status">Where each pass stands</a></li>
                 <li><a href="#tokens">Tokens</a></li>
                 <li><a href="#accessibility">Accessibility</a></li>
                 <li><a href="#grid">Layout grid</a></li>
                 <li><a href="#states">Interaction states</a></li>
+                <li><a href="#copy">Copy and links</a></li>
                 <li><a href="#mockups">Phone mockups</a></li>
                 <li><a href="#what-s-next">What's next</a></li>
             </ul>
@@ -261,6 +269,12 @@
                 <figure><img loading="lazy" src="assets/images/design-system/sq-390-after.webp" alt="The same page after the pass, with no boxes" width="600" height="1385" decoding="async" /><figcaption>After</figcaption></figure>
             </div>
             <p class="ds-note">Screenshots made from the git history at 390 pixels wide. A script draws a red box around each tap target under 44 by 44 pixels and an orange box around text under 12 pixels.</p>
+            <h4>Colour contrast</h4>
+            <p>The axe rules also measure contrast. On the Stamped pages, small orange text on the cream paper measured 4.01 to 1, under the 4.5 to 1 that WCAG asks for. The fix was one darker orange token for small text; the brighter orange stays for large type and icons.</p>
+            <div class="ds-contrast">
+                <figure><svg viewBox="0 0 320 120" role="img" aria-label="Before: orange #C4521F on cream paper, contrast 4.01 to 1"><rect width="320" height="120" style="fill:var(--b-st-paper)"/><text x="24" y="52" font-size="16" font-family="Inter, sans-serif" font-weight="600" style="fill:var(--b-st-orange-old)">Plan your next city</text><text x="24" y="86" font-size="14" font-family="Inter, sans-serif" style="fill:var(--b-st-orange-old)">4.01 : 1 against the paper</text></svg><figcaption>Before: #C4521F, fails for small text</figcaption></figure>
+                <figure><svg viewBox="0 0 320 120" role="img" aria-label="After: darker orange #A8441A on cream paper, contrast 5.23 to 1"><rect width="320" height="120" style="fill:var(--b-st-paper)"/><text x="24" y="52" font-size="16" font-family="Inter, sans-serif" font-weight="600" style="fill:var(--b-st-orange)">Plan your next city</text><text x="24" y="86" font-size="14" font-family="Inter, sans-serif" style="fill:var(--b-st-orange)">5.23 : 1 against the paper</text></svg><figcaption>After: #A8441A, passes</figcaption></figure>
+            </div>
         </div>
 
         <div class="case-section" id="grid">
@@ -284,6 +298,24 @@
                 <li><strong>Empty screens:</strong> say what goes there and offer one way to fill it, never a bare "No data".</li>
             </ul>
             <p>The pass found real problems: a "Clear" filter button on Quiet Corner that was white on white, a link-button whose hover style was overridden, and focus rings removed on this site's contact form and resume. Each site now has a states test that fails when a control loses its hover, press or focus style.</p>
+        </div>
+
+        <div class="case-section" id="copy">
+            <h3>Copy and links, checked too</h3>
+            <p>Words get the same treatment as colours. Each website has one more check that reads every page and fails on:</p>
+            <ul class="ds-list">
+                <li>a short list of hype words, and exclamation marks in interface text;</li>
+                <li>each product's own banned words, in every language it ships in;</li>
+                <li>text missing from a translated page;</li>
+                <li>a link to a page that doesn't exist;</li>
+                <li>a public page with no title, description or share image, or with broken structured data.</li>
+            </ul>
+            <pre class="ds-code ds-code--wrap">/* fails: a hype word */
+The last 7 days of sessions. Premium unlocks your full history.
+
+/* passes */
+The last 7 days of sessions. Premium shows your full history.</pre>
+            <p class="ds-note">A real line from Tally's free plan page, flagged by the check on its first run and reworded.</p>
         </div>
 
         <div class="case-section" id="mockups">
