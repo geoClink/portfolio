@@ -16,11 +16,10 @@
     <meta name="twitter:image" content="https://georgeclinkscalesdev.com/assets/images/og/hoops-stats.jpg" />
     <meta name="description" content="Hoops Stats — a side project: a stats web app for school basketball teams, with live entry on a phone that works offline, reading a paper stat sheet from a photo with AI, player progress charts and a printable year-end report." />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20i" />
+    <link rel="preload" href="assets/fonts/inter-latin-988aaad3.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/archivo-latin-ad60be9c.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/fonts/gf-fd4684b4.css?v=2" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-21a" />
     <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-21a" />
     <style>
         :root { --case-accent: #c25515; }
@@ -59,7 +58,7 @@
         ]
     }
     </script>
-<script src="assets/js/consent.js?v=6" defer></script>
+<script src="assets/js/consent.js?v=7" defer></script>
 </head>
 <body class="is-preload">
 
@@ -196,7 +195,7 @@
             <h3>Live entry at the gym</h3>
             <div class="hs-live">
                 <figure>
-                    <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><img loading="lazy" src="assets/images/hoops-stats/live-entry.webp" alt="Live entry on a phone: marking who's here, then tapping made shots and rebounds" width="320" height="624" /></div></div>
+                    <div class="phone-mockup"><div class="phone-btns-left"></div><div class="phone-screen-static"><picture><source srcset="assets/images/hoops-stats/live-entry-still.webp" media="(prefers-reduced-motion: reduce)"><img loading="lazy" src="assets/images/hoops-stats/live-entry.webp" alt="Live entry on a phone: marking who's here, then tapping made shots and rebounds" width="320" height="624" /></picture></div></div>
                     <figcaption>Tap who's here, pick a player, tap what happened.</figcaption>
                 </figure>
                 <div class="hs-live-text">
@@ -314,7 +313,5 @@
 
     <script src="assets/js/main.js?v=2026-12-20a"></script>
     <script src="assets/js/case-toc.js" defer></script>
-    <!-- GoatCounter: cookie-free page counts, no banner needed -->
-    <script data-goatcounter="https://georgeclinkscales.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

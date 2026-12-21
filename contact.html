@@ -16,11 +16,10 @@
     <meta name="twitter:image" content="https://georgeclinkscalesdev.com/assets/images/site/og-preview-2026-12.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Hire George Clinkscales Jr. — Detroit software engineer available for iOS, full-stack web, and AI integration projects. Let's work together." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20i" />
+    <link rel="preload" href="assets/fonts/inter-latin-988aaad3.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/archivo-latin-ad60be9c.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/fonts/gf-fd4684b4.css?v=2" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-21a" />
     <style>
         #main {
             max-width: var(--size-980px) !important;
@@ -383,7 +382,7 @@
         ]
     }
     </script>
-<script src="assets/js/consent.js?v=6" defer></script>
+<script src="assets/js/consent.js?v=7" defer></script>
 </head>
 <body class="is-preload">
 
@@ -635,8 +634,9 @@
                 if (res.ok) {
                     gtag('event', 'generate_lead', { event_category: 'contact', event_label: data.inquiry_type });
                     const form = e.target;
+                    const still = matchMedia('(prefers-reduced-motion: reduce)').matches; // no fades for people who asked for less motion
                     const successMsg = document.getElementById('form-success');
-                    form.style.transition = 'opacity 0.3s ease';
+                    form.style.transition = still ? 'none' : 'opacity 0.3s ease';
                     form.style.opacity = '0';
                     setTimeout(() => {
                         form.style.display = 'none';
@@ -645,24 +645,24 @@
                         if (hiwEl) hiwEl.style.display = 'none';
                         successMsg.style.display = 'block';
                         successMsg.style.opacity = '0';
-                        successMsg.style.transition = 'opacity 0.4s ease';
+                        successMsg.style.transition = still ? 'none' : 'opacity 0.4s ease';
                         requestAnimationFrame(() => { successMsg.style.opacity = '1'; });
-                    }, 300);
+                    }, still ? 0 : 300);
                 } else {
                     const body = await res.json().catch(() => ({}));
-                    errorEl.textContent = body.error || 'Something went wrong. Please try again.';
+                    errorEl.textContent = body.error || "Your message didn't send. Press Send Message to try again.";
                     submitBtn.disabled = false;
                     submitBtn.value = 'Send Message';
                 }
             } catch (err) {
-                errorEl.textContent = 'Could not send message. Check your connection and try again.';
+                errorEl.textContent = navigator.onLine === false
+                    ? "Your message didn't send because you seem to be offline. Check your connection, then press Send Message again."
+                    : "Your message didn't send. Check your connection and press Send Message to try again.";
                 submitBtn.disabled = false;
                 submitBtn.value = 'Send Message';
             }
         });
     </script>
 
-    <!-- GoatCounter: cookie-free page counts, no banner needed -->
-    <script data-goatcounter="https://georgeclinkscales.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

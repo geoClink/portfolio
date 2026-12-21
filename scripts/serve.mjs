@@ -1,6 +1,7 @@
 // Minimal static file server for tests (no dependencies). Usage: node scripts/serve.mjs [port]
 import { createServer } from 'node:http';
 import { createReadStream, statSync, existsSync } from 'node:fs';
+import { createGzip } from 'node:zlib';
 import { join, resolve, dirname, extname, normalize } from 'node:path';
 
 const ROOT = resolve(dirname(new URL(import.meta.url).pathname), '..');
@@ -17,6 +18,13 @@ createServer((req, res) => {
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
   if (!existsSync(file) && existsSync(file + '.html')) file += '.html';
   if (!existsSync(file)) { res.writeHead(404, { 'content-type': 'text/plain' }).end('Not found'); return; }
-  res.writeHead(200, { 'content-type': TYPES[extname(file).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-store' });
+  const type = TYPES[extname(file).toLowerCase()] || 'application/octet-stream';
+  // Text is gzipped like GitHub Pages and Cloudflare do, so Lighthouse and the weight budgets see real sizes.
+  if (/text|javascript|json|svg|xml/.test(type) && /gzip/.test(req.headers['accept-encoding'] || '')) {
+    res.writeHead(200, { 'content-type': type, 'cache-control': 'no-store', 'content-encoding': 'gzip', vary: 'accept-encoding' });
+    createReadStream(file).pipe(createGzip()).pipe(res);
+    return;
+  }
+  res.writeHead(200, { 'content-type': type, 'cache-control': 'no-store' });
   createReadStream(file).pipe(res);
 }).listen(PORT, '127.0.0.1', 511, () => console.log(`Serving ${ROOT} on http://127.0.0.1:${PORT}`));

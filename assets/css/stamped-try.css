@@ -82,7 +82,7 @@
   --text-14px: 14px;
   --text-15px: 15px;
   --text-16px: 16px;
-  --text-17px: 17px;
+  --text-17px: 1.0625rem; /* 17px, in rem so browser text size scales it */
   --text-18px: 18px;
   --text-19px: 19px;
   --text-20px: 20px;

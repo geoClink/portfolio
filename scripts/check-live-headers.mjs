@@ -1,0 +1,17 @@
+// After George sets the Cloudflare rules (scripts/security-headers.json): the live site sends every header, with the same values.
+//   node scripts/check-live-headers.mjs
+import { readFileSync } from 'node:fs';
+const want = JSON.parse(readFileSync(new URL('./security-headers.json', import.meta.url), 'utf8'));
+let bad = 0;
+for (const url of ['https://georgeclinkscalesdev.com/', 'https://georgeclinkscalesdev.com/contact.html', 'https://georgeclinkscalesdev.com/stamped-cities/detroit.html']) {
+  const res = await fetch(url, { method: 'HEAD', redirect: 'follow' });
+  for (const [name, value] of Object.entries(want)) {
+    if (name.startsWith('_')) continue;
+    const got = res.headers.get(name);
+    if (got !== value) { bad++; console.log(`${url}: ${name} is ${got === null ? 'missing' : `"${got.slice(0, 60)}…"`}`); }
+  }
+}
+const nf = await fetch('https://georgeclinkscalesdev.com/no-such-page', { method: 'HEAD' });
+if (nf.status !== 404) { bad++; console.log(`unknown page returned ${nf.status}, not 404`); }
+console.log(bad ? `${bad} problem(s)` : 'Live headers match scripts/security-headers.json');
+process.exit(bad ? 1 : 0);

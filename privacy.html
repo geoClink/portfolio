@@ -16,11 +16,10 @@
     <meta name="twitter:image" content="https://georgeclinkscalesdev.com/assets/images/site/og-preview-2026-12.jpg" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Privacy policy for George Clinkscales Jr.'s portfolio site and apps." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20i" />
+    <link rel="preload" href="assets/fonts/inter-latin-988aaad3.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/archivo-latin-ad60be9c.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/fonts/gf-fd4684b4.css?v=2" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-21a" />
     <style>
         #main {
             max-width: var(--size-640px) !important;
@@ -77,7 +76,7 @@
        }
     }
     </script>
-<script src="assets/js/consent.js?v=6" defer></script>
+<script src="assets/js/consent.js?v=7" defer></script>
 </head>
 <body class="is-preload">
 
@@ -113,7 +112,7 @@
     <div id="main" role="main">
 
         <h1 class="privacy-title">Privacy Policy</h1>
-        <p class="privacy-updated">Last updated: November 5, 2026</p>
+        <p class="privacy-updated">Last updated: December 21, 2026</p>
 
         <div class="privacy-section">
             <p>This policy covers this website. For the Stamped! A City Passport app, see the <a href="stamped-privacy.html">Stamped! privacy policy</a>.</p>
@@ -122,9 +121,11 @@
             <ul>
                 <li><strong>Contact Form:</strong> When you use the contact form, your name, email address, subject, and message are submitted to a private API and forwarded directly to George Clinkscales Jr. No data is stored on this site's server.</li>
                 <li><strong>Analytics:</strong> This site uses Google Analytics 4 to collect anonymous usage data including page views, session duration, and general location (country/city level). This data is used solely to understand site traffic. Google Analytics uses cookies to track visits. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> for details.</li>
-                <li><strong>Page counts (GoatCounter):</strong> Every page also counts visits with GoatCounter, an open-source counter that uses no cookies and stores no personal data. It records the page, the referring site, and the browser, screen size and country, and keeps no IP addresses. Because it sets no cookies, it runs without the cookie banner. See <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter's privacy policy</a>.</li>
+                <li><strong>Page counts (GoatCounter):</strong> Every page also counts visits with GoatCounter, an open-source counter that uses no cookies and stores no personal data. It records the page, the referring site, and the browser, screen size and country, and keeps no IP addresses. It runs only if you choose Accept on the cookie banner, like the tools above. See <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener">GoatCounter's privacy policy</a>.</li>
                 <li><strong>Session Recording (Microsoft Clarity):</strong> This site uses Microsoft Clarity to record anonymized session replays including mouse movements, clicks, and scroll behavior. This helps identify usability issues. Clarity may collect data about your interactions with form fields, though sensitive inputs such as passwords are masked. No personally identifiable information is intentionally captured. See <a href="https://privacy.microsoft.com/en-us/privacystatement" target="_blank" rel="noopener">Microsoft's Privacy Statement</a> for details.</li>
                 <li><strong>YouTube:</strong> The Tally case study has a tour video that loads from YouTube only if you press play. YouTube may then store data in your browser under Google's privacy policy.</li>
+                <li><strong>Fonts and maps:</strong> The fonts are served from this site, so no font requests go to Google. The Stamped pages show a map from Apple MapKit, which loads from Apple's servers.</li>
+                <li><strong>Squishy Butter totals:</strong> The home page and the Squishy Butter case study show live totals (squishes and players) read from Squishy Butter's database on Supabase. Your browser asks Supabase's servers for the numbers; nothing you type is sent.</li>
             </ul>
 
             <h2>How is your information used?</h2>
@@ -206,7 +207,5 @@
 
     <script src="assets/js/main.js?v=2026-12-20a"></script>
 
-    <!-- GoatCounter: cookie-free page counts, no banner needed -->
-    <script data-goatcounter="https://georgeclinkscales.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

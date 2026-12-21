@@ -1,0 +1,112 @@
+{
+  "ci": {
+    "collect": {
+      "startServerCommand": "node scripts/serve.mjs 8834",
+      "startServerReadyPattern": "Serving",
+      "url": [
+        "http://127.0.0.1:8834/index.html",
+        "http://127.0.0.1:8834/about.html",
+        "http://127.0.0.1:8834/case-studies.html",
+        "http://127.0.0.1:8834/contact.html",
+        "http://127.0.0.1:8834/tally.html",
+        "http://127.0.0.1:8834/stamped.html",
+        "http://127.0.0.1:8834/tripsetta.html",
+        "http://127.0.0.1:8834/stamped-app.html",
+        "http://127.0.0.1:8834/stamped-cities/detroit.html"
+      ],
+      "numberOfRuns": 3,
+      "settings": {
+        "chromeFlags": "--no-sandbox --headless=new"
+      }
+    },
+    "assert": {
+      "assertMatrix": [
+        {
+          "matchingUrlPattern": "^(?!.*/(index|tally|about)\\.html$).*",
+          "assertions": {
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 0.95,
+                "aggregationMethod": "median-run"
+              }
+            ],
+            "categories:performance": [
+              "error",
+              {
+                "minScore": 0.85,
+                "aggregationMethod": "median-run"
+              }
+            ],
+            "largest-contentful-paint": [
+              "error",
+              {
+                "maxNumericValue": 2500,
+                "aggregationMethod": "median-run"
+              }
+            ],
+            "cumulative-layout-shift": [
+              "error",
+              {
+                "maxNumericValue": 0.1,
+                "aggregationMethod": "median-run"
+              }
+            ],
+            "total-blocking-time": [
+              "error",
+              {
+                "maxNumericValue": 200,
+                "aggregationMethod": "median-run"
+              }
+            ]
+          }
+        },
+        {
+          "matchingUrlPattern": ".*/(index|tally|about)\\.html$",
+          "assertions": {
+            "categories:accessibility": [
+              "error",
+              {
+                "minScore": 0.95,
+                "aggregationMethod": "median-run"
+              }
+            ],
+            "categories:performance": [
+              "error",
+              {
+                "minScore": 0.85,
+                "aggregationMethod": "median-run"
+              }
+            ],
+            "largest-contentful-paint": [
+              "error",
+              {
+                "maxNumericValue": 4000,
+                "aggregationMethod": "median-run"
+              }
+            ],
+            "cumulative-layout-shift": [
+              "error",
+              {
+                "maxNumericValue": 0.1,
+                "aggregationMethod": "median-run"
+              }
+            ],
+            "total-blocking-time": [
+              "error",
+              {
+                "maxNumericValue": 200,
+                "aggregationMethod": "median-run"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "upload": {
+      "target": "filesystem",
+      "outputDir": ".lighthouseci/reports"
+    },
+    "_note": "2026-12-21 medians: index 3.5 s, tally 3.9 s, about 3.7 s LCP (below-the-fold video posters and images load before the text paints on a throttled phone). Capped at 4 s so they can't get worse; back to 2.5 s once those are deferred."
+  }
+}

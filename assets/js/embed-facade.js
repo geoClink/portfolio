@@ -36,6 +36,12 @@
 
         btn.addEventListener('click', function () {
             if (facade.classList.contains('is-loading')) return;
+            // Offline: say so and keep the screenshot, instead of a browser error page inside the frame.
+            if (navigator.onLine === false) {
+                btn.querySelector('.embed-facade-label').textContent = "You're offline. Connect, then try again";
+                return;
+            }
+            btn.querySelector('.embed-facade-label').textContent = 'Try it live';
             facade.classList.add('is-loading');
             btn.disabled = true;
             btn.setAttribute('aria-busy', 'true');

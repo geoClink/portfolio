@@ -20,11 +20,10 @@
     <meta name="apple-itunes-app" content="app-id=6759680336" />
     <meta name="description" content="Stamped! is a SwiftUI app that shows the world's great buildings as they were: archive photos beside today, old maps over today's streets and a Time Walk tour. 2,400+ landmarks in 166 cities and 122 campuses." />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20i" />
+    <link rel="preload" href="assets/fonts/inter-latin-988aaad3.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/archivo-latin-ad60be9c.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/fonts/gf-fd4684b4.css?v=2" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-21a" />
     <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-21a" />
     <style>
         :root { --case-accent: #E8621A; --case-accent-ink: #b34a1b; /* accent as small text: 5:1 on white */ }
@@ -275,7 +274,7 @@
         ]
     }
     </script>
-<script src="assets/js/consent.js?v=6" defer></script>
+<script src="assets/js/consent.js?v=7" defer></script>
 </head>
 <body class="is-preload">
 
@@ -1238,8 +1237,6 @@
         });
     });
     </script>
-    <!-- GoatCounter: cookie-free page counts, no banner needed -->
-    <script data-goatcounter="https://georgeclinkscales.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
     <script>
         // Full tour - click-to-load facade. Nothing loads from YouTube until the visitor presses play.
         (function () {

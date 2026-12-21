@@ -16,11 +16,10 @@
     <meta name="twitter:image" content="https://georgeclinkscalesdev.com/assets/images/og/design-systems.jpg?v=1" />
     <meta name="description" content="Each of my six products has its own design system. What they share is the method: tokens with a guard test, strict automated accessibility tests, one layout grid, the same interaction states and one phone-mockup rule." />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&family=Newsreader:opsz,wght@6..72,500&family=Atkinson+Hyperlegible+Next:wght@400;500&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&family=Newsreader:opsz,wght@6..72,500&family=Atkinson+Hyperlegible+Next:wght@400;500&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20i" />
+    <link rel="preload" href="assets/fonts/inter-latin-988aaad3.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/archivo-latin-ad60be9c.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/fonts/gf-6179c264.css?v=2" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-21a" />
     <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-21a" />
     <style>
         :root { --b-st-paper: #F5EFE4; --b-st-orange-old: #C4521F; --b-st-orange: #A8441A; --b-tally-ink: #0F1B33; --b-tally-accent: #2563EB; --b-tally-soft: #EFF6FF; --b-sq-brown: #1C1007; --b-sq-gold: #E8B820; --b-sq-paper: #F3EBDD; --b-qc-ink: #1C2423; --b-qc-accent: #2B5E63; --b-qc-paper: #EFEDE6; --b-mm-ink: #1C1B22; --b-mm-cherry: #B3122E; --b-mm-mist: #F1F3F6; }
@@ -88,7 +87,7 @@
         ]
     }
     </script>
-<script src="assets/js/consent.js?v=6" defer></script>
+<script src="assets/js/consent.js?v=7" defer></script>
 </head>
 <body class="is-preload">
 
@@ -321,13 +320,18 @@ The last 7 days of sessions. Premium shows your full history.</pre>
 
         <div class="case-section" id="beyond">
             <h3>Beyond the four passes</h3>
-            <p>The four passes are the base. The same checklist now has 20 checks, and each one becomes a test that runs on every change wherever it can:</p>
+            <p>The four passes are the base. The same checklist now has 24 checks, and each one becomes a test that runs on every change wherever it can:</p>
             <ul class="ds-list">
                 <li><strong>Platform accessibility:</strong> Apple apps follow Apple's Human Interface Guidelines (44 point targets, VoiceOver, Dynamic Type). Android and Wear OS apps follow Material Design (48dp targets, TalkBack, text that scales).</li>
                 <li><strong>Payments:</strong> sites that take money run their payment, refund, declined card, discount and gift card flows against Stripe's test mode on every change.</li>
                 <li><strong>Access:</strong> tests try to break in: signed out, the wrong role, one business reaching another's data, and prices changed in the browser.</li>
                 <li><strong>Consent first:</strong> no analytics runs until a visitor says yes.</li>
                 <li><strong>Large text, errors and speed:</strong> pages reflow at large text sizes, every screen that loads data has a clear error with a retry, and pages have weight budgets.</li>
+                <li><strong>AI search:</strong> each site has an llms.txt, structured data that describes it, and allows the AI search crawlers, with key facts in plain text.</li>
+                <li><strong>Backups and restore:</strong> projects with a database are backed up daily, and a restore is tested every quarter.</li>
+                <li><strong>Emails:</strong> every email a project sends, such as confirmations and receipts, is checked in Gmail, Outlook and Apple Mail, on a phone and in dark mode.</li>
+                <li><strong>Real people:</strong> before a big release, 3 to 5 people who didn't build it try the main tasks while I watch without helping.</li>
+                <li><strong>A plan for when something breaks:</strong> client sites with bookings or payments get a written plan: roll back in one click, check for payments without a booking, and tell the owner right away.</li>
             </ul>
         </div>
 
@@ -404,7 +408,5 @@ The last 7 days of sessions. Premium shows your full history.</pre>
 
     <script src="assets/js/main.js?v=2026-12-20a"></script>
     <script src="assets/js/case-toc.js" defer></script>
-    <!-- GoatCounter: cookie-free page counts, no banner needed -->
-    <script data-goatcounter="https://georgeclinkscales.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

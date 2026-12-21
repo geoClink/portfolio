@@ -27,6 +27,13 @@
     window.gtag('js', new Date())
     window.gtag('config', GA_ID)
 
+    // GoatCounter page counts: cookie-free, but still a count, so it waits for Accept like the rest.
+    var gc = document.createElement('script')
+    gc.async = true
+    gc.src = 'https://gc.zgo.at/count.js'
+    gc.setAttribute('data-goatcounter', 'https://georgeclinkscales.goatcounter.com/count')
+    document.head.appendChild(gc)
+
     if (!CLARITY_ID) return
     ;(function (c, l, a, r, i, t, y) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) }

@@ -5,7 +5,7 @@
   "scripts": {
     "serve": "node scripts/serve.mjs 8765",
     "test": "npm run test:static && npm run test:e2e",
-    "test:static": "npm run test:versions && npm run test:tokens && npm run test:states && npm run test:html && npm run test:links && npm run test:copy-seo",
+    "test:static": "npm run test:versions && npm run test:tokens && npm run test:states && npm run test:html && npm run test:links && npm run test:copy-seo && npm run test:standards",
     "test:versions": "node scripts/check-asset-versions.mjs",
     "test:html": "node scripts/check-html.mjs",
     "test:links": "node scripts/check-links.mjs",
@@ -13,10 +13,16 @@
     "test:tokens": "node scripts/check-tokens.mjs",
     "test:states": "node scripts/check-states.mjs",
     "test:copy-seo": "node scripts/check-copy-seo.mjs",
-    "check:external-links": "node scripts/site-checks/external-links.mjs ."
+    "check:external-links": "node scripts/site-checks/external-links.mjs .",
+    "test:standards": "node scripts/check-standards.mjs",
+    "test:visual": "playwright test -c playwright.visual.config.js",
+    "check:live-headers": "node scripts/check-live-headers.mjs",
+    "release-check": "sh scripts/release-check.sh",
+    "test:lighthouse": "lhci autorun"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.17.0",
     "@playwright/test": "^1.66.0",
     "html-validate": "^11.29.0"
   }

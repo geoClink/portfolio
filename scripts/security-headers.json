@@ -1,0 +1,8 @@
+{
+  "_about": "Security headers for georgeclinkscalesdev.com. GitHub Pages can't set headers, so George adds these in Cloudflare: Rules > Transform Rules > Modify Response Header (all requests, 'Set static'), and HSTS under SSL/TLS > Edge Certificates. tests/standards.spec.js runs every page under this CSP; scripts/check-live-headers.mjs checks the live site. script-src keeps 'unsafe-inline' until the inline scripts on 23 pages move into files (follow-up).",
+  "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://*.clarity.ms https://gc.zgo.at https://cdn.apple-mapkit.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://webplatform-api.vercel.app https://bxdhxedvcqfpkrefxmfl.supabase.co https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms https://c.bing.com https://georgeclinkscales.goatcounter.com https://*.apple-mapkit.com https://*.ls.apple.com; frame-src https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests",
+  "Strict-Transport-Security": "max-age=31536000",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+}

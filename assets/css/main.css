@@ -1206,7 +1206,7 @@ input, select, textarea {
 	body, input, select, textarea {
 		color: var(--color-text);
 		font-family: var(--font-sans);
-		font-size: 14pt;
+		font-size: var(--text-root);
 		font-weight: 400;
 		line-height: 1.75;
 	}
@@ -1228,7 +1228,7 @@ input, select, textarea {
 		@media screen and (max-width: 1680px) {
 
 			body, input, select, textarea {
-				font-size: 12pt;
+				font-size: var(--text-root-sm);
 			}
 
 		}
@@ -1236,7 +1236,7 @@ input, select, textarea {
 		@media screen and (max-width: 1280px) {
 
 			body, input, select, textarea {
-				font-size: 12pt;
+				font-size: var(--text-root-sm);
 			}
 
 		}
@@ -1244,7 +1244,7 @@ input, select, textarea {
 		@media screen and (max-width: 980px) {
 
 			body, input, select, textarea {
-				font-size: 12pt;
+				font-size: var(--text-root-sm);
 			}
 
 		}
@@ -1252,7 +1252,7 @@ input, select, textarea {
 		@media screen and (max-width: 736px) {
 
 			body, input, select, textarea {
-				font-size: 12pt;
+				font-size: var(--text-root-sm);
 			}
 
 		}
@@ -1260,7 +1260,7 @@ input, select, textarea {
 		@media screen and (max-width: 480px) {
 
 			body, input, select, textarea {
-				font-size: 12pt;
+				font-size: var(--text-root-sm);
 			}
 
 		}
@@ -4929,3 +4929,4 @@ body input[type="submit"] { min-height: var(--tap-min); }
 	outline-offset: var(--line-2px) !important;
 }
 form.contact-form input[type="submit"]:active { opacity: var(--press-opacity) !important; } /* beats the page's own hover opacity */
+.phone-screen-static picture { display: contents; } /* reduced-motion still for animated screens (hoops-stats) */

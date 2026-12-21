@@ -4,6 +4,7 @@ const PORT = 8799;
 
 export default defineConfig({
   testDir: 'tests',
+  testIgnore: 'visual/**', // visual regression has its own config: playwright.visual.config.js
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,

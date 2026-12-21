@@ -222,7 +222,7 @@ HEAD = """<!DOCTYPE HTML>
     <script type="application/ld+json">
 {jsonld}
     </script>
-    <script src="../assets/js/consent.js?v=6" defer></script>
+    <script src="../assets/js/consent.js?v=7" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -278,9 +278,7 @@ FOOT = """
             <p>© 2026 George Clinkscales Jr.</p>
         </div>
     </footer>
-{scripts}    <!-- GoatCounter: cookie-free page counts, no banner needed -->
-    <script data-goatcounter="https://georgeclinkscales.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-</body>
+{scripts}</body>
 </html>
 """
 # Tip jar: a Stripe Payment Link ("Customers choose what to pay", $1–$100). Filled in here rather

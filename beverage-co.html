@@ -16,11 +16,10 @@
     <meta name="twitter:title" content="Botanical Archive - Case Study | George Clinkscales Jr." />
     <meta name="twitter:description" content="Brand landing page with Three.js 3D model viewers, animated parallax background, scroll reveal, and a brutalist zine aesthetic." />
     <meta name="twitter:image" content="https://georgeclinkscalesdev.com/assets/images/og/beverage-co.jpg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20i" />
+    <link rel="preload" href="assets/fonts/inter-latin-988aaad3.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/archivo-latin-ad60be9c.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/fonts/gf-fd4684b4.css?v=2" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-21a" />
     <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-21a" />
     <script type="application/ld+json">
     {
@@ -34,7 +33,7 @@
     }
     </script>
 <style>:root { --case-accent: #65a30d; }</style>
-<script src="assets/js/consent.js?v=6" defer></script>
+<script src="assets/js/consent.js?v=7" defer></script>
 </head>
 <body class="is-preload">
 
@@ -197,7 +196,7 @@
             <h3>Zine-style editorial design</h3>
             <p>The visual language borrows from editorial print design - cards sit at slight rotations (<code>rotate(-0.8deg)</code>, <code>rotate(0.6deg)</code>), borders are heavy and dark, box-shadows are offset rather than diffused. The type pairing is DM Serif Display for headings and Space Mono for body text, both at home in a zine or magazine. The goal was to signal craft and intention without looking like a store template.</p>
             <div class="ss-clickable" onclick="openLightbox(this)" style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);margin-top:var(--text-xl);">
-                <img src="assets/images/beverageco/crooked-card.png" alt="Zine-style rotated card layout with offset box-shadow and heavy border" style="width:100%;display:block;" width="2540" height="1258" />
+                <img src="assets/images/beverageco/crooked-card.webp" alt="Zine-style rotated card layout with offset box-shadow and heavy border" style="width:100%;display:block;" width="2540" height="1258" />
             </div>
         </div>
 
@@ -320,10 +319,8 @@
         </div>
     </footer>
 
-    <script src="assets/js/embed-facade.js?v=4" defer></script>
+    <script src="assets/js/embed-facade.js?v=5" defer></script>
     <script src="assets/js/main.js?v=2026-12-20a"></script>
     <script src="assets/js/case-toc.js" defer></script>
-    <!-- GoatCounter: cookie-free page counts, no banner needed -->
-    <script data-goatcounter="https://georgeclinkscales.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
