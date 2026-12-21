@@ -269,7 +269,7 @@
 
 /* The iPhone bezel (.phone-mockup, .phone-btns-left, .phone-screen-static) lives in main.css so every page shares one. */
 .phone-screen {
-    border-radius: var(--radius-36px);
+    border-radius: var(--radius-iphone-screen);
     overflow: hidden;
     height: var(--size-580px);
     display: flex;
@@ -432,7 +432,6 @@ p.ipad-item-label {
 
 .device-showcase-grid .phone-mockup {
     width: var(--size-240px);
-    border-radius: var(--radius-34px);
     flex-shrink: 0;
 }
 
@@ -477,7 +476,6 @@ p.ipad-item-label {
    Screen height = 832px iframe × 0.595 + 24px status bar = 519px → 520px (no cutoff) */
 .device-showcase-grid .phone-screen {
     height: var(--size-520px);
-    border-radius: var(--radius-30px);
 }
 .device-showcase-grid .phone-demo {
     transform: scale(0.595);
@@ -580,12 +578,11 @@ p.ipad-item-label {
     .device-showcase-grid::-webkit-scrollbar { display: none; }
     .device-showcase-grid > * { flex: 0 0 auto; scroll-snap-align: center; }
     /* Live iframe phones at 240px on mobile — same size as desktop */
-    .device-showcase-grid .phone-screen { height: var(--size-520px); border-radius: var(--radius-30px); }
+    .device-showcase-grid .phone-screen { height: var(--size-520px); }
     .device-showcase-grid .phone-demo { transform: scale(0.595); }
 
     .device-showcase-grid .phone-mockup {
         width: var(--size-240px);
-        border-radius: var(--radius-34px);
     }
 
     /* The iPad is ~320px wide here, so the fixed 13px frame read as thick: about 6px instead. */

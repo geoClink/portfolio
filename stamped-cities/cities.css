@@ -267,6 +267,9 @@
   --radius-14px: 14px;
   --radius-18px: 18px;
   --radius-33px: 33px;
+  /* Tour clip phone: screen corner about 14% of the phone's width; body = screen corner plus the bezel */
+  --radius-phone-screen: 14.6% / 6.7%;
+  --radius-phone-body: 16% / 7.5%;
   --radius-999px: 999px;
   --line-1px: 1px;
   --line-2px: 2px;
@@ -820,14 +823,14 @@ a { color: inherit; }
     width: 100%;
     max-width: var(--size-260px);
     margin: 0 auto;
-    /* Thin, even black bezel: outer corner = screen corner (33px) plus the bezel */
+    /* Thin, even black bezel: outer corner = screen corner plus the bezel, both scaling with the phone */
     border: var(--phone-bezel) solid var(--color-phone-frame);
-    border-radius: calc(var(--radius-33px) + var(--phone-bezel));
+    border-radius: var(--radius-phone-body);
     overflow: hidden;
     background: var(--color-phone-frame);
     box-shadow: 0 var(--shadow-30px) var(--shadow-60px) calc(-1 * var(--shadow-20px)) var(--orange-10-c-a35);
 }
-.phone video { display: block; width: 100%; height: auto; aspect-ratio: 492 / 1070; object-fit: cover; border-radius: var(--radius-33px); }
+.phone video { display: block; width: 100%; height: auto; aspect-ratio: 492 / 1070; object-fit: cover; border-radius: var(--radius-phone-screen); }
 @media (min-width: 768px) {
     .tour-layout { grid-template-columns: 1.3fr 1fr; gap: var(--space-48px); }
 }

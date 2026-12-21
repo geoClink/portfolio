@@ -41,7 +41,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@112..120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@112..120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20g" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20i" />
     <link rel="stylesheet" href="assets/css/home.css?v=2026-12-20e" />
 <script src="assets/js/consent.js?v=6" defer></script>
     <meta name='impact-site-verification' value='50bace8a-3bde-46aa-9461-4bbeba216ce6'>
@@ -68,13 +68,14 @@
             overflow: visible;
             padding: var(--space-3px);
             border: var(--line-2px) solid transparent;
-            border-radius: var(--radius-xl);
+            /* Screen corner about 14% of the phone's width (img radius), the frame concentric around it */
+            border-radius: var(--radius-20px);
             background:
                 linear-gradient(#050505, var(--gray-2)) padding-box,
                 linear-gradient(135deg, var(--gray-54) 0%, var(--gray-23) 16%, var(--gray-14) 34%, var(--gray-36) 52%, var(--gray-16) 70%, var(--gray-27-b) 86%, var(--gray-47) 100%) border-box;
             box-shadow: 0 0 0 var(--shadow-0-5px) var(--gray-16-b), 0 var(--radius-lg) var(--shadow-26px) var(--gray-0-a50);
         }
-        .collage-phone img { border-radius: var(--radius-11px); }
+        .collage-phone img { border-radius: var(--radius-15px); }
         .collage-island {
             position: absolute;
             top: var(--space-4px);
@@ -102,13 +103,14 @@
             overflow: visible;
             padding: var(--space-3px);
             border: var(--line-2px) solid transparent;
-            border-radius: var(--radius-13px);
+            /* Screen corner about 11% of the phone's width */
+            border-radius: var(--radius-18px);
             background:
                 linear-gradient(#050505, var(--gray-2)) padding-box,
                 linear-gradient(160deg, var(--gray-43) 0%, var(--gray-19) 35%, var(--gray-31) 65%, var(--gray-16-c) 100%) border-box;
             box-shadow: 0 0 0 var(--shadow-0-5px) var(--gray-9), 0 var(--radius-lg) var(--shadow-26px) var(--gray-0-a50);
         }
-        .collage-android img { border-radius: var(--radius-md); }
+        .collage-android img { border-radius: var(--radius-lg); }
         .collage-camera {
             position: absolute;
             top: var(--space-4px);
@@ -182,12 +184,12 @@
         @media (max-width: 600px) {
             .collage-tile img { height: var(--size-160px); }
             .collage-web img { height: var(--size-146px); }
-            .collage-phone { padding: var(--space-2px); border-width: var(--line-1-5px); border-radius: var(--radius-11px); }
-            .collage-phone img { border-radius: var(--radius-md); }
+            .collage-phone { padding: var(--space-2px); border-width: var(--line-1-5px); border-radius: var(--radius-14px); }
+            .collage-phone img { border-radius: var(--radius-11px); }
             .collage-island { top: var(--space-3-5px); height: var(--radius-sm); }
             .collage-camera { top: var(--space-3-5px); width: var(--size-5px); height: var(--size-5px); }
-            .collage-android { padding: var(--space-2px); border-width: var(--line-1-5px); border-radius: var(--radius-md); }
-            .collage-android img { border-radius: var(--radius-sm); }
+            .collage-android { padding: var(--space-2px); border-width: var(--line-1-5px); border-radius: var(--radius-lg); }
+            .collage-android img { border-radius: var(--radius-9px); }
             .collage-phone::before { box-shadow: 0 var(--radius-xl) 0 0 var(--rim), 0 var(--shadow-33px) 0 0 var(--rim); }
             .collage-title { font-size: var(--text-1-35em); }
             .collage-watch img { height: var(--size-130px); border-radius: var(--radius-18px); }

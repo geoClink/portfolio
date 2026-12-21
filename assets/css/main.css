@@ -73,6 +73,12 @@
 	--radius-xl:   16px;
 	--radius-pill: 999px;
 	--radius-round:50%;
+	/* Phone mockups: corners scale with the phone's own width (cqi of .phone-mockup), never capped.
+	   Screen corner = outer corner − bezel, about 14% of the width on iPhone and 11% on Android. */
+	--radius-iphone-body: 15.5% / 7.2%;
+	--radius-iphone-screen: 14.4cqi;
+	--radius-android-body: 12.5% / 5.7%;
+	--radius-android-screen: 11.3cqi;
 
 	/* Shadows (all built on --color-shadow) */
 	--shadow-sm: 0 2px 8px var(--color-shadow);
@@ -4610,7 +4616,9 @@ a:hover { text-decoration-color: currentColor; }
     background: var(--gray-7-b);
     /* Corners, frame and buttons are percentages so the bezel keeps its shape at any size
        (15% of the width across, 7% of the height down: an iPhone corner). */
-    border-radius: 15% / 7%;
+    border-radius: var(--radius-iphone-body);
+    /* Screen corners below use cqi, the phone's own width, so they scale with the bezel. */
+    container-type: inline-size;
     /* Ultra-thin bezels: about 4px sides and top, 6px chin at 280px wide.
        Set as margins on the contents (below), not padding here: percentage padding
        is measured from the surrounding column, so wide columns made thick bezels. */
@@ -4725,8 +4733,8 @@ a:hover { text-decoration-color: currentColor; }
 
 /* Android variant (.phone-mockup.is-android): same frame, squarer corners, power and volume on the right only,
    punch-hole camera. Markup is the same; .phone-btns-left becomes the right-side volume rocker. */
-.phone-mockup.is-android { border-radius: 11% / 5%; }
-.phone-mockup.is-android .phone-screen-static { border-radius: 9.5% / 4.3%; }
+.phone-mockup.is-android { border-radius: var(--radius-android-body); }
+.phone-mockup.is-android .phone-screen-static { border-radius: var(--radius-android-screen); }
 .phone-mockup.is-android::before { top: 19%; height: 6.5%; }
 .phone-mockup.is-android .phone-btns-left {
     left: auto;
@@ -4750,15 +4758,16 @@ div.phone-mockup.is-android::after {
 
 /* Static image phone screen — no status bar row, height driven by image */
 .phone-screen-static {
-    border-radius: 13% / 6%;
+    border-radius: var(--radius-iphone-screen);
     overflow: hidden;
 }
 
 .phone-screen-static img {
     width: 100%;
     display: block;
-    border-radius: 0 !important; /* the screen clips the corners */
+    border-radius: inherit !important; /* rounded with the screen, so a square capture never shows past the corner */
 }
+.phone-screen-static video { border-radius: inherit; }
 
 
 /* Program and partner logos (Academy, Henry Ford Health) */
