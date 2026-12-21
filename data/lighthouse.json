@@ -1,0 +1,405 @@
+{
+  "method": "Lighthouse 13, mobile form factor, default simulated throttling, median of 3 runs per category, whole points (never rounded up). Observatory: Mozilla HTTP Observatory v2. Agent readiness: Is Agentic (is-agentic.com), 0 to 100.",
+  "sites": {
+    "tally": {
+      "name": "Tally",
+      "url": "https://www.tallytimetracker.com/",
+      "owner": "george",
+      "page": "tally",
+      "lighthouse": {
+        "measured": "2026-12-21",
+        "runs": 3,
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1363
+      },
+      "observatory": {
+        "grade": "B",
+        "score": 75,
+        "testsPassed": 10,
+        "testsQuantity": 12,
+        "measured": "2026-12-21",
+        "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=www.tallytimetracker.com"
+      },
+      "agentReadiness": {
+        "score": 57,
+        "measured": "2026-12-21",
+        "reportUrl": "https://is-agentic.com/scan/www.tallytimetracker.com",
+        "essential": "4/8"
+      }
+    },
+    "squishy-butter": {
+      "name": "Squishy Butter",
+      "url": "https://squishybutter.app/",
+      "owner": "george",
+      "page": "squishy-butter",
+      "lighthouse": {
+        "measured": "2026-12-21",
+        "runs": 3,
+        "performance": 75,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1045
+      },
+      "observatory": {
+        "grade": "A+",
+        "score": 115,
+        "testsPassed": 12,
+        "testsQuantity": 12,
+        "measured": "2026-12-21",
+        "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=squishybutter.app"
+      },
+      "agentReadiness": {
+        "score": 68,
+        "measured": "2026-12-21",
+        "reportUrl": "https://is-agentic.com/scan/squishybutter.app",
+        "essential": "3/6"
+      }
+    },
+    "stamped": {
+      "name": "Stamped",
+      "url": "https://georgeclinkscalesdev.com/stamped-app.html",
+      "owner": "george",
+      "page": "stamped",
+      "lighthouse": {
+        "measured": "2026-12-21",
+        "runs": 3,
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 81,
+        "seo": 100,
+        "lcpMs": 1070
+      },
+      "observatory": {
+        "grade": "B+",
+        "score": 80,
+        "testsPassed": 11,
+        "testsQuantity": 12,
+        "measured": "2026-12-21",
+        "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=georgeclinkscalesdev.com"
+      },
+      "agentReadiness": {
+        "score": 78,
+        "measured": "2026-12-21",
+        "reportUrl": "https://is-agentic.com/scan/georgeclinkscalesdev.com/stamped-app.html",
+        "essential": "4/6"
+      }
+    },
+    "mitten-made": {
+      "name": "Mitten Made Software",
+      "url": "https://mittenmadesoftware.com/",
+      "owner": "george",
+      "page": "mitten-made",
+      "lighthouse": {
+        "measured": "2026-12-21",
+        "runs": 3,
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1477
+      },
+      "observatory": {
+        "grade": "D",
+        "score": 30,
+        "testsPassed": 8,
+        "testsQuantity": 12,
+        "measured": "2026-12-21",
+        "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=mittenmadesoftware.com"
+      },
+      "agentReadiness": {
+        "score": 80,
+        "measured": "2026-12-21",
+        "reportUrl": "https://is-agentic.com/scan/mittenmadesoftware.com",
+        "essential": "4/6"
+      }
+    },
+    "portfolio": {
+      "name": "This portfolio",
+      "url": "https://georgeclinkscalesdev.com/",
+      "owner": "george",
+      "lighthouse": {
+        "measured": "2026-12-21",
+        "runs": 3,
+        "performance": 94,
+        "accessibility": 100,
+        "bestPractices": 81,
+        "seo": 100,
+        "lcpMs": 2830
+      },
+      "observatory": {
+        "grade": "B+",
+        "score": 80,
+        "testsPassed": 11,
+        "testsQuantity": 12,
+        "measured": "2026-12-21",
+        "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=georgeclinkscalesdev.com"
+      },
+      "agentReadiness": {
+        "score": 78,
+        "measured": "2026-12-21",
+        "reportUrl": "https://is-agentic.com/scan/georgeclinkscalesdev.com",
+        "essential": "4/6"
+      }
+    },
+    "quiet-corner": {
+      "name": "Quiet Corner",
+      "url": "https://quiet-corner.1lclink2.workers.dev/",
+      "owner": "george",
+      "page": "quiet-corner",
+      "lighthouse": {
+        "measured": "2026-12-21",
+        "runs": 3,
+        "performance": 73,
+        "accessibility": 100,
+        "bestPractices": 77,
+        "seo": 100,
+        "lcpMs": 4773
+      },
+      "observatory": {
+        "grade": "B",
+        "score": 75,
+        "testsPassed": 11,
+        "testsQuantity": 12,
+        "measured": "2026-12-21",
+        "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=quiet-corner.1lclink2.workers.dev"
+      },
+      "agentReadiness": {
+        "score": 35,
+        "measured": "2026-12-21",
+        "reportUrl": "https://is-agentic.com/scan/quiet-corner.1lclink2.workers.dev",
+        "essential": "3/8"
+      }
+    },
+    "hoops-stats": {
+      "name": "Hoops Stats",
+      "url": "https://hoops-stats-hazel.vercel.app/",
+      "owner": "george",
+      "page": "hoops-stats",
+      "lighthouse": {
+        "measured": "2026-12-21",
+        "runs": 3,
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1086
+      },
+      "observatory": {
+        "grade": "A+",
+        "score": 115,
+        "testsPassed": 12,
+        "testsQuantity": 12,
+        "measured": "2026-12-21",
+        "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=hoops-stats-hazel.vercel.app"
+      },
+      "agentReadiness": {
+        "score": 65,
+        "measured": "2026-12-21",
+        "reportUrl": "https://is-agentic.com/scan/hoops-stats-hazel.vercel.app",
+        "essential": "3/6"
+      }
+    },
+    "bakery-co": {
+      "name": "The Bakery Co",
+      "url": "https://the-bakery-co-platform.vercel.app/",
+      "owner": "george",
+      "page": "bakery-spec",
+      "lighthouse": {
+        "measured": "2026-12-21",
+        "runs": 3,
+        "performance": 93,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 3178
+      },
+      "observatory": {
+        "grade": "C-",
+        "score": 45,
+        "testsPassed": 8,
+        "testsQuantity": 12,
+        "measured": "2026-12-21",
+        "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=the-bakery-co-platform.vercel.app"
+      },
+      "agentReadiness": {
+        "score": 67,
+        "measured": "2026-12-21",
+        "reportUrl": "https://is-agentic.com/scan/the-bakery-co-platform.vercel.app",
+        "essential": "3/6"
+      }
+    },
+    "salon-co": {
+      "name": "The Salon Co",
+      "url": "https://the-salon-co.vercel.app/",
+      "owner": "george",
+      "page": "salon-co",
+      "lighthouse": {
+        "measured": "2026-12-21",
+        "runs": 3,
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1366
+      },
+      "observatory": {
+        "grade": "B+",
+        "score": 80,
+        "testsPassed": 11,
+        "testsQuantity": 12,
+        "measured": "2026-12-21",
+        "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=the-salon-co.vercel.app"
+      },
+      "agentReadiness": {
+        "score": 67,
+        "measured": "2026-12-21",
+        "reportUrl": "https://is-agentic.com/scan/the-salon-co.vercel.app",
+        "essential": "3/6"
+      }
+    },
+    "sports-bar-co": {
+      "name": "The Sports Bar",
+      "url": "https://the-sports-bar.vercel.app/",
+      "owner": "george",
+      "page": "sports-bar-co",
+      "lighthouse": {
+        "measured": "2026-12-21",
+        "runs": 3,
+        "performance": 99,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1681
+      },
+      "observatory": {
+        "grade": "B+",
+        "score": 80,
+        "testsPassed": 11,
+        "testsQuantity": 12,
+        "measured": "2026-12-21",
+        "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=the-sports-bar.vercel.app"
+      },
+      "agentReadiness": {
+        "score": 56,
+        "measured": "2026-12-21",
+        "reportUrl": "https://is-agentic.com/scan/the-sports-bar.vercel.app",
+        "essential": "4/8"
+      }
+    },
+    "landscape-co": {
+      "name": "Yarrow Gardening",
+      "url": "https://yarrow-gardening.vercel.app/",
+      "owner": "george",
+      "page": "landscape-co",
+      "lighthouse": {
+        "measured": "2026-12-21",
+        "runs": 3,
+        "performance": 74,
+        "accessibility": 91,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 10667
+      },
+      "observatory": {
+        "grade": "C",
+        "score": 50,
+        "testsPassed": 9,
+        "testsQuantity": 12,
+        "measured": "2026-12-21",
+        "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=yarrow-gardening.vercel.app"
+      },
+      "agentReadiness": {
+        "score": 67,
+        "measured": "2026-12-21",
+        "reportUrl": "https://is-agentic.com/scan/yarrow-gardening.vercel.app",
+        "essential": "3/5"
+      }
+    },
+    "crystal-lake": {
+      "name": "Crystal Lake Resort",
+      "url": "https://crystallakeresortmi.com/",
+      "owner": "client",
+      "lighthouse": {
+        "measured": "2026-12-21",
+        "runs": 3,
+        "performance": 99,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1897
+      },
+      "observatory": {
+        "grade": "B+",
+        "score": 80,
+        "testsPassed": 11,
+        "testsQuantity": 12,
+        "measured": "2026-12-21",
+        "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=crystallakeresortmi.com"
+      },
+      "agentReadiness": {
+        "score": null,
+        "note": "no report yet",
+        "checked": "2026-12-21"
+      }
+    },
+    "white-bear": {
+      "name": "White Bear Harmonics",
+      "url": "https://whitebearharmonics.com/",
+      "owner": "client",
+      "lighthouse": {
+        "measured": "2026-12-21",
+        "runs": 3,
+        "performance": 98,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1912
+      },
+      "observatory": {
+        "grade": "B+",
+        "score": 80,
+        "testsPassed": 11,
+        "testsQuantity": 12,
+        "measured": "2026-12-21",
+        "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=whitebearharmonics.com"
+      },
+      "agentReadiness": {
+        "score": null,
+        "note": "no report yet",
+        "checked": "2026-12-21"
+      }
+    },
+    "sort-tek": {
+      "name": "Sort-Tek",
+      "url": "https://www.sort-tek.com/",
+      "owner": "client",
+      "page": "sort-tek",
+      "lighthouse": {
+        "measured": "2026-12-21",
+        "runs": 3,
+        "performance": 99,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "seo": 100,
+        "lcpMs": 1756
+      },
+      "observatory": {
+        "grade": "B+",
+        "score": 80,
+        "testsPassed": 11,
+        "testsQuantity": 12,
+        "measured": "2026-12-21",
+        "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=www.sort-tek.com"
+      },
+      "agentReadiness": {
+        "score": null,
+        "note": "no report yet",
+        "checked": "2026-12-21"
+      }
+    }
+  }
+}

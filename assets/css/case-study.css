@@ -1059,6 +1059,14 @@ figure > .case-caption,
 @media (max-width: 560px) {
     .case-glance-item { grid-template-columns: 1fr; gap: var(--space-0-15em); }
 }
+/* Footnote under the Live scores row (scripts/build-scores.mjs) */
+.case-glance-note {
+    display: block;
+    margin-top: var(--space-0-35em);
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--color-text-muted);
+}
 
 /* Lead figure with two phone screenshots side by side */
 .case-lead--phones { display: flex; justify-content: center; gap: var(--text-body); }

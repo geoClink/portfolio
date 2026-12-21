@@ -5,7 +5,7 @@
   "scripts": {
     "serve": "node scripts/serve.mjs 8765",
     "test": "npm run test:static && npm run test:e2e",
-    "test:static": "npm run test:versions && npm run test:tokens && npm run test:states && npm run test:html && npm run test:links && npm run test:copy-seo && npm run test:standards",
+    "test:static": "npm run test:versions && npm run test:tokens && npm run test:states && npm run test:html && npm run test:links && npm run test:copy-seo && npm run test:standards && npm run test:ai-search",
     "test:versions": "node scripts/check-asset-versions.mjs",
     "test:html": "node scripts/check-html.mjs",
     "test:links": "node scripts/check-links.mjs",
@@ -18,7 +18,9 @@
     "test:visual": "playwright test -c playwright.visual.config.js",
     "check:live-headers": "node scripts/check-live-headers.mjs",
     "release-check": "sh scripts/release-check.sh",
-    "test:lighthouse": "lhci autorun"
+    "test:lighthouse": "lhci autorun",
+    "lighthouse": "node scripts/measure-live.mjs",
+    "test:ai-search": "node scripts/check-ai-search.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
