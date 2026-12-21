@@ -160,6 +160,7 @@
                 <li><a href="#grid">Layout grid</a></li>
                 <li><a href="#states">Interaction states</a></li>
                 <li><a href="#copy">Copy and links</a></li>
+                <li><a href="#beyond">Beyond the four passes</a></li>
                 <li><a href="#mockups">Phone mockups</a></li>
                 <li><a href="#what-s-next">What's next</a></li>
             </ul>
@@ -205,7 +206,7 @@
             <div class="ds-table" role="table" aria-label="Design passes per codebase">
                 <div class="ds-row ds-row--5 ds-row--head" role="row"><span role="columnheader">Codebase</span><span role="columnheader">Tokens and guard</span><span role="columnheader">Accessibility tests</span><span role="columnheader">Layout grid</span><span role="columnheader">Interaction states</span></div>
                 <div class="ds-row ds-row--5" role="row"><span role="cell">Tally website</span><span role="cell"><span class="ds-cell-label">Tokens and guard:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Accessibility tests:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Layout grid:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Interaction states:</span><span class="ds-status">Done</span></span></div>
-                <div class="ds-row ds-row--5" role="row"><span role="cell">Tally for iPhone and Mac</span><span role="cell"><span class="ds-cell-label">Tokens and guard:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Accessibility tests:</span><span class="ds-status ds-status--next">In progress</span></span><span role="cell"><span class="ds-cell-label">Layout grid:</span><span class="ds-status ds-status--next">In progress</span></span><span role="cell"><span class="ds-cell-label">Interaction states:</span><span class="ds-status ds-status--next">In progress</span></span></div>
+                <div class="ds-row ds-row--5" role="row"><span role="cell">Tally for iPhone and Mac</span><span role="cell"><span class="ds-cell-label">Tokens and guard:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Accessibility tests:</span><span class="ds-status ds-status--next">Done</span></span><span role="cell"><span class="ds-cell-label">Layout grid:</span><span class="ds-status ds-status--next">Done</span></span><span role="cell"><span class="ds-cell-label">Interaction states:</span><span class="ds-status ds-status--next">Done</span></span></div>
                 <div class="ds-row ds-row--5" role="row"><span role="cell">Stamped site</span><span role="cell"><span class="ds-cell-label">Tokens and guard:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Accessibility tests:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Layout grid:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Interaction states:</span><span class="ds-status">Done</span></span></div>
                 <div class="ds-row ds-row--5" role="row"><span role="cell">Stamped app</span><span role="cell"><span class="ds-cell-label">Tokens and guard:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Accessibility tests:</span><span class="ds-status ds-status--next">In progress</span></span><span role="cell"><span class="ds-cell-label">Layout grid:</span><span class="ds-status ds-status--next">In progress</span></span><span role="cell"><span class="ds-cell-label">Interaction states:</span><span class="ds-status ds-status--next">In progress</span></span></div>
                 <div class="ds-row ds-row--5" role="row"><span role="cell">Squishy Butter site and game</span><span role="cell"><span class="ds-cell-label">Tokens and guard:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Accessibility tests:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Layout grid:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Interaction states:</span><span class="ds-status">Done</span></span></div>
@@ -213,7 +214,7 @@
                 <div class="ds-row ds-row--5" role="row"><span role="cell">Quiet Corner</span><span role="cell"><span class="ds-cell-label">Tokens and guard:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Accessibility tests:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Layout grid:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Interaction states:</span><span class="ds-status">Done</span></span></div>
                 <div class="ds-row ds-row--5" role="row"><span role="cell">This portfolio</span><span role="cell"><span class="ds-cell-label">Tokens and guard:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Accessibility tests:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Layout grid:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Interaction states:</span><span class="ds-status">Done</span></span></div>
             </div>
-            <p class="ds-note">As of 21 December 2026. The passes on the iPhone, Mac and Vision Pro apps are under way; their accessibility checks run in the simulator instead of a browser.</p>
+            <p class="ds-note">As of 21 December 2026. The Tally apps for iPhone, iPad, Mac and Vision Pro run their accessibility checks in the simulator instead of a browser. The Stamped app's passes are in review.</p>
         </div>
 
         <div class="case-section" id="tokens">
@@ -316,6 +317,18 @@ The last 7 days of sessions. Premium unlocks your full history.
 /* passes */
 The last 7 days of sessions. Premium shows your full history.</pre>
             <p class="ds-note">A real line from Tally's free plan page, flagged by the check on its first run and reworded.</p>
+        </div>
+
+        <div class="case-section" id="beyond">
+            <h3>Beyond the four passes</h3>
+            <p>The four passes are the base. The same checklist now has 20 checks, and each one becomes a test that runs on every change wherever it can:</p>
+            <ul class="ds-list">
+                <li><strong>Platform accessibility:</strong> Apple apps follow Apple's Human Interface Guidelines (44 point targets, VoiceOver, Dynamic Type). Android and Wear OS apps follow Material Design (48dp targets, TalkBack, text that scales).</li>
+                <li><strong>Payments:</strong> sites that take money run their payment, refund, declined card, discount and gift card flows against Stripe's test mode on every change.</li>
+                <li><strong>Access:</strong> tests try to break in: signed out, the wrong role, one business reaching another's data, and prices changed in the browser.</li>
+                <li><strong>Consent first:</strong> no analytics runs until a visitor says yes.</li>
+                <li><strong>Large text, errors and speed:</strong> pages reflow at large text sizes, every screen that loads data has a clear error with a retry, and pages have weight budgets.</li>
+            </ul>
         </div>
 
         <div class="case-section" id="mockups">
