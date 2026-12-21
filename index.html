@@ -51,8 +51,7 @@
         .collage-title { margin: 0; font-size: var(--text-2xl); color: var(--gray-100); }
         .collage-section .collage-all { font-size: var(--text-base); font-weight: 600; color: var(--blue-81); text-decoration: none; }
         .collage-section .collage-all:hover { color: var(--gray-100); text-decoration: underline; }
-        .collage-proof { max-width: var(--size-1100px); margin: var(--space-2em) auto 0; padding: 0 var(--text-2xl); }
-        .collage-proof .collage-all { display: inline-flex; align-items: center; min-height: var(--size-44px); }
+        .collage-links { display: flex; flex-wrap: wrap; column-gap: var(--text-2xl); }
         .collage-wall { transform: rotate(-2deg) scale(1.05); }
         .collage-row { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; scroll-behavior: auto; cursor: grab; padding: var(--radius-sm) 0; -webkit-mask-image: linear-gradient(90deg, transparent, var(--gray-0) 6%, var(--gray-0) 94%, transparent); mask-image: linear-gradient(90deg, transparent, var(--gray-0) 6%, var(--gray-0) 94%, transparent); }
         .collage-row + .collage-row { margin-top: var(--space-12px); }
@@ -373,7 +372,7 @@
     <section class="collage-section" aria-labelledby="collage-title">
         <div class="collage-header">
             <h2 id="collage-title" class="collage-title">Things I've shipped</h2>
-            <a href="case-studies.html" class="collage-all">All case studies</a>
+            <span class="collage-links"><a href="design-systems.html" class="collage-all">How I build</a><a href="case-studies.html" class="collage-all">All case studies</a></span>
         </div>
         <div class="collage-wall">
         <div class="collage-row" data-dir="1">
@@ -451,7 +450,6 @@
             </div>
         </div>
         </div>
-        <p class="collage-proof"><a href="design-systems.html" class="collage-all">Every project is held to the same 20 checks: see how</a></p>
     </section>
     <script>
     // Collage rows drift on their own, loop seamlessly, and can be swiped, dragged or trackpad-scrolled.
