@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&display=swap" /></noscript>
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20g" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20h" />
     <style>
         .cs-title {
             font-size: var(--text-5xl);
@@ -657,6 +657,7 @@
         }
         /* ShopAlong's Android captures crop the clock to the edge: inset them so the screen corner doesn't clip it (as on shopalong.html) */
         .cs-card-phones .phone-screen-static:has(img[src*="shopalong/"]) { background: var(--lime-95); padding: 3% 3% 0; }
+        .cs-card-phones .phone-screen-static:has(img[src*="shopalong/"]) > img { border-radius: 0 !important; }
         /* More projects: compact two-column list under the featured cards */
         .cs-more-label { scroll-margin-top: var(--space-5em); margin: var(--space-1-6em) 0 var(--space-0-7em); font-size: var(--text-base); font-weight: 600; color: var(--color-text-muted); letter-spacing: 0; text-transform: none; }
         .cs-more-label:first-of-type { margin-top: var(--space-0-4em); }
@@ -846,7 +847,7 @@
 
         <!-- More projects -->
         <div class="cs-group" id="more">
-            <h2 class="cs-group-label">More projects <span class="cs-group-count">12</span></h2>
+            <h2 class="cs-group-label">More projects <span class="cs-group-count">13</span></h2>
             <h3 class="cs-more-label" id="client-work">More client work</h3>
             <ul class="cs-more">
                     <li><a class="cs-more-item" href="wellness-co.html"><img src="assets/images/thewellnessco/whitebear-logo-tight.webp" alt="" class="cs-more-icon" style="border-radius:var(--radius-sm);object-fit:contain;background:var(--color-surface);" loading="lazy" decoding="async" width="40" height="40" /><span class="cs-more-text"><span class="cs-more-name">White Bear Harmonics</span><span class="cs-more-desc">Booking site for a healing practice: Stripe checkout, gift cards, tiered refunds.</span></span><span class="cs-more-arrow" aria-hidden="true">→</span></a></li>
@@ -863,6 +864,7 @@
             </ul>
             <h3 class="cs-more-label" id="side-projects">Side projects</h3>
             <ul class="cs-more">
+                    <li><a class="cs-more-item" href="design-systems.html"><img src="assets/images/design-system/icon.svg" alt="" class="cs-more-icon" loading="lazy" decoding="async" width="40" height="40" /><span class="cs-more-text"><span class="cs-more-name">One method, six design systems</span><span class="cs-more-desc">Each product has its own design system; all six share tokens with a guard test, strict accessibility tests, one grid and the same interaction states.</span></span><span class="cs-more-arrow" aria-hidden="true">→</span></a></li>
                     <li><a class="cs-more-item" href="detroit-sports-chatbot.html"><img src="assets/images/detroit-sports-chatbot/icon.svg" alt="" class="cs-more-icon" loading="lazy" decoding="async" width="40" height="40" /><span class="cs-more-text"><span class="cs-more-name">Detroit Sports Chatbot</span><span class="cs-more-desc">AI agent with 16 tools and live ESPN data; an eval pipeline raised its answer scores from 3.2 to 4.1 out of 5.</span></span><span class="cs-more-arrow" aria-hidden="true">→</span></a></li>
                     <li><a class="cs-more-item" href="shopalong.html"><img src="assets/images/shopalong/appicon.webp" alt="" class="cs-more-icon" loading="lazy" decoding="async" width="40" height="40" /><span class="cs-more-text"><span class="cs-more-name">ShopAlong <span class="cs-card-status">In progress</span></span><span class="cs-more-desc">Kotlin and Jetpack Compose app pairing older shoppers with the same volunteer each week.</span></span><span class="cs-more-arrow" aria-hidden="true">→</span></a></li>
                     <li><a class="cs-more-item" href="quiet-corner.html"><img src="assets/images/quiet-corner/icon.svg" alt="" class="cs-more-icon" loading="lazy" decoding="async" width="40" height="40" /><span class="cs-more-text"><span class="cs-more-name">Quiet Corner</span><span class="cs-more-desc">Calm places in Metro Detroit and their quietest hours, in React on Supabase.</span></span><span class="cs-more-arrow" aria-hidden="true">→</span></a></li>

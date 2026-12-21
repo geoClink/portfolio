@@ -1,0 +1,316 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>One method, six design systems - Case Study | George Clinkscales Jr.</title>
+    <meta charset="utf-8" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://georgeclinkscalesdev.com/design-systems.html" />
+    <meta property="og:title" content="One method, six design systems - Case Study | George Clinkscales Jr." />
+    <meta property="og:description" content="Each of my six products has its own design system. What they share is the method: tokens with a guard test, strict automated accessibility tests, one layout grid, the same interaction states and one phone-mockup rule." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://georgeclinkscalesdev.com/design-systems.html" />
+    <meta property="og:image" content="https://georgeclinkscalesdev.com/assets/images/og/design-systems.jpg?v=1" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="One method, six design systems - Case Study | George Clinkscales Jr." />
+    <meta name="twitter:description" content="Each of my six products has its own design system. What they share is the method: tokens with a guard test, strict automated accessibility tests, one layout grid, the same interaction states and one phone-mockup rule." />
+    <meta name="twitter:image" content="https://georgeclinkscalesdev.com/assets/images/og/design-systems.jpg?v=1" />
+    <meta name="description" content="Each of my six products has its own design system. What they share is the method: tokens with a guard test, strict automated accessibility tests, one layout grid, the same interaction states and one phone-mockup rule." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&family=Newsreader:opsz,wght@6..72,500&family=Atkinson+Hyperlegible+Next:wght@400;500&display=swap" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Archivo:wdth,wght@120,600..800&family=Newsreader:opsz,wght@6..72,500&family=Atkinson+Hyperlegible+Next:wght@400;500&display=swap" /></noscript>
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-20h" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-20f" />
+    <style>
+        :root { --b-tally-ink: #0F1B33; --b-tally-accent: #2563EB; --b-tally-soft: #EFF6FF; --b-sq-brown: #1C1007; --b-sq-gold: #E8B820; --b-sq-paper: #F3EBDD; --b-qc-ink: #1C2423; --b-qc-accent: #2B5E63; --b-qc-paper: #EFEDE6; --b-mm-ink: #1C1B22; --b-mm-cherry: #B3122E; --b-mm-mist: #F1F3F6; }
+        .ds-systems { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-0-75em); margin-top: var(--text-xl); }
+        .ds-sys { border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-lg); padding: var(--text-body); background: var(--color-surface); }
+        .ds-sys b { display: block; color: var(--color-heading); font-size: var(--text-md); }
+        .ds-sw { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-0-5em); margin-top: var(--space-0-75em); }
+        .ds-sw span { font-size: var(--text-12px); line-height: 1.35; color: var(--color-text-muted); }
+        .ds-sw i { display: block; height: var(--size-38px); border-radius: var(--radius-sm); margin-bottom: var(--space-0-35em); box-shadow: inset 0 0 0 var(--line-1px) var(--color-border); }
+        .case-section .ds-sys p { font-size: var(--text-14px); line-height: 1.5; margin: var(--space-0-75em) 0 0; color: var(--color-text-muted); }
+        .ds-lead { margin: 0; }
+        .ds-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--text-xl); margin-top: var(--text-xl); max-width: var(--size-640px); margin-inline: auto; }
+        .ds-lead .ds-pair { margin-top: 0; max-width: var(--size-440px); }
+        .ds-pair figure { margin: 0; }
+        .ds-pair img { width: 100%; height: auto; display: block; border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-md); }
+        .ds-pair figcaption { font-size: var(--text-0-8em); color: var(--color-text-muted); margin-top: var(--space-0-6em); text-align: center; line-height: 1.4; }
+        .case-section p.ds-note { font-size: var(--text-sm); color: var(--color-text-muted); line-height: 1.5; margin: var(--space-0-75em) 0 0; }
+        .ds-table { margin-top: var(--text-xl); border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); }
+        .ds-row { display: grid; grid-template-columns: 1.1fr 1.6fr 1.2fr; gap: var(--space-0-75em); padding: var(--space-0-75em) var(--text-body); border-top: var(--line-1px) solid var(--color-border); font-size: var(--text-14px); line-height: 1.45; }
+        .ds-row:first-child { border-top: 0; }
+        .ds-row--head { font-weight: 600; color: var(--color-heading); }
+        .ds-row code { font-size: var(--text-0-8em); overflow-wrap: anywhere; }
+        .ds-list { margin: var(--space-0-75em) 0 0; padding-left: var(--text-xl); }
+        .ds-list li { margin-top: var(--space-0-4em); }
+        .case-section .ds-list + p { margin-top: var(--space-0-75em); }
+        .ds-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--text-md); background: var(--color-surface); border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-md); padding: var(--text-body); overflow-x: auto; white-space: pre; }
+        @media (max-width: 640px) {
+            .ds-systems { grid-template-columns: 1fr; }
+            .ds-row { grid-template-columns: 1fr; gap: var(--space-0-25em); }
+            .ds-row--head { display: none; }
+            .ds-row span:first-child { font-weight: 600; color: var(--color-heading); }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://georgeclinkscalesdev.com/" },
+            { "@type": "ListItem", "position": 2, "name": "Case Studies", "item": "https://georgeclinkscalesdev.com/case-studies.html" },
+            { "@type": "ListItem", "position": 3, "name": "One method, six design systems", "item": "https://georgeclinkscalesdev.com/design-systems.html" }
+        ]
+    }
+    </script>
+<script src="assets/js/consent.js?v=6" defer></script>
+</head>
+<body class="is-preload">
+
+    <header id="header">
+        <div class="site-title"><a href="index.html" aria-label="George Clinkscales Jr. - Home"><img src="favicon.svg" alt="" class="site-favicon" /><span class="nav-name">George Clinkscales Jr.</span></a></div>
+        <button id="menuToggle" aria-label="Open menu" class="menu-btn">
+            <span class="menu-icon"><span></span></span>
+        </button>
+        <nav class="links">
+            <ul>
+                <li><a href="index.html" class="button">Home</a></li>
+                <li><a href="about.html" class="button">About</a></li>
+                <li><a href="case-studies.html" class="button active" aria-current="page">Case Studies</a></li>
+                <li><a href="resume.html" class="button">Resume</a></li>
+                <li><a href="contact.html" class="button">Contact</a></li>
+            </ul>
+        </nav>
+        <aside id="sidebarMenu" class="sidebar-menu">
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="case-studies.html">Case Studies</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </aside>
+    </header>
+    <div id="menuOverlay" class="menu-overlay"></div>
+
+    <div id="main" role="main">
+
+        <a href="case-studies.html" class="back-link">← Case Studies</a>
+
+        <div class="case-head">
+        <div class="case-head-text">
+        <div class="case-hero">
+            <img src="assets/images/design-system/icon.svg" alt="" class="case-hero-icon" width="48" height="48" />
+            <h1 class="case-title">One method, six design systems</h1>
+            <p class="case-tagline">I build and maintain my own products: Tally, Stamped, Squishy Butter, Mitten Made Software, Quiet Corner and this portfolio. Each one has its own design system, with its own colours, type and feel. In December 2026 I put all six on the same method: named tokens for every value, strict accessibility tests, one layout grid, and the same interaction states. Each rule has a test that fails when the code breaks it.</p>
+        </div>
+        </div>
+        <figure class="case-lead ds-lead">
+            <div class="ds-pair">
+                <figure><img src="assets/images/design-system/pf-390-before.webp" alt="This portfolio's home page on a phone before the accessibility pass, with red boxes around the menu button, logo and cookie buttons" width="600" height="1385" decoding="async" /><figcaption>Before</figcaption></figure>
+                <figure><img src="assets/images/design-system/pf-390-after.webp" alt="The same page after the pass, with no boxes" width="600" height="1385" decoding="async" /><figcaption>After</figcaption></figure>
+            </div>
+        </figure>
+        </div>
+
+        <div class="case-meta">CSS custom properties · SwiftUI · Playwright · axe-core · Node and Vitest guard tests · 2026</div>
+        <div class="case-glance">
+            <div class="case-glance-item"><div class="case-glance-label">Role</div><div class="case-glance-value">Solo: rules, refactors and tests</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Products</div><div class="case-glance-value">6 products, each with its own design system, in 7 codebases</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Tokens</div><div class="case-glance-value">Colour, size, space, radius, motion and opacity</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Guard tests</div><div class="case-glance-value">One in each of the 7 codebases, failing on any raw value</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Accessibility</div><div class="case-glance-value">346 strict page checks, phone and desktop, light and dark</div></div>
+        </div>
+
+        <nav class="case-toc" aria-label="On this page">
+            <div class="case-toc-label">On this page</div>
+            <ul>
+                <li><a href="#problem">The problem</a></li>
+                <li><a href="#systems">Six systems</a></li>
+                <li><a href="#tokens">Tokens</a></li>
+                <li><a href="#accessibility">Accessibility</a></li>
+                <li><a href="#grid">Layout grid</a></li>
+                <li><a href="#states">Interaction states</a></li>
+                <li><a href="#mockups">Phone mockups</a></li>
+                <li><a href="#what-s-next">What's next</a></li>
+            </ul>
+        </nav>
+
+        <div class="case-section" id="problem">
+            <h3>The problem</h3>
+            <p>Products built by one person over a year drift, each in its own way. A grey that is one shade off, a 13px label next to a 14px one, a button that dims when you press it and one that doesn't. None of it is a bug on its own, but together it makes a product feel less careful, and it gets worse with every new screen.</p>
+            <p>I didn't want one look for everything. A time tracker, a squishy collecting game and a map of quiet places should not feel the same. So each product keeps its own design system, and what they share is the method: the same standards, written down once, and a test in every repo that fails when a change breaks one.</p>
+        </div>
+
+        <div class="case-section" id="systems">
+            <h3>Six systems, one method</h3>
+            <p>Four of the six, from their own token files. Different brands, different type, the same kinds of tokens and the same tests.</p>
+            <div class="ds-systems">
+                <div class="ds-sys">
+                    <b>Tally</b>
+                    <div class="ds-sw"><span><i style="background:var(--b-tally-ink)"></i>Ink #0F1B33</span><span><i style="background:var(--b-tally-accent)"></i>Accent #2563EB</span><span><i style="background:var(--b-tally-soft)"></i>Accent light #EFF6FF</span></div>
+                    <p>Schibsted Grotesk for headings, Inter for text. Calm and businesslike, for a tool people open every day.</p>
+                </div>
+                <div class="ds-sys">
+                    <b>Squishy Butter</b>
+                    <div class="ds-sw"><span><i style="background:var(--b-sq-brown)"></i>Brown #1C1007</span><span><i style="background:var(--b-sq-gold)"></i>Gold #E8B820</span><span><i style="background:var(--b-sq-paper)"></i>Paper #F3EBDD</span></div>
+                    <p>Fraunces for headings, Space Grotesk for text, DM Mono for labels. Warm and playful, like a game box.</p>
+                </div>
+                <div class="ds-sys">
+                    <b>Quiet Corner</b>
+                    <div class="ds-sw"><span><i style="background:var(--b-qc-ink)"></i>Ink #1C2423</span><span><i style="background:var(--b-qc-accent)"></i>Accent #2B5E63</span><span><i style="background:var(--b-qc-paper)"></i>Paper #EFEDE6</span></div>
+                    <p>Newsreader for place names, Atkinson Hyperlegible Next for text. Quiet on purpose.</p>
+                </div>
+                <div class="ds-sys">
+                    <b>Mitten Made Software</b>
+                    <div class="ds-sw"><span><i style="background:var(--b-mm-ink)"></i>Ink #1C1B22</span><span><i style="background:var(--b-mm-cherry)"></i>Cherry #B3122E</span><span><i style="background:var(--b-mm-mist)"></i>Mist #F1F3F6</span></div>
+                    <p>Anton for headings, Bricolage Grotesque for text. Bold, like a Detroit storefront sign.</p>
+                </div>
+            </div>
+            <p class="ds-note">Stamped and this portfolio have their own sets too. The colours above are the products' brand values, shown as they are.</p>
+        </div>
+
+        <div class="case-section" id="tokens">
+            <h3>Tokens for every value</h3>
+            <p>In every product, every colour, size, space, radius, animation and opacity is a named token. Pages and components only refer to tokens, so changing a value means changing it in one place. A guard test in each codebase scans the styles and fails the build on any raw hex colour or pixel value outside the token files.</p>
+            <div class="ds-table" role="table" aria-label="Tokens and guard test per codebase">
+                <div class="ds-row ds-row--head" role="row"><span role="columnheader">Codebase</span><span role="columnheader">Tokens</span><span role="columnheader">Guard test</span></div>
+                <div class="ds-row" role="row"><span role="cell">Tally web app</span><span role="cell">486 named values</span><span role="cell"><code>designTokens.test.js</code></span></div>
+                <div class="ds-row" role="row"><span role="cell">Tally for iPhone and Mac</span><span role="cell">Spacing, radius, size, opacity, colour; animations and haptics now named too</span><span role="cell"><code>DesignTokenGuardTests</code></span></div>
+                <div class="ds-row" role="row"><span role="cell">Stamped app</span><span role="cell">177 opacities, 265 frame sizes and 112 animations read from <code>DS</code> tokens</span><span role="cell"><code>DesignTokenGuardTests</code></span></div>
+                <div class="ds-row" role="row"><span role="cell">Squishy Butter site and game</span><span role="cell">341 site values, 948 game stylesheet values</span><span role="cell"><code>siteTokens</code>, <code>gameStyleTokens</code>, <code>gameUiJsTokens</code></span></div>
+                <div class="ds-row" role="row"><span role="cell">Mitten Made Software</span><span role="cell">366 named values</span><span role="cell"><code>tokens.test.mjs</code></span></div>
+                <div class="ds-row" role="row"><span role="cell">Quiet Corner</span><span role="cell">159 named values</span><span role="cell"><code>test:tokens</code></span></div>
+                <div class="ds-row" role="row"><span role="cell">This portfolio and the Stamped site</span><span role="cell">599 portfolio values, 220 Stamped site values</span><span role="cell"><code>test:tokens</code></span></div>
+            </div>
+            <p class="ds-note">Counts are unique custom properties in each site's token files, and token uses in the Swift code, on 20 December 2026. Brand marks, like app icons and store badges, keep their own colours.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+                    <p><strong>Same look, new plumbing.</strong> The tokens pass changed how values are written, not what they are: each token holds the value it replaced, and in the Stamped app the screenshots before and after match. Visible changes came later, in their own passes, so each one could be reviewed on its own.</p>
+                    <p><strong>What a guard catches.</strong> In this portfolio the guard reads every stylesheet, every <code>&lt;style&gt;</code> block and every <code>style=""</code> attribute. A new <code>padding: 13px</code> fails the test, which names the file and the line it found and asks for a token instead.</p>
+        <pre class="ds-code">/* fails */
+.card { padding: 13px; color: #6b6b6b; }
+
+/* passes */
+.card { padding: var(--space-0-8em); color: var(--color-text-muted); }</pre>
+                </div>
+            </details>
+        </div>
+
+        <div class="case-section" id="accessibility">
+            <h3>Accessibility, tested on every page</h3>
+            <p>Each website has the same strict test file. It loads every page at 390 and 1280 pixels wide, in light and dark mode, and fails on:</p>
+            <ul class="ds-list">
+                <li>any issue axe-core finds with its WCAG 2.2 AA rules, with no list of known failures to skip;</li>
+                <li>a button or link smaller than 44 by 44 pixels, apart from links inside a sentence;</li>
+                <li>text smaller than 12 pixels;</li>
+                <li>a page that scrolls sideways.</li>
+            </ul>
+            <p>That is 346 page checks across the five websites: Tally 60, Mitten Made 94, Quiet Corner 24, Squishy Butter 32 and this portfolio 136. Automated tests can't show that a site works for everyone. They do catch the problems a machine can find, on every change.</p>
+            <div class="ds-pair">
+                <figure><img loading="lazy" src="assets/images/design-system/sq-390-before.webp" alt="Squishy Butter's landing page on a phone before the pass, with red boxes on the header buttons and store badges and orange boxes on small text" width="600" height="1385" decoding="async" /><figcaption>Squishy Butter, before</figcaption></figure>
+                <figure><img loading="lazy" src="assets/images/design-system/sq-390-after.webp" alt="The same page after the pass, with no boxes" width="600" height="1385" decoding="async" /><figcaption>After</figcaption></figure>
+            </div>
+            <p class="ds-note">Screenshots made from the git history at 390 pixels wide. A script draws a red box around each tap target under 44 by 44 pixels and an orange box around text under 12 pixels.</p>
+        </div>
+
+        <div class="case-section" id="grid">
+            <h3>One layout grid</h3>
+            <p>Spacing, type sizes and page widths come from a short fixed scale instead of whatever looked right on the day. On Squishy Butter, Mitten Made and Quiet Corner, spacing now sits on a 4 pixel grid. Tally keeps a few 2 pixel steps on purpose, and its pages now share one content width and one reading width, so edges line up from section to section. The strict accessibility tests check that no text is under 12 pixels.</p>
+        </div>
+
+        <div class="case-section" id="states">
+            <h3>Interaction states</h3>
+            <p>Every control should answer you. The rules, the same for every product:</p>
+            <ul class="ds-list">
+                <li><strong>Hover:</strong> anything clickable changes on hover.</li>
+                <li><strong>Press:</strong> a small, quick press feedback on every control.</li>
+                <li><strong>Focus:</strong> a visible keyboard focus ring, never removed without a replacement.</li>
+                <li><strong>Disabled and loading:</strong> each looks clearly different, and the layout doesn't jump.</li>
+                <li><strong>Empty screens:</strong> say what goes there and offer one way to fill it, never a bare "No data".</li>
+            </ul>
+            <p>The pass found real problems: a "Clear" filter button on Quiet Corner that was white on white, a link-button whose hover style was overridden, and focus rings removed on this site's contact form and resume. Each site now has a states test that fails when a control loses its hover, press or focus style.</p>
+        </div>
+
+        <div class="case-section" id="mockups">
+            <h3>Phone mockups</h3>
+            <p>The product screenshots on my sites sit in phone frames, and they follow one rule: the frame and screen corners scale with the phone's own width, the screen clips the screenshot to its rounded corner, and nothing important sits in a corner where it would be cut off. The same rule applies on this portfolio and on Mitten Made.</p>
+        </div>
+
+        <div class="case-section" id="what-s-next">
+            <h3>What's next</h3>
+            <p>The grid pass on this portfolio, and fewer one-off sizes in the native apps, where a few similar spring animations and frame sizes can merge. Every new screen starts from the tokens, so the work now is keeping it that way.</p>
+        </div>
+
+        <nav class="spec-nav" aria-label="Case study navigation">
+            <a href="quiet-corner.html" class="spec-nav-btn">
+                <span class="spec-nav-label">Previous case study</span>
+                ← Quiet Corner
+            </a>
+            <a href="tally.html" class="spec-nav-btn next">
+                <span class="spec-nav-label">Next case study</span>
+                Tally - Time Tracker →
+            </a>
+        </nav>
+    </div>
+
+    <!-- CTA Band -->
+    <div class="page-cta">
+        <span><span class="availability-dot"></span><strong>Available now for full-stack, Android and iOS roles (remote or Detroit) and select freelance work.</strong></span>
+        <a href="contact.html">Let's talk</a>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div class="footer-name">
+                    <img src="favicon.svg" alt="" class="site-favicon footer-favicon" />
+                    <div class="footer-name-text">
+                        <strong>George Clinkscales Jr.</strong>
+                        <span>Full-stack, Android and iOS engineer in Detroit</span>
+                        <a class="footer-email" href="mailto:GeorgeClinkscalesDev@proton.me">GeorgeClinkscalesDev@proton.me</a>
+                    </div>
+                </div>
+                <nav class="footer-cols" aria-label="Footer">
+                    <div>
+                        <h2>Pages</h2>
+                        <ul>
+                            <li><a href="case-studies.html">Case Studies</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="resume.html">Resume</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2>Elsewhere</h2>
+                        <ul>
+                            <li><a href="https://github.com/geoClink" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                            <li><a href="https://www.linkedin.com/in/george-clinkscales/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                            <li><a href="https://mittenmadesoftware.com" target="_blank" rel="noopener noreferrer">Mitten Made Software</a></li>
+                            <li><a href="https://www.linkedin.com/company/mittenmadesoftware/" target="_blank" rel="noopener noreferrer">Mitten Made on LinkedIn</a></li>
+                            <li><a href="links.html">Apps &amp; Beta Testing</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <span>&copy; 2026 George Clinkscales Jr.</span>
+                <a class="footer-legal" href="/privacy.html">Privacy Policy</a>
+                <a class="footer-legal" href="#" onclick="window.gcConsent&&gcConsent.open();return false;">Cookie settings</a>
+                <span class="footer-squishy">I also make <a href="https://squishybutter.app" target="_blank" rel="noopener noreferrer">Squishy Butter</a>, a squishy collecting game with no forced ads.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js?v=2026-12-20a"></script>
+    <script src="assets/js/case-toc.js" defer></script>
+    <!-- GoatCounter: cookie-free page counts, no banner needed -->
+    <script data-goatcounter="https://georgeclinkscales.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 import { test as base, expect } from '@playwright/test';
 
 export const CASE_STUDIES = [
-  'bakery-spec', 'beverage-co', 'coastcast', 'detroit-sports-chatbot', 'grand-river-grill', 'hoops-stats',
+  'bakery-spec', 'beverage-co', 'coastcast', 'design-systems', 'detroit-sports-chatbot', 'grand-river-grill', 'hoops-stats',
   'inn-co', 'javascript-calculator', 'knot', 'knotemployee', 'landscape-co', 'llm-speaker', 'quiet-corner',
   'salon-co', 'shopalong', 'sort-tek', 'sports-bar-co', 'squishy-butter', 'stamped', 'takeflight', 'tally',
   'tripsetta', 'wellness-co',
