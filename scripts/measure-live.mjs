@@ -4,7 +4,7 @@
 //   npm run lighthouse -- tally portfolio   only these ids
 // Writes data/lighthouse.json (merged: sites not measured keep their old entry).
 // Raw Lighthouse reports go to ~/Documents/design-pass-shots/<yyyy-mm>/lighthouse/.
-// Client sites are measured only: their scores are never shown without the owner's OK.
+// Client sites' scores are shown only when the site has ownerOk (the date the owner agreed).
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -22,9 +22,9 @@ export const SITES = [
   { id: 'salon-co', name: 'The Salon Co', url: 'https://the-salon-co.vercel.app/', owner: 'george', page: 'salon-co' },
   { id: 'sports-bar-co', name: 'The Sports Bar', url: 'https://the-sports-bar.vercel.app/', owner: 'george', page: 'sports-bar-co' },
   { id: 'landscape-co', name: 'Yarrow Gardening', url: 'https://yarrow-gardening.vercel.app/', owner: 'george', page: 'landscape-co' },
-  { id: 'crystal-lake', name: 'Crystal Lake Resort', url: 'https://crystallakeresortmi.com/', owner: 'client' },
-  { id: 'white-bear', name: 'White Bear Harmonics', url: 'https://whitebearharmonics.com/', owner: 'client' },
-  { id: 'sort-tek', name: 'Sort-Tek', url: 'https://www.sort-tek.com/', owner: 'client', page: 'sort-tek' },
+  { id: 'crystal-lake', name: 'Crystal Lake Resort', url: 'https://crystallakeresortmi.com/', owner: 'client', page: 'inn-co', ownerOk: '2026-12-21' },
+  { id: 'white-bear', name: 'White Bear Harmonics', url: 'https://www.whitebearharmonics.com/', owner: 'client', page: 'wellness-co', ownerOk: '2026-12-21' },
+  { id: 'sort-tek', name: 'Sort-Tek', url: 'https://sort-tek.com/', owner: 'client', page: 'sort-tek', ownerOk: '2026-12-21' },
 ];
 
 const RUNS = 3;

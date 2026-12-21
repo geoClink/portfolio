@@ -31,7 +31,7 @@ function row(site) {
 
 let changed = 0;
 for (const site of Object.values(data.sites)) {
-  if (site.owner !== 'george' || !site.page || !site.lighthouse?.runs) continue;
+  if ((site.owner !== 'george' && !site.ownerOk) || !site.page || !site.lighthouse?.runs) continue;
   const file = new URL(`../${site.page}.html`, import.meta.url);
   let html = readFileSync(file, 'utf8');
   const before = html;
