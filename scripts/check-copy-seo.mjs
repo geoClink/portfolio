@@ -20,10 +20,8 @@ const report = (kind, list) => problems.push(...list.map((p) => `${kind}: ${p}`)
 // ---------- standard 4: copy ----------
 
 // Literal, technical uses, checked by hand 2026-12-21: in-app purchases and game rewards that unlock, a lock the
-// staff open, the "magic link" sign-in pattern. The two cross-platform purchase lines (about, index) are listed for
-// George as a judgment call. A new use fails.
+// staff open, the "magic link" sign-in pattern. A new use fails.
 const HYPE_OK = new RegExp([
-  'buy on any platform and unlock everywhere', 'buying on one platform unlocks every other',
   'Creating an account unlocks a points-based', 'Staff unlock it', 'purchases and unlocks with', 'a first unlock',
   'unlockable titles', 'and unlocking through', 'Century Club unlocked', 'for unlocked achievements',
   'buy on iPhone, unlocked on Mac', 'magic link',
@@ -38,9 +36,9 @@ for (const { file, html } of PAGES) {
 }
 
 // Case-sensitive: competitor brands, not the plain words. The Tally case study names the three CSV formats Tally
-// imports (identify-only). landscape-co.html and beverage-co.html name a site builder (listed for George, 2026-12-21).
+// imports (identify-only).
 const COMPETITORS = /\b(Toggl|Clockify|Harvest|Atlas Obscura|Polarsteps|Wanderlog|TripIt|Roadtrippers|Wix|Squarespace|Shopify|GoDaddy|Webflow)\b/g
-const COMPETITOR_OK = /Toggl Track, Harvest or Clockify|single-page Squarespace site|looking like a Shopify template/g
+const COMPETITOR_OK = /Toggl Track, Harvest or Clockify/g
 for (const { file, html } of PAGES) report('competitor', findAll(pageText(html).replace(COMPETITOR_OK, ' '), COMPETITORS).map((h) => `${file}: ${h}`))
 
 // Translations: every Stamped page family ships in all nine languages, each language page links to all the others
