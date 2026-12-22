@@ -13,5 +13,12 @@ for (const url of ['https://georgeclinkscalesdev.com/', 'https://georgeclinkscal
 }
 const nf = await fetch('https://georgeclinkscalesdev.com/no-such-page', { method: 'HEAD' });
 if (nf.status !== 404) { bad++; console.log(`unknown page returned ${nf.status}, not 404`); }
+// Cloudflare features that inject scripts break Lighthouse best practices (shown on mittenmadesoftware.com):
+// Web Analytics' beacon is blocked by our CSP (console error), and Bot Fight Mode / JavaScript Detections
+// add /cdn-cgi/challenge-platform/ which uses deprecated APIs. Both must stay off for this site.
+const html = await (await fetch('https://georgeclinkscalesdev.com/', { headers: { 'User-Agent': 'Mozilla/5.0 Chrome/131' } })).text();
+for (const [needle, fix] of [['cloudflareinsights', 'Analytics & Logs > Web Analytics: disable automatic setup'], ['challenge-platform', 'Security > Bots: turn off Bot Fight Mode and JavaScript Detections']]) {
+  if (html.includes(needle)) { bad++; console.log(`home page has Cloudflare-injected ${needle}; fix in Cloudflare: ${fix}`); }
+}
 console.log(bad ? `${bad} problem(s)` : 'Live headers match scripts/security-headers.json');
 process.exit(bad ? 1 : 0);
