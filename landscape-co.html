@@ -11,15 +11,15 @@
     <meta property="og:description" content="Multi-page garden studio website - responsive mobile nav, portfolio filter, 9 project detail pages, and a live contact form backed by the Small Business Suite API." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://georgeclinkscalesdev.com/landscape-co.html" />
-    <meta property="og:image" content="https://georgeclinkscalesdev.com/assets/images/og/landscape-co.jpg" />
+    <meta property="og:image" content="https://georgeclinkscalesdev.com/assets/images/og/landscape-co.jpg?v=2026-12-21b" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="The Landscape Co. - Case Study | George Clinkscales Jr." />
     <meta name="twitter:description" content="Multi-page garden studio website with a live REST API contact form, portfolio filter, and WCAG AA accessibility." />
-    <meta name="twitter:image" content="https://georgeclinkscalesdev.com/assets/images/og/landscape-co.jpg" />
+    <meta name="twitter:image" content="https://georgeclinkscalesdev.com/assets/images/og/landscape-co.jpg?v=2026-12-21b" />
     <link rel="preload" href="assets/fonts/inter-latin-988aaad3.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/archivo-latin-ad60be9c.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/fonts/gf-fd4684b4.css?v=2" />
-    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-21a" />
+    <link rel="stylesheet" href="assets/css/main.css?v=2026-12-21b" />
     <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-21b" />
     <script type="application/ld+json">
     {
@@ -178,9 +178,9 @@
 
         <div class="case-section" id="before-after">
             <h3>Before &amp; after</h3>
-            <p>The A Quarantine Patio project features an interactive drag slider comparing the space before installation against the finished native garden. Works on both desktop and mobile.</p>
+            <p>The Noe Valley native backyard project features an interactive drag slider comparing the space before installation against the finished native garden. Works on both desktop and mobile.</p>
             <div class="ss-clickable" onclick="openLightbox(this)" style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);">
-                <img src="assets/images/thelandscapeco/screenshot-beforeafter.webp" alt="Before and after drag slider - A Quarantine Patio project" style="width:100%;display:block;" width="1440" height="580" />
+                <img src="assets/images/thelandscapeco/screenshot-beforeafter.webp" alt="Before and after drag slider - Native backyard project in Noe Valley" style="width:100%;display:block;" width="1440" height="580" />
             </div>
             <p style="font-size:var(--text-0-8em);color:var(--color-text-muted);margin:var(--space-0-65em) 0 0;text-align:left;font-style:italic;">Try the live slider at <a href="https://landscape-co-ten.vercel.app/portfolio/berkeley-hills.html" target="_blank" rel="noopener noreferrer">landscape-co-ten.vercel.app/portfolio/berkeley-hills.html ↗</a></p>
         </div>
@@ -243,7 +243,7 @@
                     <p>Every major section uses an <code>IntersectionObserver</code> in <code>main.js</code> to watch for <code>.fade-in</code> elements entering the viewport. On intersection, a <code>.visible</code> class is added which triggers a CSS <code>opacity: 0 → 1</code> and <code>translateY(22px) → 0</code> transition. The observer unsubscribes after firing so there's no ongoing cost.</p>
 
                     <h4>Before/After Drag Slider</h4>
-                    <p>The A Quarantine Patio project page features a before/after slider comparing a dry unused lawn (before) against the finished native garden (after). The implementation uses CSS <code>overflow: hidden</code> on a clipping div whose width is updated via <code>pointermove</code> and <code>touchmove</code> events. The "after" image is positioned normally; the "before" is absolute-positioned with its width set to match the container so <code>object-fit: cover</code> works correctly at any drag position.</p>
+                    <p>The Noe Valley native backyard project page features a before/after slider comparing the overgrown side path (before) against the finished native planting (after). The implementation uses CSS <code>overflow: hidden</code> on a clipping div whose width is updated via <code>pointermove</code> and <code>touchmove</code> events. The "after" image is positioned normally; the "before" is absolute-positioned with its width set to match the container so <code>object-fit: cover</code> works correctly at any drag position.</p>
 
                     <h4>Image Lightbox</h4>
                     <p>On all 10 project detail pages, clicking any gallery image opens a full-screen lightbox. The lightbox element is injected into the DOM by <code>main.js</code> once on load - not duplicated in every HTML file - and a single event delegation loop on <code>.project-gallery img</code> handles all click targets. Closes on click-outside or <code>Escape</code>. Body scroll is locked while open via <code>document.body.style.overflow = 'hidden'</code>.</p>
