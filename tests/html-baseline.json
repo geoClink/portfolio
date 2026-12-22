@@ -5,6 +5,7 @@
   "about.html :: attribute-allowed-values": 1,
   "about.html :: element-permitted-content": 1,
   "about.html :: no-raw-characters": 1,
+  "accessibility.html :: aria-allowed-attr": 1,
   "bakery-spec.html :: aria-allowed-attr": 2,
   "beverage-co.html :: aria-allowed-attr": 2,
   "case-studies.html :: aria-allowed-attr": 1,
