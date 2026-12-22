@@ -102,6 +102,12 @@
 
   // Footer "Cookie settings" links call this to change the choice.
   window.gcConsent = { open: showBanner }
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('[data-consent-open]')
+    if (!link) return
+    e.preventDefault()
+    showBanner()
+  })
 
   function init() {
     if (isFramed()) return

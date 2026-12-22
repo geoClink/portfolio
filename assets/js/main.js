@@ -224,3 +224,23 @@ function openLightbox(el) {
     window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(mark, 200); });
     if (document.readyState === 'complete') mark();
 })();
+
+// Click behaviour that used to sit in onclick="" attributes (the CSP has no 'unsafe-inline' for scripts).
+// Listeners go on each element, so they run exactly where the inline handlers did.
+(function () {
+    function wire() {
+        document.querySelectorAll('[data-stop-click], [data-lightbox], [data-lightbox-close], [data-hide]').forEach(function (el) {
+            el.addEventListener('click', function (e) {
+                if (el.hasAttribute('data-stop-click')) e.stopPropagation();
+                if (el.hasAttribute('data-lightbox') && typeof window.openLightbox === 'function') window.openLightbox(el);
+                if (el.hasAttribute('data-lightbox-close') && typeof window.closeLightbox === 'function') window.closeLightbox();
+                if (el.hasAttribute('data-hide')) {
+                    var target = document.getElementById(el.getAttribute('data-hide'));
+                    if (target) target.style.display = 'none';
+                }
+            });
+        });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire);
+    else wire();
+})();

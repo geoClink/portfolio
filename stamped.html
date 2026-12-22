@@ -274,7 +274,7 @@
         ]
     }
     </script>
-<script src="assets/js/consent.js?v=7" defer></script>
+<script src="assets/js/consent.js?v=8" defer></script>
 </head>
 <body class="is-preload">
 
@@ -1163,121 +1163,16 @@
             <div class="footer-bottom">
                 <span>&copy; 2026 George Clinkscales Jr.</span>
                 <a class="footer-legal" href="/privacy.html">Privacy Policy</a>
-                <a class="footer-legal" href="#" onclick="window.gcConsent&&gcConsent.open();return false;">Cookie settings</a>
+                <a class="footer-legal" href="#" data-consent-open>Cookie settings</a>
                 <span class="footer-squishy">I also make <a href="https://squishybutter.app" target="_blank" rel="noopener noreferrer">Squishy Butter</a>, a squishy collecting game with no forced ads.</span>
             </div>
         </div>
     </footer>
 
-    <script src="assets/js/main.js?v=2026-12-20a"></script>
+    <script src="assets/js/main.js?v=2026-12-21a"></script>
     <script src="assets/js/case-toc.js" defer></script>
-    <script>
-    // The Mac and Vision Pro App Previews: fetch each video when it scrolls near, so its play
-    // button works. They have controls and don't autoplay. (Without this they never got a source.)
-    document.querySelectorAll('.appstore-previews video.lazy-video').forEach((video) => {
-        const load = () => { if (!video.src) { video.src = video.dataset.src; video.preload = 'metadata'; } };
-        if ('IntersectionObserver' in window) {
-            const observer = new IntersectionObserver((entries) => {
-                if (entries.some((entry) => entry.isIntersecting)) { load(); observer.disconnect(); }
-            }, { rootMargin: '300px 0px' });
-            observer.observe(video);
-        } else {
-            load();
-        }
-    });
-
-    // Load and play each demo video only when it scrolls into view (keeps the page fast on mobile).
-    document.querySelectorAll('.stamped-demo').forEach((demo) => {
-        const video = demo.querySelector('.stamped-demo-video');
-        if (!video) return;
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        const loadVideo = () => {
-            if (!video.src) { video.src = video.dataset.src; video.load(); }
-        };
-
-        if ('IntersectionObserver' in window) {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        loadVideo();
-                        if (!reduceMotion) video.play().catch(() => {});
-                    } else if (!video.paused) {
-                        video.pause();
-                    }
-                });
-            }, { rootMargin: '200px 0px' });
-            observer.observe(video);
-        } else {
-            loadVideo();
-        }
-
-        // Safari ignores a jump before the video has loaded its metadata, so wait for it.
-        const seek = (t) => {
-            const go = () => { video.currentTime = t; video.play().catch(() => {}); };
-            if (video.readyState >= 1) { go(); return; }
-            video.addEventListener('loadedmetadata', go, { once: true });
-            video.play().catch(() => {}); // starts loading even when preload is none
-        };
-        // Chapter buttons jump the video to their start time.
-        const chapters = Array.from(demo.querySelectorAll('.stamped-demo-chapters button'));
-        let lastChapter = null;
-        chapters.forEach((button) => {
-            button.addEventListener('click', () => {
-                loadVideo();
-                seek(Number(button.dataset.time));
-            });
-        });
-
-        // Highlight whichever chapter is playing right now.
-        video.addEventListener('timeupdate', () => {
-            const current = chapters.filter((button) => Number(button.dataset.time) <= video.currentTime).pop();
-            chapters.forEach((button) => {
-                button.setAttribute('aria-current', button === current ? 'true' : 'false');
-            });
-            // On phones the chapters are a sideways row: slide it so the playing chapter stays in view.
-            if (current && current !== lastChapter) {
-                lastChapter = current;
-                const row = current.parentElement;
-                if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: row.scrollLeft + current.getBoundingClientRect().left - row.getBoundingClientRect().left - 8, behavior: 'smooth' });
-            }
-        });
-    });
-    </script>
-    <script>
-        // Full tour - click-to-load facade. Nothing loads from YouTube until the visitor presses play.
-        (function () {
-            const tour = document.getElementById('yt-tour');
-            if (!tour) return;
-            tour.querySelector('button').addEventListener('click', function () {
-                const iframe = document.createElement('iframe');
-                iframe.src = 'https://www.youtube-nocookie.com/embed/' + tour.dataset.id + '?autoplay=1&rel=0';
-                iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-                iframe.title = tour.dataset.title;
-                iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
-                iframe.allowFullscreen = true;
-                tour.replaceChildren(iframe);
-                iframe.focus({ preventScroll: true });
-            });
-        })();
-    </script>
-    <script>
-        // Links into the folded version history: open the "Read more" first, then jump.
-        (function () {
-            function openTo(hash) {
-                const el = hash.length > 1 && document.getElementById(decodeURIComponent(hash.slice(1)));
-                const d = el && el.closest('details');
-                if (!d) return false;
-                d.open = true;
-                el.scrollIntoView();
-                return true;
-            }
-            document.addEventListener('click', function (e) {
-                const a = e.target.closest('a[href^="#"]');
-                if (a && openTo(a.getAttribute('href'))) { e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); }
-            });
-            if (location.hash) openTo(location.hash);
-        })();
-    </script>
+    <script src="assets/js/page/stamped-1.js?v=8e3a1fca"></script>
+    <script src="assets/js/page/stamped-2.js?v=cc625ef0"></script>
+    <script src="assets/js/page/stamped-3.js?v=483083c1"></script>
 </body>
 </html>

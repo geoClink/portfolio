@@ -2,6 +2,10 @@
 // preview of the landmark you pick, and a passport stamp when you stamp it. MapKit JS only loads
 // when the section scrolls near; the token comes from stamped-cities/map-token.js. If MapKit can't
 // load (another origin, an expired token, a blocker), the section stays hidden.
+// The demo's stylesheet is preloaded without holding up the first paint; this turns it on
+// (it used to be an inline onload="", which the CSP no longer allows).
+document.querySelectorAll('link[data-async-css]').forEach(function (l) { l.rel = 'stylesheet'; });
+
 (function () {
     var section = document.querySelector('[data-stamped-try]');
     var dataEl = document.getElementById('try-data');

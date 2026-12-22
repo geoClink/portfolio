@@ -44,7 +44,7 @@
     <link rel="stylesheet" href="assets/fonts/gf-c528aa80.css?v=2" />
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-21b" />
     <link rel="stylesheet" href="assets/css/home.css?v=2026-12-20e" />
-<script src="assets/js/consent.js?v=7" defer></script>
+<script src="assets/js/consent.js?v=8" defer></script>
     <meta name='impact-site-verification' value='50bace8a-3bde-46aa-9461-4bbeba216ce6'>
     <style>
         .collage-section { padding: var(--space-4em) 0 var(--space-4-5em); overflow: hidden; background: var(--blue-7); color: var(--blue-92); content-visibility: auto; contain-intrinsic-size: auto var(--len-640px); }
@@ -452,66 +452,7 @@
         </div>
         </div>
     </section>
-    <script>
-    // Collage rows drift on their own, loop seamlessly, and can be swiped, dragged or trackpad-scrolled.
-    (() => {
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        // Load the screenshots once the section is near the screen (native lazy loading doesn't fire inside the tilted scrollers)
-        const collage = document.querySelector('.collage-section');
-        const loadShots = () => collage.querySelectorAll('img[data-src]').forEach((img) => { img.src = img.dataset.src; img.removeAttribute('data-src'); });
-        if ('IntersectionObserver' in window) {
-            const io = new IntersectionObserver((entries) => { if (entries.some((e) => e.isIntersecting)) { loadShots(); io.disconnect(); } }, { rootMargin: '600px 0px' });
-            io.observe(collage);
-        } else { loadShots(); }
-        document.querySelectorAll('.collage-row').forEach((row) => {
-            const dir = Number(row.dataset.dir) || 1;
-            const speed = 0.35;
-            const dupe = row.querySelector('.collage-dupe');
-            const loopWidth = () => dupe.offsetLeft;
-            let pausedUntil = 0, hovering = false, visible = false, pos = 0;
-            const pause = () => { pausedUntil = performance.now() + 2500; };
-            const wrap = (x) => { const w = loopWidth(); if (w <= 0) return x; if (x >= w) return x - w; if (x < 0) return x + w; return x; };
-
-            // Drag with a mouse; suppress the click that ends a drag
-            let startX = null, startScroll = 0, dragged = false;
-            row.addEventListener('pointerdown', (e) => { pause(); if (e.pointerType !== 'mouse') return; startX = e.clientX; startScroll = row.scrollLeft; dragged = false; });
-            window.addEventListener('pointermove', (e) => { if (startX === null) return; const dx = e.clientX - startX; if (Math.abs(dx) > 4) dragged = true; row.scrollLeft = startScroll - dx; pause(); });
-            window.addEventListener('pointerup', () => { startX = null; });
-            row.addEventListener('click', (e) => { if (dragged) { e.preventDefault(); dragged = false; } }, true);
-            ['wheel', 'touchstart', 'focusin'].forEach((ev) => row.addEventListener(ev, pause, { passive: true }));
-            row.addEventListener('mouseenter', () => { hovering = true; });
-            row.addEventListener('mouseleave', () => { hovering = false; });
-
-            if (reduce) return;
-            row.classList.add('is-looping');
-            row.addEventListener('scroll', () => {
-                if (performance.now() < pausedUntil || hovering) {
-                    const x = wrap(row.scrollLeft);
-                    if (x !== row.scrollLeft) { row.scrollLeft = x; if (startX !== null) startScroll += x - pos; }
-                    pos = row.scrollLeft;
-                }
-            }, { passive: true });
-            let running = false, started = false;
-            const tick = (now) => {
-                if (!visible) { running = false; return; }
-                if (!hovering && now > pausedUntil) {
-                    pos = wrap(pos + dir * speed);
-                    row.scrollLeft = pos;
-                } else {
-                    pos = row.scrollLeft;
-                }
-                requestAnimationFrame(tick);
-            };
-            // Only lay out the start position and run the loop while the row is near the screen
-            new IntersectionObserver(([entry]) => {
-                visible = entry.isIntersecting;
-                if (!visible) return;
-                if (!started) { started = true; pos = dir < 0 ? loopWidth() / 2 : 0; row.scrollLeft = pos; }
-                if (!running) { running = true; requestAnimationFrame(tick); }
-            }, { rootMargin: '200px 0px' }).observe(row);
-        });
-    })();
-    </script>
+    <script src="assets/js/page/index-1.js?v=29721610"></script>
 
     <!-- Web Project Screenshots -->
     <section class="screenshot-strip-section">
@@ -782,201 +723,25 @@
             <div class="footer-bottom">
                 <span>&copy; 2026 George Clinkscales Jr.</span>
                 <a class="footer-legal" href="/privacy.html">Privacy Policy</a>
-                <a class="footer-legal" href="#" onclick="window.gcConsent&&gcConsent.open();return false;">Cookie settings</a>
+                <a class="footer-legal" href="#" data-consent-open>Cookie settings</a>
                 <span class="footer-squishy">I also make <a href="https://squishybutter.app" target="_blank" rel="noopener noreferrer">Squishy Butter</a>, a squishy collecting game with no forced ads.</span>
             </div>
         </div>
     </footer>
 
-    <script src="assets/js/main.js?v=2026-12-20a"></script>
-    <script>
-        // Stamped clip: loads when scrolled to, pauses off screen, stays a still for reduced motion
-        (function () {
-            const video = document.getElementById('stamped-feature-video');
-            if (!video || !('IntersectionObserver' in window)) return;
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            new IntersectionObserver(function (entries) {
-                if (entries[0].isIntersecting) {
-                    if (!video.src) video.src = video.dataset.src;
-                    video.play().catch(function () {});
-                } else {
-                    video.pause();
-                }
-            }, { threshold: 0.25 }).observe(video);
-        })();
-    </script>
+    <script src="assets/js/main.js?v=2026-12-21a"></script>
+    <script src="assets/js/page/index-2.js?v=2bc6b370"></script>
 
-    <script>
-        // Squishy Butter live stats
-        (function () {
-            const URL = 'https://bxdhxedvcqfpkrefxmfl.supabase.co';
-            const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ4ZGh4ZWR2Y3FmcGtyZWZ4bWZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU2OTk5MjEsImV4cCI6MjEwMTI3NTkyMX0.aq76gAi69dAgRHzesf07BwmKWWDfGDIoyzFVQC83hOg';
-            const h = { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY };
+    <script src="assets/js/page/index-3.js?v=4caa6737"></script>
 
-            function fmt(n) { return Number(n).toLocaleString(); }
-            function fmtTime(ms) {
-                if (!ms) return null;
-                const hrs = ms / 3600000;
-                if (hrs >= 1) return hrs.toFixed(1) + ' hrs squished';
-                return Math.round(ms / 60000) + ' min squished';
-            }
+    <script src="assets/js/page/index-4.js?v=ac14816b"></script>
 
-            Promise.all([
-                fetch(URL + '/rest/v1/global_stats?id=eq.main&select=total_squishes', { headers: h }).then(r => r.json()),
-                fetch(URL + '/rest/v1/global_stats?id=eq.main&select=total_squish_ms', { headers: h }).then(r => r.json()),
-                fetch(URL + '/rest/v1/rpc/public_account_count', { method: 'POST', headers: { ...h, 'Content-Type': 'application/json' }, body: '{}' }).then(r => r.json())
-            ]).then(function ([sq, tm, col]) {
-                const parts = [];
-                if (sq[0]?.total_squishes != null) parts.push(fmt(sq[0].total_squishes) + ' squishes');
-                const t = fmtTime(tm[0]?.total_squish_ms);
-                if (t) parts.push(t);
-                const c = typeof col === 'number' ? col : col?.count;
-                if (c != null) parts.push(fmt(c) + ' player accounts');
-                const el = document.getElementById('sb-live-stats');
-                if (el && parts.length) el.textContent = parts.join(' · ');
-            }).catch(function () {});
-        })();
-    </script>
-
-    <script>
-        // Signature motion: the butter card leans toward the cursor anywhere over the hero.
-        (function () {
-            const hero = document.querySelector('.hero-dark');
-            const wrap = document.querySelector('.hero-butter-wrap');
-            if (!hero || !wrap) return;
-            if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-            if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            let frame = 0;
-            const set = (x, y, sheen) => {
-                wrap.style.setProperty('--tx', x.toFixed(3));
-                wrap.style.setProperty('--ty', y.toFixed(3));
-                wrap.style.setProperty('--sheen', sheen);
-            };
-            hero.addEventListener('pointermove', function (e) {
-                if (frame) return;
-                frame = requestAnimationFrame(function () {
-                    frame = 0;
-                    if (wrap.classList.contains('is-loading') || wrap.classList.contains('is-playing')) return set(0, 0, 0);
-                    const r = wrap.getBoundingClientRect();
-                    // Distance from the card's centre, scaled so the full lean is reached about one card-width away
-                    const clamp = v => Math.max(-1, Math.min(1, v));
-                    set(clamp((e.clientX - (r.left + r.width / 2)) / r.width),
-                        clamp((e.clientY - (r.top + r.height / 2)) / r.height), 1);
-                });
-            });
-            hero.addEventListener('pointerleave', function () { set(0, 0, 0); });
-        })();
-    </script>
-
-    <script>
-        // Hero game - click-to-load facade. The iframe is only created when the
-        // visitor presses Play, then fades in over the poster once it has loaded.
-        (function () {
-            const wrap = document.querySelector('.hero-butter-wrap');
-            const btn = document.getElementById('hero-butter-play');
-            const tpl = document.getElementById('hero-butter-template');
-            if (!wrap || !btn || !tpl) return;
-
-            btn.addEventListener('click', function () {
-                if (wrap.classList.contains('is-loading') || wrap.classList.contains('is-playing')) return;
-                const iframe = tpl.content.firstElementChild.cloneNode(true);
-                wrap.classList.add('is-loading');
-                btn.setAttribute('aria-busy', 'true');
-                btn.disabled = true;
-                let revealed = false;
-
-                iframe.addEventListener('load', function () {
-                    if (revealed) return;
-                    revealed = true;
-                    wrap.classList.remove('is-loading');
-                    wrap.classList.add('is-playing');
-                    btn.hidden = true;
-                });
-
-                wrap.appendChild(iframe);
-                iframe.focus({ preventScroll: true });
-
-                // If the game hasn't loaded in 8s, put the poster and button back
-                setTimeout(function () {
-                    if (revealed) return;
-                    iframe.remove();
-                    wrap.classList.remove('is-loading');
-                    btn.removeAttribute('aria-busy');
-                    btn.disabled = false;
-                    btn.focus();
-                }, 8000);
-            });
-        })();
-    </script>
+    <script src="assets/js/page/index-5.js?v=b26da011"></script>
 
 
-    <script>
-        // Scroll fade-in
-        const observer = new IntersectionObserver(function (entries) {
-            entries.forEach(function (entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1 });
+    <script src="assets/js/page/index-6.js?v=f96d6c78"></script>
 
-        document.querySelectorAll('.fade-in').forEach(function (el) {
-            observer.observe(el);
-        });
-    </script>
-
-    <script>
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-        // Stat count-up
-        function countUp(el) {
-            const target = parseInt(el.dataset.target);
-            if (reduceMotion) { el.textContent = target; return; }
-            const duration = 1000;
-            const start = performance.now();
-            (function update(now) {
-                const p = Math.min((now - start) / duration, 1);
-                const eased = 1 - Math.pow(1 - p, 3);
-                el.textContent = Math.round(eased * target);
-                if (p < 1) requestAnimationFrame(update);
-            })(start);
-        }
-        const statObs = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) { countUp(e.target); statObs.unobserve(e.target); } });
-        }, { threshold: 0.6 });
-        document.querySelectorAll('.stat-number').forEach(el => statObs.observe(el));
-
-        // Magnetic hero buttons
-        if (!reduceMotion) document.querySelectorAll('.hero-btn-primary, .hero-btn-secondary').forEach(btn => {
-            btn.addEventListener('mousemove', e => {
-                const r = btn.getBoundingClientRect();
-                const dx = (e.clientX - (r.left + r.width / 2)) * 0.28;
-                const dy = (e.clientY - (r.top + r.height / 2)) * 0.28;
-                btn.style.transition = 'transform 0.1s ease';
-                btn.style.transform = `translate(${dx}px, ${dy}px)`;
-            });
-            btn.addEventListener('mouseleave', () => {
-                btn.style.transition = 'transform 0.45s ease';
-                btn.style.transform = '';
-            });
-        });
-
-        // 3D tilt on screenshot cards
-        if (!reduceMotion) document.querySelectorAll('.screenshot-card').forEach(card => {
-            card.addEventListener('mousemove', e => {
-                const r = card.getBoundingClientRect();
-                const rotX = ((e.clientY - r.top - r.height / 2) / (r.height / 2)) * -7;
-                const rotY = ((e.clientX - r.left - r.width / 2) / (r.width / 2)) * 7;
-                card.style.transition = 'box-shadow 0.1s ease';
-                card.style.transform = `perspective(700px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(6px)`;
-            });
-            card.addEventListener('mouseleave', () => {
-                card.style.transition = 'transform 0.4s ease, box-shadow 0.4s ease';
-                card.style.transform = '';
-            });
-        });
-    </script>
+    <script src="assets/js/page/index-7.js?v=285eb742"></script>
 
 
     <!-- Squishy Butter embed upgrade modal -->
@@ -985,21 +750,11 @@
             <div style="font-size:var(--text-40px);margin-bottom:var(--radius-lg);">🧈</div>
             <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:var(--text-20px);color:var(--orange-7);line-height:1.2;margin-bottom:var(--space-12px);">Get the full experience</div>
             <p style="font-family:'Space Grotesk',sans-serif;font-size:var(--text-14px);color:var(--orange-35);line-height:1.6;margin:0 0 var(--space-24px);">Collect butters, earn coins, and climb the leaderboard on the real site — or download the app.</p>
-            <a href="https://squishybutter.app" target="_blank" rel="noopener noreferrer" onclick="document.getElementById('sb-upgrade-modal').style.display='none';" style="display:block;background:var(--amber-52);color:var(--orange-7);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:var(--text-14px);border:var(--line-2-5px) solid var(--amber-25);border-radius:var(--radius-md);padding:var(--space-2);margin-bottom:var(--space-12px);text-decoration:none;">Visit squishybutter.app</a>
-            <button onclick="document.getElementById('sb-upgrade-modal').style.display='none';" style="background:transparent;color:var(--orange-35);font-family:'DM Mono',monospace;font-size:var(--radius-lg);letter-spacing:var(--track-0-5px);border:none;padding:var(--space-12px);cursor:pointer;width:100%;">Close</button>
+            <a href="https://squishybutter.app" target="_blank" rel="noopener noreferrer" data-hide="sb-upgrade-modal" style="display:block;background:var(--amber-52);color:var(--orange-7);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:var(--text-14px);border:var(--line-2-5px) solid var(--amber-25);border-radius:var(--radius-md);padding:var(--space-2);margin-bottom:var(--space-12px);text-decoration:none;">Visit squishybutter.app</a>
+            <button data-hide="sb-upgrade-modal" style="background:transparent;color:var(--orange-35);font-family:'DM Mono',monospace;font-size:var(--radius-lg);letter-spacing:var(--track-0-5px);border:none;padding:var(--space-12px);cursor:pointer;width:100%;">Close</button>
         </div>
     </div>
 
-    <script>
-        window.addEventListener('message', function (e) {
-            if (e.data && e.data.type === 'sb-embed-upgrade') {
-                const modal = document.getElementById('sb-upgrade-modal');
-                if (modal) modal.style.display = 'flex';
-            }
-        });
-        document.getElementById('sb-upgrade-modal').addEventListener('click', function (e) {
-            if (e.target === this) this.style.display = 'none';
-        });
-    </script>
+    <script src="assets/js/page/index-8.js?v=f00e5f74"></script>
 </body>
 </html>

@@ -688,7 +688,7 @@
         }
     }
     </script>
-<script src="assets/js/consent.js?v=7" defer></script>
+<script src="assets/js/consent.js?v=8" defer></script>
 </head>
 <body class="is-preload">
 
@@ -918,30 +918,14 @@
             <div class="footer-bottom">
                 <span>&copy; 2026 George Clinkscales Jr.</span>
                 <a class="footer-legal" href="/privacy.html">Privacy Policy</a>
-                <a class="footer-legal" href="#" onclick="window.gcConsent&&gcConsent.open();return false;">Cookie settings</a>
+                <a class="footer-legal" href="#" data-consent-open>Cookie settings</a>
                 <span class="footer-squishy">I also make <a href="https://squishybutter.app" target="_blank" rel="noopener noreferrer">Squishy Butter</a>, a squishy collecting game with no forced ads.</span>
             </div>
         </div>
     </footer>
 
-    <script src="assets/js/main.js?v=2026-12-20a"></script>
-    <script>
-        // Magnetic buttons
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.cs-cta').forEach(btn => {
-            btn.addEventListener('mousemove', e => {
-                const r = btn.getBoundingClientRect();
-                const dx = (e.clientX - (r.left + r.width / 2)) * 0.28;
-                const dy = (e.clientY - (r.top + r.height / 2)) * 0.28;
-                btn.style.transition = 'transform 0.1s ease';
-                btn.style.transform = `translate(${dx}px, ${dy}px)`;
-            });
-            btn.addEventListener('mouseleave', () => {
-                btn.style.transition = 'transform 0.45s ease';
-                btn.style.transform = '';
-            });
-        });
-
-    </script>
+    <script src="assets/js/main.js?v=2026-12-21a"></script>
+    <script src="assets/js/page/case-studies.js?v=da539df0"></script>
 
 
 </body>

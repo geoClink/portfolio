@@ -160,7 +160,7 @@
         ]
     }
     </script>
-<script src="assets/js/consent.js?v=7" defer></script>
+<script src="assets/js/consent.js?v=8" defer></script>
 </head>
 <body class="is-preload">
 
@@ -832,118 +832,16 @@
             <div class="footer-bottom">
                 <span>&copy; 2026 George Clinkscales Jr.</span>
                 <a class="footer-legal" href="/privacy.html">Privacy Policy</a>
-                <a class="footer-legal" href="#" onclick="window.gcConsent&&gcConsent.open();return false;">Cookie settings</a>
+                <a class="footer-legal" href="#" data-consent-open>Cookie settings</a>
                 <span class="footer-squishy">I also make <a href="https://squishybutter.app" target="_blank" rel="noopener noreferrer">Squishy Butter</a>, a squishy collecting game with no forced ads.</span>
             </div>
         </div>
     </footer>
 
-    <script src="assets/js/main.js?v=2026-12-20a"></script>
+    <script src="assets/js/main.js?v=2026-12-21a"></script>
     <script src="assets/js/case-toc.js" defer></script>
-<script>
-// Load and play the landing-page recordings only when they scroll into view (keeps the page fast on mobile).
-(function () {
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var vids = document.querySelectorAll('video.lazy-video');
-  if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { v.src = v.dataset.src; }); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      var v = e.target;
-      if (e.isIntersecting) {
-        if (!v.src) { v.src = v.dataset.src; v.load(); }
-        if (v.dataset.rate) { v.defaultPlaybackRate = v.playbackRate = Number(v.dataset.rate); }
-        if (!reduce) v.play().catch(function () {});
-      } else if (!v.paused) { v.pause(); }
-    });
-  }, { rootMargin: '200px 0px' });
-  vids.forEach(function (v) {
-    if (reduce) v.controls = true;
-    // Slowed recordings: browsers reset the rate when a new source loads, so set it again once it has.
-    if (v.dataset.rate) v.addEventListener('loadedmetadata', function () { v.playbackRate = Number(v.dataset.rate); });
-    io.observe(v);
-  });
-})();
-</script>
-<script>
-// See It Work: one clip at a time. Plays in turn while on screen; picking a clip jumps to it.
-(function () {
-  var root = document.querySelector('[data-demo]');
-  if (!root) return;
-  var tabs = root.querySelectorAll('[role="tab"]');
-  var media = root.querySelectorAll('.tally-demo-media');
-  function box(m) { return m.closest('.tally-demo-phone') || m; }
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var current = 0, visible = false, timer = null;
-
-  function progress(p) { tabs[current].style.setProperty('--p', p); }
-  function next() { show((current + 1) % media.length); }
-  function play() {
-    clearTimeout(timer);
-    var m = media[current];
-    if (!visible) return;
-    if (m.tagName === 'VIDEO') {
-      if (!m.src) { m.src = m.dataset.src; m.load(); }
-      if (reduce) { m.controls = true; return; }
-      m.play().catch(function () {});
-    } else if (!reduce) {
-      var start = Date.now();
-      (function tick() {
-        var p = Math.min(1, (Date.now() - start) / 5000);
-        progress(p);
-        if (p < 1) timer = setTimeout(tick, 100); else next();
-      })();
-    }
-  }
-  function show(i) {
-    media[current].tagName === 'VIDEO' && media[current].pause();
-    clearTimeout(timer);
-    progress(0);
-    tabs[current].setAttribute('aria-selected', 'false');
-    box(media[current]).hidden = true;
-    current = i;
-    tabs[i].setAttribute('aria-selected', 'true');
-    box(media[i]).hidden = false;
-    if (media[i].tagName === 'VIDEO') media[i].currentTime = 0;
-    root.querySelector('.tally-demo-stage').setAttribute('aria-labelledby', tabs[i].id);
-    play();
-  }
-  media.forEach(function (m) {
-    if (m.tagName !== 'VIDEO') return;
-    m.addEventListener('timeupdate', function () { if (m.duration) progress(m.currentTime / m.duration); });
-    m.addEventListener('ended', next);
-  });
-  tabs.forEach(function (t, i) { t.addEventListener('click', function () { show(i); }); });
-  root.querySelector('[role="tablist"]').addEventListener('keydown', function (e) {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-    e.preventDefault();
-    var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
-    show((current + d + media.length) % media.length);
-    tabs[current].focus();
-  });
-  if (!('IntersectionObserver' in window)) { visible = true; play(); return; }
-  new IntersectionObserver(function (entries) {
-    visible = entries[0].isIntersecting;
-    if (visible) play();
-    else { clearTimeout(timer); if (media[current].tagName === 'VIDEO') media[current].pause(); }
-  }, { threshold: 0.35 }).observe(root);
-})();
-</script>
-    <script>
-        // One-minute tour - click-to-load facade. Nothing loads from YouTube until the visitor presses play.
-        (function () {
-            const tour = document.getElementById('tally-tour');
-            if (!tour) return;
-            tour.querySelector('button').addEventListener('click', function () {
-                const iframe = document.createElement('iframe');
-                iframe.src = 'https://www.youtube-nocookie.com/embed/kJhwJgikHIs?autoplay=1&rel=0';
-                iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-                iframe.title = 'A one-minute tour of Tally on the web';
-                iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
-                iframe.allowFullscreen = true;
-                tour.replaceChildren(iframe);
-                iframe.focus({ preventScroll: true });
-            });
-        })();
-    </script>
+<script src="assets/js/page/tally-1.js?v=649097cd"></script>
+<script src="assets/js/page/tally-2.js?v=878f30c7"></script>
+    <script src="assets/js/page/tally-3.js?v=3be28360"></script>
 </body>
 </html>

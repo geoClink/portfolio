@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>window.__TENANT__ = 'the-salon-co';</script>
+<script src="../js/page/assets-admin-demo-admin.js?v=4d4c8360"></script>
 <title>Admin Dashboard | The Salon Co.</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" href="../../assets/fonts/inter-latin-988aaad3.woff2" as="font" type="font/woff2" crossorigin>
@@ -526,11 +526,11 @@ hr.divider{border:none;border-top:1px solid var(--line);margin:22px 0;}
       <div class="ov-stat-value" id="ov-month-revenue">—</div>
       <div class="ov-stat-label">Revenue this month</div>
     </div>
-    <div class="ov-stat clickable" id="ov-messages-tile" onclick="switchToTab('inbox')">
+    <div class="ov-stat clickable" id="ov-messages-tile" data-click="switchToTab('inbox')">
       <div class="ov-stat-value" id="ov-unread-count">—</div>
       <div class="ov-stat-label">Unread messages</div>
     </div>
-    <div class="ov-stat clickable" id="ov-reviews-tile" onclick="switchToTab('reviews')">
+    <div class="ov-stat clickable" id="ov-reviews-tile" data-click="switchToTab('reviews')">
       <div class="ov-stat-value" id="ov-pending-reviews">—</div>
       <div class="ov-stat-label">Reviews to approve</div>
     </div>
@@ -540,7 +540,7 @@ hr.divider{border:none;border-top:1px solid var(--line);margin:22px 0;}
     <div class="card">
       <div class="ov-card-head">
         <span class="ov-card-title">Today's schedule</span>
-        <button class="ov-card-link" onclick="switchToTab('bookings')">See all →</button>
+        <button class="ov-card-link" data-click="switchToTab('bookings')">See all →</button>
       </div>
       <div id="ov-today-list"></div>
     </div>
@@ -555,7 +555,7 @@ hr.divider{border:none;border-top:1px solid var(--line);margin:22px 0;}
   <div class="card" id="ov-messages-card">
     <div class="ov-card-head">
       <span class="ov-card-title">Unread messages</span>
-      <button class="ov-card-link" onclick="switchToTab('inbox')">Go to inbox →</button>
+      <button class="ov-card-link" data-click="switchToTab('inbox')">Go to inbox →</button>
     </div>
     <div id="ov-messages-list"></div>
   </div>
@@ -574,7 +574,7 @@ hr.divider{border:none;border-top:1px solid var(--line);margin:22px 0;}
 
   <div class="sub-panel active" id="bp-appts">
     <div class="appts-toolbar">
-      <button class="export-btn" onclick="exportAppointmentsCSV()">↓ Export CSV</button>
+      <button class="export-btn" data-click="exportAppointmentsCSV()">↓ Export CSV</button>
     </div>
     <div class="table-wrap" id="appts-wrap">
       <table id="appts-table">
@@ -632,7 +632,7 @@ hr.divider{border:none;border-top:1px solid var(--line);margin:22px 0;}
   <p class="section-sub-text">Every client who has booked, grouped by email. Click a row to see their history.</p>
 
   <div class="cd-toolbar">
-    <input type="text" class="cd-search" id="client-search" placeholder="Search by name or email…" oninput="filterClients()">
+    <input type="text" class="cd-search" id="client-search" placeholder="Search by name or email…" data-input="filterClients()">
     <span id="client-count" style="font-size:12.5px;color:var(--muted);"></span>
   </div>
 
@@ -698,15 +698,15 @@ hr.divider{border:none;border-top:1px solid var(--line);margin:22px 0;}
         <form id="hero-form">
           <div style="margin-bottom:14px;">
             <label for="hero-eyebrow">Eyebrow text <span data-tooltip="Small label above your headline — e.g. your city or specialty. Keep it 3–5 words." style="cursor:help;color:var(--muted);font-weight:400;"> (?)</span></label>
-            <input type="text" id="hero-eyebrow" placeholder="e.g., Hair Salon · Chicago" oninput="syncBannerPreview()">
+            <input type="text" id="hero-eyebrow" placeholder="e.g., Hair Salon · Chicago" data-input="syncBannerPreview()">
           </div>
           <div style="margin-bottom:14px;">
             <label for="hero-title">Main headline <span data-tooltip="Wrap a word in &lt;em&gt;word&lt;/em&gt; to italicize it." style="cursor:help;color:var(--muted);font-weight:400;"> (?)</span></label>
-            <input type="text" id="hero-title" placeholder="e.g., Hair that feels like &lt;em&gt;you&lt;/em&gt;" oninput="syncBannerPreview()">
+            <input type="text" id="hero-title" placeholder="e.g., Hair that feels like &lt;em&gt;you&lt;/em&gt;" data-input="syncBannerPreview()">
           </div>
           <div style="margin-bottom:14px;">
             <label for="hero-desc">Intro text</label>
-            <textarea id="hero-desc" rows="3" placeholder="A short welcome message…" oninput="syncBannerPreview()"></textarea>
+            <textarea id="hero-desc" rows="3" placeholder="A short welcome message…" data-input="syncBannerPreview()"></textarea>
           </div>
           <div style="margin-bottom:14px;">
             <label>Banner image</label>
@@ -754,15 +754,15 @@ hr.divider{border:none;border-top:1px solid var(--line);margin:22px 0;}
         <form id="about-form">
           <div style="margin-bottom:14px;">
             <label for="about-heading">Page heading <span data-tooltip="Wrap a word in &lt;em&gt;word&lt;/em&gt; to italicize it." style="cursor:help;color:var(--muted);font-weight:400;"> (?)</span></label>
-            <input type="text" id="about-heading" placeholder="e.g., About The Salon Co" oninput="syncAboutPreview()">
+            <input type="text" id="about-heading" placeholder="e.g., About The Salon Co" data-input="syncAboutPreview()">
           </div>
           <div style="margin-bottom:14px;">
             <label for="about-body">Your story <span data-tooltip="Press Enter twice between paragraphs for spacing." style="cursor:help;color:var(--muted);font-weight:400;"> (?)</span></label>
-            <textarea id="about-body" rows="6" placeholder="Tell your story and values…" oninput="syncAboutPreview()"></textarea>
+            <textarea id="about-body" rows="6" placeholder="Tell your story and values…" data-input="syncAboutPreview()"></textarea>
           </div>
           <div style="margin-bottom:14px;">
             <label for="about-promise">Your promise <span data-tooltip="A short closing commitment. Appears at the bottom of the about page." style="cursor:help;color:var(--muted);font-weight:400;"> (?)</span></label>
-            <textarea id="about-promise" rows="3" placeholder="We are committed to…" oninput="syncAboutPreview()"></textarea>
+            <textarea id="about-promise" rows="3" placeholder="We are committed to…" data-input="syncAboutPreview()"></textarea>
           </div>
           <div style="margin-bottom:14px;">
             <label>About page image</label>
@@ -964,13 +964,13 @@ hr.divider{border:none;border-top:1px solid var(--line);margin:22px 0;}
     <form id="seo-form">
       <div style="margin-bottom:14px;">
         <label for="seo-title">Page title</label>
-        <input type="text" id="seo-title" placeholder="Home | Your Salon Name" maxlength="70" oninput="updateSeoCharCount('seo-title','seo-title-count',60)">
+        <input type="text" id="seo-title" placeholder="Home | Your Salon Name" maxlength="70" data-input="updateSeoCharCount('seo-title','seo-title-count',60)">
         <div class="char-row"><span class="char-count" id="seo-title-count">0 / 60</span></div>
         <small>Shown in the browser tab and Google. Keep under 60 characters.</small>
       </div>
       <div style="margin-bottom:14px;">
         <label for="seo-description">Meta description</label>
-        <textarea id="seo-description" rows="3" placeholder="A short description of this page for Google…" maxlength="160" oninput="updateSeoCharCount('seo-description','seo-desc-count',155)"></textarea>
+        <textarea id="seo-description" rows="3" placeholder="A short description of this page for Google…" maxlength="160" data-input="updateSeoCharCount('seo-description','seo-desc-count',155)"></textarea>
         <div class="char-row"><span class="char-count" id="seo-desc-count">0 / 155</span></div>
         <small>Snippet shown under your link in Google. Keep under 155 characters.</small>
       </div>
@@ -978,8 +978,8 @@ hr.divider{border:none;border-top:1px solid var(--line);margin:22px 0;}
         <label for="seo-og-image">Social share image URL</label>
         <div class="key-row">
           <input type="url" id="seo-og-image" placeholder="https://…">
-          <input type="file" id="og-image-file" accept="image/*" style="display:none;" onchange="uploadOgImage(this)">
-          <button type="button" onclick="document.getElementById('og-image-file').click()" class="test-btn">Upload</button>
+          <input type="file" id="og-image-file" accept="image/*" style="display:none;" data-change="uploadOgImage(this)">
+          <button type="button" data-click="clickById('og-image-file')" class="test-btn">Upload</button>
         </div>
         <span id="og-image-status" style="font-size:12.5px;color:var(--muted);display:block;margin-bottom:8px;"></span>
         <small>Shown when this page is shared on social media. 1200 × 630px recommended.</small>
@@ -1013,7 +1013,7 @@ hr.divider{border:none;border-top:1px solid var(--line);margin:22px 0;}
       <div style="font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:12px;">Font combination</div>
       <div class="font-grid" id="font-grid"></div>
       <div class="save-row">
-        <button class="btn btn-primary" id="save-theme-btn" onclick="saveAppearance()">Save Theme</button>
+        <button class="btn btn-primary" id="save-theme-btn" data-click="saveAppearance()">Save Theme</button>
         <span id="palette-status" style="font-size:13px;font-weight:600;"></span>
       </div>
     </div>
@@ -1069,7 +1069,7 @@ hr.divider{border:none;border-top:1px solid var(--line);margin:22px 0;}
           <small style="margin-top:-2px;">Starts with <code>sk_live_</code> or <code>sk_test_</code> — never share</small>
           <div class="key-row">
             <input type="password" id="stripe-sec-key" placeholder="sk_live_…" style="font-family:monospace;margin-bottom:0;">
-            <button type="button" id="stripe-test-btn" onclick="adminTestStripe()" class="test-btn">Test Connection</button>
+            <button type="button" id="stripe-test-btn" data-click="adminTestStripe()" class="test-btn">Test Connection</button>
           </div>
           <span id="stripe-test-status" style="font-size:12.5px;font-weight:600;display:block;margin-bottom:14px;"></span>
         </div>
@@ -1098,7 +1098,7 @@ hr.divider{border:none;border-top:1px solid var(--line);margin:22px 0;}
           <input type="email" id="resend-from-email" placeholder="hello@yoursalon.com">
           <div class="key-row" style="margin-top:-8px;">
             <input type="email" id="resend-test-email" placeholder="Send test to: your@email.com" style="margin:0;">
-            <button type="button" onclick="adminTestResend()" class="test-btn">Send Test</button>
+            <button type="button" data-click="adminTestResend()" class="test-btn">Send Test</button>
           </div>
           <span id="resend-test-status" style="font-size:12.5px;font-weight:600;display:block;margin-bottom:14px;"></span>
         </div>
@@ -1118,14 +1118,8 @@ hr.divider{border:none;border-top:1px solid var(--line);margin:22px 0;}
       </div>
       <label for="calendar-feed-url">Your calendar feed URL</label>
       <div class="key-row">
-        <input type="text" id="calendar-feed-url" readonly style="font-family:monospace;font-size:12px;background:var(--bg-alt);cursor:pointer;margin:0;" onclick="this.select()">
-        <button type="button" class="test-btn" onclick="
-          navigator.clipboard.writeText(document.getElementById('calendar-feed-url').value).then(() => {
-            const s = document.getElementById('calendar-copy-status');
-            s.textContent = 'Copied!';
-            setTimeout(() => s.textContent = '', 2000);
-          });
-        ">Copy Link</button>
+        <input type="text" id="calendar-feed-url" readonly style="font-family:monospace;font-size:12px;background:var(--bg-alt);cursor:pointer;margin:0;" data-click="selectSelf(this)">
+        <button type="button" class="test-btn" data-click="copyCalendarFeed()">Copy Link</button>
       </div>
       <span id="calendar-copy-status" style="font-size:12.5px;font-weight:600;display:block;margin-top:6px;color:var(--success);"></span>
     </div>
@@ -1170,7 +1164,7 @@ hr.divider{border:none;border-top:1px solid var(--line);margin:22px 0;}
       </form>
       <hr class="divider">
       <div style="font-size:13px;color:var(--muted);margin-bottom:14px;">Need to walk through setup again?</div>
-      <button onclick="restartOnboarding()" class="btn btn-ghost">Reopen Setup Wizard</button>
+      <button data-click="restartOnboarding()" class="btn btn-ghost">Reopen Setup Wizard</button>
       <span id="restart-onboarding-status" style="margin-left:12px;font-size:13px;font-weight:600;"></span>
     </div>
   </div>
@@ -1263,6 +1257,6 @@ hr.divider{border:none;border-top:1px solid var(--line);margin:22px 0;}
   </div>
 </div>
 
-<script src="./admin.js" defer></script>
+<script src="./admin.js?v=2026-12-21" defer></script>
 </body>
 </html>

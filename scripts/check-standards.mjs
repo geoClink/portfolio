@@ -20,6 +20,14 @@ const headers = JSON.parse(read(join(ROOT, 'scripts/security-headers.json')));
 const csp = headers['Content-Security-Policy'] || '';
 for (const part of ["default-src 'self'", "object-src 'none'", "base-uri 'self'", 'frame-ancestors', 'form-action']) if (!csp.includes(part)) fail(`CSP is missing ${part}`);
 if (/script-src[^;]*'unsafe-eval'/.test(csp)) fail('CSP allows unsafe-eval');
+if (/script-src[^;]*'unsafe-inline'/.test(csp)) fail("CSP allows 'unsafe-inline' scripts (Observatory takes 20 points off)");
+// With no 'unsafe-inline', inline <script> blocks and on*= handlers are blocked: page code goes in assets/js/page/.
+for (const f of pages) {
+  const html = read(f);
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) if (!/\bsrc=/.test(m[1]) && !/json|importmap/.test(m[1]) && m[2].trim()) fail(`${rel(f)} has an inline <script>; move it to assets/js/page/`);
+  for (const m of html.matchAll(/<[a-z][^>]*\son[a-z]+\s*=\s*["']/gi)) fail(`${rel(f)} has an inline handler: ${m[0].slice(0, 80)}`);
+  if (/href=["']javascript:/i.test(html)) fail(`${rel(f)} has a javascript: link`);
+}
 for (const h of ['Strict-Transport-Security', 'X-Content-Type-Options', 'Referrer-Policy', 'Permissions-Policy']) if (!headers[h]) fail(`security-headers.json is missing ${h}`);
 
 // 10: no secrets in code or built files. (The MapKit JS token is public by design: Apple limits it to this domain.)

@@ -1618,9 +1618,9 @@ a { color: inherit; }
     </style>
     <!-- /inline -->
     <!-- Styles for the "Try it" demo further down: loaded without holding up the first paint -->
-    <link rel="preload" href="assets/css/stamped-try.css?v=8" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preload" href="assets/css/stamped-try.css?v=8" as="style" data-async-css />
     <noscript><link rel="stylesheet" href="assets/css/stamped-try.css?v=8" /></noscript>
-    <script src="assets/js/consent.js?v=7" defer></script>
+    <script src="assets/js/consent.js?v=8" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Pular para o conteúdo</a>
@@ -2536,36 +2536,9 @@ a { color: inherit; }
         </div>
     </footer>
 
-    <script>
-            // Every piece of text assets/js/stamped-app.js puts on the page.
-            // build_translations.py swaps this block for each language.
-            window.stampedCopy = {
-                pause: 'Pausar vídeo',
-                play: 'Reproduzir vídeo',
-                question: 'Pergunta {n} de {total}',
-                correct: 'Correto! ',
-                wrong: 'Quase. ',
-                next: 'Próxima',
-                seeStamp: 'Ver seu carimbo',
-                done: 'Concluir',
-                perfect: 'Pontuação perfeita!',
-                yourScore: 'Você acertou {score} de {total}.',
-                more: 'O app tem 288 quizzes e 2.880 perguntas.',
-                playAgain: 'Jogar de novo',
-                intro: 'Experimente. Três perguntas.',
-                ranks: ['TURISTA', 'VIAJANTE', 'LOCAL', 'ESPECIALISTA'],
-                questions: [
-                    { q: 'Quantos andares tem o Flatiron Building?', options: ['16', '22', '31'], answer: 1,
-                      note: '22 andares, concluído em 1902.' },
-                    { q: 'Quem projetou a Casa da Cascata (Fallingwater)?', options: ['Le Corbusier', 'Frank Lloyd Wright', 'Frank Gehry'], answer: 1,
-                      note: 'Frank Lloyd Wright, sobre uma cachoeira na Pensilvânia.' },
-                    { q: 'Quem projetou a Ópera de Sydney?', options: ['Zaha Hadid', 'Renzo Piano', 'Jørn Utzon'], answer: 2,
-                      note: 'Jørn Utzon, arquiteto dinamarquês, venceu o concurso de projeto em 1957.' }
-                ]
-            };
-    </script>
+    <script src="assets/js/page/stamped-app-pt.js?v=054bcb2f"></script>
     <script src="assets/js/stamped-app.js?v=bb66f2ea" defer></script>
     <script src="stamped-cities/map-token.js" defer></script>
-    <script src="assets/js/stamped-try.js?v=2" defer></script>
+    <script src="assets/js/stamped-try.js?v=3" defer></script>
 </body>
 </html>

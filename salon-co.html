@@ -33,7 +33,7 @@
     }
     </script>
 <style>:root { --case-accent: #be185d; }</style>
-<script src="assets/js/consent.js?v=7" defer></script>
+<script src="assets/js/consent.js?v=8" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -193,7 +193,7 @@
         <div class="case-section" id="meet-your-stylist">
             <h3>Meet your stylist</h3>
             <p>Each stylist has a profile card with their photo, specialty, and bio - so clients know who they're booking before they sit down. Builds trust and reduces no-shows from uncertain first-timers.</p>
-            <div class="ss-clickable" onclick="openLightbox(this)" style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);">
+            <div class="ss-clickable" data-lightbox style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);">
                 <img src="assets/images/thesalonco/screenshot-stylist.webp" alt="Stylist profile card with photo and bio" style="width:100%;display:block;" width="1440" height="787" />
             </div>
         </div>
@@ -201,7 +201,7 @@
         <div class="case-section" id="stylist-selection">
             <h3>Stylist selection</h3>
             <p>Step two of the booking flow only shows stylists who actually perform the selected service - so clients never see someone who can't help them. Smart filtering at the selection step, not an afterthought at checkout.</p>
-            <div class="ss-clickable" onclick="openLightbox(this)" style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);">
+            <div class="ss-clickable" data-lightbox style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);">
                 <img src="assets/images/thesalonco/screenshot-steptwo.png" alt="Stylist selection filtered by service" style="width:100%;display:block;" width="1440" height="761" />
             </div>
         </div>
@@ -209,7 +209,7 @@
         <div class="case-section" id="date-time-selection">
             <h3>Date &amp; time selection</h3>
             <p>Clients pick their appointment date and time from a live availability calendar - slots reflect the selected stylist's actual schedule.</p>
-            <div class="ss-clickable" onclick="openLightbox(this)" style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);">
+            <div class="ss-clickable" data-lightbox style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);">
                 <img src="assets/images/thesalonco/screenshot-calendar.png" alt="Booking calendar - date and time selection" style="width:100%;display:block;" width="1440" height="1475" />
             </div>
         </div>
@@ -342,14 +342,14 @@
             <div class="footer-bottom">
                 <span>&copy; 2026 George Clinkscales Jr.</span>
                 <a class="footer-legal" href="/privacy.html">Privacy Policy</a>
-                <a class="footer-legal" href="#" onclick="window.gcConsent&&gcConsent.open();return false;">Cookie settings</a>
+                <a class="footer-legal" href="#" data-consent-open>Cookie settings</a>
                 <span class="footer-squishy">I also make <a href="https://squishybutter.app" target="_blank" rel="noopener noreferrer">Squishy Butter</a>, a squishy collecting game with no forced ads.</span>
             </div>
         </div>
     </footer>
 
     <script src="assets/js/embed-facade.js?v=5" defer></script>
-    <script src="assets/js/main.js?v=2026-12-20a"></script>
+    <script src="assets/js/main.js?v=2026-12-21a"></script>
     <script src="assets/js/case-toc.js" defer></script>
 </body>
 </html>

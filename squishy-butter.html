@@ -236,7 +236,7 @@
         ]
     }
     </script>
-<script src="assets/js/consent.js?v=7" defer></script>
+<script src="assets/js/consent.js?v=8" defer></script>
 </head>
 <body class="is-preload">
 
@@ -987,138 +987,19 @@ return Math.max(6, Math.min(cap, affordable));</div>
             <div class="footer-bottom">
                 <span>&copy; 2026 George Clinkscales Jr.</span>
                 <a class="footer-legal" href="/privacy.html">Privacy Policy</a>
-                <a class="footer-legal" href="#" onclick="window.gcConsent&&gcConsent.open();return false;">Cookie settings</a>
+                <a class="footer-legal" href="#" data-consent-open>Cookie settings</a>
                 <span class="footer-squishy">I also make <a href="https://squishybutter.app" target="_blank" rel="noopener noreferrer">Squishy Butter</a>, a squishy collecting game with no forced ads.</span>
             </div>
         </div>
     </footer>
 
-    <script src="assets/js/main.js?v=2026-12-20a"></script>
+    <script src="assets/js/main.js?v=2026-12-21a"></script>
     <script src="assets/js/case-toc.js" defer></script>
-<script>
-// Load and play recordings only when they scroll into view (keeps the page fast on mobile).
-(function () {
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var vids = document.querySelectorAll('video.lazy-video');
-  if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { v.src = v.dataset.src; }); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      var v = e.target;
-      if (e.isIntersecting) {
-        if (!v.src) { v.src = v.dataset.src; v.load(); }
-        if (!reduce) v.play().catch(function () {});
-      } else if (!v.paused) { v.pause(); }
-    });
-  }, { rootMargin: '200px 0px' });
-  vids.forEach(function (v) {
-    if (reduce) v.controls = true;
-    io.observe(v);
-  });
-})();
-</script>
-    <script>
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-        }, { threshold: 0.08 });
-        document.querySelectorAll('.case-section').forEach(el => { el.classList.add('sb-fade'); observer.observe(el); });
+<script src="assets/js/page/squishy-butter-1.js?v=73931120"></script>
+    <script src="assets/js/page/squishy-butter-2.js?v=38d70ec1"></script>
+    <script src="assets/js/page/squishy-butter-3.js?v=0df370e7"></script>
 
-        // Odds bar - animate in when scrolled into view
-        const oddsEl = document.getElementById('sb-odds');
-        if (oddsEl) {
-            new IntersectionObserver((entries, obs) => {
-                if (entries[0].isIntersecting) {
-                    oddsEl.classList.add('sb-odds--animate');
-                    obs.disconnect();
-                }
-            }, { threshold: 0.3 }).observe(oddsEl);
-        }
-    </script>
-    <script>
-        // Squishy Butter live stats
-        (function () {
-            const URL = 'https://bxdhxedvcqfpkrefxmfl.supabase.co';
-            const KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ4ZGh4ZWR2Y3FmcGtyZWZ4bWZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU2OTk5MjEsImV4cCI6MjEwMTI3NTkyMX0.aq76gAi69dAgRHzesf07BwmKWWDfGDIoyzFVQC83hOg';
-            const h = { 'apikey': KEY, 'Authorization': 'Bearer ' + KEY };
-
-            function fmt(n) { return Number(n).toLocaleString(); }
-            function fmtTime(ms) {
-                if (!ms) return null;
-                const days = Math.floor(ms / 86400000);
-                const hrs = Math.floor(ms / 3600000) % 24;
-                if (days >= 1) return days + 'd ' + hrs + 'h played';
-                if (hrs >= 1) return hrs + 'h played';
-                return Math.round(ms / 60000) + ' min played';
-            }
-
-            Promise.all([
-                fetch(URL + '/rest/v1/global_stats?id=eq.main&select=total_squishes', { headers: h }).then(r => r.json()),
-                fetch(URL + '/rest/v1/global_stats?id=eq.main&select=total_play_ms', { headers: h }).then(r => r.json()),
-                fetch(URL + '/rest/v1/rpc/count_collectors', { method: 'POST', headers: { ...h, 'Content-Type': 'application/json' }, body: '{}' }).then(r => r.json())
-            ]).then(function ([sq, tm, col]) {
-                const parts = [];
-                if (sq[0]?.total_squishes != null) parts.push(fmt(sq[0].total_squishes) + ' squishes');
-                const t = fmtTime(tm[0]?.total_play_ms);
-                if (t) parts.push(t);
-                const c = typeof col === 'number' ? col : col?.count;
-                if (c != null) parts.push(fmt(c) + ' collectors');
-                const el = document.getElementById('sb-live-bar');
-                if (el && parts.length) {
-                    el.innerHTML = '<span class="sb-live-dot"></span><span style="font-weight:600;color:var(--color-text);">Live -</span> ' + parts.join(' &middot; ');
-                }
-                const glance = document.getElementById('sb-glance-engagement');
-                if (glance) {
-                    const gParts = [];
-                    if (sq[0]?.total_squishes != null) gParts.push(fmt(sq[0].total_squishes) + ' squishes');
-                    const c = typeof col === 'number' ? col : col?.count;
-                    if (c != null) gParts.push(fmt(c) + ' collectors');
-                    if (gParts.length) glance.textContent = gParts.join(' · ');
-                }
-            }).catch(function () {});
-        })();
-    </script>
-
-    <script>
-        // Device tabs for the store screenshots
-        (function () {
-            const list = document.querySelector('.sb-tabs');
-            if (!list) return;
-            const tabs = [...list.querySelectorAll('[role="tab"]')];
-            function select(tab) {
-                tabs.forEach(t => {
-                    const on = t === tab;
-                    t.setAttribute('aria-selected', on);
-                    t.tabIndex = on ? 0 : -1;
-                    document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-                });
-            }
-            tabs.forEach((t, i) => {
-                t.addEventListener('click', () => select(t));
-                t.addEventListener('keydown', e => {
-                    const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-                    if (!d) return;
-                    const next = tabs[(i + d + tabs.length) % tabs.length];
-                    select(next); next.focus();
-                });
-            });
-        })();
-
-    </script>
-    <script>
-        // Full tour - click-to-load facade. Nothing loads from YouTube until the visitor presses play.
-        (function () {
-            const tour = document.getElementById('yt-tour');
-            if (!tour) return;
-            tour.querySelector('button').addEventListener('click', function () {
-                const iframe = document.createElement('iframe');
-                iframe.src = 'https://www.youtube-nocookie.com/embed/' + tour.dataset.id + '?autoplay=1&rel=0';
-                iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-                iframe.title = tour.dataset.title;
-                iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
-                iframe.allowFullscreen = true;
-                tour.replaceChildren(iframe);
-                iframe.focus({ preventScroll: true });
-            });
-        })();
-    </script>
+    <script src="assets/js/page/squishy-butter-4.js?v=210d7e84"></script>
+    <script src="assets/js/page/squishy-butter-5.js?v=cc625ef0"></script>
 </body>
 </html>

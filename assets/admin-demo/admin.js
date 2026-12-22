@@ -558,8 +558,8 @@ async function loadAdminReviews() {
         <span class="status-pill ${r.approved ? 'pill-confirmed' : 'pill-pending'}">${r.approved ? 'Approved' : 'Pending'}</span>
       </td>
       <td data-label="" class="table-actions">
-        ${!r.approved ? `<button onclick="approveReview(${r.id})">Approve</button>` : ''}
-        <button onclick="deleteReview(${r.id})" style="background:var(--danger);color:#fff;border:none;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;">Delete</button>
+        ${!r.approved ? `<button data-click="approveReview(${r.id})">Approve</button>` : ''}
+        <button data-click="deleteReview(${r.id})" style="background:var(--danger);color:#fff;border:none;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;">Delete</button>
       </td>
     `;
     tbody.appendChild(tr);
@@ -672,8 +672,8 @@ function renderDiscountCodes(codes) {
         <td>${esc(exp)}</td>
         <td><span class="status-pill ${active ? 'pill-confirmed' : 'pill-completed'}">${active ? 'Active' : 'Disabled'}</span></td>
         <td class="table-actions">
-          <button class="btn-feature" onclick="toggleDiscountCode('${esc(c.id)}',${!active})">${active ? 'Disable' : 'Enable'}</button>
-          <button class="btn-feature" style="color:var(--danger);" onclick="deleteDiscountCode('${esc(c.id)}')">Delete</button>
+          <button class="btn-feature" data-click="toggleDiscountCode('${esc(c.id)}',${!active})">${active ? 'Disable' : 'Enable'}</button>
+          <button class="btn-feature" style="color:var(--danger);" data-click="deleteDiscountCode('${esc(c.id)}')">Delete</button>
         </td>
       </tr>
     `;
@@ -898,7 +898,7 @@ function renderPaletteGrid() {
   const el = document.getElementById('palette-grid');
   if (!el) return;
   el.innerHTML = PALETTES.map(p => `
-    <button class="palette-opt${p.key===selectedPalette?' active':''}" onclick="selectPalette('${p.key}')">
+    <button class="palette-opt${p.key===selectedPalette?' active':''}" data-click="selectPalette('${p.key}')">
       <div class="palette-swatches">${p.colors.map(c=>`<span class="swatch" style="background:${c};"></span>`).join('')}</div>
       <div class="palette-name">${esc(p.name)}</div>
     </button>
@@ -911,7 +911,7 @@ function renderFontGrid() {
   const el = document.getElementById('font-grid');
   if (!el) return;
   el.innerHTML = FONTS.map(f => `
-    <button class="font-opt${f.key===selectedFont?' active':''}" onclick="selectFont('${f.key}')">
+    <button class="font-opt${f.key===selectedFont?' active':''}" data-click="selectFont('${f.key}')">
       <div style="font-family:'${f.heading}',serif;font-size:16px;margin-bottom:4px;color:var(--ink);">Aa</div>
       <div class="palette-name" style="margin-bottom:2px;">${esc(f.name)}</div>
       <div style="font-size:10px;color:var(--muted);">${esc(f.heading)} / ${esc(f.body)}</div>
@@ -1540,3 +1540,36 @@ document.addEventListener('DOMContentLoaded', () => {
   /* Session resets on all interaction */
   document.addEventListener('click', resetSessionTimer);
 });
+
+
+// Calls that used to sit in onclick/oninput/onchange="" attributes. The site's CSP has no
+// 'unsafe-inline' for scripts, so data-click / data-input / data-change="fn(arg, ...)" name a
+// global function here; arguments are plain literals or `this` (the element). Nothing is eval'd.
+function selectSelf(el) { el.select(); }
+function clickById(id) { const el = document.getElementById(id); if (el) el.click(); }
+function copyCalendarFeed() {
+  navigator.clipboard.writeText(document.getElementById('calendar-feed-url').value).then(() => {
+    const s = document.getElementById('calendar-copy-status');
+    s.textContent = 'Copied!';
+    setTimeout(() => s.textContent = '', 2000);
+  });
+}
+(function () {
+  function arg(raw, el) {
+    const a = raw.trim();
+    if (a === 'this') return el;
+    if (a === 'true' || a === 'false') return a === 'true';
+    if (/^-?\d+(\.\d+)?$/.test(a)) return Number(a);
+    const q = a.match(/^(['"])([\s\S]*)\1$/);
+    return q ? q[2] : a;
+  }
+  function run(e, type) {
+    const el = e.target.closest && e.target.closest('[data-' + type + ']');
+    if (!el) return;
+    const m = el.getAttribute('data-' + type).match(/^\s*(\w+)\(([\s\S]*)\)\s*$/);
+    if (!m || typeof window[m[1]] !== 'function') return;
+    const args = m[2].trim() ? m[2].split(',').map((a) => arg(a, el)) : [];
+    window[m[1]].apply(el, args);
+  }
+  ['click', 'input', 'change'].forEach((type) => document.addEventListener(type, (e) => run(e, type)));
+})();

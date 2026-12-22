@@ -1618,9 +1618,9 @@ a { color: inherit; }
     </style>
     <!-- /inline -->
     <!-- Styles for the "Try it" demo further down: loaded without holding up the first paint -->
-    <link rel="preload" href="assets/css/stamped-try.css?v=8" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+    <link rel="preload" href="assets/css/stamped-try.css?v=8" as="style" data-async-css />
     <noscript><link rel="stylesheet" href="assets/css/stamped-try.css?v=8" /></noscript>
-    <script src="assets/js/consent.js?v=7" defer></script>
+    <script src="assets/js/consent.js?v=8" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Saltar al contenido</a>
@@ -2536,36 +2536,9 @@ a { color: inherit; }
         </div>
     </footer>
 
-    <script>
-            // Every piece of text assets/js/stamped-app.js puts on the page.
-            // build_translations.py swaps this block for each language.
-            window.stampedCopy = {
-                pause: 'Pausar vídeo',
-                play: 'Reproducir vídeo',
-                question: 'Pregunta {n} de {total}',
-                correct: '¡Correcto! ',
-                wrong: 'Casi. ',
-                next: 'Siguiente',
-                seeStamp: 'Ver tu sello',
-                done: 'Listo',
-                perfect: '¡Puntuación perfecta!',
-                yourScore: 'Has acertado {score} de {total}.',
-                more: 'La app tiene 288 quizzes y 2.880 preguntas.',
-                playAgain: 'Jugar otra vez',
-                intro: 'Pruébalo. Tres preguntas.',
-                ranks: ['TURISTA', 'VIAJERO', 'LOCAL', 'EXPERTO'],
-                questions: [
-                    { q: '¿Cuántas plantas tiene el Flatiron Building?', options: ['16', '22', '31'], answer: 1,
-                      note: '22 plantas, terminado en 1902.' },
-                    { q: '¿Quién diseñó la Casa de la Cascada (Fallingwater)?', options: ['Le Corbusier', 'Frank Lloyd Wright', 'Frank Gehry'], answer: 1,
-                      note: 'Frank Lloyd Wright, sobre una cascada en Pensilvania.' },
-                    { q: '¿Quién diseñó la Ópera de Sídney?', options: ['Zaha Hadid', 'Renzo Piano', 'Jørn Utzon'], answer: 2,
-                      note: 'Jørn Utzon, arquitecto danés, ganó el concurso de diseño en 1957.' }
-                ]
-            };
-    </script>
+    <script src="assets/js/page/stamped-app-es.js?v=9a6f68b9"></script>
     <script src="assets/js/stamped-app.js?v=bb66f2ea" defer></script>
     <script src="stamped-cities/map-token.js" defer></script>
-    <script src="assets/js/stamped-try.js?v=2" defer></script>
+    <script src="assets/js/stamped-try.js?v=3" defer></script>
 </body>
 </html>

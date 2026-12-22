@@ -43,7 +43,7 @@
     }
     </script>
 <style>:root { --case-accent: #16a34a; }</style>
-<script src="assets/js/consent.js?v=7" defer></script>
+<script src="assets/js/consent.js?v=8" defer></script>
 </head>
 <body class="is-preload">
 
@@ -142,7 +142,7 @@
         <div class="case-section cs-wrap" id="problem">
             <h3>The problem</h3>
             <figure class="cs-wrap-fig">
-                <div class="ss-clickable shot-frame" onclick="openLightbox(this)"><img src="assets/images/thewellnessco/wbh-about.webp" alt="White Bear Harmonics About page with Karen Alexander&#x27;s photo and training list" width="1200" height="616" loading="lazy" decoding="async" /></div>
+                <div class="ss-clickable shot-frame" data-lightbox><img src="assets/images/thewellnessco/wbh-about.webp" alt="White Bear Harmonics About page with Karen Alexander&#x27;s photo and training list" width="1200" height="616" loading="lazy" decoding="async" /></div>
                 <figcaption>One practitioner, no front desk: the About page Karen edits herself.</figcaption>
             </figure>
             <p>Solo wellness practitioners - acupuncturists, energy healers, Reiki providers - are paying $100–200/month for platforms like Mindbody or Vagaro that were built for large gyms and feel like it. The booking UX is generic, the branding belongs to the platform, and the features they're paying for go mostly unused. The goal was a fully custom-branded booking experience on a platform built specifically for solo practitioners - at a fraction of what Mindbody charges, with no commission per booking and no generic branding.</p>
@@ -151,7 +151,7 @@
         <div class="case-section cs-wrap" id="client">
             <h3>What the real client changed</h3>
             <figure class="cs-wrap-fig is-left">
-                <div class="ss-clickable shot-frame" onclick="openLightbox(this)"><img src="assets/images/thewellnessco/wbh-services.webp" alt="Services page with a free consultation and service cards" width="1200" height="663" loading="lazy" decoding="async" /></div>
+                <div class="ss-clickable shot-frame" data-lightbox><img src="assets/images/thewellnessco/wbh-services.webp" alt="Services page with a free consultation and service cards" width="1200" height="663" loading="lazy" decoding="async" /></div>
                 <figcaption>Services now carry several session lengths and prices, the change the real client needed.</figcaption>
             </figure>
             <p>Two assumptions I built in during the spec phase turned out to be wrong once I was working with an actual practitioner.</p>
@@ -206,7 +206,7 @@
         <div class="case-section cs-wrap" id="decisions">
             <h3>Key decisions</h3>
             <figure class="cs-wrap-fig is-phone">
-                <div class="ss-clickable shot-frame" onclick="openLightbox(this)"><img src="assets/images/thewellnessco/wbh-booking-phone.webp" alt="Booking calendar on a phone with past days greyed out" width="560" height="632" loading="lazy" decoding="async" /></div>
+                <div class="ss-clickable shot-frame" data-lightbox><img src="assets/images/thewellnessco/wbh-booking-phone.webp" alt="Booking calendar on a phone with past days greyed out" width="560" height="632" loading="lazy" decoding="async" /></div>
                 <figcaption>Booking on a phone: past and unavailable days are greyed out.</figcaption>
             </figure>
             <p><strong>The owner sets it up herself.</strong> A 7-step onboarding wizard walks through business info, connecting her own Stripe and Resend accounts (with a live test email), adding a first service, setting weekly hours and, optionally, a custom domain. After that, services, hours, content, SEO, colors and fonts are all edited from the dashboard and show on the live site immediately.</p>
@@ -252,25 +252,25 @@
             <p>Clients compare services and session lengths, pick a time from the owner's live availability, and pay through Stripe, with a gift card or discount code if they have one. Click any screenshot to enlarge it.</p>
             <div class="cs-grid-2">
                 <figure class="u-m0">
-                    <div class="ss-clickable shot-frame" onclick="openLightbox(this)">
+                    <div class="ss-clickable shot-frame" data-lightbox>
                         <img class="u-block-full" loading="lazy" src="assets/images/thewellnessco/wbh-service-panel.webp" alt="Auricular Acupuncture detail panel offering a 30-minute and a 60-minute session" width="2160" height="1350" />
                     </div>
                     <figcaption class="case-caption" style="margin:var(--space-0-6em) 0 0;">Each service opens a panel that explains it and lists its session lengths and prices.</figcaption>
                 </figure>
                 <figure class="u-m0">
-                    <div class="ss-clickable shot-frame" onclick="openLightbox(this)">
+                    <div class="ss-clickable shot-frame" data-lightbox>
                         <img class="u-block-full" loading="lazy" src="assets/images/thewellnessco/wbh-scheduler.webp" alt="Booking page with Reiki selected, a date picked and the 6:00 PM slot chosen, beside the booking summary" width="2160" height="1350" />
                     </div>
                     <figcaption class="case-caption" style="margin:var(--space-0-6em) 0 0;">The scheduler shows only the hours the owner has opened, with the total beside it.</figcaption>
                 </figure>
                 <figure class="u-m0">
-                    <div class="ss-clickable shot-frame" onclick="openLightbox(this)">
+                    <div class="ss-clickable shot-frame" data-lightbox>
                         <img class="u-block-full" loading="lazy" src="assets/images/thewellnessco/wbh-cancel.webp" alt="Cancel appointment page showing a 50% refund notice for an appointment about a day away" width="2160" height="1350" />
                     </div>
                     <figcaption class="case-caption" style="margin:var(--space-0-6em) 0 0;">Inside 48 hours, clients see the partial refund before they confirm.</figcaption>
                 </figure>
                 <figure class="u-m0">
-                    <div class="ss-clickable shot-frame" onclick="openLightbox(this)">
+                    <div class="ss-clickable shot-frame" data-lightbox>
                         <img class="u-block-full" loading="lazy" src="assets/images/thewellnessco/wbh-gift-card.webp" alt="Gift card page with a balance check, preset amounts and the promo banner across the top" width="2160" height="1350" />
                     </div>
                     <figcaption class="case-caption" style="margin:var(--space-0-6em) 0 0;">Gift cards are bought through Stripe and emailed with a code. The lime banner across the top is one the owner writes herself.</figcaption>
@@ -338,7 +338,7 @@
         <div class="case-section cs-wrap" id="outcome">
             <h3>The outcome</h3>
             <figure class="cs-wrap-fig">
-                <div class="ss-clickable shot-frame" onclick="openLightbox(this)"><img src="assets/images/thewellnessco/wbh-stories.webp" alt="Client stories page with five-star reviews" width="1200" height="777" loading="lazy" decoding="async" /></div>
+                <div class="ss-clickable shot-frame" data-lightbox><img src="assets/images/thewellnessco/wbh-stories.webp" alt="Client stories page with five-star reviews" width="1200" height="777" loading="lazy" decoding="async" /></div>
                 <figcaption>Client stories: reviews only go live after Karen approves them.</figcaption>
             </figure>
             <p><a href="https://whitebearharmonics.com" target="_blank" rel="noopener noreferrer"><strong>White Bear Harmonics</strong></a> is the first real client on the platform: a Michigan wellness practitioner who went from zero online presence to a live booking business. She connected her own Stripe account, configured Resend, set her branding and built out her services entirely through the dashboard, without writing any code. Search Console, GA4, a sitemap and a Google Business Profile on Maps were all set up as part of go-live.</p>
@@ -444,14 +444,14 @@
             <div class="footer-bottom">
                 <span>&copy; 2026 George Clinkscales Jr.</span>
                 <a class="footer-legal" href="/privacy.html">Privacy Policy</a>
-                <a class="footer-legal" href="#" onclick="window.gcConsent&&gcConsent.open();return false;">Cookie settings</a>
+                <a class="footer-legal" href="#" data-consent-open>Cookie settings</a>
                 <span class="footer-squishy">I also make <a href="https://squishybutter.app" target="_blank" rel="noopener noreferrer">Squishy Butter</a>, a squishy collecting game with no forced ads.</span>
             </div>
         </div>
     </footer>
 
     <script src="assets/js/embed-facade.js?v=5" defer></script>
-    <script src="assets/js/main.js?v=2026-12-20a"></script>
+    <script src="assets/js/main.js?v=2026-12-21a"></script>
     <script src="assets/js/case-toc.js" defer></script>
 </body>
 </html>

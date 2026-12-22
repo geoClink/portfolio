@@ -33,7 +33,7 @@
     }
     </script>
 <style>:root { --case-accent: #15803d; }</style>
-<script src="assets/js/consent.js?v=7" defer></script>
+<script src="assets/js/consent.js?v=8" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -171,7 +171,7 @@
         <div class="case-section" id="portfolio">
             <h3>Portfolio</h3>
             <p>The studio's primary sales tool - a gallery of ten past client projects that prospective clients can browse before reaching out. Each project has its own page with photos, a written account of the work, and specs like plant list, site conditions, and timeline. Filterable by service type so clients looking for a full install aren't scrolling through maintenance jobs.</p>
-            <div class="ss-clickable" onclick="openLightbox(this)" style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);">
+            <div class="ss-clickable" data-lightbox style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);">
                 <img src="assets/images/thelandscapeco/screenshot-portfolio.webp" alt="Portfolio page - 10 projects with filter by service type" style="width:100%;display:block;" width="1440" height="700" />
             </div>
         </div>
@@ -179,7 +179,7 @@
         <div class="case-section" id="before-after">
             <h3>Before &amp; after</h3>
             <p>The Noe Valley native backyard project features an interactive drag slider comparing the space before installation against the finished native garden. Works on both desktop and mobile.</p>
-            <div class="ss-clickable" onclick="openLightbox(this)" style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);">
+            <div class="ss-clickable" data-lightbox style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);">
                 <img src="assets/images/thelandscapeco/screenshot-beforeafter.webp" alt="Before and after drag slider - Native backyard project in Noe Valley" style="width:100%;display:block;" width="1440" height="580" />
             </div>
             <p style="font-size:var(--text-0-8em);color:var(--color-text-muted);margin:var(--space-0-65em) 0 0;text-align:left;font-style:italic;">Try the live slider at <a href="https://landscape-co-ten.vercel.app/portfolio/berkeley-hills.html" target="_blank" rel="noopener noreferrer">landscape-co-ten.vercel.app/portfolio/berkeley-hills.html ↗</a></p>
@@ -188,7 +188,7 @@
         <div class="case-section" id="in-the-garden-now">
             <h3>In the garden now</h3>
             <p>The homepage includes a seasonal planting section that reads the current month with JavaScript and renders a different set of Bay Area plants depending on the season - winter shrubs in December, drought-adapted species in summer. No API call, no database, no build step. It updates itself four times a year automatically.</p>
-            <div class="ss-clickable" onclick="openLightbox(this)" style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);margin-top:var(--text-body);">
+            <div class="ss-clickable" data-lightbox style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);margin-top:var(--text-body);">
                 <img src="assets/images/thelandscapeco/screenshot-seasonal.webp" alt="Seasonal planting section" style="width:100%;display:block;" width="1440" height="900" />
             </div>
         </div>
@@ -340,85 +340,15 @@
             <div class="footer-bottom">
                 <span>&copy; 2026 George Clinkscales Jr.</span>
                 <a class="footer-legal" href="/privacy.html">Privacy Policy</a>
-                <a class="footer-legal" href="#" onclick="window.gcConsent&&gcConsent.open();return false;">Cookie settings</a>
+                <a class="footer-legal" href="#" data-consent-open>Cookie settings</a>
                 <span class="footer-squishy">I also make <a href="https://squishybutter.app" target="_blank" rel="noopener noreferrer">Squishy Butter</a>, a squishy collecting game with no forced ads.</span>
             </div>
         </div>
     </footer>
 
     <script src="assets/js/embed-facade.js?v=5" defer></script>
-    <script src="assets/js/main.js?v=2026-12-20a"></script>
+    <script src="assets/js/main.js?v=2026-12-21a"></script>
     <script src="assets/js/case-toc.js" defer></script>
-    <script>
-        (function () {
-            if (typeof gtag !== 'function') return;
-
-            // CTA: "Visit Live Site" button
-            document.querySelectorAll('.case-links a').forEach(function (el) {
-                el.addEventListener('click', function () {
-                    gtag('event', 'cta_click', { label: 'visit_live_site', page: 'landscape-co' });
-                });
-            });
-
-            // CTA: "Let's talk" in the bottom section
-            var inlineCta = document.querySelector('.case-section a[href="contact.html"]');
-            if (inlineCta) {
-                inlineCta.addEventListener('click', function () {
-                    gtag('event', 'cta_click', { label: 'lets_talk_inline', page: 'landscape-co' });
-                });
-            }
-
-            // CTA: "Let's talk" in the availability band
-            var bandCta = document.querySelector('.page-cta a[href="contact.html"]');
-            if (bandCta) {
-                bandCta.addEventListener('click', function () {
-                    gtag('event', 'cta_click', { label: 'lets_talk_band', page: 'landscape-co' });
-                });
-            }
-
-            // Section views — fires once per section when the heading scrolls into view
-            var sectionObserver = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        gtag('event', 'section_view', { label: entry.target.textContent.trim(), page: 'landscape-co' });
-                        sectionObserver.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.5 });
-            document.querySelectorAll('.case-section h3').forEach(function (h) {
-                sectionObserver.observe(h);
-            });
-
-            // Technical Implementation accordion — fires when opened
-            var details = document.querySelector('.tech-details');
-            if (details) {
-                details.addEventListener('toggle', function () {
-                    if (details.open) {
-                        gtag('event', 'accordion_open', { label: 'technical_implementation', page: 'landscape-co' });
-                    }
-                });
-            }
-
-            // Lightbox opens — uses the img alt text as the label
-            document.querySelectorAll('.ss-clickable').forEach(function (el, i) {
-                el.addEventListener('click', function () {
-                    var img = el.querySelector('img');
-                    gtag('event', 'lightbox_open', { label: img ? img.alt : 'screenshot_' + i, page: 'landscape-co' });
-                });
-            });
-
-            // Video: fire once when the contact form demo reaches 50%
-            var video = document.querySelector('.case-video');
-            if (video) {
-                var fired50 = false;
-                video.addEventListener('timeupdate', function () {
-                    if (!fired50 && video.duration && (video.currentTime / video.duration) >= 0.5) {
-                        fired50 = true;
-                        gtag('event', 'video_progress', { label: 'contact_form_demo_50pct', page: 'landscape-co' });
-                    }
-                });
-            }
-        })();
-    </script>
+    <script src="assets/js/page/landscape-co.js?v=beec33dc"></script>
 </body>
 </html>

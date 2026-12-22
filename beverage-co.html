@@ -33,7 +33,7 @@
     }
     </script>
 <style>:root { --case-accent: #65a30d; }</style>
-<script src="assets/js/consent.js?v=7" defer></script>
+<script src="assets/js/consent.js?v=8" defer></script>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -209,7 +209,7 @@
         <div class="case-section" id="zine-style-editorial-design">
             <h3>Zine-style editorial design</h3>
             <p>The visual language borrows from editorial print design - cards sit at slight rotations (<code>rotate(-0.8deg)</code>, <code>rotate(0.6deg)</code>), borders are heavy and dark, box-shadows are offset rather than diffused. The type pairing is DM Serif Display for headings and Space Mono for body text, both at home in a zine or magazine. The goal was to signal craft and intention without looking like a store template.</p>
-            <div class="ss-clickable" onclick="openLightbox(this)" style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);margin-top:var(--text-xl);">
+            <div class="ss-clickable" data-lightbox style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);margin-top:var(--text-xl);">
                 <img src="assets/images/beverageco/crooked-card.webp" alt="Zine-style rotated card layout with offset box-shadow and heavy border" style="width:100%;display:block;" width="2540" height="1258" />
             </div>
         </div>
@@ -223,7 +223,7 @@
         <div class="case-section" id="email-capture-allocation-form">
             <h3>Email capture &amp; allocation form</h3>
             <p>Two forms serve different audiences: a newsletter form for early customers building anticipation for the launch, and an allocation/reservation form for wholesale partners and distributors to signal interest before inventory is committed. Both forms are positioned to convert the two main visitor types the client cared about most.</p>
-            <div class="ss-clickable" onclick="openLightbox(this)" style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);margin-top:var(--text-xl);">
+            <div class="ss-clickable" data-lightbox style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);margin-top:var(--text-xl);">
                 <img src="assets/images/beverageco/dual-form.webp" alt="Dual form layout - newsletter and wholesale allocation side by side, with branded watermark background" style="width:100%;display:block;" width="1600" height="780" />
             </div>
         </div>
@@ -327,14 +327,14 @@
             <div class="footer-bottom">
                 <span>&copy; 2026 George Clinkscales Jr.</span>
                 <a class="footer-legal" href="/privacy.html">Privacy Policy</a>
-                <a class="footer-legal" href="#" onclick="window.gcConsent&&gcConsent.open();return false;">Cookie settings</a>
+                <a class="footer-legal" href="#" data-consent-open>Cookie settings</a>
                 <span class="footer-squishy">I also make <a href="https://squishybutter.app" target="_blank" rel="noopener noreferrer">Squishy Butter</a>, a squishy collecting game with no forced ads.</span>
             </div>
         </div>
     </footer>
 
     <script src="assets/js/embed-facade.js?v=5" defer></script>
-    <script src="assets/js/main.js?v=2026-12-20a"></script>
+    <script src="assets/js/main.js?v=2026-12-21a"></script>
     <script src="assets/js/case-toc.js" defer></script>
 </body>
 </html>
