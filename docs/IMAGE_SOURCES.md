@@ -12,7 +12,7 @@ Groups:
 
 Method: EXIF/XMP author, copyright and licence fields (most files carry none, WebP conversion strips them), the commit that first added the file, credits files and page captions, and earlier build-session notes.
 
-Counts: free licence noted 1947, own 666, client-supplied 74, taken by someone else: cleared by George 32, unknown origin 31.
+Counts: free licence noted 1947, own 667, client-supplied 74, taken by someone else: cleared by George 32, unknown origin 30.
 
 A test should fail when an image is added without a row here (added after the swap step).
 
@@ -659,7 +659,7 @@ A test should fail when an image is added without a row here (added after the sw
 | `assets/images/thelandscapeco/screenshot-beforeafter.webp` | own | Re-shot 21 Dec 2026 from the fixed live Landscape demo (Pexels photos, see landscape-co CREDITS.md); og card drawn by tools/og/make.mjs | 2026-09-24 b44e9d7b Speed up pages with WebP images and compressed video; lead with iOS; c |
 | `assets/images/thelandscapeco/screenshot-home.png` | own | Re-shot 21 Dec 2026 from the fixed live Landscape demo (Pexels photos, see landscape-co CREDITS.md); og card drawn by tools/og/make.mjs | 2026-07-16 fbd84ab2 [Feature] Added The Landscape Co. case study and related assets |
 | `assets/images/thelandscapeco/screenshot-portfolio.webp` | own | Re-shot 21 Dec 2026 from the fixed live Landscape demo (Pexels photos, see landscape-co CREDITS.md); og card drawn by tools/og/make.mjs | 2026-09-24 b44e9d7b Speed up pages with WebP images and compressed video; lead with iOS; c |
-| `assets/images/thelandscapeco/screenshot-seasonal.webp` | unknown origin | Re-shot 21 Dec from the fixed live Landscape demo, but it shows the plant close-ups (landscape-co images/plants) whose source is still unknown. Re-shoot or keep once that is settled | 2026-09-24 b44e9d7b Speed up pages with WebP images and compressed video; lead with iOS; c |
+| `assets/images/thelandscapeco/screenshot-seasonal.webp` | own | Re-shot 21 Dec 2026 from the live Landscape demo after its plant photos were replaced with credited Pexels and Wikimedia CC0/PD photos (landscape-co 2765904) | 2026-09-24 b44e9d7b Speed up pages with WebP images and compressed video; lead with iOS; c |
 | `assets/images/thesalonco/favicon.svg` | own | Screenshot or render of George's own app/site | 2026-06-27 f10dee4a [Feature] Added new favicon SVGs and updated case study and web platfo |
 | `assets/images/thesalonco/screenshot-calendar.png` | unknown origin | Screenshot of the Salon demo: shows its hero photo, origin unknown (Pexels photos inside are fine). Re-shoot after the demo hero is replaced | 2026-07-16 1cd87d69 [Feature] Updated screenshots and content for bakery, inn, salon, and  |
 | `assets/images/thesalonco/screenshot-home.png` | unknown origin | Screenshot of the Salon demo: shows its hero photo, origin unknown (Pexels photos inside are fine). Re-shoot after the demo hero is replaced | 2026-07-15 85117821 [Feature] Updated about page and added web project screenshots |
