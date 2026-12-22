@@ -21,7 +21,7 @@ export const SITES = [
   { id: 'bakery-co', name: 'The Bakery Co', url: 'https://the-bakery-co-platform.vercel.app/', owner: 'george', page: 'bakery-spec' },
   { id: 'salon-co', name: 'The Salon Co', url: 'https://the-salon-co.vercel.app/', owner: 'george', page: 'salon-co' },
   { id: 'sports-bar-co', name: 'The Sports Bar', url: 'https://the-sports-bar.vercel.app/', owner: 'george', page: 'sports-bar-co' },
-  { id: 'landscape-co', name: 'Yarrow Gardening', url: 'https://yarrow-gardening.vercel.app/', owner: 'george', page: 'landscape-co' },
+  { id: 'landscape-co', name: 'The Landscape Co.', url: 'https://landscape-co-ten.vercel.app/', owner: 'george', page: 'landscape-co' },
   { id: 'crystal-lake', name: 'Crystal Lake Resort', url: 'https://crystallakeresortmi.com/', owner: 'client', page: 'inn-co', ownerOk: '2026-12-21' },
   { id: 'white-bear', name: 'White Bear Harmonics', url: 'https://www.whitebearharmonics.com/', owner: 'client', page: 'wellness-co', ownerOk: '2026-12-21' },
   { id: 'sort-tek', name: 'Sort-Tek', url: 'https://sort-tek.com/', owner: 'client', page: 'sort-tek', ownerOk: '2026-12-21' },
