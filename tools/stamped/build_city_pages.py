@@ -192,6 +192,16 @@ def year_sort(year):
     return -n if m.group(2) else n
 
 
+APP_SHARE_ALT = "Stamped! app icon beside three iPhone screens: a 3D map of New York, a building quiz and the achievements list"
+
+
+def share_photo(head, photo, alt):
+    """Swap the app's share image for a page's own photo, and its alt text with it."""
+    head = head.replace(f'content="{SITE}/assets/images/stamped/app/og-image.png"',
+                        f'content="{e(photo.get("remote", photo["src"]))}"')
+    return head.replace(f'content="{APP_SHARE_ALT}"', f'content="{e(alt)}"')
+
+
 def height_label(h):
     if isinstance(h, (int, float)) and h > 0:
         return f"{round(h):,} m ({round(h * 3.28084):,} ft)"
@@ -211,12 +221,14 @@ HEAD = """<!DOCTYPE HTML>
     <meta name="description" content="{description}" />
     <link rel="canonical" href="{url}" />
     <link rel="icon" href="../assets/images/stamped/app/icon.webp" type="image/webp" />
+    <link rel="apple-touch-icon" href="../assets/images/stamped/app/apple-touch-icon.png" sizes="180x180" />
     <meta name="apple-itunes-app" content="app-id=6759680336, app-argument={url}" />
     <meta property="og:title" content="{title}" />
     <meta property="og:description" content="{description}" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{url}" />
     <meta property="og:image" content="{site}/assets/images/stamped/app/og-image.png" />
+    <meta property="og:image:alt" content="Stamped! app icon beside three iPhone screens: a 3D map of New York, a building quiz and the achievements list" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="stylesheet" href="cities.css" />
     <script type="application/ld+json">
@@ -544,10 +556,9 @@ def city_page(city, landmarks, details, siblings, photos, links=None, campuses_n
                        jsonld=jsonld(ld), app_store=APP_STORE)
     # Share previews show one of the city's own landmark photos, not the app logo. Like the school
     # pages, this keeps the original full-size JPEG: previews need an absolute address and not every app shows WebP.
-    cover = next((photos[l["id"]] for l in landmarks if l["id"] in photos), None)
-    if cover:
-        head = head.replace(f'content="{SITE}/assets/images/stamped/app/og-image.png"',
-                            f'content="{e(cover.get("remote", cover["src"]))}"')
+    first = next((l for l in landmarks if l["id"] in photos), None)
+    if first:
+        head = share_photo(head, photos[first["id"]], f"{first['name']}, one of the landmarks in {city}")
     out = [head]
     out.append(f"""
     <main id="main">
@@ -1095,10 +1106,9 @@ def architect_page(name, intro, works, photos, pages):
               {"@type": "ListItem", "position": 3, "name": name, "item": url}]}]
     head = HEAD.format(title=e(title), description=e(description), url=url, site=SITE, jsonld=jsonld(ld), app_store=APP_STORE)
     # Share previews show one of the buildings, as on the city pages
-    cover = next((photos[l["id"]] for _, l in works if l["id"] in photos), None)
-    if cover and str(cover.get("remote", cover["src"])).startswith("http"):
-        head = head.replace(f'content="{SITE}/assets/images/stamped/app/og-image.png"',
-                            f'content="{e(cover.get("remote", cover["src"]))}"')
+    first = next((l for _, l in works if l["id"] in photos), None)
+    if first and str(photos[first["id"]].get("remote", photos[first["id"]]["src"])).startswith("http"):
+        head = share_photo(head, photos[first["id"]], f"{first['name']}, a building by {name}")
     out = [head]
     years_line = f" · {e(years)}" if years else ""
     out.append(f"""

@@ -21,7 +21,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_city_pages import (APP_STORE, FOOT, HEAD, SITE, ArchitectLinks, architect_html, booking_link, hotels_com_link, COMING_SOON_CAMPUSES, coming_soon_note,
+from build_city_pages import (APP_STORE, FOOT, HEAD, SITE, share_photo, ArchitectLinks, architect_html, booking_link, hotels_com_link, COMING_SOON_CAMPUSES, coming_soon_note,
                               coming_soon_tag, e,
                               expedia_link, height_label, jsonld, known, landmark_ld, local_photos, nearby_pages, photo_figure,
                               place_center, slug, state_of, OUT as CITY_PAGES, PLACES,
@@ -76,6 +76,18 @@ CUSTOM_PRODUCT_PAGES = {
 }
 
 
+def color_token(hex_color):
+    """A school colour as its token from cities.css (the tokens pass), or the raw value if it has none."""
+    if not COLOR_TOKENS:
+        css = (ROOT / "stamped-cities" / "cities.css").read_text()
+        for name, value in re.findall(r"(--[\w-]+):\s*(#[0-9a-fA-F]{3,8})\s*;", css):
+            COLOR_TOKENS.setdefault(value.lower(), f"var({name})")
+    return COLOR_TOKENS.get(hex_color.lower(), hex_color)
+
+
+COLOR_TOKENS = {}
+
+
 def campus_page(campus, buildings, traditions, siblings, photos, data, architect_links=None, cities_near=()):
     name = campus["name"]
     details = campus.get("details", {})
@@ -108,15 +120,14 @@ def campus_page(campus, buildings, traditions, siblings, photos, data, architect
             for i, b in enumerate(buildings)]},
     ]
 
-    colors = "".join(f'<span style="background:{e(c)}"></span>' for c in campus.get("colors", []))
+    colors = "".join(f'<span style="background:{e(color_token(c))}"></span>' for c in campus.get("colors", []))
     head = CAMPUS_HEAD.format(title=e(title), description=e(description), url=url, site=SITE,
                               jsonld=jsonld(ld), app_store=APP_STORE)
     # Shared links preview the school's own photo instead of the app's. This keeps the original
     # full-size JPEG: link previews need an absolute address, and not every app shows WebP.
-    share = next((photos[b["id"]] for b in buildings if b["id"] in photos), None)
-    if share:
-        head = head.replace(f'content="{SITE}/assets/images/stamped/app/og-image.png"',
-                            f'content="{e(share.get("remote", share["src"]))}"')
+    first = next((b for b in buildings if b["id"] in photos), None)
+    if first:
+        head = share_photo(head, photos[first["id"]], f"{first['name']} on the {name} campus")
     out = [head]
     out.append(f"""
     <main id="main">
