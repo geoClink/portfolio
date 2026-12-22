@@ -26,7 +26,7 @@ const text = (s) => s.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>
 test('the accessibility statement exists and says the right things', () => {
   assert.ok(existsSync(join(root, PAGE)), `${PAGE} is missing`);
   const t = text(readFileSync(join(root, PAGE), 'utf8'));
-  for (const must of ['Accessibility', 'WCAG 2.2', 'level AA', 'What is tested', 'Known gaps', 'Report a problem', 'within 5 working days']) {
+  for (const must of ['Accessibility', 'WCAG 2.2', 'level AA', 'What is tested', 'Known gaps', 'Report a problem', 'within 5 working days', 'The Stamped app', 'Human Interface Guidelines', 'has not been done yet']) {
     assert.ok(t.includes(must), `statement should say "${must}"`);
   }
   assert.ok(!/fully (compliant|accessible)|100% accessible|guarantee/i.test(t), 'no claim of full compliance');
