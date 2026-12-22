@@ -22,7 +22,8 @@
     "test:lighthouse": "lhci autorun",
     "lighthouse": "node scripts/measure-live.mjs",
     "test:ai-search": "node scripts/check-ai-search.mjs",
-    "test:stamped-basics": "node scripts/check-stamped-basics.mjs"
+    "test:stamped-basics": "node scripts/check-stamped-basics.mjs",
+    "test:basics": "node --test scripts/site-basics.test.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
