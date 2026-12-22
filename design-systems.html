@@ -63,6 +63,8 @@
         .ds-code--wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
         .ds-contrast { display: grid; grid-template-columns: 1fr 1fr; gap: var(--text-xl); margin-top: var(--text-xl); }
         .ds-contrast figure { margin: 0; }
+        .ds-pair--one { grid-template-columns: 1fr; max-width: var(--size-320px); }
+        .ds-pair .ds-code { margin: var(--space-0-6em) 0 0; font-size: var(--text-sm); padding: var(--space-0-75em); }
         .ds-contrast svg { width: 100%; height: auto; display: block; border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-md); }
         .ds-contrast figcaption { font-size: var(--text-0-8em); color: var(--color-text-muted); margin-top: var(--space-0-6em); line-height: 1.4; }
         @media (max-width: 640px) {
@@ -74,6 +76,7 @@
             .ds-cell-label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; color: var(--color-text-muted); margin-right: var(--space-0-4em); }
             .ds-grid-pair { grid-template-columns: 1fr; }
             .ds-contrast { grid-template-columns: 1fr; }
+            .ds-pair--vo { grid-template-columns: 1fr; }
         }
     </style>
     <script type="application/ld+json">
@@ -221,13 +224,13 @@
                 <div class="ds-row ds-row--5" role="row"><span role="cell">Tally website</span><span role="cell"><span class="ds-cell-label">Tokens and guard:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Accessibility tests:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Layout grid:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Interaction states:</span><span class="ds-status">Done</span></span></div>
                 <div class="ds-row ds-row--5" role="row"><span role="cell">Tally for iPhone and Mac</span><span role="cell"><span class="ds-cell-label">Tokens and guard:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Accessibility tests:</span><span class="ds-status ds-status--next">Done</span></span><span role="cell"><span class="ds-cell-label">Layout grid:</span><span class="ds-status ds-status--next">Done</span></span><span role="cell"><span class="ds-cell-label">Interaction states:</span><span class="ds-status ds-status--next">Done</span></span></div>
                 <div class="ds-row ds-row--5" role="row"><span role="cell">Stamped site</span><span role="cell"><span class="ds-cell-label">Tokens and guard:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Accessibility tests:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Layout grid:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Interaction states:</span><span class="ds-status">Done</span></span></div>
-                <div class="ds-row ds-row--5" role="row"><span role="cell">Stamped app</span><span role="cell"><span class="ds-cell-label">Tokens and guard:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Accessibility tests:</span><span class="ds-status ds-status--next">In progress</span></span><span role="cell"><span class="ds-cell-label">Layout grid:</span><span class="ds-status ds-status--next">In progress</span></span><span role="cell"><span class="ds-cell-label">Interaction states:</span><span class="ds-status ds-status--next">In progress</span></span></div>
+                <div class="ds-row ds-row--5" role="row"><span role="cell">Stamped app</span><span role="cell"><span class="ds-cell-label">Tokens and guard:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Accessibility tests:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Layout grid:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Interaction states:</span><span class="ds-status">Done</span></span></div>
                 <div class="ds-row ds-row--5" role="row"><span role="cell">Squishy Butter site and game</span><span role="cell"><span class="ds-cell-label">Tokens and guard:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Accessibility tests:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Layout grid:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Interaction states:</span><span class="ds-status">Done</span></span></div>
                 <div class="ds-row ds-row--5" role="row"><span role="cell">Mitten Made Software</span><span role="cell"><span class="ds-cell-label">Tokens and guard:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Accessibility tests:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Layout grid:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Interaction states:</span><span class="ds-status">Done</span></span></div>
                 <div class="ds-row ds-row--5" role="row"><span role="cell">Quiet Corner</span><span role="cell"><span class="ds-cell-label">Tokens and guard:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Accessibility tests:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Layout grid:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Interaction states:</span><span class="ds-status">Done</span></span></div>
                 <div class="ds-row ds-row--5" role="row"><span role="cell">This portfolio</span><span role="cell"><span class="ds-cell-label">Tokens and guard:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Accessibility tests:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Layout grid:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Interaction states:</span><span class="ds-status">Done</span></span></div>
             </div>
-            <p class="ds-note">As of 21 December 2026. The Tally apps for iPhone, iPad, Mac and Vision Pro run their accessibility checks in the simulator instead of a browser. The Stamped app's passes are in review.</p>
+            <p class="ds-note">As of 21 December 2026. The Tally apps for iPhone, iPad, Mac and Vision Pro run their accessibility checks in the simulator instead of a browser.</p>
         </div>
 
         <div class="case-section" id="tokens">
@@ -289,6 +292,40 @@
                 <figure><svg viewBox="0 0 320 120" role="img" aria-label="Before: orange #C4521F on cream paper, contrast 4.01 to 1"><rect width="320" height="120" style="fill:var(--b-st-paper)"/><text x="24" y="52" font-size="16" font-family="Inter, sans-serif" font-weight="600" style="fill:var(--b-st-orange-old)">Plan your next city</text><text x="24" y="86" font-size="14" font-family="Inter, sans-serif" style="fill:var(--b-st-orange-old)">4.01 : 1 against the paper</text></svg><figcaption>Before: #C4521F, fails for small text</figcaption></figure>
                 <figure><svg viewBox="0 0 320 120" role="img" aria-label="After: darker orange #A8441A on cream paper, contrast 5.23 to 1"><rect width="320" height="120" style="fill:var(--b-st-paper)"/><text x="24" y="52" font-size="16" font-family="Inter, sans-serif" font-weight="600" style="fill:var(--b-st-orange)">Plan your next city</text><text x="24" y="86" font-size="14" font-family="Inter, sans-serif" style="fill:var(--b-st-orange)">5.23 : 1 against the paper</text></svg><figcaption>After: #A8441A, passes</figcaption></figure>
             </div>
+            <h4>Tap targets</h4>
+            <p>The 44 pixel rule is easier to see than to read. Here is the same check drawn on Tally's home page: every button and link gets a box with its real size, green when it is at least 44 by 44.</p>
+            <div class="ds-pair ds-pair--one">
+                <figure><img loading="lazy" src="assets/images/design-system/tally-targets-390.webp" alt="Tally's home page on a phone, 390 pixels wide, with a green box around each of its eight buttons and links and its size written under it: Sign in 52 by 45, Sign up free 110 by 44, the main Sign up free button 350 by 48, Try it now 178 by 44, the App Store and Google Play badges 150 and 141 by 44, and the cookie banner's Decline and Accept buttons. All eight are at least 44 by 44." width="600" height="1299" decoding="async" /><figcaption>Tally home, 390 wide: 8 targets, none under 44 by 44</figcaption></figure>
+            </div>
+            <p class="ds-note">The signed-in web screens aren't in the strict test yet: on the dashboard, the first-timer field and Start button are 36 pixels tall.</p>
+            <h4>Large text</h4>
+            <p>People who set text to 200% should get the same page, just bigger. Before the pass, fixed minimum widths and a no-wrap note made Tally's pricing page grow sideways instead.</p>
+            <div class="ds-pair">
+                <figure><img loading="lazy" src="assets/images/design-system/tally-200-before.webp" alt="Tally's pricing page on a phone with text at 200% before the pass. The page is 599 pixels wide on a 390 pixel screen: the header's Sign up free button is squeezed into a narrow column and cut off at the right edge." width="600" height="800" decoding="async" /><figcaption>Before: 599 pixels wide on a 390 screen</figcaption></figure>
+                <figure><img loading="lazy" src="assets/images/design-system/tally-200-after.webp" alt="The same page at the same text size after the pass. Sign in and Sign up free sit under the logo and nothing runs off the screen." width="600" height="800" decoding="async" /><figcaption>After: everything wraps inside 390</figcaption></figure>
+            </div>
+            <p class="ds-note">Both rendered from the git history, before and after the pass, at 390 pixels wide with text at 200%. The large-text test now loads 48 page and size pairs and fails on any sideways scroll or cut-off text.</p>
+            <h4>Names a screen reader can say</h4>
+            <p>A screen reader reads the accessibility tree, not the pixels. On Tally's profile settings, the avatar colour buttons looked fine but were named by their hex codes. The fix was a spoken name for each colour and a pressed state for the chosen one.</p>
+            <div class="ds-pair ds-pair--vo">
+                <figure><img loading="lazy" src="assets/images/design-system/tally-vo-before.webp" alt="Eight round avatar colour buttons, the blue one ringed as chosen" width="664" height="88" decoding="async" /><pre class="ds-code">- button "#2563eb"
+- button "#8b5cf6"
+- button "#10b981"
+- button "#0891b2"
+- button "#f59e0b"
+- button "#ec4899"
+- button "#ef4444"
+- button "#64748b"</pre><figcaption>Before: "#2563eb"</figcaption></figure>
+                <figure><img loading="lazy" src="assets/images/design-system/tally-vo-after.webp" alt="The same eight colour buttons, unchanged to the eye" width="664" height="88" decoding="async" /><pre class="ds-code">- button "Blue" [pressed]
+- button "Violet"
+- button "Green"
+- button "Teal"
+- button "Amber"
+- button "Pink"
+- button "Red"
+- button "Slate"</pre><figcaption>After: "Blue", pressed</figcaption></figure>
+            </div>
+            <p class="ds-note">The accessibility tree as Chromium builds it, from the same fake account before and after Tally's first accessibility round. The swatches look the same; only what is read aloud changed.</p>
         </div>
 
         <div class="case-section" id="grid">
@@ -312,6 +349,11 @@
                 <li><strong>Empty screens:</strong> say what goes there and offer one way to fill it, never a bare "No data".</li>
             </ul>
             <p>The pass found real problems: a "Clear" filter button on Quiet Corner that was white on white, a link-button whose hover style was overridden, and focus rings removed on this site's contact form and resume. Each site now has a states test that fails when a control loses its hover, press or focus style.</p>
+            <p>Disabled states get checked for whether they should be disabled at all. Tally's dashboard says a client is optional, but the Track screen greyed out Start until you typed one.</p>
+            <div class="ds-pair">
+                <figure><img loading="lazy" src="assets/images/design-system/tally-firstrun-before.webp" alt="Tally's Track time screen for a brand-new account before the pass. The Start timer button is grey and the hint under it says Type a client name above to start." width="600" height="616" decoding="async" /><figcaption>Before: Start disabled with no client</figcaption></figure>
+                <figure><img loading="lazy" src="assets/images/design-system/tally-firstrun-after.webp" alt="The same screen after the pass. Start timer is blue and the hint says No client yet? It starts as My work, and you can rename it later." width="600" height="616" decoding="async" /><figcaption>After: Start works and says what happens</figcaption></figure>
+            </div>
         </div>
 
         <div class="case-section" id="copy">
@@ -347,6 +389,12 @@ The last 7 days of sessions. Premium shows your full history.</pre>
                 <li><strong>Real people:</strong> before a big release, 3 to 5 people who didn't build it try the main tasks while I watch without helping.</li>
                 <li><strong>A plan for when something breaks:</strong> client sites with bookings or payments get a written plan: roll back in one click, check for payments without a booking, and tell the owner right away.</li>
             </ul>
+            <p>The error check found the worst kind of bug: a failed load that looked like an empty account. With the server failing, Tally's Clients screen showed the Add client form, as if you had no clients.</p>
+            <div class="ds-pair">
+                <figure><img loading="lazy" src="assets/images/design-system/tally-error-before.webp" alt="Tally's Clients screen on a phone while the server is failing, before the pass. It shows the empty Add client form, as if the account had no clients." width="600" height="647" decoding="async" /><figcaption>Before: a failed load reads as no clients</figcaption></figure>
+                <figure><img loading="lazy" src="assets/images/design-system/tally-error-after.webp" alt="The same screen with the server failing, after the pass. A red message says Couldn't load your clients. Check your connection and try again, with a Try again button." width="600" height="647" decoding="async" /><figcaption>After: says what went wrong, with a retry</figcaption></figure>
+            </div>
+            <p class="ds-note">Rendered from the git history before and after the pass, with the same fake brand-new account, with the server faked in the browser, at 390 pixels wide. The error test covers 12 screens, with the network off and with the server failing.</p>
         </div>
 
         <div class="case-section" id="mockups">
