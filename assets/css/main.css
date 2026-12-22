@@ -1135,8 +1135,10 @@ body.page-leaving {
 	transition: opacity 0.2s ease;
 }
 
+/* Starts at 1% opacity, not 0: looks the same, but Chrome doesn't count anything for Largest
+   Contentful Paint while the page is fully transparent, which held LCP back past the fade. */
 @keyframes page-fade-in {
-	from { opacity: 0; }
+	from { opacity: var(--opacity-fade-start); }
 	to   { opacity: 1; }
 }
 
@@ -4920,7 +4922,7 @@ body input[type="submit"] { min-height: var(--tap-min); }
 .text-cta:hover { opacity: 0.65; }
 
 /* ===== Interaction states (tally-web docs/TOKENS_PASS_CHECKLIST.md section 7). Guarded by scripts/check-states.mjs. ===== */
-:root { --press-opacity: .7; --hover-opacity: .85; }
+:root { --press-opacity: .7; --hover-opacity: .85; --opacity-fade-start: .01; }
 /* Pressed: every control dims a touch. !important because many page styles pin opacity on hover. */
 :is(a, button, summary, input[type="submit"], input[type="button"], [role="button"]):not(:disabled):active { opacity: var(--press-opacity) !important; }
 #header .site-title a:hover, .u-zoom-in:hover, #gc-consent button:hover { opacity: var(--hover-opacity); }
