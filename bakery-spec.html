@@ -22,7 +22,7 @@
     <link rel="preload" href="assets/fonts/archivo-latin-ad60be9c.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/fonts/gf-fd4684b4.css?v=2" />
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-21c" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-21b" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-22a" />
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -107,7 +107,7 @@
         <div class="case-glance">
             <div class="case-glance-item">
                 <div class="case-glance-label">Role</div>
-                <div class="case-glance-value">Solo build - spec</div>
+                <div class="case-glance-value">Solo build · demo site</div>
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Surfaces</div>
@@ -124,7 +124,7 @@
             <!-- live-scores:start (built by scripts/build-scores.mjs from data/lighthouse.json) -->
             <div class="case-glance-item">
                 <div class="case-glance-label">Live scores</div>
-                <div class="case-glance-value">Lighthouse, mobile, measured 21 Dec 2026: performance 93 · accessibility 100 · best practices 100 · SEO 100. Agent readiness: 67/100*
+                <div class="case-glance-value">Lighthouse, mobile, measured 22 Dec 2026: performance 100 · accessibility 100 · best practices 100 · SEO 100. Mozilla Observatory: B, 75 points. Agent readiness: 67/100*
                     <span class="case-glance-note">*Is Agentic score, 21 Dec 2026: how easily AI agents can read and use the site.</span></div>
             </div>
             <!-- live-scores:end -->
@@ -145,13 +145,14 @@
                 <li><a href="#subscriptions">Subscriptions</a></li>
                 <li><a href="#mobile-experience">Mobile experience</a></li>
                 <li><a href="#employee-scheduler">Employee scheduler</a></li>
+                <li><a href="#how-its-checked">How it\'s checked</a></li>
                 <li><a href="#the-outcome">The outcome</a></li>
             </ul>
         </nav>
 
         <div class="case-section" id="problem">
             <h3>The problem</h3>
-            <p>Small bakeries take orders by phone or Instagram DM, lose track of them, and pay 15–30% commission to DoorDash or Uber Eats to get discovered online. There's no system, no paper trail, and no way to know which items are low on stock before the morning rush. Platforms like Square Online and Toast charge $200–500/month for what should be table stakes.</p>
+            <p>Small bakeries often take orders by phone or Instagram DM and lose track of them. There's no paper trail and no way to see which items are running low before the morning rush. The goal was one system the owner runs, with the website, the apps and the menu all fed from the same place.</p>
         </div>
 
         <div class="case-section desktop-only" id="try-it">
@@ -345,9 +346,27 @@
             </details>
         </div>
 
+        <div class="case-section" id="how-its-checked">
+            <h3>How it's checked</h3>
+            <p>The Bakery Co. is a demo site, not a real business. The names, staff, prices and reviews on it are made up. The checks below are real: they live in the site's code and run with <code>npm test</code>.</p>
+            <ul class="case-checks">
+                <li><strong>My 30-check standard.</strong> Every colour, size and spacing value comes from the design tokens, and a guard test fails on any that doesn't. It also covers the layout grid, hover, focus and error states, speed budgets, security headers and privacy.</li>
+                <li><strong>WCAG 2.2 AA.</strong> Strict axe rules on all 18 pages at 390 and 1280 px plus the admin demo, with no exceptions turned on. A keyboard test opens every menu and dialog with Enter and closes it with Escape. A screen-reader test reads Chrome's accessibility tree: one main heading, no skipped levels, named landmarks.</li>
+                <li><strong>Visual tests.</strong> 6 key pages at 390 and 1280 px, in light and dark, compared with saved screenshots. A change of more than 0.3% of pixels fails.</li>
+                <li><strong>Licence check.</strong> Every package that ships is checked against an allow-list of licences.</li>
+                <li><strong>API tests on saved answers.</strong> Tests answer API calls from recorded answers, never the live API, so a test run can't use up the shared rate limit or write live data.</li>
+                <li><strong>Release check.</strong> One command checks the deploy files, runs every test and checks outside links. If anything fails, it doesn't ship.</li>
+                <li><strong>Accessibility statement.</strong> A public page, linked from every footer: <a href="https://the-bakery-co-platform.vercel.app/accessibility.html" target="_blank" rel="noopener noreferrer">read the statement ↗</a>.</li>
+            </ul>
+            <h4>Measured</h4>
+            <p>Lighthouse, mobile, median of 3 runs on the live home page, 22 Dec 2026: performance 100, accessibility 100, best practices 100, SEO 100. Largest paint 1.10 s. The subscriptions page was the slowest. A speed pass on 21 Dec 2026 took its largest paint from 3.0 s to 1.65 s and its layout shift from 0.52 to 0.009 (Lighthouse mobile on a local copy; a rerun on 22 Dec gave the same 1.65 s). On the live site on 22 Dec: largest paint 0.93 s, layout shift 0. Check it yourself: <a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fthe-bakery-co-platform.vercel.app%2F&amp;form_factor=mobile" target="_blank" rel="noopener noreferrer">PageSpeed Insights ↗</a> or <a href="https://developer.mozilla.org/en-US/observatory/analyze?host=the-bakery-co-platform.vercel.app" target="_blank" rel="noopener noreferrer">Mozilla Observatory ↗</a>. Both run a fresh test, so numbers can differ a little from the ones here.</p>
+            <h4>What I'd do next</h4>
+            <p>Save API answers for the subscription plans so the tests see the plan cards. On the live page those cards skip a heading level, and the tests missed it.</p>
+        </div>
+
         <div class="case-section" id="the-outcome">
             <h3>The outcome</h3>
-            <p>Zero commission per order versus 15–30% on delivery platforms. The admin dashboard - menu CMS, inventory, orders, revenue analytics, gift cards, subscriptions, loyalty rewards, coupons, prep list, and staff management - reflects live across the website and both iOS apps. The architecture is multi-tenant from day one: every table carries a <code>tenant_id</code>, so onboarding the next bakery client is one database row and a frontend deploy. Designed and built solo. Part of the Small Business Platform Suite.</p>
+            <p>The admin dashboard - menu CMS, inventory, orders, revenue analytics, gift cards, subscriptions, loyalty rewards, coupons, prep list, and staff management - reflects live across the website and both iOS apps. The architecture is multi-tenant from day one: every table carries a <code>tenant_id</code>, so onboarding the next bakery client is one database row and a frontend deploy. Designed and built solo. Part of the Small Business Platform Suite.</p>
         </div>
 
         <div class="case-section og-preview-section">

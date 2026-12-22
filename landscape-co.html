@@ -22,7 +22,7 @@
     <link rel="preload" href="assets/fonts/archivo-latin-ad60be9c.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/fonts/gf-fd4684b4.css?v=2" />
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-21c" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-21b" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-22a" />
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -124,7 +124,7 @@
             <!-- live-scores:start (built by scripts/build-scores.mjs from data/lighthouse.json) -->
             <div class="case-glance-item">
                 <div class="case-glance-label">Live scores</div>
-                <div class="case-glance-value">Lighthouse, mobile, measured 22 Dec 2026: performance 98 · accessibility 100 · best practices 100 · SEO 100. Mozilla Observatory: B+, 80 points</div>
+                <div class="case-glance-value">Lighthouse, mobile, measured 22 Dec 2026: performance 100 · accessibility 100 · best practices 100 · SEO 100. Mozilla Observatory: B+, 80 points</div>
             </div>
             <!-- live-scores:end -->
         </div>
@@ -140,13 +140,14 @@
                 <li><a href="#in-the-garden-now">In the garden now</a></li>
                 <li><a href="#mobile-experience">Mobile experience</a></li>
                 <li><a href="#contact-form">Contact form</a></li>
+                <li><a href="#how-its-checked">How it\'s checked</a></li>
                 <li><a href="#the-outcome">The outcome</a></li>
             </ul>
         </nav>
 
         <div class="case-section" id="problem">
             <h3>The problem</h3>
-            <p>Garden design studios typically rely on Instagram or a single-page template site to represent their work - neither of which gives a serious business the presence it earns. The goal was to build a site that felt genuinely editorial and premium: photo-driven, typographically considered, and with enough depth (a real portfolio with individual project write-ups, a clear services breakdown, a team page, and a working contact form) to hold up against a professionally commissioned site. No framework, no template - hand-coded from scratch and wired to a live backend.</p>
+            <p>Garden design studios typically rely on Instagram or a single-page template site to represent their work - neither of which gives a serious business the presence it earns. The goal was to build a site that felt genuinely editorial and premium: photo-driven, typographically considered, and with enough depth (a real portfolio with individual project write-ups, a clear services breakdown, a team page, and a working contact form). No framework, no template - hand-coded from scratch and wired to a live backend.</p>
         </div>
 
         <div class="case-section desktop-only" id="try-it">
@@ -262,9 +263,27 @@
             </details>
         </div>
 
+        <div class="case-section" id="how-its-checked">
+            <h3>How it's checked</h3>
+            <p>The Landscape Co. is a demo site, not a real business. The names, staff, prices and reviews on it are made up. The checks below are real: they live in the site's code and run with <code>npm test</code>.</p>
+            <ul class="case-checks">
+                <li><strong>My 30-check standard.</strong> Every colour, size and spacing value comes from the design tokens, and a guard test fails on any that doesn't. It also covers the layout grid, hover, focus and error states, speed budgets, security headers and privacy.</li>
+                <li><strong>WCAG 2.2 AA.</strong> Strict axe rules on all 12 pages at 390 and 1280 px, with no exceptions turned on. A keyboard test opens every menu and dialog with Enter and closes it with Escape. A screen-reader test reads Chrome's accessibility tree: one main heading, no skipped levels, named landmarks.</li>
+                <li><strong>Visual tests.</strong> 5 key pages at 390 and 1280 px, in light and dark, compared with saved screenshots. A change of more than 0.3% of pixels fails.</li>
+                <li><strong>Licence check.</strong> Every package that ships is checked against an allow-list of licences.</li>
+                <li><strong>API tests on saved answers.</strong> Tests answer API calls from recorded answers, never the live API, so a test run can't use up the shared rate limit or write live data.</li>
+                <li><strong>Release check.</strong> One command checks the deploy files, runs every test and checks outside links. If anything fails, it doesn't ship.</li>
+                <li><strong>Accessibility statement.</strong> A public page, linked from every footer: <a href="https://landscape-co-ten.vercel.app/accessibility.html" target="_blank" rel="noopener noreferrer">read the statement ↗</a>.</li>
+            </ul>
+            <h4>Measured</h4>
+            <p>Lighthouse, mobile, median of 3 runs on the live home page, 22 Dec 2026: performance 100, accessibility 100, best practices 100, SEO 100. Largest paint 1.46 s. Inner pages are slower: services 3.02 s, portfolio 3.40 s, team 3.25 s (one run each, same day, same profile). Check it yourself: <a href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Flandscape-co-ten.vercel.app%2F&amp;form_factor=mobile" target="_blank" rel="noopener noreferrer">PageSpeed Insights ↗</a> or <a href="https://developer.mozilla.org/en-US/observatory/analyze?host=landscape-co-ten.vercel.app" target="_blank" rel="noopener noreferrer">Mozilla Observatory ↗</a>. Both run a fresh test, so numbers can differ a little from the ones here.</p>
+            <h4>What I'd do next</h4>
+            <p>Get the services, portfolio and team pages under 2.5 s largest paint on mobile.</p>
+        </div>
+
         <div class="case-section" id="the-outcome">
             <h3>The outcome</h3>
-            <p>A site that holds up against professionally commissioned work - not because it uses a framework or template, but because every decision was made deliberately: the editorial dark-green testimonial layout instead of a card grid, the drag slider that works equally on mouse and touch, the seasonal planting feature that updates itself four times a year without a database. Designed and built solo in two weeks. Part of the Small Business Platform Suite.</p>
+            <p>Every choice was made on purpose: the editorial dark-green testimonial layout instead of a card grid, the drag slider that works equally on mouse and touch, the seasonal planting feature that updates itself four times a year without a database. Designed and built solo. Part of the Small Business Platform Suite.</p>
         </div>
 
         <div class="case-section og-preview-section">
