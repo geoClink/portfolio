@@ -234,7 +234,7 @@ HEAD = """<!DOCTYPE HTML>
     <script type="application/ld+json">
 {jsonld}
     </script>
-    <script src="../assets/js/consent.js?v=8" defer></script>
+    <script src="../assets/js/consent.js?v=9" defer></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>

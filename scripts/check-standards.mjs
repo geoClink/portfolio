@@ -59,10 +59,11 @@ const SERVICES = {
   'www.googletagmanager.com': 'Google Analytics', 'www.clarity.ms': 'Clarity', 'gc.zgo.at': 'GoatCounter', 'georgeclinkscales.goatcounter.com': 'GoatCounter',
   'www.youtube-nocookie.com': 'YouTube', 'cdn.apple-mapkit.com': 'Apple MapKit', 'maps.apple.com': 'Apple MapKit',
   'webplatform-api.vercel.app': 'private API', 'bxdhxedvcqfpkrefxmfl.supabase.co': 'Supabase',
+  'o4511623280066560.ingest.us.sentry.io': 'Sentry',
 };
 const privacy = read(join(ROOT, 'privacy.html')).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 const used = new Set();
-for (const f of all.filter((f) => /assets\/js\/.*\.js$/.test(f))) for (const m of read(f).matchAll(/https:\/\/([a-z0-9.-]+)/g)) used.add(m[1]);
+for (const f of all.filter((f) => /assets\/js\/.*\.js$/.test(f))) for (const m of read(f).matchAll(/https:\/\/(?:[a-z0-9]+@)?([a-z0-9.-]+)/g)) used.add(m[1]); // skip a DSN key before "@"
 for (const f of pages) {
   for (const m of read(f).matchAll(/<(?:script|link)\b[^>]*?(?:src|href)="https:\/\/([^/"]+)[^>]*>/g)) {
     if (/<link/.test(m[0]) && !/stylesheet|preconnect|preload|dns-prefetch/.test(m[0])) continue;

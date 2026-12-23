@@ -91,8 +91,8 @@
       '#gc-consent button.gc-accept{background:var(--gc-accent) !important;border-color:var(--gc-accent) !important;color:var(--gc-on-accent) !important}' +
       '@media (max-width:480px){#gc-consent{gap:var(--gc-space-2);justify-content:stretch}#gc-consent p{flex:1 1 100%}#gc-consent .gc-row{flex:1 1 100%}#gc-consent button{flex:1}}' +
       '</style>' +
-      '<p>This site uses ' + (STAMPED ? 'Google Analytics' : 'Google Analytics and Microsoft Clarity') + ' to understand how it\'s used. ' +
-      (STAMPED ? 'It only runs' : 'They only run') + ' if you accept. <a href="/privacy.html">Privacy policy</a></p>' +
+      '<p>This site uses ' + (STAMPED ? 'Google Analytics' : 'Google Analytics and Microsoft Clarity') + ' to understand how it\'s used, and Sentry to report errors. ' +
+      'They only run if you accept. <a href="/privacy.html">Privacy policy</a></p>' +
       '<div class="gc-row"><button type="button" class="gc-decline">Decline</button>' +
       '<button type="button" class="gc-accept">Accept</button></div>'
     wrap.querySelector('.gc-accept').addEventListener('click', function () { choose('granted') })
