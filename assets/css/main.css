@@ -1126,6 +1126,9 @@ html, body {
 
 body {
 	-webkit-text-size-adjust: none;
+	/* a word too long for its line (a German compound from browser translation, an email) breaks instead of
+	   running off the screen; words that fit are never broken */
+	overflow-wrap: anywhere;
 	animation: page-fade-in 0.28s ease both;
 }
 

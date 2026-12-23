@@ -20,93 +20,48 @@
       }
     },
     "assert": {
-      "assertMatrix": [
-        {
-          "matchingUrlPattern": "^(?!.*/(index|tally|about)\\.html$).*",
-          "assertions": {
-            "categories:accessibility": [
-              "error",
-              {
-                "minScore": 0.95,
-                "aggregationMethod": "median-run"
-              }
-            ],
-            "categories:performance": [
-              "error",
-              {
-                "minScore": 0.85,
-                "aggregationMethod": "median-run"
-              }
-            ],
-            "largest-contentful-paint": [
-              "error",
-              {
-                "maxNumericValue": 2500,
-                "aggregationMethod": "median-run"
-              }
-            ],
-            "cumulative-layout-shift": [
-              "error",
-              {
-                "maxNumericValue": 0.1,
-                "aggregationMethod": "median-run"
-              }
-            ],
-            "total-blocking-time": [
-              "error",
-              {
-                "maxNumericValue": 200,
-                "aggregationMethod": "median-run"
-              }
-            ]
+      "assertions": {
+        "categories:accessibility": [
+          "error",
+          {
+            "minScore": 0.95,
+            "aggregationMethod": "median-run"
           }
-        },
-        {
-          "matchingUrlPattern": ".*/(index|tally|about)\\.html$",
-          "assertions": {
-            "categories:accessibility": [
-              "error",
-              {
-                "minScore": 0.95,
-                "aggregationMethod": "median-run"
-              }
-            ],
-            "categories:performance": [
-              "error",
-              {
-                "minScore": 0.85,
-                "aggregationMethod": "median-run"
-              }
-            ],
-            "largest-contentful-paint": [
-              "error",
-              {
-                "maxNumericValue": 4000,
-                "aggregationMethod": "median-run"
-              }
-            ],
-            "cumulative-layout-shift": [
-              "error",
-              {
-                "maxNumericValue": 0.1,
-                "aggregationMethod": "median-run"
-              }
-            ],
-            "total-blocking-time": [
-              "error",
-              {
-                "maxNumericValue": 200,
-                "aggregationMethod": "median-run"
-              }
-            ]
+        ],
+        "categories:performance": [
+          "error",
+          {
+            "minScore": 0.85,
+            "aggregationMethod": "median-run"
           }
-        }
-      ]
+        ],
+        "largest-contentful-paint": [
+          "error",
+          {
+            "maxNumericValue": 2500,
+            "aggregationMethod": "median-run"
+          }
+        ],
+        "cumulative-layout-shift": [
+          "error",
+          {
+            "maxNumericValue": 0.1,
+            "aggregationMethod": "median-run"
+          }
+        ],
+        "total-blocking-time": [
+          "error",
+          {
+            "maxNumericValue": 200,
+            "aggregationMethod": "median-run"
+          }
+        ]
+      }
     },
     "upload": {
       "target": "filesystem",
       "outputDir": ".lighthouseci/reports"
     },
-    "_note": "2026-12-21 medians: index 3.5 s, tally 3.9 s, about 3.7 s LCP (below-the-fold video posters and images load before the text paints on a throttled phone). Capped at 4 s so they can't get worse; back to 2.5 s once those are deferred."
+    "_note": "2026-12-23: every page in budget at mobile (LCP 2.5 s, CLS 0.1, TBT 200 ms, median of 3); the 4 s cap on index, tally and about is gone."
   }
 }
