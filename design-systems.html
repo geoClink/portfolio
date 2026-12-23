@@ -50,6 +50,7 @@
         .ds-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--text-md); background: var(--color-surface); border: var(--line-1px) solid var(--color-border); border-radius: var(--radius-md); padding: var(--text-body); overflow-x: auto; white-space: pre; }
         .ds-row--5 { grid-template-columns: 1.4fr repeat(4, 1fr); }
         .ds-row--4 { grid-template-columns: 0.9fr 1.3fr 1.2fr 1.4fr; }
+        .ds-row--7 { grid-template-columns: 1.4fr repeat(6, 1fr); }
         .ds-cell-label { position: absolute; width: var(--line-1px); height: var(--line-1px); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
         .ds-status { display: inline-flex; align-items: center; gap: var(--space-0-4em); }
         .ds-status::before { content: ""; width: var(--space-0-5em); height: var(--space-0-5em); border-radius: var(--radius-round); background: var(--color-accent); flex: none; }
@@ -74,7 +75,7 @@
             .ds-row { grid-template-columns: 1fr; gap: var(--space-0-25em); }
             .ds-row--head { display: none; }
             .ds-row span:first-child { font-weight: 600; color: var(--color-heading); }
-            .ds-row--5, .ds-row--4 { grid-template-columns: 1fr; }
+            .ds-row--5, .ds-row--4, .ds-row--7 { grid-template-columns: 1fr; }
             .ds-cell-label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; color: var(--color-text-muted); margin-right: var(--space-0-4em); }
             .ds-grid-pair { grid-template-columns: 1fr; }
             .ds-contrast { grid-template-columns: 1fr; }
@@ -148,7 +149,7 @@
         <div class="case-hero">
             <img src="assets/images/design-system/icon.svg" alt="" class="case-hero-icon" width="48" height="48" />
             <h1 class="case-title">One method, six design systems</h1>
-            <p class="case-tagline">I build and maintain my own products: Tally, Stamped, Squishy Butter, Mitten Made Software, Quiet Corner and this portfolio. Each one has its own design system, with its own colours, type and feel. In December 2026 I put all six on the same method: named tokens for every value, strict accessibility tests, one layout grid, and the same interaction states. Each rule has a test that fails when the code breaks it.</p>
+            <p class="case-tagline">I build and maintain my own products: Tally, Stamped, Squishy Butter, Mitten Made Software, Quiet Corner and this portfolio. Each one has its own design system, with its own colours, type and feel. In December 2026 I put all six on the same method: named tokens for every value, strict accessibility tests, one layout grid, and the same interaction states. Each rule has a test that fails when the code breaks it. The method has since grown to 30 checks, listed below.</p>
         </div>
         </div>
         <figure class="case-lead ds-lead">
@@ -165,7 +166,7 @@
             <div class="case-glance-item"><div class="case-glance-label">Products</div><div class="case-glance-value">6 products, each with its own design system, in 7 codebases</div></div>
             <div class="case-glance-item"><div class="case-glance-label">Tokens</div><div class="case-glance-value">Colour, size, space, radius, motion and opacity</div></div>
             <div class="case-glance-item"><div class="case-glance-label">Guard tests</div><div class="case-glance-value">One in each of the 7 codebases, failing on any raw value</div></div>
-            <div class="case-glance-item"><div class="case-glance-label">Accessibility</div><div class="case-glance-value">346 strict page checks, phone and desktop, light and dark</div></div>
+            <div class="case-glance-item"><div class="case-glance-label">Accessibility</div><div class="case-glance-value">390 strict page checks, phone and desktop, light and dark</div></div>
         </div>
 
         <nav class="case-toc" aria-label="On this page">
@@ -241,15 +242,15 @@
             <p>In every product, every colour, size, space, radius, animation and opacity is a named token. Pages and components only refer to tokens, so changing a value means changing it in one place. A guard test in each codebase scans the styles and fails the build on any raw hex colour or pixel value outside the token files.</p>
             <div class="ds-table" role="table" aria-label="Tokens and guard test per codebase">
                 <div class="ds-row ds-row--head" role="row"><span role="columnheader">Codebase</span><span role="columnheader">Tokens</span><span role="columnheader">Guard test</span></div>
-                <div class="ds-row" role="row"><span role="cell">Tally web app</span><span role="cell">486 named values</span><span role="cell"><code>designTokens.test.js</code></span></div>
+                <div class="ds-row" role="row"><span role="cell">Tally web app</span><span role="cell">489 named values</span><span role="cell"><code>designTokens.test.js</code></span></div>
                 <div class="ds-row" role="row"><span role="cell">Tally for iPhone and Mac</span><span role="cell">Spacing, radius, size, opacity, colour; animations and haptics now named too</span><span role="cell"><code>DesignTokenGuardTests</code></span></div>
-                <div class="ds-row" role="row"><span role="cell">Stamped app</span><span role="cell">177 opacities, 265 frame sizes and 112 animations read from <code>DS</code> tokens</span><span role="cell"><code>DesignTokenGuardTests</code></span></div>
-                <div class="ds-row" role="row"><span role="cell">Squishy Butter site and game</span><span role="cell">341 site values, 948 game stylesheet values</span><span role="cell"><code>siteTokens</code>, <code>gameStyleTokens</code>, <code>gameUiJsTokens</code></span></div>
-                <div class="ds-row" role="row"><span role="cell">Mitten Made Software</span><span role="cell">366 named values</span><span role="cell"><code>tokens.test.mjs</code></span></div>
+                <div class="ds-row" role="row"><span role="cell">Stamped app</span><span role="cell">178 opacities, 262 frame sizes and 113 animations read from <code>DS</code> tokens</span><span role="cell"><code>DesignTokenGuardTests</code></span></div>
+                <div class="ds-row" role="row"><span role="cell">Squishy Butter site and game</span><span role="cell">344 site values, 940 game stylesheet values</span><span role="cell"><code>siteTokens</code>, <code>gameStyleTokens</code>, <code>gameUiJsTokens</code></span></div>
+                <div class="ds-row" role="row"><span role="cell">Mitten Made Software</span><span role="cell">364 named values</span><span role="cell"><code>tokens.test.mjs</code></span></div>
                 <div class="ds-row" role="row"><span role="cell">Quiet Corner</span><span role="cell">159 named values</span><span role="cell"><code>test:tokens</code></span></div>
-                <div class="ds-row" role="row"><span role="cell">This portfolio and the Stamped site</span><span role="cell">599 portfolio values, 220 Stamped site values</span><span role="cell"><code>test:tokens</code></span></div>
+                <div class="ds-row" role="row"><span role="cell">This portfolio and the Stamped site</span><span role="cell">660 portfolio values, 220 Stamped site values</span><span role="cell"><code>test:tokens</code></span></div>
             </div>
-            <p class="ds-note">Counts are unique custom properties in each site's token files, and token uses in the Swift code, on 20 December 2026. Brand marks, like app icons and store badges, keep their own colours.</p>
+            <p class="ds-note">Counts are unique custom properties in each site's token files, and token uses in the Swift code, on 23 December 2026. In the Stamped app, a use is a reference to <code>DS.Opacity</code>, <code>DS.Size</code> or <code>DS.SymbolSize</code>, or <code>DS.Motion</code> in its Swift files. Brand marks, like app icons and store badges, keep their own colours.</p>
             <h4 class="ds-flow-title">From value to screen</h4>
             <p>Each brand value is named once, then passed to a role, then used by a component. One example from each of four products:</p>
             <div class="ds-table" role="table" aria-label="How one brand value reaches the screen in each product">
@@ -283,7 +284,7 @@
                 <li>text smaller than 12 pixels;</li>
                 <li>a page that scrolls sideways.</li>
             </ul>
-            <p>That is 346 page checks across the five websites: Tally 60, Mitten Made 94, Quiet Corner 24, Squishy Butter 32 and this portfolio 136. Automated tests can't show that a site works for everyone. They do catch the problems a machine can find, on every change.</p>
+            <p>That is 390 page checks across the five websites, counted on 23 December 2026: Tally 64, Mitten Made 102, Quiet Corner 28, Squishy Butter 52 and this portfolio 144. Automated tests can't show that a site works for everyone. They do catch the problems a machine can find, on every change.</p>
             <div class="ds-pair">
                 <figure><img loading="lazy" src="assets/images/design-system/sq-390-before.webp" alt="Squishy Butter's landing page on a phone before the pass, with red boxes on the header buttons and store badges and orange boxes on small text" width="600" height="1385" decoding="async" /><figcaption>Squishy Butter, before</figcaption></figure>
                 <figure><img loading="lazy" src="assets/images/design-system/sq-390-after.webp" alt="The same page after the pass, with no boxes" width="600" height="1385" decoding="async" /><figcaption>After</figcaption></figure>
@@ -300,7 +301,7 @@
             <div class="ds-pair ds-pair--one">
                 <figure><img loading="lazy" src="assets/images/design-system/tally-targets-390.webp" alt="Tally's home page on a phone, 390 pixels wide, with a green box around each of its eight buttons and links and its size written under it: Sign in 52 by 45, Sign up free 110 by 44, the main Sign up free button 350 by 48, Try it now 178 by 44, the App Store and Google Play badges 150 and 141 by 44, and the cookie banner's Decline and Accept buttons. All eight are at least 44 by 44." width="600" height="1299" decoding="async" /><figcaption>Tally home, 390 wide: 8 targets, none under 44 by 44</figcaption></figure>
             </div>
-            <p class="ds-note">The signed-in web screens aren't in the strict test yet: on the dashboard, the first-timer field and Start button are 36 pixels tall.</p>
+            <p class="ds-note">Tally's signed-in screens have their own strict test: all 13 app pages on a touch phone, light and dark, 26 more checks not counted above. On a desktop with a mouse, some controls stay smaller than 44 pixels on purpose.</p>
             <h4>Large text</h4>
             <p>People who set text to 200% should get the same page, just bigger. Before the pass, fixed minimum widths and a no-wrap note made Tally's pricing page grow sideways instead.</p>
             <div class="ds-pair">
@@ -379,25 +380,45 @@ The last 7 days of sessions. Premium shows your full history.</pre>
 
         <div class="case-section" id="beyond">
             <h3>Beyond the four passes</h3>
-            <p>The four passes are the base. The same checklist now has 30 checks, and each one becomes a test that runs on every change wherever it can. For business owners, the same checks are written out in plain words, with live scores, on <a href="https://mittenmadesoftware.com/how-i-build" target="_blank" rel="noopener noreferrer">Mitten Made's How I build page</a>:</p>
+            <p>The four passes are the base. The same checklist now has 30 checks, and each one becomes a test that runs on every change wherever it can. The same checks are written out in plain words for business owners on <a href="https://mittenmadesoftware.com/how-i-build" target="_blank" rel="noopener noreferrer">Mitten Made's How I build page</a>. These are the ones added since 21 December that apply to my own products:</p>
             <ul class="ds-list">
+                <li><strong>Error tracking:</strong> a script reports page errors to Sentry. On sites with a cookie banner it sends nothing until a visitor accepts. It leaves out the address query, names and IP addresses, and each privacy page says so. A test checks the consent rule and the privacy page.</li>
+                <li><strong>Security headers and CSP:</strong> each live site sends a Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options and a Referrer-Policy. A test checks the policy still holds. Squishy Butter's full policy is in report-only mode for now.</li>
+                <li><strong>Consent first:</strong> no analytics or tracking runs until a visitor says yes. Tests load the pages with no choice made and fail if a tracker or a cookie shows up. They run on the Tally website, Squishy Butter, Mitten Made and this portfolio.</li>
+                <li><strong>Accessibility statements:</strong> each website has an Accessibility page that says what is tested and what is not. The Tally and Stamped apps are covered by a section on a website. A test fails if a page goes missing.</li>
+                <li><strong>Licence checks:</strong> a test fails when a new package or font ships without a recorded licence.</li>
+                <li><strong>Update pull requests:</strong> Dependabot is set up in each repository to open pull requests for dependency updates.</li>
+                <li><strong>Preview first:</strong> a change is tried on a preview copy or a TestFlight build before it goes live. Where that isn't fully in place yet, the table below says Partly.</li>
                 <li><strong>Platform accessibility:</strong> Apple apps follow Apple's Human Interface Guidelines (44 point targets, VoiceOver, Dynamic Type). Android and Wear OS apps follow Material Design (48dp targets, TalkBack, text that scales).</li>
-                <li><strong>Payments:</strong> sites that take money run their payment, refund, declined card, discount and gift card flows against Stripe's test mode on every change.</li>
-                <li><strong>Access:</strong> tests try to break in: signed out, the wrong role, one business reaching another's data, and prices changed in the browser.</li>
-                <li><strong>Consent first:</strong> no analytics runs until a visitor says yes.</li>
+                <li><strong>Access:</strong> on Quiet Corner and Squishy Butter, database tests try to break in: signed out, as another user, and as a non-admin.</li>
                 <li><strong>Large text, errors and speed:</strong> pages reflow at large text sizes, every screen that loads data has a clear error with a retry, and pages have weight budgets.</li>
                 <li><strong>AI search:</strong> each site has an llms.txt, structured data that describes it, and allows the AI search crawlers, with key facts in plain text.</li>
-                <li><strong>Backups and restore:</strong> projects with a database can add daily backups, with a restore tested every quarter.</li>
-                <li><strong>Emails:</strong> every email a project sends, such as confirmations and receipts, is checked in Gmail, Outlook and Apple Mail, on a phone and in dark mode.</li>
-                <li><strong>Real people:</strong> before a big release, 3 to 5 people who didn't build it try the main tasks while I watch without helping.</li>
-                <li><strong>A plan for when something breaks:</strong> client sites with bookings or payments get a written plan: roll back in one click, check for payments without a booking, and tell the owner right away.</li>
             </ul>
+            <h4>Where the newer checks stand</h4>
+            <div class="ds-table" role="table" aria-label="The newer checks per codebase">
+                <div class="ds-row ds-row--7 ds-row--head" role="row"><span role="columnheader">Codebase</span><span role="columnheader">Error tracking</span><span role="columnheader">Headers and CSP</span><span role="columnheader">Accessibility statement</span><span role="columnheader">Licence check</span><span role="columnheader">Update PRs</span><span role="columnheader">Preview first</span></div>
+                <div class="ds-row ds-row--7" role="row"><span role="cell">Tally website</span><span role="cell"><span class="ds-cell-label">Error tracking:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Headers and CSP:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Accessibility statement:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Licence check:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Update PRs:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Preview first:</span><span class="ds-status ds-status--next">Partly</span></span></div>
+                <div class="ds-row ds-row--7" role="row"><span role="cell">Tally for iPhone and Mac</span><span role="cell"><span class="ds-cell-label">Error tracking:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Headers and CSP:</span>n/a</span><span role="cell"><span class="ds-cell-label">Accessibility statement:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Licence check:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Update PRs:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Preview first:</span><span class="ds-status">Done</span></span></div>
+                <div class="ds-row ds-row--7" role="row"><span role="cell">Stamped app</span><span role="cell"><span class="ds-cell-label">Error tracking:</span><span class="ds-status ds-status--next">Not yet</span></span><span role="cell"><span class="ds-cell-label">Headers and CSP:</span>n/a</span><span role="cell"><span class="ds-cell-label">Accessibility statement:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Licence check:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Update PRs:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Preview first:</span><span class="ds-status">Done</span></span></div>
+                <div class="ds-row ds-row--7" role="row"><span role="cell">Squishy Butter site and game</span><span role="cell"><span class="ds-cell-label">Error tracking:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Headers and CSP:</span><span class="ds-status ds-status--next">Partly</span></span><span role="cell"><span class="ds-cell-label">Accessibility statement:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Licence check:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Update PRs:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Preview first:</span><span class="ds-status ds-status--next">Partly</span></span></div>
+                <div class="ds-row ds-row--7" role="row"><span role="cell">Mitten Made Software</span><span role="cell"><span class="ds-cell-label">Error tracking:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Headers and CSP:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Accessibility statement:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Licence check:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Update PRs:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Preview first:</span><span class="ds-status ds-status--next">Partly</span></span></div>
+                <div class="ds-row ds-row--7" role="row"><span role="cell">Quiet Corner</span><span role="cell"><span class="ds-cell-label">Error tracking:</span><span class="ds-status ds-status--next">Partly</span></span><span role="cell"><span class="ds-cell-label">Headers and CSP:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Accessibility statement:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Licence check:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Update PRs:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Preview first:</span><span class="ds-status">Done</span></span></div>
+                <div class="ds-row ds-row--7" role="row"><span role="cell">This portfolio and the Stamped site</span><span role="cell"><span class="ds-cell-label">Error tracking:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Headers and CSP:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Accessibility statement:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Licence check:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Update PRs:</span><span class="ds-status">Done</span></span><span role="cell"><span class="ds-cell-label">Preview first:</span><span class="ds-status">Done</span></span></div>
+            </div>
+            <p class="ds-note">Status is taken from my checklist; the headers column was also checked by reading each live site's response headers on 23 December 2026. Quiet Corner is not on its own domain yet. The Stamped app has no error tracking yet. Squishy Butter's error tracking covers the website, not the apps.</p>
+            <h4>Caught before release</h4>
             <p>The error check found the worst kind of bug: a failed load that looked like an empty account. With the server failing, Tally's Clients screen showed the Add client form, as if you had no clients.</p>
             <div class="ds-pair">
                 <figure><img loading="lazy" src="assets/images/design-system/tally-error-before.webp" alt="Tally's Clients screen on a phone while the server is failing, before the pass. It shows the empty Add client form, as if the account had no clients." width="600" height="647" decoding="async" /><figcaption>Before: a failed load reads as no clients</figcaption></figure>
                 <figure><img loading="lazy" src="assets/images/design-system/tally-error-after.webp" alt="The same screen with the server failing, after the pass. A red message says Couldn't load your clients. Check your connection and try again, with a Try again button." width="600" height="647" decoding="async" /><figcaption>After: says what went wrong, with a retry</figcaption></figure>
             </div>
-            <p class="ds-note">Rendered from the git history before and after the pass, with the same fake brand-new account, with the server faked in the browser, at 390 pixels wide. The error test covers 12 screens, with the network off and with the server failing.</p>
+            <p class="ds-note">Rendered from the git history before and after the pass, with the same fake brand-new account, with the server faked in the browser, at 390 pixels wide. The error test covers 12 screens, with the network off and with the server failing. The test and the fix landed together in Tally commit <code>557d2a4</code>, 21 December 2026.</p>
+            <p>Two more, from the commits that switched the strict tests on:</p>
+            <ul class="ds-list">
+                <li><strong>Quiet Corner, <code>b3dd0e1</code>, 20 December 2026:</strong> the muted text colour <code>--ink-3</code> measured 4.36 to 1 against the page background, under the 4.5 to 1 WCAG asks for. The same commit changed it from <code>#66706E</code> to <code>#626C6A</code>, which measures 4.63 to 1, and raised the small control height from 40 to 44 pixels.</li>
+                <li><strong>Tally, <code>3d47520</code>, 21 December 2026:</strong> the strict test on signed-in pages was added in the same commit that raised the settings switches from a 26 pixel tap area to 44, and the skip link and a promo link to 44.</li>
+            </ul>
+            <p class="ds-note">Contrast ratios worked out from the two colours in that commit and the <code>#EFEDE6</code> page background.</p>
         </div>
 
         <div class="case-section" id="mockups">
@@ -407,7 +428,8 @@ The last 7 days of sessions. Premium shows your full history.</pre>
 
         <div class="case-section" id="what-s-next">
             <h3>What's next</h3>
-            <p>The grid pass on this portfolio, and fewer one-off sizes in the native apps, where a few similar spring animations and frame sizes can merge. Every new screen starts from the tokens, so the work now is keeping it that way.</p>
+            <p>Fewer one-off sizes in the native apps, where a few similar spring animations and frame sizes can merge. Every new screen starts from the tokens, so the work now is keeping it that way.</p>
+            <p>Still to do: real screen reader runs with VoiceOver and TalkBack, and sessions with real users. The automated tests above don't replace either one.</p>
         </div>
 
         <nav class="spec-nav" aria-label="Case study navigation">
