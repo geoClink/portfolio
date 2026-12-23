@@ -124,7 +124,7 @@
             <!-- live-scores:start (built by scripts/build-scores.mjs from data/lighthouse.json) -->
             <div class="case-glance-item">
                 <div class="case-glance-label">Live scores</div>
-                <div class="case-glance-value">Lighthouse, mobile, measured 21 Dec 2026: performance 100 · accessibility 100 · best practices 100 · SEO 100. Mozilla Observatory: B+, 80 points. Agent readiness: 80/100*
+                <div class="case-glance-value">Lighthouse, mobile, measured 21 Dec 2026: performance 100 · accessibility 100 · best practices 100 · SEO 100. Mozilla Observatory: A+, 110 points. Agent readiness: 80/100*
                     <span class="case-glance-note">*Is Agentic score, 21 Dec 2026: how easily AI agents can read and use the site.</span></div>
             </div>
             <!-- live-scores:end -->
@@ -140,6 +140,7 @@
                 <li><a href="#outcome">The outcome</a></li>
                 <li><a href="#search">Search results</a></li>
                 <li><a href="#feedback">Client feedback</a></li>
+                <li><a href="#how-its-checked">How it's checked</a></li>
                 <li><a href="#next">What came next</a></li>
             </ul>
         </nav>
@@ -373,6 +374,21 @@
         <div class="case-section cs-callout">
             <p class="cs-lead">Need a website for your business? I take on select freelance web projects.</p>
             <a href="contact.html" class="cta-btn">Let's talk</a>
+        </div>
+
+        <div class="case-section" id="how-its-checked">
+            <h3>How it's checked</h3>
+            <p>These checks live in the site's code and run before a change ships.</p>
+            <ul class="case-checks">
+                <li><strong>Security headers and policy.</strong> The live site sends a Content-Security-Policy that limits where scripts and data can come from, plus Strict-Transport-Security, X-Content-Type-Options, a Referrer-Policy and a Permissions-Policy. A browser test loads every page with analytics accepted, scrolls, sends the quote form and fails on any policy violation.</li>
+                <li><strong>Consent first.</strong> Google Analytics and Microsoft Clarity load only after a visitor taps Accept. Browser tests check that nothing loads before a choice, that Decline stays declined on the next page, that Accept carries over without asking again, and that the privacy page can ask again.</li>
+                <li><strong>Forms and structure.</strong> Tests cover the quote form's error messages. A screen-reader test reads Chrome's accessibility tree on every page: one main heading, no skipped levels, named landmarks, named buttons and fields.</li>
+                <li><strong>Release check.</strong> One command checks that every page loads the same CSS and script versions, that a changed file has a new version number, that the phone number matches everywhere and that sitemap dates are real.</li>
+                <li><strong>Licence check.</strong> Every package that ships is checked against an allow-list of licences, and the check fails on any that isn't on it.</li>
+                <li><strong>Dependabot.</strong> Weekly update pull requests, with small changes grouped into one. Larger version jumps come on their own and I review them by hand.</li>
+            </ul>
+            <h4>Measured</h4>
+            <p>Mozilla Observatory, live site, 23 Dec 2026: A+, 110 points, 12 of 12 tests passed. Check it yourself: <a href="https://developer.mozilla.org/en-US/observatory/analyze?host=sort-tek.com" target="_blank" rel="noopener noreferrer">Mozilla Observatory ↗</a>. It runs a fresh test, so the result can differ a little from this one.</p>
         </div>
 
         <div class="case-section" id="next">

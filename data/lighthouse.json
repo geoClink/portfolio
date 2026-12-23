@@ -394,11 +394,11 @@
         "lcpMs": 952
       },
       "observatory": {
-        "grade": "B+",
-        "score": 80,
-        "testsPassed": 11,
+        "grade": "A+",
+        "score": 110,
+        "testsPassed": 12,
         "testsQuantity": 12,
-        "measured": "2026-12-21",
+        "measured": "2026-12-23",
         "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=sort-tek.com"
       },
       "agentReadiness": {

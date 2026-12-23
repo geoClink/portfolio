@@ -190,6 +190,7 @@
                 <li><a href="#screens">Screens</a></li>
                 <li><a href="#the-approach">The approach</a></li>
                 <li><a href="#what-was-hard">What was hard</a></li>
+                <li><a href="#how-its-checked">How it's checked</a></li>
                 <li><a href="#what-s-next">What's next</a></li>
             </ul>
         </nav>
@@ -332,6 +333,21 @@
         <div class="case-section" id="what-was-hard">
             <h3>What was hard</h3>
             <p>Keeping a calm product calm. Each new feature, like photos, Near me or the map cards, added a reason to make the screen busier. The token rule helped: anything new had to fit the existing scale and palette, so the app stayed quiet as it grew. The other hard part was data honesty: it's tempting to fill a new map with guesses, but a quiet-place map is only useful if people can trust it.</p>
+        </div>
+
+        <div class="case-section" id="how-its-checked">
+            <h3>How it's checked</h3>
+            <p>These checks live in the app's code and run before a change ships.</p>
+            <ul class="case-checks">
+                <li><strong>Error reports.</strong> If a page breaks, the browser sends one short report to Sentry, an error-tracking service: the error message, where in the code it happened, the browser type and the page address without anything after "?" or "#". It carries no name, email, cookies or anything typed, and at most 5 are sent per page. A test checks that reports are clean and capped. The privacy page names Sentry.</li>
+                <li><strong>Security headers.</strong> The live site sends a Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options, a Referrer-Policy and a Permissions-Policy.</li>
+                <li><strong>No tracking.</strong> The site has no analytics, ads or trackers. A browser test loads every public page before any choice and fails on a request to any address that isn't one of the app's own services, or on any cookie.</li>
+                <li><strong>Screen-reader structure.</strong> A test reads Chrome's accessibility tree on every page: one main heading, no skipped levels, named landmarks.</li>
+                <li><strong>Release check.</strong> Before a push, one command checks that the version has release notes, that the built site has every file a deploy needs and that the email templates and monitoring checks pass.</li>
+                <li><strong>Licence check.</strong> Every package that ships is checked against an allow-list of licences, and the check fails on any that isn't on it.</li>
+                <li><strong>Dependabot.</strong> Weekly update pull requests, with small changes grouped into one. Larger version jumps come on their own and I review them by hand.</li>
+                <li><strong>Accessibility statement.</strong> A public page, linked from the footer: <a href="https://quiet-corner.1lclink2.workers.dev/accessibility" target="_blank" rel="noopener noreferrer">read the statement ↗</a>.</li>
+            </ul>
         </div>
 
         <div class="case-section" id="what-s-next">
