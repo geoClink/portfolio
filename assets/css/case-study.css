@@ -219,6 +219,10 @@
     padding-left: var(--space-1);
     border-left: var(--line-2px) solid var(--color-border);
 }
+/* The line sits in the margin so the note starts on the paragraphs' edge.
+   Beats ".case-section p", which would reset the margin. */
+.case-section .iframe-note,
+.iframe-note { margin-left: calc(-1 * (var(--space-1) + var(--line-2px))); }
 .iframe-note-mobile { display: none; }
 
 .mobile-only { display: none; }
@@ -1322,6 +1326,8 @@ figure > .case-caption,
     color: var(--color-text);
     padding-left: var(--space-2);
     border-left: var(--line-1px) solid var(--color-border);
+    /* The line sits in the margin so the text starts on the paragraphs' edge */
+    margin-left: calc(-1 * (var(--space-2) + var(--line-1px)));
 }
 .case-checks strong { color: var(--color-heading); }
 
