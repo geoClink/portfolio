@@ -212,11 +212,17 @@
 
         <div class="case-section" id="quality">
             <h3>Quality checks</h3>
-            <p>Nothing goes live without passing the tests. A GitHub Actions workflow runs them on every push and deploys to Cloudflare only if they pass:</p>
+            <p>Nothing goes live without passing the tests. A GitHub Actions workflow runs them on every push and deploys to Cloudflare only if they pass. The checks:</p>
             <ul>
                 <li><strong>Site checks in Python</strong> for broken links and asset paths, a sitemap that matches the pages, colours and text sizes that come from the design tokens, and built pages that match their sources</li>
                 <li><strong>Playwright browser tests</strong> that load every page and try the ordering demo, the contact form, the phone menu and the cookie banner, plus <strong>axe</strong> accessibility scans of every page</li>
                 <li><strong>Lighthouse CI</strong>, which fails the build if accessibility drops below 95 or SEO and best practices drop below 90</li>
+                <li><strong>Consent first.</strong> Google Analytics and Microsoft Clarity load only after a visitor taps Accept on the banner, and a test checks that nothing loads before a choice</li>
+                <li><strong>Error reports.</strong> If a page breaks, the browser sends one short report to Sentry, an error-tracking service, but only after Accept. It holds the error message, where in the code it happened, the browser type and the page address without anything after "?" or "#", and no name, email, cookies or anything typed. At most 5 are sent per page. The privacy page names Sentry</li>
+                <li><strong>Security headers.</strong> The live site sends a Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options, a Referrer-Policy and a Permissions-Policy, and a browser test checks that the policy holds</li>
+                <li><strong>Accessibility statement.</strong> A public page, linked from the footer: <a href="https://mittenmadesoftware.com/accessibility" target="_blank" rel="noopener noreferrer">read the statement &#8599;</a></li>
+                <li><strong>Preview first.</strong> One command uploads a branch as a Cloudflare version that isn't live and prints its preview address, so I can check it on a phone and a desktop before it goes live</li>
+                <li><strong>Licence check and update pull requests.</strong> Every package that ships is checked against an allow-list of licences. Dependabot opens weekly update pull requests, with small changes grouped into one, and I review them by hand</li>
             </ul>
             <p>Two days after launch, I audited the whole site against WCAG contrast rules and the patterns used by companies like Stripe and Linear. I then fixed what the audit found, including focus rings that were invisible on the red background, form borders with too little contrast, and a homepage that opened with where I am instead of what a visitor gets.</p>
         </div>

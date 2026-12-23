@@ -381,6 +381,7 @@
                 <li><a href="#how-it-grew">How it grew</a></li>
                 <li><a href="#architecture">Architecture</a></li>
                 <li><a href="#hard">What was hard</a></li>
+                <li><a href="#how-its-checked">How it's checked</a></li>
                 <li><a href="#next">Where it could go</a></li>
             </ul>
         </nav>
@@ -1088,6 +1089,15 @@
                     <p><strong>The largest text size.</strong> At the biggest accessibility text size, rows built as an <code>HStack</code> ran out of room and clipped their text. Those rows now switch to a vertical layout with <code>AnyLayout</code> when <code>dynamicTypeSize.isAccessibilitySize</code> is true, and the audit tests run at that size so it can't quietly come back.</p>
                 </div>
             </details>
+        </div>
+
+        <div class="case-section" id="how-its-checked">
+            <h3>How it's checked</h3>
+            <p>This covers how I ship Stamped and what runs on its code.</p>
+            <ul class="case-checks">
+                <li><strong>Preview first.</strong> Every build goes to TestFlight before the App Store. I install it on a real iPhone, and on the Vision Pro for visionOS changes, and walk the main flow: open a city, collect a stamp, the passport, settings. The tip jar uses Apple's sandbox there, so no real money moves. The steps are written down in the repo, along with a read-only release check I run before and after each release.</li>
+                <li><strong>Dependabot.</strong> A weekly update pull request for the workflow files that run the tests. I review and merge it by hand.</li>
+            </ul>
         </div>
 
         <div class="case-section" id="next">

@@ -163,6 +163,7 @@
                 <li><a href="#what-was-hard">What was hard</a></li>
                 <li><a href="#how-it-compares">How it compares</a></li>
                 <li><a href="#the-outcome">The outcome</a></li>
+                <li><a href="#how-its-checked">How it's checked</a></li>
                 <li><a href="#what-s-next">What's next</a></li>
             </ul>
         </nav>
@@ -253,6 +254,19 @@
         <div class="case-section" id="the-outcome">
             <h3>The outcome</h3>
             <p>One app now covers the whole season: entering stats live or from a photo, schedule and practice attendance, a progress page for every player, family logins limited to their own child, and printouts in the team's colors, from a blank stat sheet to a season card for each player. It's live on Vercel, and anyone can try the full app on a made-up team through the public demo.</p>
+        </div>
+
+        <div class="case-section" id="how-its-checked">
+            <h3>How it's checked</h3>
+            <p>These checks live in the app's code and run with its tests.</p>
+            <ul class="case-checks">
+                <li><strong>Error reports.</strong> If a screen breaks, the browser sends one short report to Sentry, an error-tracking service: the error message, where in the code it happened, the browser type and the page address without anything after "?" or "#". It carries no name, email, cookies or anything typed, at most 5 are sent per page, and browser extensions are ignored. Tests check each of these. The privacy page names Sentry.</li>
+                <li><strong>Security headers.</strong> The live site sends a Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options, a Referrer-Policy and a Permissions-Policy. The policy lists the error-report address, and a test checks that it does.</li>
+                <li><strong>Screen-reader structure.</strong> A test reads Chrome's accessibility tree and checks one main heading per screen.</li>
+                <li><strong>Licence check.</strong> Every package that ships is checked against an allow-list of licences, and the check fails on any that isn't on it.</li>
+                <li><strong>Dependabot.</strong> Weekly update pull requests, with small changes grouped into one. Larger version jumps come on their own and I review them by hand.</li>
+                <li><strong>Accessibility statement.</strong> A public page, linked from the footer: <a href="https://hoops-stats-hazel.vercel.app/accessibility.html" target="_blank" rel="noopener noreferrer">read the statement ↗</a>.</li>
+            </ul>
         </div>
 
         <div class="case-section" id="what-s-next">
