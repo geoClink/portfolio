@@ -16,11 +16,11 @@
         "lcpMs": 1363
       },
       "observatory": {
-        "grade": "B",
-        "score": 75,
-        "testsPassed": 10,
+        "grade": "A+",
+        "score": 110,
+        "testsPassed": 12,
         "testsQuantity": 12,
-        "measured": "2026-12-21",
+        "measured": "2026-12-23",
         "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=www.tallytimetracker.com"
       },
       "agentReadiness": {
@@ -49,7 +49,7 @@
         "score": 115,
         "testsPassed": 12,
         "testsQuantity": 12,
-        "measured": "2026-12-21",
+        "measured": "2026-12-23",
         "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=squishybutter.app"
       },
       "agentReadiness": {
@@ -74,11 +74,11 @@
         "lcpMs": 1070
       },
       "observatory": {
-        "grade": "B+",
-        "score": 80,
-        "testsPassed": 11,
+        "grade": "A+",
+        "score": 110,
+        "testsPassed": 12,
         "testsQuantity": 12,
-        "measured": "2026-12-21",
+        "measured": "2026-12-23",
         "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=georgeclinkscalesdev.com"
       },
       "agentReadiness": {
@@ -103,11 +103,11 @@
         "lcpMs": 1477
       },
       "observatory": {
-        "grade": "D",
-        "score": 30,
-        "testsPassed": 8,
+        "grade": "A+",
+        "score": 110,
+        "testsPassed": 12,
         "testsQuantity": 12,
-        "measured": "2026-12-21",
+        "measured": "2026-12-23",
         "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=mittenmadesoftware.com"
       },
       "agentReadiness": {
@@ -131,11 +131,11 @@
         "lcpMs": 2830
       },
       "observatory": {
-        "grade": "B+",
-        "score": 80,
-        "testsPassed": 11,
+        "grade": "A+",
+        "score": 110,
+        "testsPassed": 12,
         "testsQuantity": 12,
-        "measured": "2026-12-21",
+        "measured": "2026-12-23",
         "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=georgeclinkscalesdev.com"
       },
       "agentReadiness": {
@@ -160,11 +160,11 @@
         "lcpMs": 4773
       },
       "observatory": {
-        "grade": "B",
-        "score": 75,
-        "testsPassed": 11,
+        "grade": "A+",
+        "score": 115,
+        "testsPassed": 12,
         "testsQuantity": 12,
-        "measured": "2026-12-21",
+        "measured": "2026-12-23",
         "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=quiet-corner.1lclink2.workers.dev"
       },
       "agentReadiness": {
@@ -193,7 +193,7 @@
         "score": 115,
         "testsPassed": 12,
         "testsQuantity": 12,
-        "measured": "2026-12-21",
+        "measured": "2026-12-23",
         "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=hoops-stats-hazel.vercel.app"
       },
       "agentReadiness": {
@@ -222,7 +222,7 @@
         "score": 75,
         "testsPassed": 10,
         "testsQuantity": 12,
-        "measured": "2026-12-22",
+        "measured": "2026-12-23",
         "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=the-bakery-co-platform.vercel.app"
       },
       "agentReadiness": {
@@ -251,7 +251,7 @@
         "score": 80,
         "testsPassed": 11,
         "testsQuantity": 12,
-        "measured": "2026-12-22",
+        "measured": "2026-12-23",
         "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=the-salon-co.vercel.app"
       },
       "agentReadiness": {
@@ -280,7 +280,7 @@
         "score": 80,
         "testsPassed": 11,
         "testsQuantity": 12,
-        "measured": "2026-12-22",
+        "measured": "2026-12-23",
         "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=the-sports-bar.vercel.app"
       },
       "agentReadiness": {
@@ -309,7 +309,7 @@
         "score": 80,
         "testsPassed": 11,
         "testsQuantity": 12,
-        "measured": "2026-12-22",
+        "measured": "2026-12-23",
         "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=landscape-co-ten.vercel.app"
       },
       "agentReadiness": {
@@ -338,7 +338,7 @@
         "score": 80,
         "testsPassed": 11,
         "testsQuantity": 12,
-        "measured": "2026-12-21",
+        "measured": "2026-12-23",
         "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=crystallakeresortmi.com"
       },
       "agentReadiness": {
@@ -368,7 +368,7 @@
         "score": 80,
         "testsPassed": 11,
         "testsQuantity": 12,
-        "measured": "2026-12-21",
+        "measured": "2026-12-23",
         "reportUrl": "https://developer.mozilla.org/en-US/observatory/analyze?host=www.whitebearharmonics.com"
       },
       "agentReadiness": {
