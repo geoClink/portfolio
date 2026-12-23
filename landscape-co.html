@@ -22,7 +22,7 @@
     <link rel="preload" href="assets/fonts/archivo-latin-ad60be9c.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/fonts/gf-fd4684b4.css?v=2" />
     <link rel="stylesheet" href="assets/css/main.css?v=2026-12-21c" />
-    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-22a" />
+    <link rel="stylesheet" href="assets/css/case-study.css?v=2026-12-22b" />
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -141,6 +141,7 @@
                 <li><a href="#in-the-garden-now">In the garden now</a></li>
                 <li><a href="#mobile-experience">Mobile experience</a></li>
                 <li><a href="#contact-form">Contact form</a></li>
+                <li><a href="#design-pass">The design pass</a></li>
                 <li><a href="#how-its-checked">How it\'s checked</a></li>
                 <li><a href="#the-outcome">The outcome</a></li>
             </ul>
@@ -262,6 +263,22 @@
                     <p>After running a Lighthouse audit, two failures were found: footer text contrast ratios below 4.5:1 (WCAG AA) and no <code>&lt;main&gt;</code> landmark on any page. Footer color values were adjusted from <code>rgba(255,255,255,0.28)</code> to <code>rgba(255,255,255,0.50)</code> and above. A Python script was used to insert <code>&lt;main&gt;</code> and <code>&lt;/main&gt;</code> tags at the correct positions across all 14 content pages at once, rather than editing each file by hand.</p>
                 </div>
             </details>
+        </div>
+
+        <div class="case-section" id="design-pass">
+            <h3>The design pass</h3>
+            <p>In December I audited the live site against my own standard and fixed what read as a template. The heading font had never loaded, because of a stray quote mark in one file, so every heading fell back to Georgia. With that fixed and a self-hosted body font added, the rest of the work was taking things away.</p>
+            <ul class="case-checks">
+                <li>The home page opens on a garden photo with one Get a quote button, instead of a tilted card over the photo.</li>
+                <li>The tilted cards, hard offset shadows, leaf and butterfly doodles, keyword strip, scroll bar and counting numbers are gone.</li>
+                <li>Green is the only accent. Labels are in sentence case at 13px or more.</li>
+                <li>Each page has one closing section, and every footer says it's a demo.</li>
+            </ul>
+            <div class="case-pair">
+                <figure><img loading="lazy" decoding="async" src="assets/images/thelandscapeco/design-pass-before.webp" alt="The Landscape Co. home page before the pass: a tilted cream card with a hard shadow covers most of the garden photo, with a keyword strip under the menu and a floating Call now button." width="1280" height="800" /><figcaption>Before</figcaption></figure>
+                <figure><img loading="lazy" decoding="async" src="assets/images/thelandscapeco/design-pass-after.webp" alt="The same home page after the pass: the headline sits straight on the garden photo, with one Get a quote button and a See our work link." width="1280" height="800" /><figcaption>After</figcaption></figure>
+            </div>
+            <p class="case-pair-note">Home page at 1280 px wide, from the site's git history just before and after the pass. All 74 tests pass, with the screenshot baselines renewed on purpose.</p>
         </div>
 
         <div class="case-section" id="how-its-checked">
