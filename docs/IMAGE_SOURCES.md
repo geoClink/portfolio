@@ -82,7 +82,6 @@ A test should fail when an image is added without a row here (added after the sw
 | `assets/images/beverageco/favicon-128.webp` | own | Screenshot or render of George's own app/site | 2026-11-03 edb2f7ba Squishy Butter case study refresh; resume 2,900+ combined downloads +  |
 | `assets/images/beverageco/favicon.png` | own | Screenshot or render of George's own app/site | 2026-08-12 eecb53fb [Feature] Added new case study for Botanical Archive |
 | `assets/images/beverageco/og-image.png` | own | Screenshot or render of George's own app/site | 2026-08-12 eecb53fb [Feature] Added new case study for Botanical Archive |
-| `assets/images/ch-studios/ch-studios-favicon.svg` | own | Screenshot or render of George's own app/site | 2026-10-23 345f767c Remove 214 unused media files; move videos to assets/videos and loose  |
 | `assets/images/coastcast/CoastcastScreenShots1.webp` | own | Screenshot or render of George's own app/site | 2026-07-08 789ef668 [Feature] Add Inter font preconnect and stylesheet |
 | `assets/images/coastcast/CoastcastScreenShots2.webp` | own | Screenshot or render of George's own app/site | 2026-07-08 789ef668 [Feature] Add Inter font preconnect and stylesheet |
 | `assets/images/coastcast/CoastcastScreenShots3.webp` | own | Screenshot or render of George's own app/site | 2026-07-08 789ef668 [Feature] Add Inter font preconnect and stylesheet |
