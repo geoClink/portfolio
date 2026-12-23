@@ -1,6 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = 8799;
+// PORT=… picks another port when 8799 is taken by something else (a reused server would be the wrong site).
+const PORT = Number(process.env.PORT) || 8799;
 
 export default defineConfig({
   testDir: 'tests',
