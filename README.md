@@ -1,68 +1,31 @@
-# Portfolio — George Clinkscales Jr.
+# Portfolio: George Clinkscales Jr.
 
-Live site: https://geoclink.github.io/portfolio/
+Live site: https://georgeclinkscalesdev.com
 
-Personal portfolio for George Clinkscales Jr., iOS & full-stack engineer, based in Detroit, MI.
+Portfolio of George Clinkscales Jr., full-stack, Android and iOS engineer in Detroit, MI. It also hosts the Stamped! app site (`stamped-app.html`, city and campus guides).
 
-Built from scratch on top of the HTML5 UP Future Imperfect template (heavily customized — custom design system, mobile nav, animations, and all content).
-
----
+Plain HTML, CSS and JavaScript, no framework and no build step. It started from the HTML5 UP Future Imperfect template and has been rewritten since. GitHub Pages publishes `main`.
 
 ## Pages
 
-| File | Description |
-|------|-------------|
-| `index.html` | Homepage with hero, project cards, and live web apps |
-| `about.html` | Bio, interactive timeline, Apple Developer Academy badges |
-| `case-studies.html` | Case study index |
-| `resume.html` | Interactive accordion resume (mobile) / full resume (desktop) |
-| `contact.html` | Contact form (Formspree), LinkedIn, GitHub |
-| `opensource.html` | Open source contributions |
-| `web-platforms.html` | CH Studios small business platform suite |
+| File | What it is |
+|------|------------|
+| `index.html` | Home: who George is, how to hire him, client sites, apps |
+| `case-studies.html` | All case studies: apps, client work, Academy and side projects |
+| `design-systems.html` | How the products are built: tokens, accessibility, 30 checks, speed limits |
+| `resume.html` | Resume. `scripts/resume-pdf.sh` makes the PDF from it |
+| `about.html`, `contact.html`, `links.html`, `opensource.html` | Background, contact form, links, open source |
+| `stamped-app*.html`, `stamped-cities/`, `stamped-colleges/` | The Stamped! app site, in nine languages |
 
-### Case Studies
+## Working on it
 
-| File | Project |
-|------|---------|
-| `knot.html` | Knot — Small Business Operating System |
-| `knotemployee.html` | KnotEmployee — iOS employee scheduling app |
-| `bakery-spec.html` | The Bakery Co. — full-stack ordering platform |
-| `wellness-co.html` | The Wellness Co. — booking and payments platform |
-| `salon-co.html` | The Salon Co. — 14-page marketing and booking site |
-| `sports-bar-co.html` | The Sports Bar Co. — reservations and events platform |
-| `inn-co.html` | The Inn Co. — boutique hotel direct booking platform |
-| `ratechecker.html` | RateChecker — SwiftUI savings rate comparison app |
-| `coastcast.html` | CoastCast — beach conditions iOS app with Core ML |
-| `tally.html` | Tally — iOS counter app |
-| `llm-speaker.html` | Local LLM Speaker — offline Raspberry Pi smart speaker |
-| `javascript-calculator.html` | JavaScript Calculator — vanilla JS web app |
+- `npm run serve` serves the site on port 8765.
+- `npm run test:static` runs the fast checks: links, HTML, tokens, copy, versions, licences, privacy.
+- `npm run release-check` runs everything, with browser tests, visual comparison and Lighthouse. Run it before each push.
+- Changed a CSS or JS file? Change its `?v=` on every page that uses it. `npm run test:versions` checks this.
+- Download counts and similar numbers live in `scripts/figures.json`. Change them there, then run `node scripts/figures.mjs`.
 
----
-
-## Tech Stack
-
-- HTML5, CSS3, vanilla JavaScript — no frameworks or build tools
-- CSS custom properties for the full design system (colors, fonts, spacing)
-- Mobile-first responsive design
-- Font Awesome for icons
-- Formspree for contact form handling
-- Hosted on GitHub Pages
-
----
-
-## Key Features
-
-- Custom mobile nav with slide-in sidebar and dark overlay
-- Resume accordion (mobile: tap to expand, desktop: always visible)
-- Scroll reveal animations
-- CSS-only iPhone and iPad mockups for case study screenshots
-- Apple Developer Academy badge grid
-- Open Graph / Twitter card meta on every page
-- 100/100/100 Lighthouse scores across Performance, Accessibility, and SEO
-
----
-
-## Connect
+## Contact
 
 - LinkedIn: https://www.linkedin.com/in/george-clinkscales/
 - GitHub: https://github.com/geoClink
