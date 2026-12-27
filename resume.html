@@ -462,7 +462,7 @@
     </style>
     <style>
         @media print {
-            @page { margin: 0.25in 0; }
+            @page { margin: 0.2in 0; }
 
             /* ── Hide all web chrome ── */
             #header, #menuOverlay, .menu-overlay, #footer,
@@ -526,7 +526,8 @@
             }
 
             /* ── Section spacing ── */
-            .resume-section { margin-bottom: 0.06in; }
+            .resume-section { margin-bottom: 0.04in; }
+            .resume-section > p { line-height: 1.35 !important; }
             .resume-section h3 {
                 font-size: 7pt !important;
                 letter-spacing: 0 !important; /* spaced letters parse as "S U M M A R Y" */
@@ -558,7 +559,7 @@
                 border: none !important;
             }
             .resume-accordion-list { list-style: none; padding: 0; margin: 0; }
-            .resume-accordion-list li { margin-bottom: 0.03in; }
+            .resume-accordion-list li { margin-bottom: 0.02in; }
 
             /* ── Hide case study / live site links ── */
             .resume-item-links { display: none !important; }
@@ -569,7 +570,7 @@
             .skill-groups > div { display: flex; align-items: baseline; gap: 0.1in; margin-bottom: 0.03in; }
             .skill-groups > div > .skill-group-label { flex: none; width: 1.2in; margin: 0 !important; }
             .skill-group-label { font-size: 7pt !important; color: var(--gray-7) !important; margin-bottom: 0.02in; letter-spacing: var(--track-0-08em); }
-            .skill-tags { display: block; line-height: 1.6; }
+            .skill-tags { display: block; line-height: 1.4; }
             .skill-tag {
                 font-size: 8pt;
                 color: var(--gray-20) !important;
@@ -583,9 +584,9 @@
             .skill-tag:last-child::after { content: ""; }
 
             /* ── Certs ── */
-            .cert-group { margin-bottom: 0.07in; }
+            .cert-group { margin-bottom: 0.04in; }
             .cert-group ul { margin: 0.02in 0 0 var(--text-body); padding: 0; columns: 1; }
-            .cert-group li { font-size: 7.5pt; line-height: 1.2; }
+            .cert-group li { font-size: 7.5pt; line-height: 1.12; }
 
             /* ── Page breaks — avoid splitting individual entries ── */
             .resume-accordion-list li { break-inside: avoid; page-break-inside: avoid; }
@@ -678,7 +679,7 @@
 
         <div class="resume-actions">
             <a href="case-studies.html" class="button is-primary">View my work</a>
-            <a href="assets/docs/Resume_George_Clinkscales.pdf?v=2026-12-13e" class="button" target="_blank" rel="noopener">
+            <a href="assets/docs/Resume_George_Clinkscales.pdf?v=2026-12-24" class="button" target="_blank" rel="noopener">
                 Download PDF <svg class="icon-svg" width="1.0em" height="1em" aria-hidden="true"><use href="/assets/images/site/icons.svg#download"></use></svg>
             </a>
         </div>
@@ -696,7 +697,7 @@
 
         <section class="resume-section">
             <h3>Summary</h3>
-            <p>I build web platforms for paying clients, with Stripe payments, bookings and admin dashboards, and ship the native apps that run on them. Now in the MSU Apple Developer Academy's Year 2 Renaissance cohort, building a Vision Pro healthcare app for a surgeon at Henry Ford Health. I build and maintain a separate design system for each of my own products, with the same method behind all of them, and test every one for accessibility automatically (<a href="design-systems.html">case study</a>).</p>
+            <p>I build web platforms for paying clients, with Stripe payments, bookings and admin dashboards, and ship the native apps that run on them. Now in the Apple Developer Academy's Year 2 Renaissance cohort, building a Vision Pro healthcare app for a surgeon at Henry Ford Health. I build and maintain a separate design system for each of my own products, with the same method behind all of them, and test every one for accessibility automatically (<a href="design-systems.html">case study</a>).</p>
         </section>
 
         <section class="resume-section">
@@ -912,17 +913,17 @@
                 <li>
                     <div class="resume-accordion-header">
                         <div>
-                            <div class="resume-item-title">visionOS Developer (Renaissance Program) · <a href="https://developeracademy.msu.edu/" target="_blank" rel="noopener noreferrer">MSU Apple Developer Academy</a></div>
+                            <div class="resume-item-title">visionOS Developer (Renaissance Program) · <a href="https://developeracademy.msu.edu/" target="_blank" rel="noopener noreferrer">Apple Developer Academy</a></div>
                             <div class="resume-item-meta">Detroit, MI &middot; Aug 2026 – May 2027 &middot; Vision Pro / visionOS</div>
                         </div>
-                        <button type="button" class="resume-accordion-toggle" aria-label="Details: visionOS Developer (Renaissance Program) · MSU Apple Developer Academy"><span class="resume-accordion-icon" aria-hidden="true">+</span></button>
+                        <button type="button" class="resume-accordion-toggle" aria-label="Details: visionOS Developer (Renaissance Program) · Apple Developer Academy"><span class="resume-accordion-icon" aria-hidden="true">+</span></button>
                     </div>
                     <div class="resume-accordion-body">
                         <ul class="resume-bullets">
                             <li>Selected for the advanced Year 2 Renaissance cohort, 25 of 240 first-year students.</li>
                             <li>Building a Vision Pro healthcare app for a surgeon at Henry Ford Health on a team of 5, using visionOS and RealityKit (details confidential).</li>
                         </ul>
-                        <div class="org-logos cert-print-hide"><span class="org-name">Michigan State University · Apple Developer Academy</span><span class="org-name">Henry Ford Health</span><span class="org-logos-note">Student program. I'm not employed by Apple, MSU or Henry Ford Health, and naming them doesn't imply endorsement.</span></div>
+                        <div class="org-logos cert-print-hide"><span class="org-name">Apple Developer Academy, Detroit</span><span class="org-name">Henry Ford Health</span><span class="org-logos-note">The Academy is a training program, not a university degree. I'm not employed by Apple, MSU or Henry Ford Health, and naming them doesn't imply endorsement.</span></div>
                     </div>
                 </li>
                 <li>
@@ -957,10 +958,10 @@
                 <li>
                     <div class="resume-accordion-header">
                         <div>
-                            <div class="resume-item-title">iOS Developer (Year 1) · <a href="https://developeracademy.msu.edu/" target="_blank" rel="noopener noreferrer">MSU Apple Developer Academy</a></div>
+                            <div class="resume-item-title">iOS Developer (Year 1) · <a href="https://developeracademy.msu.edu/" target="_blank" rel="noopener noreferrer">Apple Developer Academy</a></div>
                             <div class="resume-item-meta">Detroit, MI &middot; Sep 2025 – May 2026</div>
                         </div>
-                        <button type="button" class="resume-accordion-toggle" aria-label="Details: iOS Developer (Year 1) · MSU Apple Developer Academy"><span class="resume-accordion-icon" aria-hidden="true">+</span></button>
+                        <button type="button" class="resume-accordion-toggle" aria-label="Details: iOS Developer (Year 1) · Apple Developer Academy"><span class="resume-accordion-icon" aria-hidden="true">+</span></button>
                     </div>
                     <div class="resume-accordion-body">
                         <ul class="resume-bullets">
@@ -978,7 +979,7 @@
                     </button>
                     <div class="resume-accordion-body">
                         <ul class="resume-bullets">
-                            <li>Self-directed coursework in Python (University of Michigan), front-end development (Meta), Swift and JavaScript, leading to the MSU Apple Developer Academy.</li>
+                            <li>Self-directed coursework in Python (University of Michigan), front-end development (Meta), Swift and JavaScript, leading to the Apple Developer Academy.</li>
                         </ul>
                     </div>
                 </li>
