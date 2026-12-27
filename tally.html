@@ -59,6 +59,7 @@
         .tally-watch-frame { width: var(--size-170px); margin: 0 auto; padding: var(--space-12px); background: var(--gray-11-b); border-radius: var(--radius-44px); box-shadow: inset 0 0 0 var(--shadow-1-5px) var(--gray-23-b), 0 var(--shadow-18px) var(--shadow-40px) calc(-1 * var(--shadow-18px)) var(--gray-0-a45); position: relative; }
         .tally-watch-frame::after { content: ""; position: absolute; right: calc(-1 * var(--space-4px)); top: 30%; width: var(--size-5px); height: var(--size-34px); background: var(--gray-23-b); border-radius: 0 var(--radius-xs) var(--radius-xs) 0; }
         .tally-watch-frame img { display: block; width: 100%; height: auto; border-radius: var(--radius-34px); }
+        .vp-teaser { margin-bottom: var(--space-6); }
         /* Wear OS: real round-screen captures in a drawn round case */
         .wear-frame { width: var(--size-170px); margin: 0 auto; padding: var(--space-12px); background: var(--gray-11-b); border-radius: var(--radius-round); box-shadow: inset 0 0 0 var(--shadow-1-5px) var(--gray-23-b), 0 var(--shadow-18px) var(--shadow-40px) calc(-1 * var(--shadow-18px)) var(--gray-0-a45); position: relative; }
         .wear-frame::after { content: ""; position: absolute; right: calc(-1 * var(--space-4px)); top: 42%; width: var(--size-5px); height: var(--size-34px); background: var(--gray-23-b); border-radius: 0 var(--radius-xs) var(--radius-xs) 0; }
@@ -202,14 +203,14 @@
         <div class="case-hero">
             <img src="assets/images/tallyios/appicon.webp" alt="Tally app icon" class="case-hero-icon" width="1024" height="1024" />
             <h1 class="case-title">Tally - Time Tracker</h1>
-            <p class="case-tagline">A time tracker for freelancers and small teams on seven platforms and one backend: native iPhone, iPad, Apple Watch, Mac and Vision Pro apps, a web app and an Android beta, with a Wear OS watch app in Google Play review. It logs time back to tools like Jira and GitHub and turns hours into invoices. Designed, built and shipped solo.</p>
+            <p class="case-tagline">A time tracker for freelancers and small teams on seven platforms and one backend: native iPhone, iPad, Apple Watch, Mac and Vision Pro apps, a web app and an Android beta, with a Wear OS watch app in testing. It logs time back to tools like Jira and GitHub and turns hours into invoices. Designed, built and shipped solo.</p>
         </div>
 
         <div class="case-links store-2x2">
             <a href="https://www.tallytimetracker.com/?utm_source=portfolio&amp;utm_campaign=portfolio_tally" class="button" target="_blank" rel="noopener noreferrer" style="align-self:flex-end;">Web app ↗</a>
             <a href="https://apps.apple.com/us/app/tally-time-tracker/id6775275483?pt=128288066&amp;ct=portfolio_tally&amp;mt=8" target="_blank" rel="noopener noreferrer"><img class="u-block" src="assets/images/site/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" width="108" height="36"></a>
             <a href="https://apps.apple.com/us/app/tally-time-tracker/id6775275483?platform=mac&amp;pt=128288066&amp;ct=portfolio_tally&amp;mt=8" target="_blank" rel="noopener noreferrer"><img class="u-block" src="assets/images/site/Download_on_the_Mac_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the Mac App Store" width="140" height="36"></a>
-            <a href="tally/android-beta.html" target="_blank" rel="noopener noreferrer" style="position:relative;display:inline-block;">
+            <a href="https://www.tallytimetracker.com/android-beta" target="_blank" rel="noopener noreferrer" style="position:relative;display:inline-block;">
                 <span class="cs-badge">Beta</span>
                 <img class="u-block" src="assets/images/site/google-play-badge.svg" alt="Now in beta on Google Play" width="122" height="36">
             </a>
@@ -228,7 +229,7 @@
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Platforms</div>
-                <div class="case-glance-value">iPhone · iPad · Watch · Mac · Vision Pro · Web · Android · Wear OS (in review)</div>
+                <div class="case-glance-value">iPhone · iPad · Watch · Mac · Vision Pro · Web · Android · Wear OS (in testing)</div>
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Integrations</div>
@@ -236,7 +237,7 @@
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Status</div>
-                <div class="case-glance-value">Live on iPhone, iPad, Watch, Mac &amp; Vision Pro · Android in closed testing · Wear OS in Google Play review</div>
+                <div class="case-glance-value">Live on iPhone, iPad, Watch, Mac &amp; Vision Pro · Android in closed testing · Wear OS in testing</div>
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Traction</div>
@@ -481,7 +482,7 @@
                 </div>
             </div>
             <div class="case-links tally-gallery-cta">
-                <a href="tally/android-beta.html" class="button" target="_blank" rel="noopener noreferrer">Join Android Beta ↗</a>
+                <a href="https://www.tallytimetracker.com/android-beta" class="button" target="_blank" rel="noopener noreferrer">Join Android Beta ↗</a>
             </div>
         </div>
 
@@ -516,7 +517,7 @@
 
         <div class="case-section">
             <h3>New: Wear OS</h3>
-            <p>A native Wear OS app in Kotlin and Compose for Wear OS: pick a client, then start, pause, resume and stop the timer from your wrist. A Tile shows the running timer and a watch face complication keeps it one glance away. The watch and the Android phone app stay in sync, so a timer started on one shows on the other. It's in Google Play review now, so it can't be installed yet.</p>
+            <p>A native Wear OS app in Kotlin and Compose for Wear OS: pick a client, then start, pause, resume and stop the timer from your wrist. A Tile shows the running timer and a watch face complication keeps it one glance away. The watch and the Android phone app stay in sync, so a timer started on one shows on the other. It's in internal testing, so it can't be installed yet.</p>
             <div class="screenshot-scroll-track">
                 <div class="screenshot-scroll-item" style="width:var(--size-220px);">
                     <div class="wear-frame"><img src="assets/images/tallyios/wear-clients.webp" alt="Tally on Wear OS: Start a timer, with a list of clients: Blue Sky Studio, Acme Corp and River North Group" width="454" height="454" loading="lazy"></div>
@@ -616,7 +617,7 @@
             <details class="tech-details read-more">
                 <summary>Read more <span class="read-more-time">· 1 min</span></summary>
                 <div class="tech-details-body">
-            <p><strong>Payments.</strong> Tally is free for up to five clients, with one paid plan, Tally Premium, at $4.99 a month or $39.99 a year. StoreKit, Google Play Billing and Stripe all feed one Supabase subscriptions table, with no third-party billing service. Only the server writes to it (Stripe through a webhook, App Store purchases verified against Apple's signature), so a client can't grant itself Premium. Growth tools sit on top: a referral programme (give a month, get a month) on the web and Android, promo codes, and App Store offers (a free first week, the FREELANCER offer code and win-back offers). App Review took nearly 10 rejections, each for a different guideline, before the first release.</p>
+            <p><strong>Payments.</strong> Tally is free for up to five clients, with one paid plan, Tally Premium, at $4.99 a month or $39.99 a year. StoreKit, Google Play Billing and Stripe all feed one Supabase subscriptions table, with no third-party billing service. Only the server writes to it (Stripe through a webhook, App Store purchases verified against Apple's signature), so a client can't grant itself Premium. Growth tools sit on top: a referral programme (give a month, get a month) on the web and Android, promo codes, and App Store offers (a trial, the FREELANCER offer code and win-back offers). App Review took nearly 10 rejections, each for a different guideline, before the first release.</p>
             
                     <p><strong>Push notifications.</strong> An Edge Function delivers through APNs and Firebase Cloud Messaging, signing a JWT per request and pruning dead tokens. Permission is asked after the first tracked session, not at launch.</p>
                     <p><strong>Automated email.</strong> A weekly summary of each user's hours and a note for users who've gone quiet, sent by scheduled jobs through Resend with signed one-click unsubscribe links.</p>
@@ -792,7 +793,7 @@
                 <a href="https://www.tallytimetracker.com/?utm_source=portfolio&amp;utm_campaign=portfolio_tally" class="button" target="_blank" rel="noopener noreferrer" style="align-self:flex-end;">Web app ↗</a>
                 <a href="https://apps.apple.com/us/app/tally-time-tracker/id6775275483?pt=128288066&amp;ct=portfolio_tally&amp;mt=8" target="_blank" rel="noopener noreferrer"><img class="u-block" src="assets/images/site/Download_on_the_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the App Store" width="108" height="36"></a>
                 <a href="https://apps.apple.com/us/app/tally-time-tracker/id6775275483?platform=mac&amp;pt=128288066&amp;ct=portfolio_tally&amp;mt=8" target="_blank" rel="noopener noreferrer"><img class="u-block" src="assets/images/site/Download_on_the_Mac_App_Store_Badge_US-UK_RGB_blk_092917.svg" alt="Download on the Mac App Store" width="140" height="36"></a>
-                <a href="tally/android-beta.html" target="_blank" rel="noopener noreferrer" style="position:relative;display:inline-block;">
+                <a href="https://www.tallytimetracker.com/android-beta" target="_blank" rel="noopener noreferrer" style="position:relative;display:inline-block;">
                     <span class="cs-badge">Beta</span>
                     <img class="u-block" src="assets/images/site/google-play-badge.svg" alt="Now in beta on Google Play" width="122" height="36">
                 </a>

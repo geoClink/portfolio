@@ -37,7 +37,7 @@ for (const { file, html } of PAGES) {
 
 // Case-sensitive: competitor brands, not the plain words. The Tally case study names the three CSV formats Tally
 // imports (identify-only).
-const COMPETITORS = /\b(Toggl|Clockify|Harvest|Atlas Obscura|Polarsteps|Wanderlog|TripIt|Roadtrippers|Wix|Squarespace|Shopify|GoDaddy|Webflow)\b/g
+const COMPETITORS = /\b(Mindbody|Vagaro|Toggl|Clockify|Harvest|Atlas Obscura|Polarsteps|Wanderlog|TripIt|Roadtrippers|Wix|Squarespace|Shopify|GoDaddy|Webflow)\b/g
 const COMPETITOR_OK = /Toggl Track, Harvest or Clockify/g
 for (const { file, html } of PAGES) report('competitor', findAll(pageText(html).replace(COMPETITOR_OK, ' '), COMPETITORS).map((h) => `${file}: ${h}`))
 

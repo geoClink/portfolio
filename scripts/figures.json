@@ -37,19 +37,18 @@
     }
   },
   "squishySquishes": {
-    "value": "275,000+",
+    "value": "330,000+",
     "about": "Lifetime squishes (resume). The Squishy Butter page and home hero show a live count instead.",
     "patterns": [
       "(100+ in the first 3 days) and {n} squishes"
     ]
   },
   "squishyCollectibles": {
-    "value": "531",
+    "value": "500+",
     "about": "Collectibles in the Squishy Butter catalogue",
     "patterns": [
       "{n} collectibles",
-      "{n} collectible butters",
-      "stick skins in October to {n} items today"
+      "{n} collectible butters"
     ]
   },
   "squishyRating": {
@@ -117,7 +116,7 @@
     }
   },
   "squishyPlayRating": {
-    "value": "4.5",
+    "value": "4.4",
     "about": "Google Play star rating (Play's ratings report)",
     "fetch": {
       "playRating": "com.squishybutter.app",

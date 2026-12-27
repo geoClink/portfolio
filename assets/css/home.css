@@ -250,6 +250,13 @@ body::before {
     max-width: 52ch;
 }
 
+.hero-bio--small {
+    font-size: var(--text-base);
+    margin: 0 0 var(--text-body);
+}
+
+.hero-ctas + .hero-bio--small { margin-top: var(--text-xl); }
+
 .hero-bio a {
     color: var(--color-on-dark);
     text-decoration: none;
@@ -267,6 +274,9 @@ body::before {
     gap: var(--space-0-9em) var(--text-lg);
     flex-wrap: wrap;
 }
+
+/* All three keep a full tap height, so they line up on one row */
+.hero-ctas > a { min-height: var(--tap-min); box-sizing: border-box; }
 
 .hero-btn-primary {
     display: inline-flex;
@@ -314,7 +324,8 @@ body::before {
     border-bottom: 0;
     text-decoration: underline;
     text-underline-offset: var(--radius-xs);
-    align-self: flex-end;
+    display: inline-flex;
+    align-items: center;
 }
 
 .hero-btn-secondary:hover {
@@ -334,12 +345,6 @@ body::before {
     .hero-inner { flex-direction: column; align-items: flex-start; gap: var(--space-2em); }
     .hero-butter-col { width: 100%; align-items: center; }
     .hero-butter-wrap { width: 100%; height: var(--size-380px); }
-}
-
-/* Narrow text column (two-column hero, and phones): stack the CTAs instead of letting them wrap unevenly. */
-@media (min-width: 901px) and (max-width: 1000px), (max-width: 736px) {
-    .hero-ctas { flex-direction: column; align-items: flex-start; gap: var(--space-0-6em); }
-    .hero-btn-link, .hero-btn-link:link, .hero-btn-link:visited { align-self: flex-start; margin-top: var(--space-0-2em); }
 }
 
 @media (max-width: 736px) {
@@ -1313,11 +1318,9 @@ body::before {
     content: '●';
     font-size: var(--text-xs);
 }
+/* The page stays light in dark mode, so the tag keeps one dark green (over 4.5:1 on white) */
 .screenshot-card-tag.real {
-    color: var(--green-36);
-}
-@media (prefers-color-scheme: dark) {
-    .screenshot-card-tag.real { color: var(--green-58); }
+    color: var(--green-29);
 }
 .screenshot-card-desc {
     margin: 0;
@@ -1344,6 +1347,7 @@ body::before {
 }
 @media (max-width: 600px) {
     .screenshot-strip-inner { padding-right: 0; }
+    .screenshot-strip-inner::after { right: 0; width: var(--text-2xl); } /* fade only the next card's edge, not the first card */
     .screenshot-strip-track { padding-right: var(--text-xl); }
     .screenshot-card { flex: 0 0 78vw; }
     .screenshot-img-wrap { height: var(--size-160px); }
@@ -1715,19 +1719,24 @@ body::before {
     -webkit-mask-image: linear-gradient(to right, transparent, var(--gray-0) 10%, var(--gray-0) 90%, transparent);
             mask-image: linear-gradient(to right, transparent, var(--gray-0) 10%, var(--gray-0) 90%, transparent);
 }
-.clients-track { display: flex; width: max-content; animation: clients-scroll 110s linear infinite; }
+.clients-track { display: flex; width: max-content; animation: clients-scroll 85s linear infinite; }
 .clients-marquee:hover .clients-track, .clients-marquee:focus-within .clients-track { animation-play-state: paused; }
 .clients-list { list-style: none; margin: 0; padding: 0 var(--space-3-2em) 0 0; /* trailing space = the gap, so the join between repeats matches */ display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-3-2em); }
+.clients-list--still { flex-wrap: wrap; justify-content: center; padding: 0 var(--text-2xl); gap: var(--text-body) var(--text-5xl); }
 .client-logo { display: flex; align-items: center; gap: var(--space-0-55em); color: var(--color-text); text-decoration: none; font-weight: 600; font-size: var(--text-20px); white-space: nowrap; transition: opacity 0.2s; }
 .client-logo:hover { opacity: 0.7; }
 .client-logo img { width: var(--size-56px); height: var(--size-56px); border-radius: var(--radius-lg); object-fit: contain; }
 .client-logo .client-wordmark { width: auto; height: var(--size-56px); border-radius: 0; }
 @keyframes clients-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (max-width: 600px) {
-    .clients-track { animation-duration: 85s; }
+    .clients-track { animation-duration: 65s; }
     .client-logo { font-size: var(--text-18px); }
     .client-logo img, .client-logo .client-wordmark { height: var(--size-46px); }
     .client-logo img:not(.client-wordmark) { width: var(--size-46px); }
+    /* The Academy row: three across, name under each icon */
+    .clients-list--still { flex-wrap: nowrap; align-items: flex-start; gap: var(--space-0-55em); padding: 0 var(--text-body); }
+    .clients-list--still li { flex: 1 1 0; min-width: 0; }
+    .clients-list--still .client-logo { flex-direction: column; font-size: var(--text-14px); white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
     .clients-track { animation: none; width: auto; justify-content: center; }

@@ -40,7 +40,7 @@ SOURCE = ROOT / "stamped-app.html"
 LANGS = ["es", "de", "ja", "fr", "it", "ko", "pt", "zh"]
 TABLE_LANGS = ["es", "de", "ja"]                      # the columns of T, in order
 JSON_DIR = ROOT / "tools" / "stamped" / "landing_translations"   # the other languages
-STORE = {"es": "es", "de": "de", "ja": "jp", "fr": "fr", "it": "it", "ko": "kr", "pt": "br", "zh": "cn"}  # App Store countries
+STORE = {"es": "es", "de": "de", "ja": "jp", "fr": "fr", "it": "it", "ko": "kr", "pt": "br", "zh": "us"}  # App Store countries (the app isn't sold in the China store)
 LOCALE = {"es": "es_ES", "de": "de_DE", "ja": "ja_JP", "fr": "fr_FR", "it": "it_IT", "ko": "ko_KR", "pt": "pt_BR",
           "zh": "zh_CN"}
 NAME = {"es": "español", "de": "Deutsch", "ja": "日本語", "fr": "Français", "it": "Italiano", "ko": "한국어",
@@ -617,6 +617,7 @@ T = [
     ("@App links", "Enlaces de la app", "App-Links", "アプリのリンク"),
     ("Support", "Soporte", "Support", "サポート"),
     ("Privacy", "Privacidad", "Datenschutz", "プライバシー"),
+    ("Accessibility", "Accesibilidad", "Barrierefreiheit", "アクセシビリティ"),
     ("City guides", "Guías de ciudades", "Stadtführer", "都市ガイド"),
     ("How it was built", "Cómo se hizo", "So wurde es gebaut", "開発の舞台裏"),
     ("@Languages", "Idiomas", "Sprachen", "言語"),
