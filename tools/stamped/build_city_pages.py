@@ -234,6 +234,7 @@ HEAD = """<!DOCTYPE HTML>
     <script type="application/ld+json">
 {jsonld}
     </script>
+    <script src="/assets/js/error-report.js?v=2"></script>
     <script src="../assets/js/consent.js?v=9" defer></script>
 </head>
 <body>
@@ -516,27 +517,64 @@ def viator_link(city, country):
             f"&pid={VIATOR_PARTNER_ID}&mcid={VIATOR_CAMPAIGN_NUMBER}&medium=link&campaign=website")
 
 
+def fit_names(names, text, place="", limit=160):
+    """`text(names)` with up to three names, as many as fit a search result's description (about 160 characters).
+    Apple stores go last: they're rarely what someone searching for a city's landmarks wants to see first.
+    The place's own name at the end of a landmark's ("Castle Hill, Nice") is left off: the text already says it."""
+    if place:
+        names = [re.sub(rf"(?:, {re.escape(place)}(?: City)?| \({re.escape(place)}\))$", "", name) for name in names]
+    names = sorted(names, key=lambda name: name.startswith("Apple ") and name != "Apple Park")
+    for k in (3, 2, 1):
+        some = names[:k]
+        out = text(some[0] if len(some) == 1 else ", ".join(some[:-1]) + " and " + some[-1])
+        if len(out) <= limit:
+            break
+    return out
+
+
+# Landmarks to name in a city's description when the first ones in the app's data aren't what people look for
+LEAD_LANDMARKS = {"Detroit": ["Guardian Building", "Michigan Central", "Fisher Building"]}
+
+
+def names_architect(value):
+    """Whether the app's architect text names someone ("Unknown (medieval)" and "N/A (urban market)" don't)."""
+    return bool(known(value)) and not re.match(r"(?i)(unknown|n/a|various|traditional|natural|medieval|local|early islamic|"
+                                               r"royal gardens|ancient)\b", str(value).strip())
+
+
+def city_promise(landmarks):
+    """What the page tells you, for its description: only as much as the data has."""
+    named = sum(names_architect(l.get("architect")) for l in landmarks)
+    if named == len(landmarks) and all(year_label(l["yearBuilt"]) for l in landmarks):
+        return "Who designed them, when they were built and their history."
+    return "Architects where known, build dates and history." if named else "Build dates and history."
+
+
 def city_page(city, landmarks, details, siblings, photos, links=None, campuses_near=()):
     country, continent = PLACES[city]
     s = slug(city)
     url = f"{SITE}/stamped-cities/{s}.html"
     n = len(landmarks)
     noun = "landmark" if n == 1 else "landmarks"
-    # Words people search for: "<city> architecture", "walking tour", "landmarks", "history"
-    title = f"{city} Architecture Walking Guide: {n} Landmarks | Stamped!"
-    if n == 1:
-        title = f"{city} Architecture: A Landmark to See | Stamped!"
+    # Leads with what people type: "<city> landmarks", then "<city> architecture" (Search Console, Dec 2026)
+    title = f"{city} Landmarks and Architecture: {n} to See | Stamped!"
+    if n == 1 or len(title) > 65:
+        title = f"{city} Landmarks and Architecture | Stamped!"
+    count = f"{n} {city} landmarks" if n > 1 else f"A {city} landmark"
     names = [l["name"] for l in landmarks]
-    description = (f"A self-guided architecture walk through {city}, {country}: "
-                   + ", ".join(names[:3]) + (f" and {n - 3} more landmarks" if n > 3 else "")
-                   + ". Architects, build dates, history and old photos, from the free Stamped! app.")
+    lead = [name for name in LEAD_LANDMARKS.get(city, []) if name in names]
+    description = fit_names(lead + [name for name in names if name not in lead],
+                            lambda some: f"{count} on one map, including {some}. {city_promise(landmarks)}"
+                            if n > 1 else f"{some} in {city}, {country}: who designed it, when it was built and its history, with a map.", place=city)
 
     dated = [(year_sort(l["yearBuilt"]), l) for l in landmarks if year_sort(l["yearBuilt"]) is not None]
     oldest = min(dated, key=lambda x: x[0])[1] if dated else None
     tall = [l for l in landmarks if isinstance(l["height"], (int, float)) and l["height"] > 0]
     tallest = max(tall, key=lambda l: l["height"]) if tall else None
-    architects = {a.strip() for l in landmarks for a in re.split(r"\s*(?:/|;)\s*", str(l["architect"]))
-                  if known(a) and "unknown" not in a.lower()}
+    # Notes in brackets go first: the slash in "N/A" or "Various (Norman/Angevin)" doesn't separate two architects
+    architects = {a.strip() for l in landmarks
+                  for a in re.split(r"\s*(?:/|;)\s*", re.sub(r"\s*\([^)]*\)", "", re.sub(r"(?i)^n/a\b", "", str(l["architect"]))))
+                  if names_architect(a) and "unknown" not in a.lower()}
 
     ld = [
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -579,7 +617,7 @@ def city_page(city, landmarks, details, siblings, photos, links=None, campuses_n
                 <li><strong>{round(tallest['height']):,} m</strong><span>Tallest · {e(tallest['name'])}</span></li>""")
     if architects:
         out.append(f"""
-                <li><strong>{len(architects)}</strong><span>Architects</span></li>""")
+                <li><strong>{len(architects)}</strong><span>Architect{'s' if len(architects) != 1 else ''}</span></li>""")
     out.append("""
             </ul>""")
     if hero_photos:
@@ -895,6 +933,8 @@ def state_page(state, info, registry, details, photos):
     campuses = info["campuses"]
     landmarks = sum(len(registry[c]) for c in cities)
     swaps = [
+        (f"{state} Architecture: {len(cities)} Cities, {landmarks:,} Landmarks | Stamped!",
+         f"{state} Landmarks: {len(cities)} Cities and {len(campuses)} Campuses | Stamped!"),
         (f"{state} Architecture: {len(cities)} Cities", f"{state} Architecture and Landmarks: {len(cities)} Cities, {len(campuses)} Campuses"),
         ("<p class=\"kicker\">Continent guide · Stamped!</p>", "<p class=\"kicker\">State guide · Stamped!</p>"),
         ("<span>Countries</span>", "<span>Campuses</span>"),
