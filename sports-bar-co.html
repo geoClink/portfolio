@@ -112,7 +112,7 @@
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Live data</div>
-                <div class="case-glance-value">7 leagues via ESPN API</div>
+                <div class="case-glance-value">7 leagues, live</div>
             </div>
             <div class="case-glance-item">
                 <div class="case-glance-label">Features</div>
@@ -175,7 +175,7 @@
 
         <div class="case-section" id="live-scores">
             <h3>Live scores</h3>
-            <p>Seven leagues - NFL, MLB, NBA, NHL, CFB, CBB, and MLS - pulled live from ESPN's official API. The "What's On" board shows how many games are live right now, how many are coming up today, and a live countdown to the next tip-off. Guests can filter by day (up to 7 days ahead) and by sport. The board pulls fresh data on every load with no page refresh needed.</p>
+            <p>Seven leagues - NFL, MLB, NBA, NHL, CFB, CBB, and MLS - pulled live from ESPN's public scoreboard and the NHL and MLB APIs. The "What's On" board shows how many games are live right now, how many are coming up today, and a live countdown to the next tip-off. Guests can filter by day (up to 7 days ahead) and by sport. The board pulls fresh data on every load with no page refresh needed.</p>
             <div class="ss-clickable" data-lightbox style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);">
                 <img src="assets/images/thesportsbarco/screenshot-whatslive.png" alt="Live scores board - seven leagues, game times, and day filter" style="width:100%;display:block;" width="1440" height="900" />
             </div>
@@ -191,7 +191,7 @@
 
         <div class="case-section" id="happy-hour-events">
             <h3>Happy hour &amp; events</h3>
-            <p>A live countdown to happy hour and a weekly events calendar pulled from Supabase - so the site always reflects what's actually happening at the bar that week. Recurring events (Trivia Night, Wing Night) always appear; one-off events like playoff watch parties or live acts drop off automatically the day after they pass. Private party and buyout inquiries come through a dedicated form routed straight to the owner's inbox - no lead sits unread in a platform dashboard.</p>
+            <p>A live countdown to happy hour and a weekly events calendar pulled from Supabase - so the site always reflects what's actually happening at the bar that week. Recurring events (Trivia Night, Wing Night) always appear; one-off events like playoff watch parties or live acts drop off automatically the day after they pass. Private party and buyout questions go through the contact form. On this demo, the form sends nothing.</p>
             <div class="ss-clickable" data-lightbox style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);">
                 <img src="assets/images/thesportsbarco/screenshot-happyhour.png" alt="Happy hour countdown and weekly lineup" style="width:100%;display:block;" width="1440" height="900" />
             </div>
@@ -235,16 +235,16 @@
                 <summary>Technical Implementation</summary>
                 <div class="tech-details-body">
                     <h4>Reservation Flow</h4>
-                    <p>Table reservations use a date/time/party-size form that validates required fields before writing the booking to Supabase. On confirmation, Resend fires a transactional email to the guest with their booking details. The owner sees all incoming reservations in the database without needing to check a third-party platform or pay a per-cover fee. Reservation data stays in a Supabase table the owner controls outright.</p>
+                    <p>Table reservations use a date/time/party-size form that checks the required fields. This is a demo, so nothing is sent and no table is held, and the page says so after you submit. The shared API has a reservations route for a real bar to use.</p>
 
                     <h4>Events Calendar</h4>
                     <p>The events page fetches live from a Supabase table via the webplatform-api. Recurring events (Happy Hour, Trivia Night, Wing Night) have no date and always appear. One-off events - a watch party for a specific playoff game, a live act on a specific Saturday - include a date and are automatically dropped from the public page the day after they pass. The owner adds or cancels events directly in the database, no code required.</p>
 
                     <h4>Party & Buyout Inquiries</h4>
-                    <p>Private party and buyout leads come through a dedicated inquiry form separate from the table reservation flow. Submissions are written to Supabase and simultaneously routed to the owner's inbox via Resend, so no lead sits unread in a platform dashboard the owner has to remember to check.</p>
+                    <p>Private parties and buyouts have their own option on the contact form, separate from the table reservation flow. On this demo the form sends nothing. The shared API has a contact route for a real bar to use.</p>
 
                     <h4>Menu & Games</h4>
-                    <p>The menu page uses client-side filtering - all menu data loads into the DOM once, so category filtering is instant with no additional API call. The games page pulls from four live sports data sources covering seven leagues: the NBA CDN, the NHL API, the MLB StatsAPI, and the ESPN scoreboard API for NFL, MLS, CFB, and CBB. The webplatform-api normalizes all responses into a single unified format, so the frontend works the same regardless of which sport is in-season. For sports currently in their offseason, the page displays a dedicated banner with the most recent champion pulled from The Sports DB - so the schedule is never blank, and the page stays informative year-round.</p>
+                    <p>The menu page uses client-side filtering - all menu data loads into the DOM once, so category filtering is instant with no additional API call. The games page pulls from three live sports data sources covering seven leagues: the NHL API, the MLB StatsAPI, and the ESPN scoreboard API for NFL, NBA, MLS, CFB, and CBB. The webplatform-api normalizes all responses into a single unified format, so the frontend works the same regardless of which sport is in-season. For sports currently in their offseason, the page shows a card saying when the next season starts, or that the date is still to be announced.</p>
 
                     <h4>Frontend Architecture</h4>
                     <p>The frontend is built in vanilla HTML, CSS, and JavaScript with no framework. All dynamic features - live game scores, event listings, reservation submissions, the open/closed badge, and the happy hour countdown - connect to the webplatform-api, a shared multi-tenant Express backend also built for this suite. The sports bar routes run alongside bakery, inn, salon, and wellness routes on a single deployed API, with platform-level routes registered before tenant middleware so they resolve without a domain lookup. CSS custom properties handle theming; the mobile nav includes a backdrop-filter workaround to ensure the overlay covers the full viewport consistently across Chrome and Safari.</p>
@@ -275,7 +275,7 @@
 
         <div class="case-section" id="the-outcome">
             <h3>The outcome</h3>
-            <p>A sports bar site that takes reservations, shows events and collects private party requests in one place. The owner adds events, updates the menu and checks bookings without a developer. Designed and built solo. Part of the Small Business Platform Suite.</p>
+            <p>A demo sports bar site with a live game board, a menu, a weekly events calendar and a reservation form in one place. Designed and built solo. Part of the Small Business Platform Suite.</p>
         </div>
 
         <div class="case-section og-preview-section">

@@ -104,7 +104,7 @@
         </figure>
         </div>
 
-        <div class="case-meta">Node.js · Express · Supabase · Stripe · MCP Server · WebMCP · Resend · Twilio · Live on Render</div>
+        <div class="case-meta">Node.js · Express · Supabase · Stripe · MCP Server · WebMCP · Resend · Vercel</div>
         <div class="case-glance">
             <div class="case-glance-item">
                 <div class="case-glance-label">Role</div>
@@ -233,7 +233,7 @@
             <h3>Item badges</h3>
             <p>The owner can tag any item from the admin dashboard - Best Seller, New, Staff Pick, Seasonal, Limited, and more. Badges are item-specific and update instantly across the site with no code change.</p>
             <div class="ss-clickable shot-frame" data-lightbox>
-                <img class="u-block-full" src="assets/images/thebakeryco/screenshot-badges.webp" alt="Item badges - Best Seller, New, Staff Pick set in admin" width="1400" height="472" />
+                <img class="u-block-full" src="assets/images/thebakeryco/screenshot-badges.webp" alt="Menu cards with Sold Out, Best Seller and Ships Nationwide badges" width="1400" height="472" />
             </div>
         </div>
 
@@ -334,7 +334,7 @@
                     <p>The payment flow is webhook-first: the Stripe charge is confirmed before the order is written to the database, so no unpaid order ever enters the admin queue. A parallel Stripe webhook runs as a safety net for abandoned browsers, with idempotency checks to prevent duplicate orders. Either path alone produces a confirmed order; a failed payment never does.</p>
 
                     <h4>AI Ordering Layer</h4>
-                    <p>The AI layer ships two integrations: a custom MCP server that lets customers browse the menu and place orders through Claude, and a WebMCP integration that registers menu search and checkout as browser-native AI tools - shipped the same week Google announced the W3C WebMCP standard at I/O 2026.</p>
+                    <p>The AI layer ships two integrations: a custom MCP server that lets customers browse the menu and place orders through Claude, and a WebMCP integration that lets a browser's AI tool fill in the checkout form - shipped the same week Google announced the W3C WebMCP standard at I/O 2026.</p>
 
                     <h4>Security</h4>
                     <p>Every admin API route verifies a JWT server-side - hiding a button in the browser isn't security. The demo mode intercepts every mutating action client-side and replaces it with an informational toast, so the full dashboard is explorable from this portfolio without exposing write endpoints.</p>
