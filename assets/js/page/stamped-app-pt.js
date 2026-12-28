@@ -12,7 +12,7 @@
                 done: 'Concluir',
                 perfect: 'Pontuação perfeita!',
                 yourScore: 'Você acertou {score} de {total}.',
-                more: 'O app tem 288 quizzes e 2.880 perguntas.',
+                more: 'O app tem 296 quizzes e 2.960 perguntas.',
                 playAgain: 'Jogar de novo',
                 intro: 'Experimente. Três perguntas.',
                 ranks: ['TURISTA', 'VIAJANTE', 'LOCAL', 'ESPECIALISTA'],

@@ -12,7 +12,7 @@
                 done: 'Terminé',
                 perfect: 'Sans faute !',
                 yourScore: 'Vous avez obtenu {score} sur {total}.',
-                more: 'L’app compte 288 quiz et 2 880 questions.',
+                more: 'L’app compte 296 quiz et 2 960 questions.',
                 playAgain: 'Rejouer',
                 intro: 'Essayez. Trois questions.',
                 ranks: ['TOURISTE', 'VOYAGEUR', 'LOCAL', 'EXPERT'],

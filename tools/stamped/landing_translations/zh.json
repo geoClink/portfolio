@@ -106,7 +106,7 @@
     "Play · Architecture quiz": "玩 · 建筑测验",
     "Test your ": "考考你的",
     "smarts.": "见识。",
-    "Every city and every campus has its own 10-question quiz built from its real landmarks: the style, the year, the architect, the number of floors. 288 quizzes in all, in 9 languages. Tap your answer or say it out loud.": "每座城市和每个校园都有一套 10 道题的测验，题目来自真实的地标：风格、建成年份、建筑师、楼层数。共 288 套测验，支持 9 种语言。可以点按作答，也可以大声说出答案。",
+    "Every city and every campus has its own 10-question quiz built from its real landmarks: the style, the year, the architect, the number of floors. 296 quizzes in all, in 9 languages. Tap your answer or say it out loud.": "每座城市和每个校园都有一套 10 道题的测验，题目来自真实的地标：风格、建成年份、建筑师、楼层数。共 296 套测验，支持 9 种语言。可以点按作答，也可以大声说出答案。",
     "Question 1 of 3": "第 1 题（共 3 题）",
     "How many stories tall is the Flatiron Building?": "熨斗大厦有多少层？",
     "Try it. Three questions.": "试一试，只有三道题。",
@@ -348,5 +348,5 @@
     "Explore Michigan": "探索密歇根州",
     "New: Anchorage, Mackinac Island and Traverse City. ": "新增：安克雷奇、麦基诺岛和特拉弗斯城。 "
   },
-  "copy": "{\n                pause: '暂停视频',\n                play: '播放视频',\n                question: '第 {n} 题（共 {total} 题）',\n                correct: '答对了！',\n                wrong: '差一点。',\n                next: '下一题',\n                seeStamp: '查看你的印章',\n                done: '完成',\n                perfect: '满分！',\n                yourScore: '你答对了 {score} 题，共 {total} 题。',\n                more: '应用内有 288 套测验、2,880 道题。',\n                playAgain: '再玩一次',\n                intro: '试一试，只有三道题。',\n                ranks: ['游客', '旅行者', '本地人', '专家'],\n                questions: [\n                    { q: '熨斗大厦有多少层？', options: ['16', '22', '31'], answer: 1,\n                      note: '22 层，1902 年建成。' },\n                    { q: '流水别墅是谁设计的？', options: ['勒·柯布西耶', '弗兰克·劳埃德·赖特', '弗兰克·盖里'], answer: 1,\n                      note: '弗兰克·劳埃德·赖特，建在宾夕法尼亚州的一处瀑布之上。' },\n                    { q: '悉尼歌剧院是谁设计的？', options: ['扎哈·哈迪德', '伦佐·皮亚诺', '约恩·乌松'], answer: 2,\n                      note: '丹麦建筑师约恩·乌松，1957 年赢得设计竞赛。' }\n                ]\n            }"
+  "copy": "{\n                pause: '暂停视频',\n                play: '播放视频',\n                question: '第 {n} 题（共 {total} 题）',\n                correct: '答对了！',\n                wrong: '差一点。',\n                next: '下一题',\n                seeStamp: '查看你的印章',\n                done: '完成',\n                perfect: '满分！',\n                yourScore: '你答对了 {score} 题，共 {total} 题。',\n                more: '应用内有 296 套测验、2,960 道题。',\n                playAgain: '再玩一次',\n                intro: '试一试，只有三道题。',\n                ranks: ['游客', '旅行者', '本地人', '专家'],\n                questions: [\n                    { q: '熨斗大厦有多少层？', options: ['16', '22', '31'], answer: 1,\n                      note: '22 层，1902 年建成。' },\n                    { q: '流水别墅是谁设计的？', options: ['勒·柯布西耶', '弗兰克·劳埃德·赖特', '弗兰克·盖里'], answer: 1,\n                      note: '弗兰克·劳埃德·赖特，建在宾夕法尼亚州的一处瀑布之上。' },\n                    { q: '悉尼歌剧院是谁设计的？', options: ['扎哈·哈迪德', '伦佐·皮亚诺', '约恩·乌松'], answer: 2,\n                      note: '丹麦建筑师约恩·乌松，1957 年赢得设计竞赛。' }\n                ]\n            }"
 }

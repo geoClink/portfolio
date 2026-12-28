@@ -12,7 +12,7 @@
                 done: 'Fatto',
                 perfect: 'Punteggio perfetto!',
                 yourScore: 'Hai indovinato {score} su {total}.',
-                more: 'L’app ha 288 quiz e 2.880 domande.',
+                more: 'L’app ha 296 quiz e 2.960 domande.',
                 playAgain: 'Gioca ancora',
                 intro: 'Provalo. Tre domande.',
                 ranks: ['TURISTA', 'VIAGGIATORE', 'LOCALE', 'ESPERTO'],
