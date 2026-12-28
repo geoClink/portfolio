@@ -21,7 +21,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_city_pages import (APP_STORE, FOOT, HEAD, SITE, share_photo, ArchitectLinks, architect_html, booking_link, hotels_com_link, COMING_SOON_CAMPUSES, coming_soon_note,
+from build_city_pages import (APP_STORE, FOOT, HEAD, SITE, fit_names, share_photo, ArchitectLinks, architect_html, booking_link, hotels_com_link, COMING_SOON_CAMPUSES, coming_soon_note,
                               coming_soon_tag, e,
                               expedia_link, height_label, jsonld, known, landmark_ld, local_photos, nearby_pages, photo_figure,
                               place_center, slug, state_of, OUT as CITY_PAGES, PLACES,
@@ -98,11 +98,15 @@ def campus_page(campus, buildings, traditions, siblings, photos, data, architect
     n = len(buildings)
     t = len(traditions)
     names = [b["name"] for b in buildings]
-    # Words college visitors search for: "<school> campus tour", "self-guided", "campus visit"
-    title = f"{name} Self-Guided Campus Tour | Stamped!"
-    description = (f"A campus visit guide to {name}: {', '.join(names[:3])}" + (" and more" if n > 3 else "")
-                   + (f", plus {t} campus tradition{'s' if t != 1 else ''} to try" if t else "")
-                   + ". Architects, build dates and history, from the Stamped! app.")
+    # Leads with what people type: "<school> campus", then "campus tour", "map", "buildings" (Search Console, Dec 2026)
+    title = f"{name} Campus Tour: Map and Buildings | Stamped!"
+    if len(title) > 65:
+        title = f"{name} Campus Tour | Stamped!"
+    if len(title) > 65:
+        title = f"{name} Campus Tour"
+    extra = f" and {t} campus tradition{'s' if t != 1 else ''} to try" if t else ""
+    description = fit_names(names, lambda some: f"A self-guided tour of the {name} campus, with {some}. Map, build dates, history{extra}.",
+                            place=name.removeprefix("KU "))
 
     dated = [(year_sort(b["yearBuilt"]), b) for b in buildings if year_sort(b["yearBuilt"]) is not None]
     oldest = min(dated, key=lambda x: x[0])[1] if dated else None
@@ -135,7 +139,7 @@ def campus_page(campus, buildings, traditions, siblings, photos, data, architect
         <div class="container">
             <nav class="crumbs" aria-label="Breadcrumb"><a href="../stamped-colleges.html">College visits</a> <span aria-hidden="true">/</span> <a href="../stamped-colleges.html#schools">{e(group)}</a> <span aria-hidden="true">/</span> {e(country)}</nav>
             <p class="kicker"><span class="school-colors" aria-hidden="true">{colors}</span>{e(details.get('nickname') or 'Campus guide')}</p>
-            <h1>{e(name)}</h1>{coming_soon_note(name)}
+            <h1>{e(name)} campus guide</h1>{coming_soon_note(name)}
             <p class="lead">{e(details.get('funFact', ''))}</p>
             <ul class="stats">
                 <li><strong>{n}</strong><span>Buildings</span></li>""")
