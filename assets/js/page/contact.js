@@ -20,15 +20,9 @@
             });
         });
 
-        function sanitize(value, maxLength) {
-            return value
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#x27;')
-                .trim()
-                .slice(0, maxLength);
+        // The server escapes what it puts in the email; escaping here too made an apostrophe arrive as code.
+        function field(id, maxLength) {
+            return document.getElementById(id).value.trim().slice(0, maxLength);
         }
 
         // Fire once when user first touches the form — lets us calculate abandonment rate vs. generate_lead
@@ -69,11 +63,12 @@
             errorEl.textContent = '';
 
             const data = {
-                name:         sanitize(document.getElementById('name').value, 100),
-                email:        sanitize(document.getElementById('email').value, 200),
-                subject:      sanitize(document.getElementById('subject').value, 200),
-                message:      sanitize(document.getElementById('message').value, 2000),
-                inquiry_type: document.getElementById('inquiry_type').value || 'unspecified'
+                name:         field('name', 100),
+                email:        field('email', 200),
+                subject:      field('subject', 200),
+                message:      field('message', 2000),
+                inquiry_type: document.getElementById('inquiry_type').value || 'unspecified',
+                _gotcha:      e.target.elements._gotcha.value // hidden from people; the server drops messages that fill it in
             };
             try {
                 const res = await fetch('https://webplatform-api.vercel.app/api/platform/contact', {
