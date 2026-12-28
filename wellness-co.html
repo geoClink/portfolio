@@ -88,7 +88,7 @@
         <div class="case-hero">
             <img src="assets/images/thewellnessco/whitebear-logo.png" alt="White Bear Harmonics logo" class="case-hero-icon" width="512" height="512" />
             <h1 class="case-title">White Bear Harmonics</h1>
-            <p class="case-tagline">A real client - a Michigan energy healing and acupuncture practitioner - live and taking bookings on a full-stack platform I designed and built solo. Stripe checkout, tiered refunds, gift cards, self-serve branding, and a no-code admin dashboard, built for solo practitioners.</p>
+            <p class="case-tagline">A real client - a Michigan energy healing and ear acupuncture practitioner - live and taking bookings on a full-stack platform I designed and built solo. Stripe checkout, tiered refunds, gift cards, self-serve branding, and a no-code admin dashboard, built for solo practitioners.</p>
         </div>
 
         <div class="case-links">
@@ -212,7 +212,7 @@
             <details class="tech-details read-more">
                 <summary>Read more <span class="read-more-time">· 1 min</span></summary>
                 <div class="tech-details-body">
-                    <p><strong>The refund policy is enforced by the server.</strong> Every confirmation email carries an unguessable cancel link, so clients never need an account. The server works out the refund tier from the time left: full refund beyond 48 hours, 50% inside 48 hours, nothing for no-shows, and a full refund for any reschedule. Stripe executes the refund automatically.</p>
+                    <p><strong>The refund policy is enforced by the server.</strong> Every confirmation email carries an unguessable cancel link, so clients never need an account. The server works out the refund tier from the time left: full refund beyond 48 hours, 50% inside 48 hours, and nothing for no-shows. The same tiers apply when a client reschedules. Stripe executes the refund automatically.</p>
                     <p><strong>Packages reuse gift cards.</strong> Buying a session package issues a gift card code for the package balance, which the client applies at booking until it runs out. That meant packages needed no new checkout code: partial balances, the Stripe charge for the difference, and restoring the balance on cancellation already worked.</p>
                 </div>
             </details>
@@ -329,7 +329,7 @@
                     <p>Every new booking - whether paid through Stripe or a free consultation booked directly - triggers a notification email to the practitioner alongside the client confirmation. The email includes the client's name, contact info, date, time, any notes they left, and a direct link to the dashboard. Both the Stripe webhook path (for paid services) and the free booking path fire this independently so no booking ever goes unnoticed regardless of which code path handled it.</p>
 
                     <h4>Auth &amp; Multi-Tenancy</h4>
-                    <p>The admin is protected by Supabase Auth with a rate-limited login endpoint and JWT validation on every protected route. Password reset is handled through a tokenized email flow. The architecture is multi-tenant from day one - a single middleware reads an <code>X-Tenant-Slug</code> request header and scopes every database query to that tenant. Onboarding a new practitioner means inserting a row and deploying a Vercel project, no schema changes, no code forks. Two cron jobs run nightly. The first sends a 24-hour appointment reminder to each client before their scheduled session. The second fires a post-appointment follow-up (a "How was your session?" email with a direct Google Review CTA) sent automatically N days after the appointment, configurable per tenant. Both track a sent flag on the appointment row so no client receives a duplicate. Subject line, body, review URL, and send delay are all editable from the admin dashboard without developer involvement. A GDPR-compliant cookie consent banner appears on first visit with accept/decline options; the choice persists in localStorage so the prompt never re-appears.</p>
+                    <p>The admin is protected by Supabase Auth with a rate-limited login endpoint and JWT validation on every protected route. Password reset is handled through a tokenized email flow. The architecture is multi-tenant from day one - a single middleware reads an <code>X-Tenant-Slug</code> request header and scopes every database query to that tenant. Onboarding a new practitioner means inserting a row and deploying a Vercel project, no schema changes, no code forks. Two cron jobs run daily. The first sends a 24-hour appointment reminder to each client before their scheduled session. The second fires a post-appointment follow-up (a "How was your session?" email with a direct Google Review CTA) sent automatically N days after the appointment, configurable per tenant. Both track a sent flag on the appointment row so no client receives a duplicate. Subject line, body, review URL, and send delay are all editable from the admin dashboard without developer involvement. A cookie consent banner appears on first visit with accept/decline options; the choice persists in localStorage so the prompt never re-appears.</p>
                 </div>
             </details>
         </div>
@@ -377,8 +377,8 @@
                         <img src="assets/images/thewellnessco/whitebear-logo.png" class="og-card-favicon" alt="" aria-hidden="true" width="512" height="512">
                         whitebearharmonics.com
                     </div>
-                    <p class="og-card-title">White Bear Harmonics | Energy Healing in Michigan</p>
-                    <p class="og-card-desc">QHHT, Reiki, Biofield Tuning, and more - book a session with Karen L Alexander, PhD.</p>
+                    <p class="og-card-title">Energy Healing Sault Ste. Marie | White Bear Harmonics</p>
+                    <p class="og-card-desc">Reiki, QHHT, Biofield Tuning &amp; holistic healing with Karen L Alexander, PhD. Serving Sault Ste. Marie &amp; northern Michigan.</p>
                 </div>
             </a>
         </div>

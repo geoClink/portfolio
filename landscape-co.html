@@ -9,7 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="The Landscape Co. — a garden design studio site built in vanilla HTML, CSS, and JavaScript with a live contact form wired to the Small Business Suite API." />
     <meta property="og:title" content="The Landscape Co. - Case Study | George Clinkscales Jr." />
-    <meta property="og:description" content="Multi-page garden studio website - responsive mobile nav, portfolio filter, 9 project detail pages, and a live contact form backed by the Small Business Suite API." />
+    <meta property="og:description" content="Multi-page garden studio website - responsive mobile nav, portfolio filter, 10 project detail pages, and a live contact form backed by the Small Business Suite API." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://georgeclinkscalesdev.com/landscape-co.html" />
     <meta property="og:image" content="https://georgeclinkscalesdev.com/assets/images/og/landscape-co.jpg?v=2026-12-21b" />
@@ -187,7 +187,7 @@
             <div class="ss-clickable" data-lightbox style="border-radius:var(--radius-md);overflow:hidden;border:var(--line-1px) solid var(--color-border);box-shadow:0 var(--radius-xs) var(--shadow-20px) var(--gray-0-a7);">
                 <img src="assets/images/thelandscapeco/screenshot-beforeafter.webp" alt="Before and after drag slider - Native backyard project in Noe Valley" style="width:100%;display:block;" width="1440" height="580" />
             </div>
-            <p style="font-size:var(--text-0-8em);color:var(--color-text-muted);margin:var(--space-0-65em) 0 0;text-align:left;font-style:italic;">Try the live slider at <a href="https://landscape-co-ten.vercel.app/portfolio/berkeley-hills.html" target="_blank" rel="noopener noreferrer">landscape-co-ten.vercel.app/portfolio/berkeley-hills.html ↗</a></p>
+            <p style="font-size:var(--text-0-8em);color:var(--color-text-muted);margin:var(--space-0-65em) 0 0;text-align:left;font-style:italic;">Try the live slider at <a href="https://landscape-co-ten.vercel.app/portfolio/redwood-view.html" target="_blank" rel="noopener noreferrer">landscape-co-ten.vercel.app/portfolio/redwood-view.html ↗</a></p>
         </div>
 
         <div class="case-section" id="in-the-garden-now">
@@ -230,7 +230,7 @@
                 <summary>Technical Implementation</summary>
                 <div class="tech-details-body">
                     <h4>Site Architecture</h4>
-                    <p>Seven top-level pages (homepage, services, portfolio, team, Instagram, contact, 404) plus a <code>portfolio/</code> subfolder containing 10 individual project detail pages - 17 HTML files in total. All styles live in a single <code>css/styles.css</code> file using CSS custom properties for brand colors and font stack. JavaScript lives in a shared <code>js/main.js</code> that handles nav, scroll fade-ins, a lightbox, and a before/after drag slider - plus inline scripts for page-specific features like seasonal plant rendering.</p>
+                    <p>Nine top-level pages (homepage, services, portfolio, team, gallery, contact, privacy, accessibility, 404) plus a <code>portfolio/</code> subfolder containing 10 individual project detail pages - 19 HTML files in total. Styles live in <code>css/styles.css</code>, with the colors, fonts and spacing set as design tokens in <code>css/tokens.css</code>. JavaScript lives in a shared <code>js/main.js</code> that handles nav, scroll fade-ins, a lightbox, and a before/after drag slider - plus inline scripts for page-specific features like seasonal plant rendering.</p>
 
                     <h4>Mobile Navigation</h4>
                     <p>On desktop, the nav is a standard flex row. On mobile, tapping the hamburger button transforms it into a full-screen cream-colored overlay using <code>position: fixed; top: 64px; bottom: 0</code> - no JavaScript library, just a CSS class toggle on <code>display: flex</code>. The three hamburger bars animate into an X via <code>transform: rotate()</code> and <code>opacity: 0</code> on the middle bar. Clicking any nav link dismisses the overlay by removing the <code>.open</code> class.</p>
@@ -242,7 +242,7 @@
                     <p>The contact form submits to the Small Business Suite's Express API at <code>webplatform-api.vercel.app/api/contact</code>, identified by an <code>x-tenant-slug: the-landscape-co</code> header. The API validates the payload, writes the submission to Supabase, and sends a notification through Resend. The client shows an inline success state on resolution and an error message if the request fails - no page reload.</p>
 
                     <h4>Typography & Design System</h4>
-                    <p>Cormorant Garamond (serif, italic variants at 400 and 600 weight) is loaded via Google Fonts and used for all headings and the nav logo. Body copy and UI elements use system-ui. Six CSS custom properties cover all brand colors, keeping the design system consistent across all 17 pages. All interior page headers use a dark-gradient overlay technique (<code>linear-gradient(rgba overlay) + url() center/cover</code>) over Pexels CDN photos - matching the homepage hero aesthetic without separate CSS blocks per page.</p>
+                    <p>Cormorant Garamond (serif, italic variants at 400 and 600 weight) is used for all headings and the nav logo. Body copy and UI elements use Source Sans 3. Both fonts are self-hosted. The brand colors are design tokens, which keeps every page consistent. All interior page headers use a dark-gradient overlay technique (<code>linear-gradient(rgba overlay) + url() center/cover</code>) over photos - matching the homepage hero aesthetic without separate CSS blocks per page.</p>
 
                     <h4>Scroll Fade-Ins</h4>
                     <p>Every major section uses an <code>IntersectionObserver</code> in <code>main.js</code> to watch for <code>.fade-in</code> elements entering the viewport. On intersection, a <code>.visible</code> class is added which triggers a CSS <code>opacity: 0 → 1</code> and <code>translateY(22px) → 0</code> transition. The observer unsubscribes after firing so there's no ongoing cost.</p>
@@ -286,7 +286,7 @@
             <p>The Landscape Co. is a demo site, not a real business. The names, staff, prices and reviews on it are made up. The checks below are real: they live in the site's code and run with <code>npm test</code>.</p>
             <ul class="case-checks">
                 <li><strong>My 30-check standard.</strong> Every colour, size and spacing value comes from the design tokens, and a guard test fails on any that doesn't. It also covers the layout grid, hover, focus and error states, speed budgets, security headers and privacy.</li>
-                <li><strong>WCAG 2.2 AA.</strong> Strict axe rules on all 12 pages at 390 and 1280 px, with no exceptions turned on. A keyboard test opens every menu and dialog with Enter and closes it with Escape. A screen-reader test reads Chrome's accessibility tree: one main heading, no skipped levels, named landmarks.</li>
+                <li><strong>WCAG 2.2 AA.</strong> Strict axe rules on 12 pages at 390 and 1280 px, with no exceptions turned on. A keyboard test opens every menu and dialog with Enter and closes it with Escape. A screen-reader test reads Chrome's accessibility tree: one main heading, no skipped levels, named landmarks.</li>
                 <li><strong>Visual tests.</strong> 5 key pages at 390 and 1280 px, in light and dark, compared with saved screenshots. A change of more than 0.3% of pixels fails.</li>
                 <li><strong>Licence check.</strong> Every package that ships is checked against an allow-list of licences.</li>
                 <li><strong>API tests on saved answers.</strong> Tests answer API calls from recorded answers, never the live API, so a test run can't use up the shared rate limit or write live data.</li>

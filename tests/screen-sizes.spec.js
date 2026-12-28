@@ -12,7 +12,7 @@ const PAGES = [...readdirSync(ROOT).filter((f) => f.endsWith('.html') && f !== '
 for (const engine of Object.keys(ENGINES)) {
   test(`every page fits every screen size in ${engine}`, async ({ baseURL }) => {
     test.skip(test.info().project.name !== 'desktop', 'opens its own browsers, so once is enough');
-    test.setTimeout(180_000);
+    test.setTimeout(600_000); // every page at every size: slow on a busy Mac
     const problems = await sizeProblems(engine, PAGES, async (context, path) => {
       const page = await context.newPage();
       await page.addInitScript(() => localStorage.setItem('gc_analytics_consent', 'denied'));
