@@ -10,7 +10,7 @@
     "test:images": "node --test scripts/image-sources.test.mjs scripts/before-after-pairs.test.mjs",
     "test:versions": "node scripts/check-asset-versions.mjs",
     "test:html": "node scripts/check-html.mjs",
-    "test:links": "node scripts/check-links.mjs",
+    "test:links": "node scripts/check-links.mjs && node --test scripts/external-links.test.mjs",
     "test:e2e": "playwright test",
     "test:tokens": "node scripts/check-tokens.mjs",
     "test:states": "node scripts/check-states.mjs",
