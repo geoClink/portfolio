@@ -1,0 +1,36 @@
+{
+  "ignore": {
+    "assets/fonts": "made by the font script",
+    "assets/admin-demo": "a copy of a client dashboard, updated from there"
+  },
+  "entry": {},
+  "known": {
+    "copied": {
+      "assets/css/main.css": 456,
+      "assets/css/stamped-app.css": 69,
+      "assets/css/stamped-try.css": 56,
+      "assets/js/page/squishy-butter-5.js": 13,
+      "assets/js/page/stamped-2.js": 13,
+      "assets/js/page/stamped-app-de.js": 21,
+      "assets/js/page/stamped-app-es.js": 21,
+      "assets/js/page/stamped-app-ja.js": 21,
+      "stamped-cities/cities.css": 13,
+      "tools/stamped/build_translations.py": 63
+    },
+    "big": {
+      "assets/css/home.css": 1808,
+      "assets/css/main.css": 4940,
+      "assets/css/stamped-app.css": 1556,
+      "tools/stamped/build_city_pages.py": 1399,
+      "tools/stamped/build_translations.py": 1069
+    },
+    "unused": {
+      "assets/css/prism-xcode-stamped.css": 1,
+      "scripts/indexnow.mjs": 1
+    },
+    "idle": {
+      "scripts/check-links.mjs": 1,
+      "scripts/check-standards.mjs": 1
+    }
+  }
+}
