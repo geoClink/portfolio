@@ -4775,23 +4775,14 @@ div.phone-mockup.is-android::after {
 .phone-screen-static video { border-radius: inherit; }
 
 
-/* Program and partner logos (Academy, Henry Ford Health) */
+/* A program badge or a plain note under a project */
 .org-logos { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-0-6em) var(--space-1-4em); margin-top: var(--space-0-7em); }
 .org-logos img { display: block; width: auto; max-width: 100%; }
-.org-logos .org-academy { height: var(--size-60px); }
-.org-logos .org-hfh { height: var(--size-17px); }
-.org-name { font-size: var(--text-0-95em); font-weight: 600; line-height: 1.3; color: var(--color-text-muted); }
-.hero-dark .org-name { color: var(--gray-100-a65); }
 .org-logos-note { flex-basis: 100%; font-size: var(--text-0-8em); line-height: 1.4; color: var(--color-text-muted); }
 .org-logos .org-badge { height: var(--size-140px); }
 .org-badge-inline { display: block; width: var(--size-88px); height: var(--size-88px); margin: var(--space-0-5em) 0 var(--space-0-3em); }
 .hero-dark .org-logos { margin: var(--space-0-2em) 0 var(--space-1-4em); }
 .hero-dark .org-logos-note { color: var(--gray-100-a65); }
-.hero-dark .org-logos img { filter: brightness(0) invert(1); opacity: 0.85; }
-/* Hero: the stacked MSU + Academy mark and the long Henry Ford wordmark read at the same weight */
-.hero-dark .org-logos { gap: var(--space-0-6em) var(--text-3xl); }
-.hero-dark .org-logos .org-academy { height: var(--size-52px); }
-.hero-dark .org-logos .org-hfh { height: var(--size-13px); }
 .case-section .org-logos { margin-bottom: var(--text-body); }
 .cs-group .org-logos { margin-bottom: var(--space-1-4em); }
 
