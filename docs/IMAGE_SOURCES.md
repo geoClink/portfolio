@@ -188,6 +188,8 @@ A test should fail when an image is added without a row here (added after the sw
 | `assets/images/hoops-stats/live-entry-still.webp` | own | Screenshot or render of George's own app/site | 2026-12-21 208569e9 Section 8: consent-gated GoatCounter, self-hosted fonts, headers, WebP |
 | `assets/images/hoops-stats/live-entry.webp` | own | Screenshot or render of George's own app/site | 2026-11-23 56c0c6ad Add Hoops Stats case study |
 | `assets/images/hoops-stats/live-phone.webp` | own | Screenshot or render of George's own app/site | 2026-11-23 56c0c6ad Add Hoops Stats case study |
+| `assets/images/hoops-stats/medal-back.webp` | own | George's own photo of the medal the team gave George, cropped | 2026-12-29 |
+| `assets/images/hoops-stats/medal-front.webp` | own | George's own photo of the medal the team gave George, cropped | 2026-12-29 |
 | `assets/images/hoops-stats/og.png` | own | Screenshot or render of George's own app/site | 2026-11-23 56c0c6ad Add Hoops Stats case study |
 | `assets/images/hoops-stats/player.webp` | own | Screenshot or render of George's own app/site | 2026-11-23 56c0c6ad Add Hoops Stats case study |
 | `assets/images/hoops-stats/report.webp` | own | Screenshot or render of George's own app/site | 2026-11-23 56c0c6ad Add Hoops Stats case study |
