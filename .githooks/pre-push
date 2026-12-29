@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Runs before every push, in a few seconds. The full tests are npm test.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+node scripts/code-check.mjs >&2 || { echo "pre-push: fix the lines above, or push anyway with --no-verify." >&2; exit 1; }
