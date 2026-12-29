@@ -27,11 +27,12 @@ const HYPE_OK = new RegExp([
   'buy on iPhone, unlocked on Mac', 'magic link',
 ].join('|'), 'g')
 const BRAND_OK = /Stamped!/g
-const TESTIMONIAL = /<p class="testimonial-text">[\s\S]*?<\/p>/g
+// A client's or coach's own words, never edited.
+const TESTIMONIAL = /<p class="testimonial-text">[\s\S]*?<\/p>|<blockquote class="cs-quote">[\s\S]*?<\/blockquote>/g
 
 for (const { file, html } of PAGES) {
   if (GUIDE.test(file)) continue
-  report('hype', findAll(pageText(html).replace(HYPE_OK, ' '), HYPE).map((h) => `${file}: ${h}`))
+  report('hype', findAll(pageText(html.replace(TESTIMONIAL, ' ')).replace(HYPE_OK, ' '), HYPE).map((h) => `${file}: ${h}`))
   report('exclamation', findAll(pageText(html.replace(TESTIMONIAL, ' '), { quotes: false }).replace(BRAND_OK, ' '), EXCLAMATION).map((h) => `${file}: ${h}`))
 }
 
