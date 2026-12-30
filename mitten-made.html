@@ -176,7 +176,7 @@
         <div class="case-section" id="approach">
             <h3>The approach</h3>
             <p>Plain HTML, CSS and JavaScript, the same way I build client sites. Each page's content lives in its own file, and a short Python script wraps it in the shared header and footer, so changes to navigation happen in one place. Cloudflare Workers serves the pages, and a small Worker handles the contact form and emails each message.</p>
-            <p>The brand came first: a Detroit cherry red, ink and white, with Anton for headlines, Bricolage Grotesque for text, and contour lines in the style of a topographic map as a recurring texture. Every colour, size, gap and shadow is a token in one stylesheet, so the whole site stays consistent. The same brand also went onto printed business cards.</p>
+            <p>The brand came first: a Detroit cherry red, ink and white, with Anton for headlines, Bricolage Grotesque for text, and contour lines in the style of a topographic map as a recurring texture. Every color, size, gap and shadow is a token in one stylesheet, so the whole site stays consistent. The same brand also went onto printed business cards.</p>
             <p>Beyond the main pages, the site has pages written for what owners search for, such as online ordering in Detroit, websites and booking sites in Michigan, and what a restaurant website costs. Analytics load only after a visitor accepts them.</p>
         </div>
 
@@ -206,7 +206,7 @@
                 <div class="ss-clickable shot-frame" data-lightbox><img src="assets/images/mitten-made/apps.webp" alt="The Squishy Butter section on the Work page, with download numbers and an iPhone playing the app's preview" width="1000" height="625" loading="lazy" decoding="async" /></div>
                 <figcaption>Squishy Butter on the Work page. Click the phone to play the App Store preview.</figcaption>
             </figure>
-            <p>The Work page also shows the three apps I build and run myself: <a href="squishy-butter.html">Squishy Butter</a>, with more than 4,700 downloads; <a href="tally.html">Tally</a>, a time tracker; and <a href="stamped.html">Stamped</a>, a city passport covering more than 2,400 landmarks. Each one gets its own section in the app's colours, with real iPhone and iPad screens, its key numbers, and a link to the App Store.</p>
+            <p>The Work page also shows the three apps I build and run myself: <a href="squishy-butter.html">Squishy Butter</a>, with more than 4,700 downloads; <a href="tally.html">Tally</a>, a time tracker; and <a href="stamped.html">Stamped</a>, a city passport covering more than 2,400 landmarks. Each one gets its own section in the app's colors, with real iPhone and iPad screens, its key numbers, and a link to the App Store.</p>
             <p>The apps show that the same person who builds a restaurant's website can take software from the first sketch through Apple's and Google's review and keep it updated.</p>
         </div>
 
@@ -214,7 +214,7 @@
             <h3>Quality checks</h3>
             <p>Nothing goes live without passing the tests. A GitHub Actions workflow runs them on every push and deploys to Cloudflare only if they pass. The checks:</p>
             <ul>
-                <li><strong>Site checks in Python</strong> for broken links and asset paths, a sitemap that matches the pages, colours and text sizes that come from the design tokens, and built pages that match their sources</li>
+                <li><strong>Site checks in Python</strong> for broken links and asset paths, a sitemap that matches the pages, colors and text sizes that come from the design tokens, and built pages that match their sources</li>
                 <li><strong>Playwright browser tests</strong> that load every page and try the ordering demo, the contact form, the phone menu and the cookie banner, plus <strong>axe</strong> accessibility scans of every page</li>
                 <li><strong>Lighthouse CI</strong>, which fails the build if accessibility drops below 95 or SEO and best practices drop below 90</li>
                 <li><strong>Consent first.</strong> Google Analytics and Microsoft Clarity load only after a visitor taps Accept on the banner, and a test checks that nothing loads before a choice</li>
@@ -222,7 +222,7 @@
                 <li><strong>Security headers.</strong> The live site sends a Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options, a Referrer-Policy and a Permissions-Policy, and a browser test checks that the policy holds</li>
                 <li><strong>Accessibility statement.</strong> A public page, linked from the footer: <a href="https://mittenmadesoftware.com/accessibility" target="_blank" rel="noopener noreferrer">read the statement &#8599;</a></li>
                 <li><strong>Preview first.</strong> One command uploads a branch as a Cloudflare version that isn't live and prints its preview address, so I can check it on a phone and a desktop before it goes live</li>
-                <li><strong>Licence check and update pull requests.</strong> Every package that ships is checked against an allow-list of licences. Dependabot opens weekly update pull requests, with small changes grouped into one, and I review them by hand</li>
+                <li><strong>License check and update pull requests.</strong> Every package that ships is checked against an allow-list of licenses. Dependabot opens weekly update pull requests, with small changes grouped into one, and I review them by hand</li>
             </ul>
             <p>Two days after launch, I audited the whole site against WCAG contrast rules and checked what a first-time visitor sees. I then fixed what the audit found, including focus rings that were invisible on the red background, form borders with too little contrast, and a homepage that opened with where I am instead of what a visitor gets.</p>
         </div>

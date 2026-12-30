@@ -617,7 +617,7 @@
             <details class="tech-details read-more">
                 <summary>Read more <span class="read-more-time">· 1 min</span></summary>
                 <div class="tech-details-body">
-            <p><strong>Payments.</strong> Tally is free for up to five clients, with one paid plan, Tally Premium, at $4.99 a month or $39.99 a year. StoreKit, Google Play Billing and Stripe all feed one Supabase subscriptions table, with no third-party billing service. Only the server writes to it (Stripe through a webhook, App Store purchases verified against Apple's signature), so a client can't grant itself Premium. Growth tools sit on top: a referral programme (give a month, get a month) on the web and Android, promo codes, and App Store offers (a trial, the FREELANCER offer code and win-back offers). App Review took nearly 10 rejections, each for a different guideline, before the first release.</p>
+            <p><strong>Payments.</strong> Tally is free for up to five clients, with one paid plan, Tally Premium, at $4.99 a month or $39.99 a year. StoreKit, Google Play Billing and Stripe all feed one Supabase subscriptions table, with no third-party billing service. Only the server writes to it (Stripe through a webhook, App Store purchases verified against Apple's signature), so a client can't grant itself Premium. Growth tools sit on top: a referral program (give a month, get a month) on the web and Android, promo codes, and App Store offers (a trial, the FREELANCER offer code and win-back offers). App Review took nearly 10 rejections, each for a different guideline, before the first release.</p>
             
                     <p><strong>Push notifications.</strong> An Edge Function delivers through APNs and Firebase Cloud Messaging, signing a JWT per request and pruning dead tokens. Permission is asked after the first tracked session, not at launch.</p>
                     <p><strong>Automated email.</strong> A weekly summary of each user's hours and a note for users who've gone quiet, sent by scheduled jobs through Resend with signed one-click unsubscribe links.</p>
@@ -641,7 +641,7 @@
                         <li><strong>Native Mac touches</strong>: a menu bar timer, ⌘K quick search and keyboard keys for the timer, and Apple Watch complications</li>
                         <li><strong>Shared business logic</strong>: contract math (minimums, makeup hours, time off, caps) lives in one JavaScript module used by the web app and the server, mirrored in Swift, with tests that keep the two in step</li>
                         <li><strong>Automated tests</strong>: Deno tests for the server functions, Swift tests for the Mac app, and end-to-end browser tests that sign in, run a timer, and save a session against a local stack</li>
-                        <li><strong>Accessibility</strong>: a WCAG 2.2 AA audit on the web, Android and the Apple apps: a skip link and landmarks, announced timer and save states, a Dynamic Type timer, Reduce Motion support, readable status colours, and layouts that work at 320 px</li>
+                        <li><strong>Accessibility</strong>: a WCAG 2.2 AA audit on the web, Android and the Apple apps: a skip link and landmarks, announced timer and save states, a Dynamic Type timer, Reduce Motion support, readable status colors, and layouts that work at 320 px</li>
                         <li><strong>SEO</strong>: landing pages are prerendered at build time, so search engines get full HTML without running JavaScript</li>
                         <li><strong>Security</strong>: row-level security on every table, integration tokens encrypted at rest, and client report links with unguessable tokens that can be turned off</li>
                         <li><strong>CI and local backend</strong>: GitHub Actions build the iPhone, Mac, visionOS and web apps, and a full Supabase stack runs in Docker so schema changes are tested as migrations first</li>
@@ -657,19 +657,19 @@
                 <summary>Read more <span class="read-more-time">· 3 min</span></summary>
                 <div class="tech-details-body">
             
-                    <p><strong>The approach: one brand, a native feel.</strong> Android runs the website with a Material 3 layer on top, so every web fix reaches Android too. The Apple apps stay in SwiftUI, so they behave like Apple apps, but they share the brand colour, most of the wording and the rules for what each colour means.</p>
+                    <p><strong>The approach: one brand, a native feel.</strong> Android runs the website with a Material 3 layer on top, so every web fix reaches Android too. The Apple apps stay in SwiftUI, so they behave like Apple apps, but they share the brand color, most of the wording and the rules for what each color means.</p>
                     <p><strong>Shared tokens.</strong> I pulled the web styles into design tokens and made the pages use them:</p>
                 
             <ul>
                 <li><strong>Type</strong>: six text sizes (12, 14, 16, 20, 24 and 32 px), with 225 CSS rules and 489 inline sizes moved onto the scale</li>
                 <li><strong>Controls</strong>: three heights (32, 36 and 44 px), so buttons, inputs and filters line up, with 44 px kept as the minimum on touch screens</li>
                 <li><strong>Layout</strong>: two page widths (wide for data, narrow for settings and forms) and one card padding</li>
-                <li><strong>Colour</strong>: theme tokens for status pills and charts, so light mode, dark mode and the theme switch all stay in step</li>
-                <li><strong>Every platform</strong>: the Apple apps and Android's home-screen widget use the same token names and values as the website, with about 1,250 hand-typed numbers and colours moved onto them</li>
+                <li><strong>Color</strong>: theme tokens for status pills and charts, so light mode, dark mode and the theme switch all stay in step</li>
+                <li><strong>Every platform</strong>: the Apple apps and Android's home-screen widget use the same token names and values as the website, with about 1,250 hand-typed numbers and colors moved onto them</li>
             </ul>
             
-                    <p><strong>The same brand on the Apple apps.</strong> The Apple apps got the web's blue as their accent colour (a lighter blue in dark mode, so white text stays readable), and all 151 system-blue uses were switched. Blue now means Start everywhere, and green means running or goal reached.</p>
-                    <p><strong>Native tokens, December 2026.</strong> In SwiftUI, spacing, corner radii, sizes, opacity and colours now come from named tokens that mirror the web's, so a screen never contains a raw number. The conversion kept every value, so nothing moved. The same pass made the Mac easier to read: every list sits on cards like the Account page, text is 2 points larger because the Mac has no Dynamic Type, and section headings are bolder. On Vision Pro, blue text and status colours fade into the glass, so text there stays white and status shows as a coloured dot.</p>
+                    <p><strong>The same brand on the Apple apps.</strong> The Apple apps got the web's blue as their accent color (a lighter blue in dark mode, so white text stays readable), and all 151 system-blue uses were switched. Blue now means Start everywhere, and green means running or goal reached.</p>
+                    <p><strong>Native tokens, December 2026.</strong> In SwiftUI, spacing, corner radii, sizes, opacity and colors now come from named tokens that mirror the web's, so a screen never contains a raw number. The conversion kept every value, so nothing moved. The same pass made the Mac easier to read: every list sits on cards like the Account page, text is 2 points larger because the Mac has no Dynamic Type, and section headings are bolder. On Vision Pro, blue text and status colors fade into the glass, so text there stays white and status shows as a colored dot.</p>
                     <p><strong>Three review rounds.</strong> In November 2026 the product went through three design-review rounds. Signed-in pages were checked at desktop and phone widths, and in the last round a script flagged sideways overflow, text under 12 px, low contrast and small tap targets. The rounds fixed mixed capitalisation, an overdue invoice shown as "Sent", loading skeletons that didn't match the page, and a selection bar that scrolled away.</p>
                 
             <figure class="tally-ba" aria-labelledby="tally-ba-caption">
@@ -780,7 +780,7 @@
                 <li><strong>Security headers and policy.</strong> The live site sends a Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options and a Referrer-Policy. Tests check the policy and the other security headers.</li>
                 <li><strong>Consent first.</strong> Tracking tools that use cookies wait for the visitor's choice. One page counter that sets no cookies runs without asking, and the privacy page says so. A browser test loads every public page before any choice and fails on a tracking request or cookie, and checks that saying no keeps it that way.</li>
                 <li><strong>Preview first.</strong> Every pushed branch gets a preview link on Vercel that I look at before merging. A script checks that this stays switched on.</li>
-                <li><strong>Licence checks.</strong> Every package that ships is checked against an allow-list of licences, in the web app and in the Apple apps.</li>
+                <li><strong>License checks.</strong> Every package that ships is checked against an allow-list of licenses, in the web app and in the Apple apps.</li>
                 <li><strong>Dependabot.</strong> Weekly update pull requests, with small changes grouped into one, for the web app, the browser extension, the Android app, the Apple apps and the build workflows. Larger version jumps come on their own and I review them by hand.</li>
                 <li><strong>Accessibility statement.</strong> A public page, linked from the footer: <a href="https://www.tallytimetracker.com/accessibility" target="_blank" rel="noopener noreferrer">read the statement ↗</a>.</li>
             </ul>
