@@ -691,6 +691,20 @@
             </details>
         </div>
 
+        <div class="case-section" id="claude">
+            <h3>Tally inside Claude</h3>
+            <p>Add Tally to Claude and you can ask "How many hours do I owe Acme this week?" or say "Log 2 hours to Acme." It's a remote MCP server with eight tools: six read your hours, clients, contracts, invoices and untracked work, and two write.</p>
+            <details class="tech-details read-more">
+                <summary>Read more <span class="read-more-time">· 1 min</span></summary>
+                <div class="tech-details-body">
+                    <p><strong>Sign-in.</strong> You approve Claude on Tally's own page through OAuth 2.1. Claude never sees a password, and every query runs as you, under the same row-level security as the apps.</p>
+                    <p><strong>What it can't do.</strong> An assistant can misread a request, so the limits are in the server, not only in the instructions. It can add time and correct entries it added itself. It can't change time you tracked another way, and it can't delete anything.</p>
+                    <p><strong>What you see.</strong> The tools tell Claude to confirm the client, date and hours before it writes, and each entry it adds is marked "via Claude" in Tally and on client reports.</p>
+                    <p><strong>Same numbers everywhere.</strong> Contract math comes from the module the web app uses, so Claude and the dashboard give the same answer. Deno tests cover the date ranges and the write rules.</p>
+                </div>
+            </details>
+        </div>
+
         <div class="case-section" id="hard">
             <h3>What was hard</h3>
             <p><strong>Logging time to Jira exactly once.</strong> When you save a session on a Jira or Linear ticket, Tally posts the time back to that ticket. But a save can arrive twice: a double click, or a save that stalls on a bad connection, is kept to retry, and then lands after all. A duplicate worklog shows the client hours that never happened.</p>
