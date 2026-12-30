@@ -37,6 +37,9 @@ try {
     await sleep(100);
   }
   await send('Runtime.evaluate', { expression: 'document.fonts.ready.then(() => true)', awaitPromise: true });
+  // Links to pages on this site must open the live site, not the local server this PDF is printed from.
+  await send('Runtime.evaluate', { expression: `document.querySelectorAll('a[href]').forEach((a) => {
+    if (a.origin === location.origin && a.pathname !== location.pathname) a.href = 'https://georgeclinkscalesdev.com' + a.pathname + a.search + a.hash; })` });
   await sleep(300);
   const pdf = await send('Page.printToPDF', {
     paperWidth: 8.5, paperHeight: 11, preferCSSPageSize: true,

@@ -270,10 +270,10 @@
             <h3>How it's checked</h3>
             <p>The Salon Co. is a demo site, not a real business. The names, staff, prices and reviews on it are made up. The checks below are real: they live in the site's code and run with <code>npm test</code>.</p>
             <ul class="case-checks">
-                <li><strong>My 30-check standard.</strong> Every colour, size and spacing value comes from the design tokens, and a guard test fails on any that doesn't. It also covers the layout grid, hover, focus and error states, speed budgets, security headers and privacy.</li>
+                <li><strong>My 30-check standard.</strong> Every color, size and spacing value comes from the design tokens, and a guard test fails on any that doesn't. It also covers the layout grid, hover, focus and error states, speed budgets, security headers and privacy.</li>
                 <li><strong>WCAG 2.2 AA.</strong> Strict axe rules on every public page at 390 and 1280 px plus the admin demo, with no exceptions turned on. A keyboard test opens every menu and dialog with Enter and closes it with Escape. A screen-reader test reads Chrome's accessibility tree: one main heading, no skipped levels, named landmarks.</li>
                 <li><strong>Visual tests.</strong> 5 key pages at 390 and 1280 px, in light and dark, compared with saved screenshots. A change of more than 0.3% of pixels fails.</li>
-                <li><strong>Licence check.</strong> Every package that ships is checked against an allow-list of licences.</li>
+                <li><strong>License check.</strong> Every package that ships is checked against an allow-list of licenses.</li>
                 <li><strong>API tests on saved answers.</strong> Tests answer API calls from recorded answers, never the live API, so a test run can't use up the shared rate limit or write live data.</li>
                 <li><strong>Release check.</strong> One command checks the deploy files, runs every test and checks outside links. If anything fails, it doesn't ship.</li>
                 <li><strong>Accessibility statement.</strong> A public page, linked from every footer: <a href="https://the-salon-co.vercel.app/accessibility.html" target="_blank" rel="noopener noreferrer">read the statement ↗</a>.</li>
