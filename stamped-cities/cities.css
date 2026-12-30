@@ -935,7 +935,7 @@ a { color: inherit; }
 .section-title a:hover { color: var(--color-accent-ink); }
 .card-static { display: block; height: 100%; overflow: hidden; background: var(--color-card); border: var(--line-1px) solid var(--color-line); border-radius: var(--gutter); }
 .photo-note { margin: var(--space-20px) 0 0; font-size: var(--text-13px); color: var(--color-muted); }
-.card-credit { display: block; margin-top: var(--space-6px); font-size: var(--text-min); line-height: 1.35; color: var(--color-muted); opacity: 0.85; }
+.card-credit { display: block; margin-top: var(--space-6px); font-size: var(--text-min); line-height: 1.35; color: var(--color-muted); }
 .photo-note { margin-top: var(--space-10px); font-size: var(--text-min); }
 
 /* "Know this place well?" suggestion form */
