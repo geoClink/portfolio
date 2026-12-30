@@ -1513,7 +1513,7 @@ body::before {
 /* The store badges sit smaller on their own row under the main button, so the button leads */
 .tally-feature-ctas .tally-feature-badges { flex-basis: 100%; }
 .tally-feature-badge-note { flex-basis: 100%; margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); }
-.tally-btn-primary, .tally-btn-secondary { box-sizing: border-box; height: var(--size-44px); padding-top: 0 !important; padding-bottom: 0 !important; }
+.tally-btn-primary, .tally-btn-secondary { box-sizing: border-box; min-height: var(--size-44px); padding-top: 0 !important; padding-bottom: 0 !important; }
 .tally-feature-badges { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-0-75em); }
 .tally-feature-badge--beta { position: relative; }
 
