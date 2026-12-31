@@ -776,8 +776,14 @@ A test should fail when an image is added without a row here (added after the sw
 | `assets/videos/timeline/takeflight-poster.jpg` | own | Screenshot or render of George's own app/site | 2026-11-21 e238b149 About page: demo clips on app timeline cards |
 | `assets/videos/timeline/tally-poster.jpg` | own | Screenshot or render of George's own app/site | 2026-11-21 e238b149 About page: demo clips on app timeline cards |
 | `apple-touch-icon.png` | own | 180×180 render of favicon.svg on its own #111111 tile (--color-accent), for iOS home screens | 2026-12-21 (uncommitted) touch icon for site-basics test |
-| `assets/images/grand-river-grill/email-receipt.webp` | own | George's own screenshot of a sample email from his Grand River Grill project, made-up details (30 Dec 2026) | not committed yet |
-| `assets/images/tallyios/email-weekly-summary.webp` | own | George's own screenshot of a sample email from his Tally app, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/grand-river-grill/email-order.webp` | own | George's own screenshot of a sample email from his Grand River Grill project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/grand-river-grill/email-ready.webp` | own | George's own screenshot of a sample email from his Grand River Grill project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/grand-river-grill/email-gift-card.webp` | own | George's own screenshot of a sample email from his Grand River Grill project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/grand-river-grill/email-review.webp` | own | George's own screenshot of a sample email from his Grand River Grill project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/tallyios/email-week.webp` | own | George's own screenshot of a sample email from his Tally app, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/tallyios/email-welcome.webp` | own | George's own screenshot of a sample email from his Tally app, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/tallyios/email-subscribed.webp` | own | George's own screenshot of a sample email from his Tally app, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/tallyios/email-week-sent-back.webp` | own | George's own screenshot of a sample email from his Tally app, made-up details (30 Dec 2026) | not committed yet |
 | `favicon.svg` | own | Screenshot or render of George's own app/site Metadata: svg_comment=Background | 2026-06-26 5892fcf0 [Feature] Added favicon to all HTML pages |
 | `stamped-cities/photos/0-het-steen-antwerpen-1-1089e1.webp` | free licence noted | Wikimedia Commons, CC BY-SA 3.0, Jean-Pol GRANDMONT, credited in page caption: https://commons.wikimedia.org/wiki/File:0_Het_Steen_-_Antwerpen_(1).JPG | 2026-11-04 81e73dd2 Add the 2.10 cities and campuses to the Stamped! site |
 | `stamped-cities/photos/0005574-wat-phra-kaew-006-922bee.webp` | free licence noted | Wikimedia Commons, CC BY-SA 4.0, Preecha.MJ, credited in page caption: https://commons.wikimedia.org/wiki/File:0005574_-_Wat_Phra_Kaew_006.jpg | 2026-11-04 9ba5be10 Lighter Stamped! pages: local photos, smaller hero video, faster first |
@@ -2776,4 +2782,26 @@ A test should fail when an image is added without a row here (added after the sw
 | `assets/images/thelandscapeco/design-pass-after.webp` | own | Screenshot of the Landscape demo home page from its git history at the 22 Dec 2026 design pass merge (landscape-co PR #10); photo is the site's own credited stock photo (Landscape CREDITS.md) | 2026-12-22 |
 | `assets/images/thebakeryco/design-pass-before.webp` | own | Screenshot of the Bakery demo home page from its git history just before the 22 Dec 2026 design pass (bakery PR #17); Pexels photo 29380155 (Bakery CREDITS.md) | 2026-12-22 |
 | `assets/images/thebakeryco/design-pass-after.webp` | own | Screenshot of the Bakery demo home page from its git history at the 22 Dec 2026 design pass merge (bakery PR #17); Pexels photo 29380155 (Bakery CREDITS.md) | 2026-12-22 |
-| `assets/images/thesalonco/email-confirmed.webp` | own | George's own screenshot of a sample email from his Salon demo, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thesalonco/email-booked.webp` | own | George's own screenshot of a sample email from his Salon demo, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thewellnessco/email-confirmed.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thewellnessco/email-moved.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thewellnessco/email-reminder.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thewellnessco/email-gift-card.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/crystal-lake/email-confirmed.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/crystal-lake/email-balance-paid.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/crystal-lake/email-almost-here.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/crystal-lake/email-thank-you.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thebakeryco/email-order.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thebakeryco/email-ready.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thebakeryco/email-gift-card.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thebakeryco/email-birthday.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/squishy-butter/email-recap.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/squishy-butter/email-new-year.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/squishy-butter/email-club.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/mitten-made/email-reply.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/quiet-corner/email-sign-in.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thelandscapeco/email-contact.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thesalonco/email-moved.webp` | own | George's own screenshot of a sample email from his Salon demo, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thesalonco/email-reminder.webp` | own | George's own screenshot of a sample email from his Salon demo, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thesalonco/email-cancelled.webp` | own | George's own screenshot of a sample email from his Salon demo, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thesalonco/text-reminder-concept.webp` | own | George's own mockup of a text reminder, a concept with made-up details (30 Dec 2026) | not committed yet |
