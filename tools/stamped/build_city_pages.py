@@ -288,7 +288,7 @@ FOOT = """
                 <a href="{tip_jar}" rel="noopener">Tip jar</a>
             </nav>
             <p>Landmark details come from the Stamped! app. Photos are openly licensed, mostly from Wikimedia Commons; each is credited with its author, license and source. Apple, the Apple logo, iPhone, iPad, Mac and Apple Vision Pro are trademarks of Apple Inc. App Store and Mac App Store are service marks of Apple Inc.</p>
-            <p>© 2026 George Clinkscales Jr.</p>
+            <p>© George Clinkscales Jr.</p>
         </div>
     </footer>
 {scripts}</body>
