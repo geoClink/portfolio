@@ -2794,10 +2794,10 @@ A test should fail when an image is added without a row here (added after the sw
 | `assets/images/thebakeryco/design-pass-before.webp` | own | Screenshot of the Bakery demo home page from its git history just before the 22 Dec 2026 design pass (bakery PR #17); Pexels photo 29380155 (Bakery CREDITS.md) | 2026-12-22 |
 | `assets/images/thebakeryco/design-pass-after.webp` | own | Screenshot of the Bakery demo home page from its git history at the 22 Dec 2026 design pass merge (bakery PR #17); Pexels photo 29380155 (Bakery CREDITS.md) | 2026-12-22 |
 | `assets/images/thesalonco/email-booked.webp` | own | George's own screenshot of a sample email from his Salon demo, made-up details (30 Dec 2026) | not committed yet |
-| `assets/images/thewellnessco/email-confirmed.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
-| `assets/images/thewellnessco/email-moved.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
-| `assets/images/thewellnessco/email-reminder.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
-| `assets/images/thewellnessco/email-gift-card.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thewellnessco/wbh-email-confirmed.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thewellnessco/wbh-email-moved.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thewellnessco/wbh-email-reminder.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thewellnessco/wbh-email-gift-card.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
 | `assets/images/crystal-lake/email-confirmed.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
 | `assets/images/crystal-lake/email-balance-paid.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
 | `assets/images/crystal-lake/email-almost-here.webp` | own | George's own screenshot of a sample email from this project, made-up details (30 Dec 2026) | not committed yet |
