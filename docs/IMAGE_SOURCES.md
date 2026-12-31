@@ -780,6 +780,17 @@ A test should fail when an image is added without a row here (added after the sw
 | `assets/images/grand-river-grill/email-ready.webp` | own | George's own screenshot of a sample email from his Grand River Grill project, made-up details (30 Dec 2026) | not committed yet |
 | `assets/images/grand-river-grill/email-gift-card.webp` | own | George's own screenshot of a sample email from his Grand River Grill project, made-up details (30 Dec 2026) | not committed yet |
 | `assets/images/grand-river-grill/email-review.webp` | own | George's own screenshot of a sample email from his Grand River Grill project, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thesalonco/text-booked.webp` | own | George's own mockup of a text message, a concept with made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thesalonco/text-reminder.webp` | own | George's own mockup of a text message, a concept with made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thesalonco/text-moved.webp` | own | George's own mockup of a text message, a concept with made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thesalonco/text-cancelled.webp` | own | George's own mockup of a text message, a concept with made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/grand-river-grill/text-pickup.webp` | own | George's own mockup of a text message, a concept with made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/grand-river-grill/text-delivery.webp` | own | George's own mockup of a text message, a concept with made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/grand-river-grill/text-catering.webp` | own | George's own mockup of a text message, a concept with made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/grand-river-grill/text-gift.webp` | own | George's own mockup of a text message, a concept with made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thebakeryco/text-ready.webp` | own | George's own mockup of a text message, a concept with made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thebakeryco/text-gift.webp` | own | George's own mockup of a text message, a concept with made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/thebakeryco/text-birthday.webp` | own | George's own mockup of a text message, a concept with made-up details (30 Dec 2026) | not committed yet |
 | `assets/images/tallyios/email-week.webp` | own | George's own screenshot of a sample email from his Tally app, made-up details (30 Dec 2026) | not committed yet |
 | `assets/images/tallyios/email-welcome.webp` | own | George's own screenshot of a sample email from his Tally app, made-up details (30 Dec 2026) | not committed yet |
 | `assets/images/tallyios/email-subscribed.webp` | own | George's own screenshot of a sample email from his Tally app, made-up details (30 Dec 2026) | not committed yet |
@@ -2804,4 +2815,3 @@ A test should fail when an image is added without a row here (added after the sw
 | `assets/images/thesalonco/email-moved.webp` | own | George's own screenshot of a sample email from his Salon demo, made-up details (30 Dec 2026) | not committed yet |
 | `assets/images/thesalonco/email-reminder.webp` | own | George's own screenshot of a sample email from his Salon demo, made-up details (30 Dec 2026) | not committed yet |
 | `assets/images/thesalonco/email-cancelled.webp` | own | George's own screenshot of a sample email from his Salon demo, made-up details (30 Dec 2026) | not committed yet |
-| `assets/images/thesalonco/text-reminder-concept.webp` | own | George's own mockup of a text reminder, a concept with made-up details (30 Dec 2026) | not committed yet |
