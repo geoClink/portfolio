@@ -12,7 +12,7 @@ Groups:
 
 Method: EXIF/XMP author, copyright and licence fields (most files carry none, WebP conversion strips them), the commit that first added the file, credits files and page captions, and earlier build-session notes.
 
-Counts: free licence noted 1947, own 685, client-supplied 83, taken by someone else: cleared by George 32.
+Counts: free licence noted 1947, own 691, client-supplied 83, taken by someone else: cleared by George 32.
 
 A test should fail when an image is added without a row here (added after the swap step).
 
@@ -2815,3 +2815,9 @@ A test should fail when an image is added without a row here (added after the sw
 | `assets/images/thesalonco/email-moved.webp` | own | George's own screenshot of a sample email from his Salon demo, made-up details (30 Dec 2026) | not committed yet |
 | `assets/images/thesalonco/email-reminder.webp` | own | George's own screenshot of a sample email from his Salon demo, made-up details (30 Dec 2026) | not committed yet |
 | `assets/images/thesalonco/email-cancelled.webp` | own | George's own screenshot of a sample email from his Salon demo, made-up details (30 Dec 2026) | not committed yet |
+| `assets/images/grand-river-grill/menu-en.webp` | own | Screenshot of the Grand River Grill menu with sample dishes and no food photos; the crest is the owner's (31 Dec 2026) | not committed yet |
+| `assets/images/grand-river-grill/menu-es.webp` | own | Screenshot of the Grand River Grill menu with sample dishes and no food photos; the crest is the owner's (31 Dec 2026) | not committed yet |
+| `assets/images/grand-river-grill/menu-ar.webp` | own | Screenshot of the Grand River Grill menu with sample dishes and no food photos; the crest is the owner's (31 Dec 2026) | not committed yet |
+| `assets/images/stamped/app/lang-es-passport.webp` | own | George's own screenshot of Stamped in another language (31 Dec 2026) | not committed yet |
+| `assets/images/stamped/app/lang-ja-home.webp` | own | George's own screenshot of Stamped in another language (31 Dec 2026) | not committed yet |
+| `assets/images/stamped/app/lang-fr-landmark.webp` | own | George's own screenshot of Stamped in another language (31 Dec 2026) | not committed yet |
