@@ -380,10 +380,11 @@ The last 7 days of sessions. Premium shows your full history.</pre>
 
         <div class="case-section" id="beyond">
             <h3>Beyond the four passes</h3>
-            <p>The four passes are the base. The same checklist now has 30 checks, and each one becomes a test that runs on every change wherever it can. The same checks are written out in plain words for business owners on <a href="https://mittenmadesoftware.com/how-i-build" target="_blank" rel="noopener noreferrer">Mitten Made's How I build page</a>. These are the ones added since 21 December that apply to my own products:</p>
+            <p>The four passes are the base. The same checklist now has 31 checks, and each one becomes a test that runs on every change wherever it can. For new security tests, I break the rule on purpose to see the test fail before I trust it. The same checks are written out in plain words for business owners on <a href="https://mittenmadesoftware.com/how-i-build" target="_blank" rel="noopener noreferrer">Mitten Made's How I build page</a>. These are the ones added since 21 December that apply to my own products:</p>
             <ul class="ds-list">
                 <li><strong>Error tracking:</strong> a script reports page errors to Sentry. On sites with a cookie banner it sends nothing until a visitor accepts. It leaves out the address query, names and IP addresses, and each privacy page says so. A test checks the consent rule and the privacy page.</li>
                 <li><strong>Security headers and CSP:</strong> each live site sends a Content-Security-Policy, Strict-Transport-Security, X-Content-Type-Options and a Referrer-Policy. A test checks the policy still holds. </li>
+                <li><strong>Encryption:</strong> every website sends visitors to HTTPS and tells browsers to stay there. Tally encrypts the keys to connected services, like Jira and Google Calendar, before saving them. Tests check that the key never appears in what is saved and that the wrong key can't open it.</li>
                 <li><strong>Consent first:</strong> no analytics or tracking runs until a visitor says yes. Tests load the pages with no choice made and fail if a tracker or a cookie shows up. They run on the Tally website, Squishy Butter, Mitten Made and this portfolio.</li>
                 <li><strong>Accessibility statements:</strong> each website has an Accessibility page that says what is tested and what is not. The Tally and Stamped apps are covered by a section on a website. A test fails if a page goes missing.</li>
                 <li><strong>License checks:</strong> a test fails when a new package or font ships without a recorded license.</li>
@@ -394,6 +395,12 @@ The last 7 days of sessions. Premium shows your full history.</pre>
                 <li><strong>Large text, errors and speed:</strong> pages reflow at large text sizes, every screen that loads data has a clear error with a retry, and pages have speed budgets (below).</li>
                 <li><strong>Screen sizes and browsers:</strong> each website's pages are opened at seven widths, from 320 to 1440 pixels, in the engines behind Chrome, Safari and Firefox. A test fails if a page scrolls sideways or a drop-down cuts off its text. It uses the browser engines, not real phones.</li>
                 <li><strong>AI search:</strong> each site has an llms.txt, structured data that describes it, and allows the AI search crawlers, with key facts in plain text.</li>
+            </ul>
+            <h4>Learning from public test suites</h4>
+            <p>Some large projects publish their tests, so I read how they work and compare the kinds of checks they run with mine. They are far bigger projects; the point is to find what I'm missing.</p>
+            <ul class="ds-list">
+                <li><strong><a href="https://github.com/alphagov/govuk-frontend/blob/main/docs/contributing/testing.md" target="_blank" rel="noopener noreferrer">GOV.UK Frontend</a></strong> compares screenshots and runs automated tests. It also asks contributors to test by hand with assistive technology. I do the first two. Real screen reader runs are still on my list.</li>
+                <li><strong><a href="https://github.com/facebook/react/tree/main/.github/workflows" target="_blank" rel="noopener noreferrer">React</a></strong> reports how each change affects download size, and runs tests with random input on a schedule. My sites have size limits. I don't have random-input tests yet.</li>
             </ul>
             <h4>Where the newer checks stand</h4>
             <div class="ds-table" role="table" aria-label="The newer checks per codebase">
