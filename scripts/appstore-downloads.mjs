@@ -53,30 +53,48 @@ async function report(config, jwt, frequency, reportDate) {
   return lines.map(l => Object.fromEntries(l.split('\t').map((v, i) => [cols[i], v])))
 }
 
-// Past full years as YEARLY reports, this year's finished months as MONTHLY, this month's days as DAILY.
-function periods(since, today = new Date()) {
+const pad = n => String(n).padStart(2, '0')
+
+// Every row from `since` up to yesterday: past years as YEARLY reports, this year's finished months as MONTHLY,
+// this month's days as DAILY. Apple publishes a yearly or monthly report some days after the period ends, and a
+// late report looks the same as no sales (404). So if last year's report is missing its months are read instead,
+// and if last month's is missing its days are.
+async function lifetimeRows(config, jwt, today = new Date()) {
   const y = today.getUTCFullYear(), m = today.getUTCMonth() + 1, d = today.getUTCDate()
-  const pad = n => String(n).padStart(2, '0')
-  const list = []
-  for (let year = Number(since); year < y; year++) list.push(['YEARLY', String(year)])
-  for (let month = 1; month < m; month++) list.push(['MONTHLY', `${y}-${pad(month)}`])
-  for (let day = 1; day < d; day++) list.push(['DAILY', `${y}-${pad(m)}-${pad(day)}`])
-  return list
+  const get = (frequency, date) => report(config, jwt, frequency, date)
+  const rows = []
+  const addDays = async (year, month, last) => {
+    for (let day = 1; day <= last; day++) rows.push(...await get('DAILY', `${year}-${pad(month)}-${pad(day)}`))
+  }
+  const addMonths = async (year, last) => {
+    for (let month = 1; month <= last; month++) {
+      const monthly = await get('MONTHLY', `${year}-${pad(month)}`)
+      rows.push(...monthly)
+      const isLastMonth = (y - year) * 12 + (m - month) === 1
+      if (!monthly.length && isLastMonth) await addDays(year, month, new Date(Date.UTC(year, month, 0)).getUTCDate())
+    }
+  }
+  for (let year = Number(config.since); year < y; year++) {
+    const yearly = await get('YEARLY', String(year))
+    rows.push(...yearly)
+    if (!yearly.length && year === y - 1) await addMonths(year, 12)
+  }
+  await addMonths(y, m - 1)
+  await addDays(y, m, d - 1)
+  return rows
 }
 
 // Returns { [appleId]: { name, downloads } } for every app with first-time downloads.
-export async function appStoreDownloads() {
+export async function appStoreDownloads(today) {
   const config = loadConfig()
-  const jwt = token(config)
   const apps = {}
-  for (const [frequency, date] of periods(config.since)) {
-    for (const row of await report(config, jwt, frequency, date)) {
-      if (!FIRST_TIME.has(row['Product Type Identifier'])) continue
-      const id = row['Apple Identifier']
-      apps[id] ??= { name: row['Title'], downloads: 0 }
-      apps[id].downloads += Number(row['Units']) || 0
-    }
+  for (const row of await lifetimeRows(config, token(config), today)) {
+    if (!FIRST_TIME.has(row['Product Type Identifier'])) continue
+    const id = row['Apple Identifier']
+    apps[id] ??= { name: row['Title'], downloads: 0 }
+    apps[id].downloads += Number(row['Units']) || 0
   }
+  if (!Object.keys(apps).length) throw new Error('App Store Connect returned no downloads at all')
   return apps
 }
 

@@ -77,6 +77,9 @@ if (process.argv.includes('--fetch')) {
     if (!fig.fetch) continue
     try {
       const { n, detail } = await resolve(fig.fetch)
+      // Lifetime downloads only go up, so a lower total means a report was missing.
+      if (fig.fetch.appStore && n < Number(fig.value.replace(/[^\d.]/g, '')))
+        throw new Error(`new total ${n} (${detail}) is below the current figure, so a report is probably missing`)
       const value = formats[fig.fetch.format ?? 'roundDown'](n)
       console.log(`${key}: ${detail ? detail + ' = ' : ''}${n instanceof Date ? '' : n + ' -> '}${value}${value === fig.value ? ' (unchanged)' : ` (was ${fig.value})`}`)
       fig.value = value

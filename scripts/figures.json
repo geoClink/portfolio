@@ -1,7 +1,7 @@
 {
   "_readme": "Change a value, then run: node scripts/figures.mjs (add --check to preview). Each pattern is the text around the figure on the site, with {n} where the number goes; a space matches any whitespace, including line breaks. If you reword a sentence on a page, update its pattern here too (the script warns when a pattern stops matching). Run with --fetch to refresh App Store downloads, Google Play installs, the App Store rating and Tally accounts first; the 'fetch' entry on each figure says where it comes from.",
   "squishyDownloads": {
-    "value": "4,700+",
+    "value": "5,100+",
     "about": "Squishy Butter downloads, App Store + Google Play",
     "patterns": [
       "5 apps on the App Store, {n} Squishy Butter downloads",
@@ -22,7 +22,7 @@
     }
   },
   "combinedDownloads": {
-    "value": "5,000+",
+    "value": "5,500+",
     "about": "All five App Store apps combined (resume)",
     "patterns": [
       "Five App Store apps with {n} downloads",
@@ -78,7 +78,7 @@
     }
   },
   "tallyAccounts": {
-    "value": "140+",
+    "value": "150+",
     "about": "Tally accounts (Supabase, via public_account_count)",
     "patterns": [
       "<li>{n} accounts created",
@@ -90,7 +90,7 @@
     }
   },
   "tallyAccountsDate": {
-    "value": "Dec 2026",
+    "value": "Jan 2027",
     "about": "Month the Tally account count was taken",
     "match": "[A-Z][a-z]{2} \\d{4}",
     "fetch": {
@@ -116,7 +116,7 @@
     }
   },
   "squishyPlayRating": {
-    "value": "4.4",
+    "value": "3.8",
     "about": "Google Play star rating (Play's ratings report)",
     "fetch": {
       "playRating": "com.squishybutter.app",
@@ -127,7 +127,7 @@
     ]
   },
   "squishyAccounts": {
-    "value": "570+",
+    "value": "640+",
     "about": "Squishy Butter player accounts, guests not counted (Supabase, via public_account_count). Not written on any page now: the home page's live game line fetches it.",
     "patterns": [],
     "fetch": {
@@ -135,7 +135,7 @@
     }
   },
   "squishyPlayAcquisitions": {
-    "value": "1,129",
+    "value": "709",
     "about": "Google Play device acquisitions, last 28 days of Play reports",
     "patterns": [
       "<span class=\"sb-stat-num\">{n}</span><span class=\"sb-stat-label\">Android device acquisitions",
@@ -148,7 +148,7 @@
     }
   },
   "squishyPlayAcquisitionsEnd": {
-    "value": "Dec 5",
+    "value": "Dec 28",
     "about": "Last day the Play acquisitions cover",
     "match": "[A-Z][a-z]{2} \\d{1,2}",
     "patterns": [
@@ -161,7 +161,7 @@
     }
   },
   "squishyPlayDevices": {
-    "value": "607",
+    "value": "534",
     "about": "Android devices with the app installed (Play Active Device Installs)",
     "patterns": [
       "<span class=\"sb-stat-num\">{n}</span><span class=\"sb-stat-label\">Android devices with the app installed"
@@ -173,7 +173,7 @@
     }
   },
   "squishyPlayDevicesDate": {
-    "value": "Dec 5",
+    "value": "Dec 28",
     "about": "Day of the installed-devices count",
     "match": "[A-Z][a-z]{2} \\d{1,2}",
     "patterns": [
@@ -186,7 +186,7 @@
     }
   },
   "squishyPlayConversion": {
-    "value": "9.2%",
+    "value": "8.8%",
     "about": "Play store listing conversion, last 28 days",
     "match": "\\d+(?:\\.\\d)?%",
     "patterns": [
@@ -199,7 +199,7 @@
     }
   },
   "squishyPlayConversionEnd": {
-    "value": "Dec 3",
+    "value": "Dec 26",
     "about": "Last day the listing conversion covers",
     "match": "[A-Z][a-z]{2} \\d{1,2}",
     "patterns": [
@@ -212,7 +212,7 @@
     }
   },
   "squishyAppStoreLifetime": {
-    "value": "1,200+",
+    "value": "1,300+",
     "about": "Squishy Butter first-time App Store downloads since launch (sales reports)",
     "patterns": [
       "<span class=\"sb-stat-num\">{n}</span><span class=\"sb-stat-label\">first-time App Store downloads since launch"
@@ -230,7 +230,7 @@
     "stamped": "@stampedcitypassport"
   },
   "squishyYouTubeViews": {
-    "value": "29,000+",
+    "value": "49,000+",
     "about": "Squishy Butter YouTube channel, lifetime views",
     "patterns": [
       "<span class=\"sb-stat-num\">{n}</span><span class=\"sb-stat-label\">YouTube views"
@@ -241,7 +241,7 @@
     }
   },
   "squishyYouTubeVideos": {
-    "value": "52",
+    "value": "77",
     "about": "Public videos on the Squishy Butter channel",
     "patterns": [
       "YouTube views across {n} Shorts"
