@@ -405,7 +405,7 @@ def suggest_section(place, url, heading, intro, kinds):
                     <p class="suggest-note">Your email app opens next. Attach the photo there, full size if you can. Every photo is looked at before it's used.</p>
                 </div>
                 <button type="submit">Write the email</button>
-                <p class="suggest-note">Opens your email app with this filled in, addressed to GeorgeClinkscalesDev@proton.me.</p>
+                <p class="suggest-note">Opens your email app with this filled in, addressed to stamped@georgeclinkscalesdev.com.</p>
                 <p class="suggest-status" aria-live="polite"></p>
             </form>
         </div>

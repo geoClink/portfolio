@@ -6,7 +6,7 @@
     if (!form) return;
     var fields = form.elements;
     var status = form.querySelector('.suggest-status');
-    var address = 'GeorgeClinkscalesDev@proton.me';
+    var address = 'stamped@georgeclinkscalesdev.com';
     var photoFields = form.querySelector('.photo-fields');
     var button = form.querySelector('button[type="submit"]');
     var buttonText = button.textContent;
